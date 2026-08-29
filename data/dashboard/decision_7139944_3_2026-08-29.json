@@ -1,0 +1,33 @@
+{
+  "action": "triple_captain",
+  "action_display": "triple_captain",
+  "data_asof": "2026-08-29",
+  "downside_ci": [
+    -12.226231476219047,
+    92.09310243713985
+  ],
+  "entry_id": 7139944,
+  "ep_lift": 3.7107801967858665,
+  "gw": 3,
+  "price_hint": null,
+  "provenance": {
+    "data_asof": "2026-08-29",
+    "model_version": "ep_v2/un_v2/plan_run3"
+  },
+  "runner_up": null,
+  "sensitivity": [
+    {
+      "delta_ep": 12.649367103061067,
+      "if_condition": "player_erling_haaland ruled out",
+      "if_condition_display": "Erling Haaland ruled out",
+      "then_action": "transfer_in:player_erling_haaland->player_ollie_watkins",
+      "then_action_display": "Erling Haaland -> Ollie Watkins"
+    }
+  ],
+  "swaps": [],
+  "track_record": {
+    "optimal_in_n_of_71": null,
+    "pattern": "action_kind:triple_captain",
+    "sample_size": 0
+  }
+}
