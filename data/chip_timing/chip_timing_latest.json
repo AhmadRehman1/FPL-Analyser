@@ -1,6 +1,6 @@
 {
   "target_season": "2026-2027",
-  "generated_at": "2026-09-03T02:19:24.371632+00:00",
+  "generated_at": "2026-09-05T01:47:53.800932+00:00",
   "teams": [
     {
       "entry_id": 1305242,
@@ -8,1453 +8,14 @@
       "report": {
         "entry_id": 1305242,
         "entry_label": "Matippy toes",
-        "generated_at": "2026-09-03T02:19:24.668588+00:00",
+        "generated_at": "2026-09-05T01:47:54.069529+00:00",
         "active_param_bundle": "active (xi v2, rho_residual=0.0, lambda=0.15, kappa_tc=0.15)",
         "comparison": {
           "entry_label": "Matippy toes",
-          "start_gameweek": 3,
+          "start_gameweek": 4,
           "eval_end_gameweek": 22,
           "sweep_gameweeks": [
             4,
-            5
-          ],
-          "hold_total_points": 1003.7,
-          "hold_band": [
-            697.7,
-            1309.6
-          ],
-          "greedy_gameweek": 3,
-          "greedy_total_points": 1029.5,
-          "swept_best_gameweek": 4,
-          "swept_best_points": 1028.8,
-          "swept_table": [
-            {
-              "gameweek": 4,
-              "total_projected_points": 1028.8,
-              "band_low": 761.2,
-              "band_high": 1296.5,
-              "delta_vs_hold": 25.1
-            },
-            {
-              "gameweek": 5,
-              "total_projected_points": 1028.8,
-              "band_low": 761.2,
-              "band_high": 1296.5,
-              "delta_vs_hold": 25.1
-            }
-          ],
-          "trajectory": [
-            {
-              "gameweek": 3,
-              "wildcard_gain": 11.92,
-              "wildcard_recommended": true,
-              "current_squad_horizon_value": 215.52
-            },
-            {
-              "gameweek": 4,
-              "wildcard_gain": 0.7,
-              "wildcard_recommended": false,
-              "current_squad_horizon_value": 234.68
-            },
-            {
-              "gameweek": 5,
-              "wildcard_gain": 41.47,
-              "wildcard_recommended": true,
-              "current_squad_horizon_value": 228.75
-            },
-            {
-              "gameweek": 6,
-              "wildcard_gain": 22.55,
-              "wildcard_recommended": true,
-              "current_squad_horizon_value": 244.98
-            },
-            {
-              "gameweek": 7,
-              "wildcard_gain": -9.68,
-              "wildcard_recommended": false,
-              "current_squad_horizon_value": 242.61
-            },
-            {
-              "gameweek": 8,
-              "wildcard_gain": -15.67,
-              "wildcard_recommended": false,
-              "current_squad_horizon_value": 251.66
-            },
-            {
-              "gameweek": 9,
-              "wildcard_gain": -21.37,
-              "wildcard_recommended": false,
-              "current_squad_horizon_value": 260.23
-            },
-            {
-              "gameweek": 10,
-              "wildcard_gain": -21.91,
-              "wildcard_recommended": false,
-              "current_squad_horizon_value": 268.66
-            },
-            {
-              "gameweek": 11,
-              "wildcard_gain": -37.68,
-              "wildcard_recommended": false,
-              "current_squad_horizon_value": 274.34
-            },
-            {
-              "gameweek": 12,
-              "wildcard_gain": -17.87,
-              "wildcard_recommended": false,
-              "current_squad_horizon_value": 273.57
-            },
-            {
-              "gameweek": 13,
-              "wildcard_gain": -20.95,
-              "wildcard_recommended": false,
-              "current_squad_horizon_value": 274.6
-            },
-            {
-              "gameweek": 14,
-              "wildcard_gain": -21.45,
-              "wildcard_recommended": false,
-              "current_squad_horizon_value": 275.0
-            },
-            {
-              "gameweek": 15,
-              "wildcard_gain": -46.31,
-              "wildcard_recommended": false,
-              "current_squad_horizon_value": 280.63
-            },
-            {
-              "gameweek": 16,
-              "wildcard_gain": -33.58,
-              "wildcard_recommended": false,
-              "current_squad_horizon_value": 290.7
-            },
-            {
-              "gameweek": 17,
-              "wildcard_gain": -46.67,
-              "wildcard_recommended": false,
-              "current_squad_horizon_value": 291.87
-            },
-            {
-              "gameweek": 18,
-              "wildcard_gain": -46.76,
-              "wildcard_recommended": false,
-              "current_squad_horizon_value": 292.41
-            },
-            {
-              "gameweek": 19,
-              "wildcard_gain": -19.34,
-              "wildcard_recommended": false,
-              "current_squad_horizon_value": 288.95
-            },
-            {
-              "gameweek": 20,
-              "wildcard_gain": -31.57,
-              "wildcard_recommended": false,
-              "current_squad_horizon_value": 289.71
-            },
-            {
-              "gameweek": 21,
-              "wildcard_gain": -18.74,
-              "wildcard_recommended": false,
-              "current_squad_horizon_value": 284.07
-            },
-            {
-              "gameweek": 22,
-              "wildcard_gain": -25.84,
-              "wildcard_recommended": false,
-              "current_squad_horizon_value": 282.22
-            }
-          ],
-          "hold_recommendation": {
-            "gameweek": 5,
-            "projected_gain": 41.47
-          },
-          "greedy_swept_agree": false,
-          "disagreement_note": "Greedy plays GW3; full-horizon sweep prefers GW4 (+25.1 projected pts vs holding). At GW3 the model only sees GW3..GW7, so GW4 is outside its visible horizon and cannot be compared against GW3 at decision time. Per-GW evaluate_wildcard gain: GW3~11.9, GW4~0.7."
-        },
-        "bench_boost_window": [
-          {
-            "gameweek": 3,
-            "available": true,
-            "synergy_gain": -4.878780255575208,
-            "combo_value": 52.89131152287557,
-            "naive_independent_sum": 57.77009177845078,
-            "fresh_squad_bench_ep": 3.714459377905304,
-            "current_squad_bench_boost_value": 8.593239633480511,
-            "recommended_combo": false,
-            "reason": null
-          },
-          {
-            "gameweek": 4,
-            "available": true,
-            "synergy_gain": -8.806161995906422,
-            "combo_value": 44.81635812794832,
-            "naive_independent_sum": 53.62252012385474,
-            "fresh_squad_bench_ep": 3.6814021024043377,
-            "current_squad_bench_boost_value": 12.48756409831076,
-            "recommended_combo": false,
-            "reason": null
-          },
-          {
-            "gameweek": 5,
-            "available": true,
-            "synergy_gain": -4.892358970687546,
-            "combo_value": 51.46554345738266,
-            "naive_independent_sum": 56.357902428070204,
-            "fresh_squad_bench_ep": 4.08632057548664,
-            "current_squad_bench_boost_value": 8.978679546174183,
-            "recommended_combo": false,
-            "reason": null
-          },
-          {
-            "gameweek": 6,
-            "available": true,
-            "synergy_gain": -4.999786069656935,
-            "combo_value": 44.40514371268068,
-            "naive_independent_sum": 49.40492978233762,
-            "fresh_squad_bench_ep": 3.6321068234207323,
-            "current_squad_bench_boost_value": 8.631892893077673,
-            "recommended_combo": false,
-            "reason": null
-          }
-        ],
-        "free_hit_scan": [
-          {
-            "gameweek": 3,
-            "free_hit_gain": 15.94,
-            "recommended": true,
-            "clears_threshold": true
-          },
-          {
-            "gameweek": 4,
-            "free_hit_gain": 17.43,
-            "recommended": true,
-            "clears_threshold": true
-          },
-          {
-            "gameweek": 5,
-            "free_hit_gain": 17.06,
-            "recommended": true,
-            "clears_threshold": true
-          },
-          {
-            "gameweek": 6,
-            "free_hit_gain": 8.18,
-            "recommended": true,
-            "clears_threshold": true
-          },
-          {
-            "gameweek": 7,
-            "free_hit_gain": 12.52,
-            "recommended": true,
-            "clears_threshold": true
-          },
-          {
-            "gameweek": 8,
-            "free_hit_gain": 8.29,
-            "recommended": true,
-            "clears_threshold": true
-          },
-          {
-            "gameweek": 9,
-            "free_hit_gain": 11.75,
-            "recommended": true,
-            "clears_threshold": true
-          },
-          {
-            "gameweek": 10,
-            "free_hit_gain": 12.76,
-            "recommended": true,
-            "clears_threshold": true
-          },
-          {
-            "gameweek": 11,
-            "free_hit_gain": 10.9,
-            "recommended": true,
-            "clears_threshold": true
-          },
-          {
-            "gameweek": 12,
-            "free_hit_gain": 4.09,
-            "recommended": true,
-            "clears_threshold": true
-          },
-          {
-            "gameweek": 13,
-            "free_hit_gain": 0.91,
-            "recommended": false,
-            "clears_threshold": false
-          },
-          {
-            "gameweek": 14,
-            "free_hit_gain": 4.83,
-            "recommended": true,
-            "clears_threshold": true
-          },
-          {
-            "gameweek": 15,
-            "free_hit_gain": 2.86,
-            "recommended": true,
-            "clears_threshold": true
-          },
-          {
-            "gameweek": 16,
-            "free_hit_gain": 7.01,
-            "recommended": true,
-            "clears_threshold": true
-          },
-          {
-            "gameweek": 17,
-            "free_hit_gain": 8.2,
-            "recommended": true,
-            "clears_threshold": true
-          },
-          {
-            "gameweek": 18,
-            "free_hit_gain": 3.68,
-            "recommended": true,
-            "clears_threshold": true
-          },
-          {
-            "gameweek": 19,
-            "free_hit_gain": 6.12,
-            "recommended": true,
-            "clears_threshold": true
-          },
-          {
-            "gameweek": 20,
-            "free_hit_gain": 0.02,
-            "recommended": false,
-            "clears_threshold": false
-          },
-          {
-            "gameweek": 21,
-            "free_hit_gain": 10.12,
-            "recommended": true,
-            "clears_threshold": true
-          },
-          {
-            "gameweek": 22,
-            "free_hit_gain": 5.75,
-            "recommended": true,
-            "clears_threshold": true
-          }
-        ],
-        "robustness": {
-          "entry_label": "Matippy toes",
-          "gameweek": 3,
-          "perturbations": [
-            {
-              "label": "base",
-              "lambda_value": 0.15,
-              "rho_residual_params_version": 2,
-              "ep_jitter_sigmas": 0.0
-            },
-            {
-              "label": "lambda=0.05",
-              "lambda_value": 0.05,
-              "rho_residual_params_version": 2,
-              "ep_jitter_sigmas": 0.0
-            },
-            {
-              "label": "lambda=0.1",
-              "lambda_value": 0.1,
-              "rho_residual_params_version": 2,
-              "ep_jitter_sigmas": 0.0
-            },
-            {
-              "label": "lambda=0.2",
-              "lambda_value": 0.2,
-              "rho_residual_params_version": 2,
-              "ep_jitter_sigmas": 0.0
-            },
-            {
-              "label": "lambda=0.3",
-              "lambda_value": 0.3,
-              "rho_residual_params_version": 2,
-              "ep_jitter_sigmas": 0.0
-            },
-            {
-              "label": "rho_residual_v1",
-              "lambda_value": 0.15,
-              "rho_residual_params_version": 1,
-              "ep_jitter_sigmas": 0.0
-            },
-            {
-              "label": "ep_jitter=0.25",
-              "lambda_value": 0.15,
-              "rho_residual_params_version": 2,
-              "ep_jitter_sigmas": 0.25
-            },
-            {
-              "label": "ep_jitter=0.5",
-              "lambda_value": 0.15,
-              "rho_residual_params_version": 2,
-              "ep_jitter_sigmas": 0.5
-            }
-          ],
-          "squads_by_label": {
-            "base": [
-              "player_bruno_borges_fernandes",
-              "player_declan_rice",
-              "player_elliot_anderson",
-              "player_ethan_ampadu",
-              "player_gianluigi_donnarumma",
-              "player_james_garner",
-              "player_marcos_senesi_baron",
-              "player_matheus_nunes",
-              "player_nathan_collins",
-              "player_nikola_milenkovic",
-              "player_ollie_watkins",
-              "player_shumaira_mheuka",
-              "player_sindre_walle_egeli",
-              "player_will_dennis",
-              "player_zach_abbott"
-            ],
-            "lambda=0.05": [
-              "player_bruno_borges_fernandes",
-              "player_bryan_mbeumo",
-              "player_elliot_anderson",
-              "player_enzo_fernandez",
-              "player_gianluigi_donnarumma",
-              "player_joachim_andersen",
-              "player_marcos_senesi_baron",
-              "player_matheus_nunes",
-              "player_nathan_collins",
-              "player_nikola_milenkovic",
-              "player_ollie_watkins",
-              "player_shumaira_mheuka",
-              "player_sindre_walle_egeli",
-              "player_will_dennis",
-              "player_will_hughes"
-            ],
-            "lambda=0.1": [
-              "player_bruno_borges_fernandes",
-              "player_declan_rice",
-              "player_elliot_anderson",
-              "player_ethan_ampadu",
-              "player_gianluigi_donnarumma",
-              "player_james_garner",
-              "player_marcos_senesi_baron",
-              "player_matheus_nunes",
-              "player_nathan_collins",
-              "player_nikola_milenkovic",
-              "player_ollie_watkins",
-              "player_shumaira_mheuka",
-              "player_sindre_walle_egeli",
-              "player_vitezslav_jaros",
-              "player_wellity_lucky"
-            ],
-            "lambda=0.2": [
-              "player_declan_rice",
-              "player_elliot_anderson",
-              "player_emiliano_martinez_romero",
-              "player_ethan_ampadu",
-              "player_gianluigi_donnarumma",
-              "player_james_garner",
-              "player_marcos_senesi_baron",
-              "player_matheus_nunes",
-              "player_moises_caicedo_corozo",
-              "player_nathan_collins",
-              "player_nikola_milenkovic",
-              "player_ollie_watkins",
-              "player_sindre_walle_egeli",
-              "player_wesley_fofana",
-              "player_william_osula"
-            ],
-            "lambda=0.3": [
-              "player_adrien_truffert",
-              "player_dan_bentley",
-              "player_declan_rice",
-              "player_elliot_anderson",
-              "player_ethan_ampadu",
-              "player_francisco_evanilson_de_lima_barbosa",
-              "player_gianluigi_donnarumma",
-              "player_james_garner",
-              "player_marcos_senesi_baron",
-              "player_moises_caicedo_corozo",
-              "player_nathan_collins",
-              "player_nikola_milenkovic",
-              "player_ollie_watkins",
-              "player_william_saliba",
-              "player_yoane_wissa"
-            ],
-            "rho_residual_v1": [
-              "player_declan_rice",
-              "player_elliot_anderson",
-              "player_ethan_ampadu",
-              "player_gianluigi_donnarumma",
-              "player_james_garner",
-              "player_marcos_senesi_baron",
-              "player_matheus_nunes",
-              "player_moises_caicedo_corozo",
-              "player_nathan_collins",
-              "player_nikola_milenkovic",
-              "player_ollie_watkins",
-              "player_shumaira_mheuka",
-              "player_sindre_walle_egeli",
-              "player_wellity_lucky",
-              "player_will_dennis"
-            ],
-            "ep_jitter=0.25": [
-              "player_bruno_borges_fernandes",
-              "player_dillon_phillips",
-              "player_elliot_anderson",
-              "player_enzo_le_fee",
-              "player_ezri_konsa_ngoyo",
-              "player_gianluigi_donnarumma",
-              "player_iliman_ndiaye",
-              "player_liam_kitching",
-              "player_marcos_senesi_baron",
-              "player_matheus_nunes",
-              "player_matheus_santos_carneiro_da_cunha",
-              "player_mikkel_damsgaard",
-              "player_ryan_gravenberch",
-              "player_wellity_lucky",
-              "player_wilson_isidor"
-            ],
-            "ep_jitter=0.5": [
-              "player_adrien_truffert",
-              "player_bart_verbruggen",
-              "player_bryan_mbeumo",
-              "player_eberechi_eze",
-              "player_erling_haaland",
-              "player_james_garner",
-              "player_joelinton_cassio_apolinario_de_lira",
-              "player_morgan_rogers",
-              "player_nikola_milenkovic",
-              "player_ruben_dos_santos_gato_alves_dias",
-              "player_sepp_van_den_berg",
-              "player_tyler_fredricson",
-              "player_vitezslav_jaros",
-              "player_wilson_isidor",
-              "player_yoane_wissa"
-            ]
-          },
-          "summary": {
-            "n_solves": 8,
-            "core_players": [],
-            "fragile_players": [
-              "player_adrien_truffert",
-              "player_bart_verbruggen",
-              "player_bruno_borges_fernandes",
-              "player_bryan_mbeumo",
-              "player_dan_bentley",
-              "player_declan_rice",
-              "player_dillon_phillips",
-              "player_eberechi_eze",
-              "player_elliot_anderson",
-              "player_emiliano_martinez_romero",
-              "player_enzo_fernandez",
-              "player_enzo_le_fee",
-              "player_erling_haaland",
-              "player_ethan_ampadu",
-              "player_ezri_konsa_ngoyo",
-              "player_francisco_evanilson_de_lima_barbosa",
-              "player_gianluigi_donnarumma",
-              "player_iliman_ndiaye",
-              "player_james_garner",
-              "player_joachim_andersen",
-              "player_joelinton_cassio_apolinario_de_lira",
-              "player_liam_kitching",
-              "player_marcos_senesi_baron",
-              "player_matheus_nunes",
-              "player_matheus_santos_carneiro_da_cunha",
-              "player_mikkel_damsgaard",
-              "player_moises_caicedo_corozo",
-              "player_morgan_rogers",
-              "player_nathan_collins",
-              "player_nikola_milenkovic",
-              "player_ollie_watkins",
-              "player_ruben_dos_santos_gato_alves_dias",
-              "player_ryan_gravenberch",
-              "player_sepp_van_den_berg",
-              "player_shumaira_mheuka",
-              "player_sindre_walle_egeli",
-              "player_tyler_fredricson",
-              "player_vitezslav_jaros",
-              "player_wellity_lucky",
-              "player_wesley_fofana",
-              "player_will_dennis",
-              "player_will_hughes",
-              "player_william_osula",
-              "player_william_saliba",
-              "player_wilson_isidor",
-              "player_yoane_wissa",
-              "player_zach_abbott"
-            ],
-            "core_count": 0,
-            "fragile_count": 47,
-            "core_fraction_of_15": 0.0,
-            "appearances": {
-              "player_adrien_truffert": 2,
-              "player_bart_verbruggen": 1,
-              "player_bruno_borges_fernandes": 4,
-              "player_bryan_mbeumo": 2,
-              "player_dan_bentley": 1,
-              "player_declan_rice": 5,
-              "player_dillon_phillips": 1,
-              "player_eberechi_eze": 1,
-              "player_elliot_anderson": 7,
-              "player_emiliano_martinez_romero": 1,
-              "player_enzo_fernandez": 1,
-              "player_enzo_le_fee": 1,
-              "player_erling_haaland": 1,
-              "player_ethan_ampadu": 5,
-              "player_ezri_konsa_ngoyo": 1,
-              "player_francisco_evanilson_de_lima_barbosa": 1,
-              "player_gianluigi_donnarumma": 7,
-              "player_iliman_ndiaye": 1,
-              "player_james_garner": 6,
-              "player_joachim_andersen": 1,
-              "player_joelinton_cassio_apolinario_de_lira": 1,
-              "player_liam_kitching": 1,
-              "player_marcos_senesi_baron": 7,
-              "player_matheus_nunes": 6,
-              "player_matheus_santos_carneiro_da_cunha": 1,
-              "player_mikkel_damsgaard": 1,
-              "player_moises_caicedo_corozo": 3,
-              "player_morgan_rogers": 1,
-              "player_nathan_collins": 6,
-              "player_nikola_milenkovic": 7,
-              "player_ollie_watkins": 6,
-              "player_ruben_dos_santos_gato_alves_dias": 1,
-              "player_ryan_gravenberch": 1,
-              "player_sepp_van_den_berg": 1,
-              "player_shumaira_mheuka": 4,
-              "player_sindre_walle_egeli": 5,
-              "player_tyler_fredricson": 1,
-              "player_vitezslav_jaros": 2,
-              "player_wellity_lucky": 3,
-              "player_wesley_fofana": 1,
-              "player_will_dennis": 3,
-              "player_will_hughes": 1,
-              "player_william_osula": 1,
-              "player_william_saliba": 1,
-              "player_wilson_isidor": 2,
-              "player_yoane_wissa": 2,
-              "player_zach_abbott": 1
-            },
-            "verdict": "fragile"
-          },
-          "fresh_run_id_squad": [
-            "player_bruno_borges_fernandes",
-            "player_declan_rice",
-            "player_elliot_anderson",
-            "player_ethan_ampadu",
-            "player_gianluigi_donnarumma",
-            "player_james_garner",
-            "player_marcos_senesi_baron",
-            "player_matheus_nunes",
-            "player_nathan_collins",
-            "player_nikola_milenkovic",
-            "player_ollie_watkins",
-            "player_shumaira_mheuka",
-            "player_sindre_walle_egeli",
-            "player_will_dennis",
-            "player_zach_abbott"
-          ]
-        },
-        "sensitivity": {
-          "wildcard_week_by_bundle": {
-            "active": 4
-          },
-          "greedy_week_by_bundle": {
-            "active": 3
-          },
-          "free_hit_weeks_by_bundle": {
-            "active": [
-              3,
-              4,
-              5,
-              6,
-              7,
-              8,
-              9,
-              10,
-              11,
-              12,
-              14,
-              15,
-              16,
-              17,
-              18,
-              19,
-              21,
-              22
-            ]
-          },
-          "wildcard_stable": true,
-          "note": "Wildcard week by bundle: {'active': 4}. Stable across bundles."
-        },
-        "evidence_freshness_flags": [
-          {
-            "player_uid": "player_riccardo_calafiori",
-            "name": "Riccardo Calafiori",
-            "latest_observed": "2026-08-19",
-            "age_days": 15,
-            "status": "stale"
-          },
-          {
-            "player_uid": "player_pascal_gross",
-            "name": "Pascal Gro\u00df",
-            "latest_observed": "2026-08-11",
-            "age_days": 23,
-            "status": "stale"
-          },
-          {
-            "player_uid": "player_bobby_thomas",
-            "name": "player_bobby_thomas",
-            "latest_observed": null,
-            "age_days": null,
-            "status": "no_availability_claims"
-          },
-          {
-            "player_uid": "player_regan_slater",
-            "name": "player_regan_slater",
-            "latest_observed": null,
-            "age_days": null,
-            "status": "no_availability_claims"
-          }
-        ],
-        "data_flags": [
-          "stale injury/rotation evidence (>14d) for held players: Riccardo Calafiori, Pascal Gro\u00df",
-          "no availability evidence at all for held players: player_bobby_thomas, player_regan_slater"
-        ]
-      },
-      "bundles": {
-        "active": {
-          "entry_id": 1305242,
-          "entry_label": "Matippy toes",
-          "generated_at": "2026-09-03T02:19:24.668588+00:00",
-          "active_param_bundle": "active (xi v2, rho_residual=0.0, lambda=0.15, kappa_tc=0.15)",
-          "comparison": {
-            "entry_label": "Matippy toes",
-            "start_gameweek": 3,
-            "eval_end_gameweek": 22,
-            "sweep_gameweeks": [
-              4,
-              5
-            ],
-            "hold_total_points": 1003.7,
-            "hold_band": [
-              697.7,
-              1309.6
-            ],
-            "greedy_gameweek": 3,
-            "greedy_total_points": 1029.5,
-            "swept_best_gameweek": 4,
-            "swept_best_points": 1028.8,
-            "swept_table": [
-              {
-                "gameweek": 4,
-                "total_projected_points": 1028.8,
-                "band_low": 761.2,
-                "band_high": 1296.5,
-                "delta_vs_hold": 25.1
-              },
-              {
-                "gameweek": 5,
-                "total_projected_points": 1028.8,
-                "band_low": 761.2,
-                "band_high": 1296.5,
-                "delta_vs_hold": 25.1
-              }
-            ],
-            "trajectory": [
-              {
-                "gameweek": 3,
-                "wildcard_gain": 11.92,
-                "wildcard_recommended": true,
-                "current_squad_horizon_value": 215.52
-              },
-              {
-                "gameweek": 4,
-                "wildcard_gain": 0.7,
-                "wildcard_recommended": false,
-                "current_squad_horizon_value": 234.68
-              },
-              {
-                "gameweek": 5,
-                "wildcard_gain": 41.47,
-                "wildcard_recommended": true,
-                "current_squad_horizon_value": 228.75
-              },
-              {
-                "gameweek": 6,
-                "wildcard_gain": 22.55,
-                "wildcard_recommended": true,
-                "current_squad_horizon_value": 244.98
-              },
-              {
-                "gameweek": 7,
-                "wildcard_gain": -9.68,
-                "wildcard_recommended": false,
-                "current_squad_horizon_value": 242.61
-              },
-              {
-                "gameweek": 8,
-                "wildcard_gain": -15.67,
-                "wildcard_recommended": false,
-                "current_squad_horizon_value": 251.66
-              },
-              {
-                "gameweek": 9,
-                "wildcard_gain": -21.37,
-                "wildcard_recommended": false,
-                "current_squad_horizon_value": 260.23
-              },
-              {
-                "gameweek": 10,
-                "wildcard_gain": -21.91,
-                "wildcard_recommended": false,
-                "current_squad_horizon_value": 268.66
-              },
-              {
-                "gameweek": 11,
-                "wildcard_gain": -37.68,
-                "wildcard_recommended": false,
-                "current_squad_horizon_value": 274.34
-              },
-              {
-                "gameweek": 12,
-                "wildcard_gain": -17.87,
-                "wildcard_recommended": false,
-                "current_squad_horizon_value": 273.57
-              },
-              {
-                "gameweek": 13,
-                "wildcard_gain": -20.95,
-                "wildcard_recommended": false,
-                "current_squad_horizon_value": 274.6
-              },
-              {
-                "gameweek": 14,
-                "wildcard_gain": -21.45,
-                "wildcard_recommended": false,
-                "current_squad_horizon_value": 275.0
-              },
-              {
-                "gameweek": 15,
-                "wildcard_gain": -46.31,
-                "wildcard_recommended": false,
-                "current_squad_horizon_value": 280.63
-              },
-              {
-                "gameweek": 16,
-                "wildcard_gain": -33.58,
-                "wildcard_recommended": false,
-                "current_squad_horizon_value": 290.7
-              },
-              {
-                "gameweek": 17,
-                "wildcard_gain": -46.67,
-                "wildcard_recommended": false,
-                "current_squad_horizon_value": 291.87
-              },
-              {
-                "gameweek": 18,
-                "wildcard_gain": -46.76,
-                "wildcard_recommended": false,
-                "current_squad_horizon_value": 292.41
-              },
-              {
-                "gameweek": 19,
-                "wildcard_gain": -19.34,
-                "wildcard_recommended": false,
-                "current_squad_horizon_value": 288.95
-              },
-              {
-                "gameweek": 20,
-                "wildcard_gain": -31.57,
-                "wildcard_recommended": false,
-                "current_squad_horizon_value": 289.71
-              },
-              {
-                "gameweek": 21,
-                "wildcard_gain": -18.74,
-                "wildcard_recommended": false,
-                "current_squad_horizon_value": 284.07
-              },
-              {
-                "gameweek": 22,
-                "wildcard_gain": -25.84,
-                "wildcard_recommended": false,
-                "current_squad_horizon_value": 282.22
-              }
-            ],
-            "hold_recommendation": {
-              "gameweek": 5,
-              "projected_gain": 41.47
-            },
-            "greedy_swept_agree": false,
-            "disagreement_note": "Greedy plays GW3; full-horizon sweep prefers GW4 (+25.1 projected pts vs holding). At GW3 the model only sees GW3..GW7, so GW4 is outside its visible horizon and cannot be compared against GW3 at decision time. Per-GW evaluate_wildcard gain: GW3~11.9, GW4~0.7."
-          },
-          "bench_boost_window": [
-            {
-              "gameweek": 3,
-              "available": true,
-              "synergy_gain": -4.878780255575208,
-              "combo_value": 52.89131152287557,
-              "naive_independent_sum": 57.77009177845078,
-              "fresh_squad_bench_ep": 3.714459377905304,
-              "current_squad_bench_boost_value": 8.593239633480511,
-              "recommended_combo": false,
-              "reason": null
-            },
-            {
-              "gameweek": 4,
-              "available": true,
-              "synergy_gain": -8.806161995906422,
-              "combo_value": 44.81635812794832,
-              "naive_independent_sum": 53.62252012385474,
-              "fresh_squad_bench_ep": 3.6814021024043377,
-              "current_squad_bench_boost_value": 12.48756409831076,
-              "recommended_combo": false,
-              "reason": null
-            },
-            {
-              "gameweek": 5,
-              "available": true,
-              "synergy_gain": -4.892358970687546,
-              "combo_value": 51.46554345738266,
-              "naive_independent_sum": 56.357902428070204,
-              "fresh_squad_bench_ep": 4.08632057548664,
-              "current_squad_bench_boost_value": 8.978679546174183,
-              "recommended_combo": false,
-              "reason": null
-            },
-            {
-              "gameweek": 6,
-              "available": true,
-              "synergy_gain": -4.999786069656935,
-              "combo_value": 44.40514371268068,
-              "naive_independent_sum": 49.40492978233762,
-              "fresh_squad_bench_ep": 3.6321068234207323,
-              "current_squad_bench_boost_value": 8.631892893077673,
-              "recommended_combo": false,
-              "reason": null
-            }
-          ],
-          "free_hit_scan": [
-            {
-              "gameweek": 3,
-              "free_hit_gain": 15.94,
-              "recommended": true,
-              "clears_threshold": true
-            },
-            {
-              "gameweek": 4,
-              "free_hit_gain": 17.43,
-              "recommended": true,
-              "clears_threshold": true
-            },
-            {
-              "gameweek": 5,
-              "free_hit_gain": 17.06,
-              "recommended": true,
-              "clears_threshold": true
-            },
-            {
-              "gameweek": 6,
-              "free_hit_gain": 8.18,
-              "recommended": true,
-              "clears_threshold": true
-            },
-            {
-              "gameweek": 7,
-              "free_hit_gain": 12.52,
-              "recommended": true,
-              "clears_threshold": true
-            },
-            {
-              "gameweek": 8,
-              "free_hit_gain": 8.29,
-              "recommended": true,
-              "clears_threshold": true
-            },
-            {
-              "gameweek": 9,
-              "free_hit_gain": 11.75,
-              "recommended": true,
-              "clears_threshold": true
-            },
-            {
-              "gameweek": 10,
-              "free_hit_gain": 12.76,
-              "recommended": true,
-              "clears_threshold": true
-            },
-            {
-              "gameweek": 11,
-              "free_hit_gain": 10.9,
-              "recommended": true,
-              "clears_threshold": true
-            },
-            {
-              "gameweek": 12,
-              "free_hit_gain": 4.09,
-              "recommended": true,
-              "clears_threshold": true
-            },
-            {
-              "gameweek": 13,
-              "free_hit_gain": 0.91,
-              "recommended": false,
-              "clears_threshold": false
-            },
-            {
-              "gameweek": 14,
-              "free_hit_gain": 4.83,
-              "recommended": true,
-              "clears_threshold": true
-            },
-            {
-              "gameweek": 15,
-              "free_hit_gain": 2.86,
-              "recommended": true,
-              "clears_threshold": true
-            },
-            {
-              "gameweek": 16,
-              "free_hit_gain": 7.01,
-              "recommended": true,
-              "clears_threshold": true
-            },
-            {
-              "gameweek": 17,
-              "free_hit_gain": 8.2,
-              "recommended": true,
-              "clears_threshold": true
-            },
-            {
-              "gameweek": 18,
-              "free_hit_gain": 3.68,
-              "recommended": true,
-              "clears_threshold": true
-            },
-            {
-              "gameweek": 19,
-              "free_hit_gain": 6.12,
-              "recommended": true,
-              "clears_threshold": true
-            },
-            {
-              "gameweek": 20,
-              "free_hit_gain": 0.02,
-              "recommended": false,
-              "clears_threshold": false
-            },
-            {
-              "gameweek": 21,
-              "free_hit_gain": 10.12,
-              "recommended": true,
-              "clears_threshold": true
-            },
-            {
-              "gameweek": 22,
-              "free_hit_gain": 5.75,
-              "recommended": true,
-              "clears_threshold": true
-            }
-          ],
-          "robustness": {
-            "entry_label": "Matippy toes",
-            "gameweek": 3,
-            "perturbations": [
-              {
-                "label": "base",
-                "lambda_value": 0.15,
-                "rho_residual_params_version": 2,
-                "ep_jitter_sigmas": 0.0
-              },
-              {
-                "label": "lambda=0.05",
-                "lambda_value": 0.05,
-                "rho_residual_params_version": 2,
-                "ep_jitter_sigmas": 0.0
-              },
-              {
-                "label": "lambda=0.1",
-                "lambda_value": 0.1,
-                "rho_residual_params_version": 2,
-                "ep_jitter_sigmas": 0.0
-              },
-              {
-                "label": "lambda=0.2",
-                "lambda_value": 0.2,
-                "rho_residual_params_version": 2,
-                "ep_jitter_sigmas": 0.0
-              },
-              {
-                "label": "lambda=0.3",
-                "lambda_value": 0.3,
-                "rho_residual_params_version": 2,
-                "ep_jitter_sigmas": 0.0
-              },
-              {
-                "label": "rho_residual_v1",
-                "lambda_value": 0.15,
-                "rho_residual_params_version": 1,
-                "ep_jitter_sigmas": 0.0
-              },
-              {
-                "label": "ep_jitter=0.25",
-                "lambda_value": 0.15,
-                "rho_residual_params_version": 2,
-                "ep_jitter_sigmas": 0.25
-              },
-              {
-                "label": "ep_jitter=0.5",
-                "lambda_value": 0.15,
-                "rho_residual_params_version": 2,
-                "ep_jitter_sigmas": 0.5
-              }
-            ],
-            "squads_by_label": {
-              "base": [
-                "player_bruno_borges_fernandes",
-                "player_declan_rice",
-                "player_elliot_anderson",
-                "player_ethan_ampadu",
-                "player_gianluigi_donnarumma",
-                "player_james_garner",
-                "player_marcos_senesi_baron",
-                "player_matheus_nunes",
-                "player_nathan_collins",
-                "player_nikola_milenkovic",
-                "player_ollie_watkins",
-                "player_shumaira_mheuka",
-                "player_sindre_walle_egeli",
-                "player_will_dennis",
-                "player_zach_abbott"
-              ],
-              "lambda=0.05": [
-                "player_bruno_borges_fernandes",
-                "player_bryan_mbeumo",
-                "player_elliot_anderson",
-                "player_enzo_fernandez",
-                "player_gianluigi_donnarumma",
-                "player_joachim_andersen",
-                "player_marcos_senesi_baron",
-                "player_matheus_nunes",
-                "player_nathan_collins",
-                "player_nikola_milenkovic",
-                "player_ollie_watkins",
-                "player_shumaira_mheuka",
-                "player_sindre_walle_egeli",
-                "player_will_dennis",
-                "player_will_hughes"
-              ],
-              "lambda=0.1": [
-                "player_bruno_borges_fernandes",
-                "player_declan_rice",
-                "player_elliot_anderson",
-                "player_ethan_ampadu",
-                "player_gianluigi_donnarumma",
-                "player_james_garner",
-                "player_marcos_senesi_baron",
-                "player_matheus_nunes",
-                "player_nathan_collins",
-                "player_nikola_milenkovic",
-                "player_ollie_watkins",
-                "player_shumaira_mheuka",
-                "player_sindre_walle_egeli",
-                "player_vitezslav_jaros",
-                "player_wellity_lucky"
-              ],
-              "lambda=0.2": [
-                "player_declan_rice",
-                "player_elliot_anderson",
-                "player_emiliano_martinez_romero",
-                "player_ethan_ampadu",
-                "player_gianluigi_donnarumma",
-                "player_james_garner",
-                "player_marcos_senesi_baron",
-                "player_matheus_nunes",
-                "player_moises_caicedo_corozo",
-                "player_nathan_collins",
-                "player_nikola_milenkovic",
-                "player_ollie_watkins",
-                "player_sindre_walle_egeli",
-                "player_wesley_fofana",
-                "player_william_osula"
-              ],
-              "lambda=0.3": [
-                "player_adrien_truffert",
-                "player_dan_bentley",
-                "player_declan_rice",
-                "player_elliot_anderson",
-                "player_ethan_ampadu",
-                "player_francisco_evanilson_de_lima_barbosa",
-                "player_gianluigi_donnarumma",
-                "player_james_garner",
-                "player_marcos_senesi_baron",
-                "player_moises_caicedo_corozo",
-                "player_nathan_collins",
-                "player_nikola_milenkovic",
-                "player_ollie_watkins",
-                "player_william_saliba",
-                "player_yoane_wissa"
-              ],
-              "rho_residual_v1": [
-                "player_declan_rice",
-                "player_elliot_anderson",
-                "player_ethan_ampadu",
-                "player_gianluigi_donnarumma",
-                "player_james_garner",
-                "player_marcos_senesi_baron",
-                "player_matheus_nunes",
-                "player_moises_caicedo_corozo",
-                "player_nathan_collins",
-                "player_nikola_milenkovic",
-                "player_ollie_watkins",
-                "player_shumaira_mheuka",
-                "player_sindre_walle_egeli",
-                "player_wellity_lucky",
-                "player_will_dennis"
-              ],
-              "ep_jitter=0.25": [
-                "player_bruno_borges_fernandes",
-                "player_dillon_phillips",
-                "player_elliot_anderson",
-                "player_enzo_le_fee",
-                "player_ezri_konsa_ngoyo",
-                "player_gianluigi_donnarumma",
-                "player_iliman_ndiaye",
-                "player_liam_kitching",
-                "player_marcos_senesi_baron",
-                "player_matheus_nunes",
-                "player_matheus_santos_carneiro_da_cunha",
-                "player_mikkel_damsgaard",
-                "player_ryan_gravenberch",
-                "player_wellity_lucky",
-                "player_wilson_isidor"
-              ],
-              "ep_jitter=0.5": [
-                "player_adrien_truffert",
-                "player_bart_verbruggen",
-                "player_bryan_mbeumo",
-                "player_eberechi_eze",
-                "player_erling_haaland",
-                "player_james_garner",
-                "player_joelinton_cassio_apolinario_de_lira",
-                "player_morgan_rogers",
-                "player_nikola_milenkovic",
-                "player_ruben_dos_santos_gato_alves_dias",
-                "player_sepp_van_den_berg",
-                "player_tyler_fredricson",
-                "player_vitezslav_jaros",
-                "player_wilson_isidor",
-                "player_yoane_wissa"
-              ]
-            },
-            "summary": {
-              "n_solves": 8,
-              "core_players": [],
-              "fragile_players": [
-                "player_adrien_truffert",
-                "player_bart_verbruggen",
-                "player_bruno_borges_fernandes",
-                "player_bryan_mbeumo",
-                "player_dan_bentley",
-                "player_declan_rice",
-                "player_dillon_phillips",
-                "player_eberechi_eze",
-                "player_elliot_anderson",
-                "player_emiliano_martinez_romero",
-                "player_enzo_fernandez",
-                "player_enzo_le_fee",
-                "player_erling_haaland",
-                "player_ethan_ampadu",
-                "player_ezri_konsa_ngoyo",
-                "player_francisco_evanilson_de_lima_barbosa",
-                "player_gianluigi_donnarumma",
-                "player_iliman_ndiaye",
-                "player_james_garner",
-                "player_joachim_andersen",
-                "player_joelinton_cassio_apolinario_de_lira",
-                "player_liam_kitching",
-                "player_marcos_senesi_baron",
-                "player_matheus_nunes",
-                "player_matheus_santos_carneiro_da_cunha",
-                "player_mikkel_damsgaard",
-                "player_moises_caicedo_corozo",
-                "player_morgan_rogers",
-                "player_nathan_collins",
-                "player_nikola_milenkovic",
-                "player_ollie_watkins",
-                "player_ruben_dos_santos_gato_alves_dias",
-                "player_ryan_gravenberch",
-                "player_sepp_van_den_berg",
-                "player_shumaira_mheuka",
-                "player_sindre_walle_egeli",
-                "player_tyler_fredricson",
-                "player_vitezslav_jaros",
-                "player_wellity_lucky",
-                "player_wesley_fofana",
-                "player_will_dennis",
-                "player_will_hughes",
-                "player_william_osula",
-                "player_william_saliba",
-                "player_wilson_isidor",
-                "player_yoane_wissa",
-                "player_zach_abbott"
-              ],
-              "core_count": 0,
-              "fragile_count": 47,
-              "core_fraction_of_15": 0.0,
-              "appearances": {
-                "player_adrien_truffert": 2,
-                "player_bart_verbruggen": 1,
-                "player_bruno_borges_fernandes": 4,
-                "player_bryan_mbeumo": 2,
-                "player_dan_bentley": 1,
-                "player_declan_rice": 5,
-                "player_dillon_phillips": 1,
-                "player_eberechi_eze": 1,
-                "player_elliot_anderson": 7,
-                "player_emiliano_martinez_romero": 1,
-                "player_enzo_fernandez": 1,
-                "player_enzo_le_fee": 1,
-                "player_erling_haaland": 1,
-                "player_ethan_ampadu": 5,
-                "player_ezri_konsa_ngoyo": 1,
-                "player_francisco_evanilson_de_lima_barbosa": 1,
-                "player_gianluigi_donnarumma": 7,
-                "player_iliman_ndiaye": 1,
-                "player_james_garner": 6,
-                "player_joachim_andersen": 1,
-                "player_joelinton_cassio_apolinario_de_lira": 1,
-                "player_liam_kitching": 1,
-                "player_marcos_senesi_baron": 7,
-                "player_matheus_nunes": 6,
-                "player_matheus_santos_carneiro_da_cunha": 1,
-                "player_mikkel_damsgaard": 1,
-                "player_moises_caicedo_corozo": 3,
-                "player_morgan_rogers": 1,
-                "player_nathan_collins": 6,
-                "player_nikola_milenkovic": 7,
-                "player_ollie_watkins": 6,
-                "player_ruben_dos_santos_gato_alves_dias": 1,
-                "player_ryan_gravenberch": 1,
-                "player_sepp_van_den_berg": 1,
-                "player_shumaira_mheuka": 4,
-                "player_sindre_walle_egeli": 5,
-                "player_tyler_fredricson": 1,
-                "player_vitezslav_jaros": 2,
-                "player_wellity_lucky": 3,
-                "player_wesley_fofana": 1,
-                "player_will_dennis": 3,
-                "player_will_hughes": 1,
-                "player_william_osula": 1,
-                "player_william_saliba": 1,
-                "player_wilson_isidor": 2,
-                "player_yoane_wissa": 2,
-                "player_zach_abbott": 1
-              },
-              "verdict": "fragile"
-            },
-            "fresh_run_id_squad": [
-              "player_bruno_borges_fernandes",
-              "player_declan_rice",
-              "player_elliot_anderson",
-              "player_ethan_ampadu",
-              "player_gianluigi_donnarumma",
-              "player_james_garner",
-              "player_marcos_senesi_baron",
-              "player_matheus_nunes",
-              "player_nathan_collins",
-              "player_nikola_milenkovic",
-              "player_ollie_watkins",
-              "player_shumaira_mheuka",
-              "player_sindre_walle_egeli",
-              "player_will_dennis",
-              "player_zach_abbott"
-            ]
-          },
-          "sensitivity": {
-            "wildcard_week_by_bundle": {
-              "active": 4
-            },
-            "greedy_week_by_bundle": {
-              "active": 3
-            },
-            "free_hit_weeks_by_bundle": {
-              "active": [
-                3,
-                4,
-                5,
-                6,
-                7,
-                8,
-                9,
-                10,
-                11,
-                12,
-                14,
-                15,
-                16,
-                17,
-                18,
-                19,
-                21,
-                22
-              ]
-            },
-            "wildcard_stable": true,
-            "note": "Wildcard week by bundle: {'active': 4}. Stable across bundles."
-          },
-          "evidence_freshness_flags": [
-            {
-              "player_uid": "player_riccardo_calafiori",
-              "name": "Riccardo Calafiori",
-              "latest_observed": "2026-08-19",
-              "age_days": 15,
-              "status": "stale"
-            },
-            {
-              "player_uid": "player_pascal_gross",
-              "name": "Pascal Gro\u00df",
-              "latest_observed": "2026-08-11",
-              "age_days": 23,
-              "status": "stale"
-            },
-            {
-              "player_uid": "player_bobby_thomas",
-              "name": "player_bobby_thomas",
-              "latest_observed": null,
-              "age_days": null,
-              "status": "no_availability_claims"
-            },
-            {
-              "player_uid": "player_regan_slater",
-              "name": "player_regan_slater",
-              "latest_observed": null,
-              "age_days": null,
-              "status": "no_availability_claims"
-            }
-          ],
-          "data_flags": [
-            "stale injury/rotation evidence (>14d) for held players: Riccardo Calafiori, Pascal Gro\u00df",
-            "no availability evidence at all for held players: player_bobby_thomas, player_regan_slater"
-          ]
-        }
-      }
-    },
-    {
-      "entry_id": 7139944,
-      "primary_bundle": "active",
-      "report": {
-        "entry_id": 7139944,
-        "entry_label": "Ahmad sucks",
-        "generated_at": "2026-09-03T02:19:24.793334+00:00",
-        "active_param_bundle": "active (xi v2, rho_residual=0.0, lambda=0.15, kappa_tc=0.15)",
-        "comparison": {
-          "entry_label": "Ahmad sucks",
-          "start_gameweek": 3,
-          "eval_end_gameweek": 22,
-          "sweep_gameweeks": [
             5,
             6,
             7,
@@ -1462,7 +23,7 @@
             9,
             10,
             11,
-            12,
+            13,
             14,
             15,
             16,
@@ -1470,733 +31,381 @@
             18,
             19
           ],
-          "hold_total_points": 1005.1,
+          "hold_total_points": 1491.8,
           "hold_band": [
-            700.0,
-            1310.1
+            1093.9,
+            1889.8
           ],
-          "greedy_gameweek": 3,
-          "greedy_total_points": 1028.8,
-          "swept_best_gameweek": 10,
-          "swept_best_points": 1028.8,
+          "greedy_gameweek": 4,
+          "greedy_total_points": 1396.8,
+          "swept_best_gameweek": null,
+          "swept_best_points": null,
           "swept_table": [
             {
+              "gameweek": 4,
+              "total_projected_points": 1400.3,
+              "band_low": 1061.0,
+              "band_high": 1739.6,
+              "delta_vs_hold": -91.5
+            },
+            {
               "gameweek": 5,
-              "total_projected_points": 1028.8,
-              "band_low": 761.2,
-              "band_high": 1296.5,
-              "delta_vs_hold": 23.7
+              "total_projected_points": 1396.5,
+              "band_low": 1060.2,
+              "band_high": 1732.9,
+              "delta_vs_hold": -95.3
             },
             {
               "gameweek": 6,
-              "total_projected_points": 1028.8,
-              "band_low": 761.2,
-              "band_high": 1296.5,
-              "delta_vs_hold": 23.7
+              "total_projected_points": 1408.8,
+              "band_low": 1066.2,
+              "band_high": 1751.5,
+              "delta_vs_hold": -83.0
             },
             {
               "gameweek": 7,
-              "total_projected_points": 1028.8,
-              "band_low": 761.2,
-              "band_high": 1296.5,
-              "delta_vs_hold": 23.7
+              "total_projected_points": 1333.5,
+              "band_low": 1017.0,
+              "band_high": 1650.0,
+              "delta_vs_hold": -158.3
             },
             {
               "gameweek": 8,
-              "total_projected_points": 1028.8,
-              "band_low": 761.2,
-              "band_high": 1296.5,
-              "delta_vs_hold": 23.7
+              "total_projected_points": 1327.6,
+              "band_low": 1018.7,
+              "band_high": 1636.6,
+              "delta_vs_hold": -164.2
             },
             {
               "gameweek": 9,
-              "total_projected_points": 1028.8,
-              "band_low": 761.2,
-              "band_high": 1296.5,
-              "delta_vs_hold": 23.7
+              "total_projected_points": 1322.5,
+              "band_low": 1012.2,
+              "band_high": 1632.8,
+              "delta_vs_hold": -169.3
             },
             {
               "gameweek": 10,
-              "total_projected_points": 1028.8,
-              "band_low": 761.2,
-              "band_high": 1296.5,
-              "delta_vs_hold": 23.7
+              "total_projected_points": 1327.6,
+              "band_low": 1018.7,
+              "band_high": 1636.6,
+              "delta_vs_hold": -164.2
             },
             {
               "gameweek": 11,
-              "total_projected_points": 1028.8,
-              "band_low": 761.2,
-              "band_high": 1296.5,
-              "delta_vs_hold": 23.7
+              "total_projected_points": 1321.2,
+              "band_low": 1011.1,
+              "band_high": 1631.4,
+              "delta_vs_hold": -170.6
             },
             {
-              "gameweek": 12,
-              "total_projected_points": 1028.8,
-              "band_low": 761.2,
-              "band_high": 1296.5,
-              "delta_vs_hold": 23.7
+              "gameweek": 13,
+              "total_projected_points": 1335.4,
+              "band_low": 1019.9,
+              "band_high": 1651.0,
+              "delta_vs_hold": -156.4
             },
             {
               "gameweek": 14,
-              "total_projected_points": 1028.8,
-              "band_low": 761.2,
-              "band_high": 1296.5,
-              "delta_vs_hold": 23.7
+              "total_projected_points": 1333.5,
+              "band_low": 1017.0,
+              "band_high": 1650.0,
+              "delta_vs_hold": -158.3
             },
             {
               "gameweek": 15,
-              "total_projected_points": 1028.8,
-              "band_low": 761.2,
-              "band_high": 1296.5,
-              "delta_vs_hold": 23.7
+              "total_projected_points": 1335.4,
+              "band_low": 1019.9,
+              "band_high": 1651.0,
+              "delta_vs_hold": -156.4
             },
             {
               "gameweek": 16,
-              "total_projected_points": 1028.8,
-              "band_low": 761.2,
-              "band_high": 1296.5,
-              "delta_vs_hold": 23.7
+              "total_projected_points": 1333.5,
+              "band_low": 1017.0,
+              "band_high": 1650.0,
+              "delta_vs_hold": -158.3
             },
             {
               "gameweek": 17,
-              "total_projected_points": 1028.8,
-              "band_low": 761.2,
-              "band_high": 1296.5,
-              "delta_vs_hold": 23.7
+              "total_projected_points": 1351.1,
+              "band_low": 1029.1,
+              "band_high": 1673.2,
+              "delta_vs_hold": -140.7
             },
             {
               "gameweek": 18,
-              "total_projected_points": 1028.8,
-              "band_low": 761.2,
-              "band_high": 1296.5,
-              "delta_vs_hold": 23.7
+              "total_projected_points": 1351.1,
+              "band_low": 1029.1,
+              "band_high": 1673.2,
+              "delta_vs_hold": -140.7
             },
             {
               "gameweek": 19,
-              "total_projected_points": 1028.8,
-              "band_low": 761.2,
-              "band_high": 1296.5,
-              "delta_vs_hold": 23.7
+              "total_projected_points": 1333.5,
+              "band_low": 1017.0,
+              "band_high": 1650.0,
+              "delta_vs_hold": -158.3
             }
           ],
           "trajectory": [
             {
               "gameweek": 3,
-              "wildcard_gain": 31.33,
+              "wildcard_gain": 57.43,
               "wildcard_recommended": true,
-              "current_squad_horizon_value": 191.06
+              "current_squad_horizon_value": 294.62
             },
             {
               "gameweek": 4,
-              "wildcard_gain": 24.62,
+              "wildcard_gain": 47.4,
               "wildcard_recommended": true,
-              "current_squad_horizon_value": 212.45
+              "current_squad_horizon_value": 290.16
             },
             {
               "gameweek": 5,
-              "wildcard_gain": 40.98,
+              "wildcard_gain": 9.92,
               "wildcard_recommended": true,
-              "current_squad_horizon_value": 210.26
+              "current_squad_horizon_value": 315.8
             },
             {
               "gameweek": 6,
-              "wildcard_gain": 21.17,
+              "wildcard_gain": 18.0,
               "wildcard_recommended": true,
-              "current_squad_horizon_value": 227.41
+              "current_squad_horizon_value": 342.41
             },
             {
               "gameweek": 7,
-              "wildcard_gain": 6.91,
+              "wildcard_gain": -0.0,
               "wildcard_recommended": false,
-              "current_squad_horizon_value": 240.78
+              "current_squad_horizon_value": 364.49
             },
             {
               "gameweek": 8,
-              "wildcard_gain": -2.01,
+              "wildcard_gain": -22.86,
               "wildcard_recommended": false,
-              "current_squad_horizon_value": 239.34
+              "current_squad_horizon_value": 362.28
             },
             {
               "gameweek": 9,
-              "wildcard_gain": -19.11,
+              "wildcard_gain": -46.24,
               "wildcard_recommended": false,
-              "current_squad_horizon_value": 252.21
+              "current_squad_horizon_value": 358.84
             },
             {
               "gameweek": 10,
-              "wildcard_gain": -17.36,
+              "wildcard_gain": -19.74,
               "wildcard_recommended": false,
-              "current_squad_horizon_value": 260.78
+              "current_squad_horizon_value": 368.0
             },
             {
               "gameweek": 11,
-              "wildcard_gain": -18.25,
+              "wildcard_gain": -37.88,
               "wildcard_recommended": false,
-              "current_squad_horizon_value": 264.14
+              "current_squad_horizon_value": 398.69
             },
             {
               "gameweek": 12,
-              "wildcard_gain": -21.97,
+              "wildcard_gain": -17.66,
               "wildcard_recommended": false,
-              "current_squad_horizon_value": 275.96
+              "current_squad_horizon_value": 385.65
             },
             {
               "gameweek": 13,
-              "wildcard_gain": -40.55,
+              "wildcard_gain": -55.93,
               "wildcard_recommended": false,
-              "current_squad_horizon_value": 280.66
+              "current_squad_horizon_value": 395.41
             },
             {
               "gameweek": 14,
-              "wildcard_gain": -26.01,
+              "wildcard_gain": -59.58,
               "wildcard_recommended": false,
-              "current_squad_horizon_value": 271.94
+              "current_squad_horizon_value": 389.45
             },
             {
               "gameweek": 15,
-              "wildcard_gain": -48.94,
+              "wildcard_gain": -29.97,
               "wildcard_recommended": false,
-              "current_squad_horizon_value": 279.52
+              "current_squad_horizon_value": 396.59
             },
             {
               "gameweek": 16,
-              "wildcard_gain": -18.98,
+              "wildcard_gain": -23.38,
               "wildcard_recommended": false,
-              "current_squad_horizon_value": 286.6
+              "current_squad_horizon_value": 410.69
             },
             {
               "gameweek": 17,
-              "wildcard_gain": -31.09,
+              "wildcard_gain": -57.52,
               "wildcard_recommended": false,
-              "current_squad_horizon_value": 293.36
+              "current_squad_horizon_value": 410.01
             },
             {
               "gameweek": 18,
-              "wildcard_gain": -56.17,
+              "wildcard_gain": -24.79,
               "wildcard_recommended": false,
-              "current_squad_horizon_value": 293.91
+              "current_squad_horizon_value": 409.6
             },
             {
               "gameweek": 19,
-              "wildcard_gain": -10.61,
+              "wildcard_gain": -82.25,
               "wildcard_recommended": false,
-              "current_squad_horizon_value": 291.73
+              "current_squad_horizon_value": 409.31
             },
             {
               "gameweek": 20,
-              "wildcard_gain": -34.52,
+              "wildcard_gain": -81.91,
               "wildcard_recommended": false,
-              "current_squad_horizon_value": 292.65
+              "current_squad_horizon_value": 415.14
             },
             {
               "gameweek": 21,
-              "wildcard_gain": -25.52,
+              "wildcard_gain": -67.87,
               "wildcard_recommended": false,
-              "current_squad_horizon_value": 287.42
+              "current_squad_horizon_value": 415.67
             },
             {
               "gameweek": 22,
-              "wildcard_gain": -21.26,
+              "wildcard_gain": -62.99,
               "wildcard_recommended": false,
-              "current_squad_horizon_value": 283.19
+              "current_squad_horizon_value": 411.6
             }
           ],
           "hold_recommendation": {
-            "gameweek": 5,
-            "projected_gain": 40.98
-          },
-          "greedy_swept_agree": false,
-          "disagreement_note": "Greedy plays GW3; full-horizon sweep prefers GW10 (+23.7 projected pts vs holding). At GW3 the model only sees GW3..GW7, so GW10 is outside its visible horizon and cannot be compared against GW3 at decision time. Per-GW evaluate_wildcard gain: GW3~31.3, GW10~-17.4."
-        },
-        "bench_boost_window": [
-          {
             "gameweek": 3,
-            "available": true,
-            "synergy_gain": -2.478332548415352,
-            "combo_value": 52.891311522875576,
-            "naive_independent_sum": 55.36964407129093,
-            "fresh_squad_bench_ep": 3.714459377905304,
-            "current_squad_bench_boost_value": 6.192791926320656,
-            "recommended_combo": false,
-            "reason": null
+            "projected_gain": 57.43
           },
-          {
-            "gameweek": 4,
-            "available": true,
-            "synergy_gain": -3.6898032468404267,
-            "combo_value": 44.81635812794832,
-            "naive_independent_sum": 48.506161374788746,
-            "fresh_squad_bench_ep": 3.6814021024043377,
-            "current_squad_bench_boost_value": 7.371205349244759,
-            "recommended_combo": false,
-            "reason": null
-          },
-          {
-            "gameweek": 5,
-            "available": true,
-            "synergy_gain": -2.9035856308823824,
-            "combo_value": 51.46554345738266,
-            "naive_independent_sum": 54.36912908826504,
-            "fresh_squad_bench_ep": 4.08632057548664,
-            "current_squad_bench_boost_value": 6.9899062063690245,
-            "recommended_combo": false,
-            "reason": null
-          },
-          {
-            "gameweek": 6,
-            "available": true,
-            "synergy_gain": -3.1461522484174154,
-            "combo_value": 44.40514371268068,
-            "naive_independent_sum": 47.5512959610981,
-            "fresh_squad_bench_ep": 3.6321068234207323,
-            "current_squad_bench_boost_value": 6.778259071838152,
-            "recommended_combo": false,
-            "reason": null
-          }
-        ],
+          "greedy_swept_agree": null,
+          "disagreement_note": "No forced-Wildcard gameweek in the sweep window beats the hold-Wildcard baseline on total projected points -- the sweep says hold the chip, not that any particular week is best."
+        },
+        "bench_boost_window": [],
         "free_hit_scan": [
           {
             "gameweek": 3,
-            "free_hit_gain": 18.41,
+            "free_hit_gain": 21.31,
             "recommended": true,
             "clears_threshold": true
           },
           {
             "gameweek": 4,
-            "free_hit_gain": 16.32,
+            "free_hit_gain": 19.51,
             "recommended": true,
             "clears_threshold": true
           },
           {
             "gameweek": 5,
-            "free_hit_gain": 20.13,
+            "free_hit_gain": 15.79,
             "recommended": true,
             "clears_threshold": true
           },
           {
             "gameweek": 6,
-            "free_hit_gain": 9.12,
+            "free_hit_gain": 12.29,
             "recommended": true,
             "clears_threshold": true
           },
           {
             "gameweek": 7,
-            "free_hit_gain": 11.09,
+            "free_hit_gain": 15.53,
             "recommended": true,
             "clears_threshold": true
           },
           {
             "gameweek": 8,
-            "free_hit_gain": 11.7,
+            "free_hit_gain": 6.88,
             "recommended": true,
             "clears_threshold": true
           },
           {
             "gameweek": 9,
-            "free_hit_gain": 5.89,
+            "free_hit_gain": 10.21,
             "recommended": true,
             "clears_threshold": true
           },
           {
             "gameweek": 10,
-            "free_hit_gain": 12.39,
+            "free_hit_gain": 5.2,
             "recommended": true,
             "clears_threshold": true
           },
           {
             "gameweek": 11,
-            "free_hit_gain": 8.95,
+            "free_hit_gain": 4.69,
             "recommended": true,
             "clears_threshold": true
           },
           {
             "gameweek": 12,
-            "free_hit_gain": 2.27,
+            "free_hit_gain": 1.99,
             "recommended": true,
             "clears_threshold": true
           },
           {
             "gameweek": 13,
-            "free_hit_gain": 7.39,
+            "free_hit_gain": 8.85,
             "recommended": true,
             "clears_threshold": true
           },
           {
             "gameweek": 14,
-            "free_hit_gain": 2.43,
-            "recommended": true,
-            "clears_threshold": true
+            "free_hit_gain": -3.97,
+            "recommended": false,
+            "clears_threshold": false
           },
           {
             "gameweek": 15,
-            "free_hit_gain": 1.96,
+            "free_hit_gain": 1.79,
             "recommended": true,
             "clears_threshold": true
           },
           {
             "gameweek": 16,
-            "free_hit_gain": 5.93,
+            "free_hit_gain": 10.37,
             "recommended": true,
             "clears_threshold": true
           },
           {
             "gameweek": 17,
-            "free_hit_gain": 7.49,
+            "free_hit_gain": 4.48,
             "recommended": true,
             "clears_threshold": true
           },
           {
             "gameweek": 18,
-            "free_hit_gain": 2.81,
+            "free_hit_gain": 3.74,
             "recommended": true,
             "clears_threshold": true
           },
           {
             "gameweek": 19,
-            "free_hit_gain": 4.66,
+            "free_hit_gain": 2.85,
             "recommended": true,
             "clears_threshold": true
           },
           {
             "gameweek": 20,
-            "free_hit_gain": 4.01,
+            "free_hit_gain": 3.89,
             "recommended": true,
             "clears_threshold": true
           },
           {
             "gameweek": 21,
-            "free_hit_gain": 6.26,
+            "free_hit_gain": 5.85,
             "recommended": true,
             "clears_threshold": true
           },
           {
             "gameweek": 22,
-            "free_hit_gain": 5.45,
-            "recommended": true,
-            "clears_threshold": true
+            "free_hit_gain": 1.35,
+            "recommended": false,
+            "clears_threshold": false
           }
         ],
-        "robustness": {
-          "entry_label": "Ahmad sucks",
-          "gameweek": 3,
-          "perturbations": [
-            {
-              "label": "base",
-              "lambda_value": 0.15,
-              "rho_residual_params_version": 2,
-              "ep_jitter_sigmas": 0.0
-            },
-            {
-              "label": "lambda=0.05",
-              "lambda_value": 0.05,
-              "rho_residual_params_version": 2,
-              "ep_jitter_sigmas": 0.0
-            },
-            {
-              "label": "lambda=0.1",
-              "lambda_value": 0.1,
-              "rho_residual_params_version": 2,
-              "ep_jitter_sigmas": 0.0
-            },
-            {
-              "label": "lambda=0.2",
-              "lambda_value": 0.2,
-              "rho_residual_params_version": 2,
-              "ep_jitter_sigmas": 0.0
-            },
-            {
-              "label": "lambda=0.3",
-              "lambda_value": 0.3,
-              "rho_residual_params_version": 2,
-              "ep_jitter_sigmas": 0.0
-            },
-            {
-              "label": "rho_residual_v1",
-              "lambda_value": 0.15,
-              "rho_residual_params_version": 1,
-              "ep_jitter_sigmas": 0.0
-            },
-            {
-              "label": "ep_jitter=0.25",
-              "lambda_value": 0.15,
-              "rho_residual_params_version": 2,
-              "ep_jitter_sigmas": 0.25
-            },
-            {
-              "label": "ep_jitter=0.5",
-              "lambda_value": 0.15,
-              "rho_residual_params_version": 2,
-              "ep_jitter_sigmas": 0.5
-            }
-          ],
-          "squads_by_label": {
-            "base": [
-              "player_bruno_borges_fernandes",
-              "player_declan_rice",
-              "player_elliot_anderson",
-              "player_ethan_ampadu",
-              "player_gianluigi_donnarumma",
-              "player_james_garner",
-              "player_marcos_senesi_baron",
-              "player_matheus_nunes",
-              "player_nathan_collins",
-              "player_nikola_milenkovic",
-              "player_ollie_watkins",
-              "player_shumaira_mheuka",
-              "player_sindre_walle_egeli",
-              "player_will_dennis",
-              "player_zach_abbott"
-            ],
-            "lambda=0.05": [
-              "player_bruno_borges_fernandes",
-              "player_bryan_mbeumo",
-              "player_elliot_anderson",
-              "player_enzo_fernandez",
-              "player_gianluigi_donnarumma",
-              "player_joachim_andersen",
-              "player_marcos_senesi_baron",
-              "player_matheus_nunes",
-              "player_nathan_collins",
-              "player_nikola_milenkovic",
-              "player_ollie_watkins",
-              "player_shumaira_mheuka",
-              "player_sindre_walle_egeli",
-              "player_will_dennis",
-              "player_will_hughes"
-            ],
-            "lambda=0.1": [
-              "player_bruno_borges_fernandes",
-              "player_declan_rice",
-              "player_elliot_anderson",
-              "player_ethan_ampadu",
-              "player_gianluigi_donnarumma",
-              "player_james_garner",
-              "player_marcos_senesi_baron",
-              "player_matheus_nunes",
-              "player_nathan_collins",
-              "player_nikola_milenkovic",
-              "player_ollie_watkins",
-              "player_shumaira_mheuka",
-              "player_sindre_walle_egeli",
-              "player_vitezslav_jaros",
-              "player_wellity_lucky"
-            ],
-            "lambda=0.2": [
-              "player_declan_rice",
-              "player_elliot_anderson",
-              "player_emiliano_martinez_romero",
-              "player_ethan_ampadu",
-              "player_gianluigi_donnarumma",
-              "player_james_garner",
-              "player_jorrel_hato",
-              "player_marcos_senesi_baron",
-              "player_matheus_nunes",
-              "player_moises_caicedo_corozo",
-              "player_nathan_collins",
-              "player_nikola_milenkovic",
-              "player_ollie_watkins",
-              "player_sindre_walle_egeli",
-              "player_william_osula"
-            ],
-            "lambda=0.3": [
-              "player_adrien_truffert",
-              "player_declan_rice",
-              "player_elliot_anderson",
-              "player_ethan_ampadu",
-              "player_francisco_evanilson_de_lima_barbosa",
-              "player_gianluigi_donnarumma",
-              "player_james_garner",
-              "player_marcos_senesi_baron",
-              "player_moises_caicedo_corozo",
-              "player_nathan_collins",
-              "player_nikola_milenkovic",
-              "player_ollie_watkins",
-              "player_robin_roefs",
-              "player_sindre_walle_egeli",
-              "player_zach_abbott"
-            ],
-            "rho_residual_v1": [
-              "player_declan_rice",
-              "player_elliot_anderson",
-              "player_emiliano_martinez_romero",
-              "player_ethan_ampadu",
-              "player_gianluigi_donnarumma",
-              "player_james_garner",
-              "player_marcos_senesi_baron",
-              "player_matheus_nunes",
-              "player_maxence_lacroix",
-              "player_moises_caicedo_corozo",
-              "player_nathan_collins",
-              "player_nikola_milenkovic",
-              "player_ollie_watkins",
-              "player_sindre_walle_egeli",
-              "player_yoane_wissa"
-            ],
-            "ep_jitter=0.25": [
-              "player_bruno_borges_fernandes",
-              "player_elliot_anderson",
-              "player_enzo_le_fee",
-              "player_ezri_konsa_ngoyo",
-              "player_gianluigi_donnarumma",
-              "player_iliman_ndiaye",
-              "player_liam_kitching",
-              "player_marcos_senesi_baron",
-              "player_martin_dubravka",
-              "player_matheus_nunes",
-              "player_matheus_santos_carneiro_da_cunha",
-              "player_mikkel_damsgaard",
-              "player_ryan_gravenberch",
-              "player_wellity_lucky",
-              "player_wilson_isidor"
-            ],
-            "ep_jitter=0.5": [
-              "player_adrien_truffert",
-              "player_bart_verbruggen",
-              "player_bryan_mbeumo",
-              "player_eberechi_eze",
-              "player_erling_haaland",
-              "player_james_garner",
-              "player_joelinton_cassio_apolinario_de_lira",
-              "player_morgan_rogers",
-              "player_nikola_milenkovic",
-              "player_ruben_dos_santos_gato_alves_dias",
-              "player_sepp_van_den_berg",
-              "player_tyler_fredricson",
-              "player_vitezslav_jaros",
-              "player_wilson_isidor",
-              "player_yoane_wissa"
-            ]
-          },
-          "summary": {
-            "n_solves": 8,
-            "core_players": [],
-            "fragile_players": [
-              "player_adrien_truffert",
-              "player_bart_verbruggen",
-              "player_bruno_borges_fernandes",
-              "player_bryan_mbeumo",
-              "player_declan_rice",
-              "player_eberechi_eze",
-              "player_elliot_anderson",
-              "player_emiliano_martinez_romero",
-              "player_enzo_fernandez",
-              "player_enzo_le_fee",
-              "player_erling_haaland",
-              "player_ethan_ampadu",
-              "player_ezri_konsa_ngoyo",
-              "player_francisco_evanilson_de_lima_barbosa",
-              "player_gianluigi_donnarumma",
-              "player_iliman_ndiaye",
-              "player_james_garner",
-              "player_joachim_andersen",
-              "player_joelinton_cassio_apolinario_de_lira",
-              "player_jorrel_hato",
-              "player_liam_kitching",
-              "player_marcos_senesi_baron",
-              "player_martin_dubravka",
-              "player_matheus_nunes",
-              "player_matheus_santos_carneiro_da_cunha",
-              "player_maxence_lacroix",
-              "player_mikkel_damsgaard",
-              "player_moises_caicedo_corozo",
-              "player_morgan_rogers",
-              "player_nathan_collins",
-              "player_nikola_milenkovic",
-              "player_ollie_watkins",
-              "player_robin_roefs",
-              "player_ruben_dos_santos_gato_alves_dias",
-              "player_ryan_gravenberch",
-              "player_sepp_van_den_berg",
-              "player_shumaira_mheuka",
-              "player_sindre_walle_egeli",
-              "player_tyler_fredricson",
-              "player_vitezslav_jaros",
-              "player_wellity_lucky",
-              "player_will_dennis",
-              "player_will_hughes",
-              "player_william_osula",
-              "player_wilson_isidor",
-              "player_yoane_wissa",
-              "player_zach_abbott"
-            ],
-            "core_count": 0,
-            "fragile_count": 47,
-            "core_fraction_of_15": 0.0,
-            "appearances": {
-              "player_adrien_truffert": 2,
-              "player_bart_verbruggen": 1,
-              "player_bruno_borges_fernandes": 4,
-              "player_bryan_mbeumo": 2,
-              "player_declan_rice": 5,
-              "player_eberechi_eze": 1,
-              "player_elliot_anderson": 7,
-              "player_emiliano_martinez_romero": 2,
-              "player_enzo_fernandez": 1,
-              "player_enzo_le_fee": 1,
-              "player_erling_haaland": 1,
-              "player_ethan_ampadu": 5,
-              "player_ezri_konsa_ngoyo": 1,
-              "player_francisco_evanilson_de_lima_barbosa": 1,
-              "player_gianluigi_donnarumma": 7,
-              "player_iliman_ndiaye": 1,
-              "player_james_garner": 6,
-              "player_joachim_andersen": 1,
-              "player_joelinton_cassio_apolinario_de_lira": 1,
-              "player_jorrel_hato": 1,
-              "player_liam_kitching": 1,
-              "player_marcos_senesi_baron": 7,
-              "player_martin_dubravka": 1,
-              "player_matheus_nunes": 6,
-              "player_matheus_santos_carneiro_da_cunha": 1,
-              "player_maxence_lacroix": 1,
-              "player_mikkel_damsgaard": 1,
-              "player_moises_caicedo_corozo": 3,
-              "player_morgan_rogers": 1,
-              "player_nathan_collins": 6,
-              "player_nikola_milenkovic": 7,
-              "player_ollie_watkins": 6,
-              "player_robin_roefs": 1,
-              "player_ruben_dos_santos_gato_alves_dias": 1,
-              "player_ryan_gravenberch": 1,
-              "player_sepp_van_den_berg": 1,
-              "player_shumaira_mheuka": 3,
-              "player_sindre_walle_egeli": 6,
-              "player_tyler_fredricson": 1,
-              "player_vitezslav_jaros": 2,
-              "player_wellity_lucky": 2,
-              "player_will_dennis": 2,
-              "player_will_hughes": 1,
-              "player_william_osula": 1,
-              "player_wilson_isidor": 2,
-              "player_yoane_wissa": 2,
-              "player_zach_abbott": 2
-            },
-            "verdict": "fragile"
-          },
-          "fresh_run_id_squad": [
-            "player_bruno_borges_fernandes",
-            "player_declan_rice",
-            "player_elliot_anderson",
-            "player_ethan_ampadu",
-            "player_gianluigi_donnarumma",
-            "player_james_garner",
-            "player_marcos_senesi_baron",
-            "player_matheus_nunes",
-            "player_nathan_collins",
-            "player_nikola_milenkovic",
-            "player_ollie_watkins",
-            "player_shumaira_mheuka",
-            "player_sindre_walle_egeli",
-            "player_will_dennis",
-            "player_zach_abbott"
-          ]
-        },
+        "robustness": null,
         "sensitivity": {
           "wildcard_week_by_bundle": {
-            "active": 10
+            "active": null
           },
           "greedy_week_by_bundle": {
-            "active": 3
+            "active": 4
           },
           "free_hit_weeks_by_bundle": {
             "active": [
@@ -2211,26 +420,968 @@
               11,
               12,
               13,
-              14,
               15,
               16,
               17,
               18,
               19,
               20,
-              21,
-              22
+              21
             ]
           },
           "wildcard_stable": true,
-          "note": "Wildcard week by bundle: {'active': 10}. Stable across bundles."
+          "note": "Wildcard week by bundle: {'active': None}. Stable across bundles."
+        },
+        "evidence_freshness_flags": [
+          {
+            "player_uid": "player_riccardo_calafiori",
+            "name": "Riccardo Calafiori",
+            "latest_observed": "2026-08-19",
+            "age_days": 17,
+            "status": "stale"
+          },
+          {
+            "player_uid": "player_rayan_cherki",
+            "name": "Rayan Cherki",
+            "latest_observed": "2026-08-12",
+            "age_days": 24,
+            "status": "stale"
+          },
+          {
+            "player_uid": "player_pascal_gross",
+            "name": "Pascal Gro\u00df",
+            "latest_observed": "2026-08-11",
+            "age_days": 25,
+            "status": "stale"
+          },
+          {
+            "player_uid": "player_regan_slater",
+            "name": "player_regan_slater",
+            "latest_observed": null,
+            "age_days": null,
+            "status": "no_availability_claims"
+          },
+          {
+            "player_uid": "player_bobby_thomas",
+            "name": "player_bobby_thomas",
+            "latest_observed": null,
+            "age_days": null,
+            "status": "no_availability_claims"
+          }
+        ],
+        "data_flags": [
+          "stale injury/rotation evidence (>14d) for held players: Riccardo Calafiori, Rayan Cherki, Pascal Gro\u00df",
+          "no availability evidence at all for held players: player_regan_slater, player_bobby_thomas",
+          "entry has already used chips: set1=['triple_captain'] set2=[]"
+        ]
+      },
+      "bundles": {
+        "active": {
+          "entry_id": 1305242,
+          "entry_label": "Matippy toes",
+          "generated_at": "2026-09-05T01:47:54.069529+00:00",
+          "active_param_bundle": "active (xi v2, rho_residual=0.0, lambda=0.15, kappa_tc=0.15)",
+          "comparison": {
+            "entry_label": "Matippy toes",
+            "start_gameweek": 4,
+            "eval_end_gameweek": 22,
+            "sweep_gameweeks": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "hold_total_points": 1491.8,
+            "hold_band": [
+              1093.9,
+              1889.8
+            ],
+            "greedy_gameweek": 4,
+            "greedy_total_points": 1396.8,
+            "swept_best_gameweek": null,
+            "swept_best_points": null,
+            "swept_table": [
+              {
+                "gameweek": 4,
+                "total_projected_points": 1400.3,
+                "band_low": 1061.0,
+                "band_high": 1739.6,
+                "delta_vs_hold": -91.5
+              },
+              {
+                "gameweek": 5,
+                "total_projected_points": 1396.5,
+                "band_low": 1060.2,
+                "band_high": 1732.9,
+                "delta_vs_hold": -95.3
+              },
+              {
+                "gameweek": 6,
+                "total_projected_points": 1408.8,
+                "band_low": 1066.2,
+                "band_high": 1751.5,
+                "delta_vs_hold": -83.0
+              },
+              {
+                "gameweek": 7,
+                "total_projected_points": 1333.5,
+                "band_low": 1017.0,
+                "band_high": 1650.0,
+                "delta_vs_hold": -158.3
+              },
+              {
+                "gameweek": 8,
+                "total_projected_points": 1327.6,
+                "band_low": 1018.7,
+                "band_high": 1636.6,
+                "delta_vs_hold": -164.2
+              },
+              {
+                "gameweek": 9,
+                "total_projected_points": 1322.5,
+                "band_low": 1012.2,
+                "band_high": 1632.8,
+                "delta_vs_hold": -169.3
+              },
+              {
+                "gameweek": 10,
+                "total_projected_points": 1327.6,
+                "band_low": 1018.7,
+                "band_high": 1636.6,
+                "delta_vs_hold": -164.2
+              },
+              {
+                "gameweek": 11,
+                "total_projected_points": 1321.2,
+                "band_low": 1011.1,
+                "band_high": 1631.4,
+                "delta_vs_hold": -170.6
+              },
+              {
+                "gameweek": 13,
+                "total_projected_points": 1335.4,
+                "band_low": 1019.9,
+                "band_high": 1651.0,
+                "delta_vs_hold": -156.4
+              },
+              {
+                "gameweek": 14,
+                "total_projected_points": 1333.5,
+                "band_low": 1017.0,
+                "band_high": 1650.0,
+                "delta_vs_hold": -158.3
+              },
+              {
+                "gameweek": 15,
+                "total_projected_points": 1335.4,
+                "band_low": 1019.9,
+                "band_high": 1651.0,
+                "delta_vs_hold": -156.4
+              },
+              {
+                "gameweek": 16,
+                "total_projected_points": 1333.5,
+                "band_low": 1017.0,
+                "band_high": 1650.0,
+                "delta_vs_hold": -158.3
+              },
+              {
+                "gameweek": 17,
+                "total_projected_points": 1351.1,
+                "band_low": 1029.1,
+                "band_high": 1673.2,
+                "delta_vs_hold": -140.7
+              },
+              {
+                "gameweek": 18,
+                "total_projected_points": 1351.1,
+                "band_low": 1029.1,
+                "band_high": 1673.2,
+                "delta_vs_hold": -140.7
+              },
+              {
+                "gameweek": 19,
+                "total_projected_points": 1333.5,
+                "band_low": 1017.0,
+                "band_high": 1650.0,
+                "delta_vs_hold": -158.3
+              }
+            ],
+            "trajectory": [
+              {
+                "gameweek": 3,
+                "wildcard_gain": 57.43,
+                "wildcard_recommended": true,
+                "current_squad_horizon_value": 294.62
+              },
+              {
+                "gameweek": 4,
+                "wildcard_gain": 47.4,
+                "wildcard_recommended": true,
+                "current_squad_horizon_value": 290.16
+              },
+              {
+                "gameweek": 5,
+                "wildcard_gain": 9.92,
+                "wildcard_recommended": true,
+                "current_squad_horizon_value": 315.8
+              },
+              {
+                "gameweek": 6,
+                "wildcard_gain": 18.0,
+                "wildcard_recommended": true,
+                "current_squad_horizon_value": 342.41
+              },
+              {
+                "gameweek": 7,
+                "wildcard_gain": -0.0,
+                "wildcard_recommended": false,
+                "current_squad_horizon_value": 364.49
+              },
+              {
+                "gameweek": 8,
+                "wildcard_gain": -22.86,
+                "wildcard_recommended": false,
+                "current_squad_horizon_value": 362.28
+              },
+              {
+                "gameweek": 9,
+                "wildcard_gain": -46.24,
+                "wildcard_recommended": false,
+                "current_squad_horizon_value": 358.84
+              },
+              {
+                "gameweek": 10,
+                "wildcard_gain": -19.74,
+                "wildcard_recommended": false,
+                "current_squad_horizon_value": 368.0
+              },
+              {
+                "gameweek": 11,
+                "wildcard_gain": -37.88,
+                "wildcard_recommended": false,
+                "current_squad_horizon_value": 398.69
+              },
+              {
+                "gameweek": 12,
+                "wildcard_gain": -17.66,
+                "wildcard_recommended": false,
+                "current_squad_horizon_value": 385.65
+              },
+              {
+                "gameweek": 13,
+                "wildcard_gain": -55.93,
+                "wildcard_recommended": false,
+                "current_squad_horizon_value": 395.41
+              },
+              {
+                "gameweek": 14,
+                "wildcard_gain": -59.58,
+                "wildcard_recommended": false,
+                "current_squad_horizon_value": 389.45
+              },
+              {
+                "gameweek": 15,
+                "wildcard_gain": -29.97,
+                "wildcard_recommended": false,
+                "current_squad_horizon_value": 396.59
+              },
+              {
+                "gameweek": 16,
+                "wildcard_gain": -23.38,
+                "wildcard_recommended": false,
+                "current_squad_horizon_value": 410.69
+              },
+              {
+                "gameweek": 17,
+                "wildcard_gain": -57.52,
+                "wildcard_recommended": false,
+                "current_squad_horizon_value": 410.01
+              },
+              {
+                "gameweek": 18,
+                "wildcard_gain": -24.79,
+                "wildcard_recommended": false,
+                "current_squad_horizon_value": 409.6
+              },
+              {
+                "gameweek": 19,
+                "wildcard_gain": -82.25,
+                "wildcard_recommended": false,
+                "current_squad_horizon_value": 409.31
+              },
+              {
+                "gameweek": 20,
+                "wildcard_gain": -81.91,
+                "wildcard_recommended": false,
+                "current_squad_horizon_value": 415.14
+              },
+              {
+                "gameweek": 21,
+                "wildcard_gain": -67.87,
+                "wildcard_recommended": false,
+                "current_squad_horizon_value": 415.67
+              },
+              {
+                "gameweek": 22,
+                "wildcard_gain": -62.99,
+                "wildcard_recommended": false,
+                "current_squad_horizon_value": 411.6
+              }
+            ],
+            "hold_recommendation": {
+              "gameweek": 3,
+              "projected_gain": 57.43
+            },
+            "greedy_swept_agree": null,
+            "disagreement_note": "No forced-Wildcard gameweek in the sweep window beats the hold-Wildcard baseline on total projected points -- the sweep says hold the chip, not that any particular week is best."
+          },
+          "bench_boost_window": [],
+          "free_hit_scan": [
+            {
+              "gameweek": 3,
+              "free_hit_gain": 21.31,
+              "recommended": true,
+              "clears_threshold": true
+            },
+            {
+              "gameweek": 4,
+              "free_hit_gain": 19.51,
+              "recommended": true,
+              "clears_threshold": true
+            },
+            {
+              "gameweek": 5,
+              "free_hit_gain": 15.79,
+              "recommended": true,
+              "clears_threshold": true
+            },
+            {
+              "gameweek": 6,
+              "free_hit_gain": 12.29,
+              "recommended": true,
+              "clears_threshold": true
+            },
+            {
+              "gameweek": 7,
+              "free_hit_gain": 15.53,
+              "recommended": true,
+              "clears_threshold": true
+            },
+            {
+              "gameweek": 8,
+              "free_hit_gain": 6.88,
+              "recommended": true,
+              "clears_threshold": true
+            },
+            {
+              "gameweek": 9,
+              "free_hit_gain": 10.21,
+              "recommended": true,
+              "clears_threshold": true
+            },
+            {
+              "gameweek": 10,
+              "free_hit_gain": 5.2,
+              "recommended": true,
+              "clears_threshold": true
+            },
+            {
+              "gameweek": 11,
+              "free_hit_gain": 4.69,
+              "recommended": true,
+              "clears_threshold": true
+            },
+            {
+              "gameweek": 12,
+              "free_hit_gain": 1.99,
+              "recommended": true,
+              "clears_threshold": true
+            },
+            {
+              "gameweek": 13,
+              "free_hit_gain": 8.85,
+              "recommended": true,
+              "clears_threshold": true
+            },
+            {
+              "gameweek": 14,
+              "free_hit_gain": -3.97,
+              "recommended": false,
+              "clears_threshold": false
+            },
+            {
+              "gameweek": 15,
+              "free_hit_gain": 1.79,
+              "recommended": true,
+              "clears_threshold": true
+            },
+            {
+              "gameweek": 16,
+              "free_hit_gain": 10.37,
+              "recommended": true,
+              "clears_threshold": true
+            },
+            {
+              "gameweek": 17,
+              "free_hit_gain": 4.48,
+              "recommended": true,
+              "clears_threshold": true
+            },
+            {
+              "gameweek": 18,
+              "free_hit_gain": 3.74,
+              "recommended": true,
+              "clears_threshold": true
+            },
+            {
+              "gameweek": 19,
+              "free_hit_gain": 2.85,
+              "recommended": true,
+              "clears_threshold": true
+            },
+            {
+              "gameweek": 20,
+              "free_hit_gain": 3.89,
+              "recommended": true,
+              "clears_threshold": true
+            },
+            {
+              "gameweek": 21,
+              "free_hit_gain": 5.85,
+              "recommended": true,
+              "clears_threshold": true
+            },
+            {
+              "gameweek": 22,
+              "free_hit_gain": 1.35,
+              "recommended": false,
+              "clears_threshold": false
+            }
+          ],
+          "robustness": null,
+          "sensitivity": {
+            "wildcard_week_by_bundle": {
+              "active": null
+            },
+            "greedy_week_by_bundle": {
+              "active": 4
+            },
+            "free_hit_weeks_by_bundle": {
+              "active": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21
+              ]
+            },
+            "wildcard_stable": true,
+            "note": "Wildcard week by bundle: {'active': None}. Stable across bundles."
+          },
+          "evidence_freshness_flags": [
+            {
+              "player_uid": "player_riccardo_calafiori",
+              "name": "Riccardo Calafiori",
+              "latest_observed": "2026-08-19",
+              "age_days": 17,
+              "status": "stale"
+            },
+            {
+              "player_uid": "player_rayan_cherki",
+              "name": "Rayan Cherki",
+              "latest_observed": "2026-08-12",
+              "age_days": 24,
+              "status": "stale"
+            },
+            {
+              "player_uid": "player_pascal_gross",
+              "name": "Pascal Gro\u00df",
+              "latest_observed": "2026-08-11",
+              "age_days": 25,
+              "status": "stale"
+            },
+            {
+              "player_uid": "player_regan_slater",
+              "name": "player_regan_slater",
+              "latest_observed": null,
+              "age_days": null,
+              "status": "no_availability_claims"
+            },
+            {
+              "player_uid": "player_bobby_thomas",
+              "name": "player_bobby_thomas",
+              "latest_observed": null,
+              "age_days": null,
+              "status": "no_availability_claims"
+            }
+          ],
+          "data_flags": [
+            "stale injury/rotation evidence (>14d) for held players: Riccardo Calafiori, Rayan Cherki, Pascal Gro\u00df",
+            "no availability evidence at all for held players: player_regan_slater, player_bobby_thomas",
+            "entry has already used chips: set1=['triple_captain'] set2=[]"
+          ]
+        }
+      }
+    },
+    {
+      "entry_id": 7139944,
+      "primary_bundle": "active",
+      "report": {
+        "entry_id": 7139944,
+        "entry_label": "Ahmad sucks",
+        "generated_at": "2026-09-05T01:47:54.182425+00:00",
+        "active_param_bundle": "active (xi v2, rho_residual=0.0, lambda=0.15, kappa_tc=0.15)",
+        "comparison": {
+          "entry_label": "Ahmad sucks",
+          "start_gameweek": 3,
+          "eval_end_gameweek": 22,
+          "sweep_gameweeks": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "hold_total_points": 1484.1,
+          "hold_band": [
+            1079.5,
+            1888.8
+          ],
+          "greedy_gameweek": 4,
+          "greedy_total_points": 1392.2,
+          "swept_best_gameweek": null,
+          "swept_best_points": null,
+          "swept_table": [
+            {
+              "gameweek": 4,
+              "total_projected_points": 1421.8,
+              "band_low": 1074.0,
+              "band_high": 1769.6,
+              "delta_vs_hold": -62.3
+            },
+            {
+              "gameweek": 5,
+              "total_projected_points": 1409.1,
+              "band_low": 1066.9,
+              "band_high": 1751.2,
+              "delta_vs_hold": -75.0
+            },
+            {
+              "gameweek": 6,
+              "total_projected_points": 1395.7,
+              "band_low": 1056.7,
+              "band_high": 1734.7,
+              "delta_vs_hold": -88.4
+            },
+            {
+              "gameweek": 7,
+              "total_projected_points": 1421.8,
+              "band_low": 1074.0,
+              "band_high": 1769.6,
+              "delta_vs_hold": -62.3
+            },
+            {
+              "gameweek": 8,
+              "total_projected_points": 1367.3,
+              "band_low": 1039.4,
+              "band_high": 1695.2,
+              "delta_vs_hold": -116.8
+            },
+            {
+              "gameweek": 9,
+              "total_projected_points": 1404.2,
+              "band_low": 1061.9,
+              "band_high": 1746.5,
+              "delta_vs_hold": -79.9
+            },
+            {
+              "gameweek": 10,
+              "total_projected_points": 1404.2,
+              "band_low": 1061.9,
+              "band_high": 1746.5,
+              "delta_vs_hold": -79.9
+            },
+            {
+              "gameweek": 12,
+              "total_projected_points": 1391.9,
+              "band_low": 1056.0,
+              "band_high": 1727.9,
+              "delta_vs_hold": -92.2
+            },
+            {
+              "gameweek": 13,
+              "total_projected_points": 1391.9,
+              "band_low": 1056.0,
+              "band_high": 1727.9,
+              "delta_vs_hold": -92.2
+            },
+            {
+              "gameweek": 14,
+              "total_projected_points": 1391.9,
+              "band_low": 1056.0,
+              "band_high": 1727.9,
+              "delta_vs_hold": -92.2
+            },
+            {
+              "gameweek": 15,
+              "total_projected_points": 1407.3,
+              "band_low": 1066.0,
+              "band_high": 1748.6,
+              "delta_vs_hold": -76.8
+            },
+            {
+              "gameweek": 16,
+              "total_projected_points": 1421.8,
+              "band_low": 1074.0,
+              "band_high": 1769.6,
+              "delta_vs_hold": -62.3
+            },
+            {
+              "gameweek": 17,
+              "total_projected_points": 1398.3,
+              "band_low": 1063.6,
+              "band_high": 1733.1,
+              "delta_vs_hold": -85.8
+            },
+            {
+              "gameweek": 18,
+              "total_projected_points": 1391.9,
+              "band_low": 1056.0,
+              "band_high": 1727.9,
+              "delta_vs_hold": -92.2
+            },
+            {
+              "gameweek": 19,
+              "total_projected_points": 1407.9,
+              "band_low": 1069.3,
+              "band_high": 1746.6,
+              "delta_vs_hold": -76.2
+            }
+          ],
+          "trajectory": [
+            {
+              "gameweek": 3,
+              "wildcard_gain": 82.14,
+              "wildcard_recommended": true,
+              "current_squad_horizon_value": 282.99
+            },
+            {
+              "gameweek": 4,
+              "wildcard_gain": 52.27,
+              "wildcard_recommended": true,
+              "current_squad_horizon_value": 280.54
+            },
+            {
+              "gameweek": 5,
+              "wildcard_gain": 31.06,
+              "wildcard_recommended": true,
+              "current_squad_horizon_value": 310.23
+            },
+            {
+              "gameweek": 6,
+              "wildcard_gain": -22.72,
+              "wildcard_recommended": false,
+              "current_squad_horizon_value": 340.72
+            },
+            {
+              "gameweek": 7,
+              "wildcard_gain": 13.59,
+              "wildcard_recommended": true,
+              "current_squad_horizon_value": 341.89
+            },
+            {
+              "gameweek": 8,
+              "wildcard_gain": -27.52,
+              "wildcard_recommended": false,
+              "current_squad_horizon_value": 352.06
+            },
+            {
+              "gameweek": 9,
+              "wildcard_gain": -46.65,
+              "wildcard_recommended": false,
+              "current_squad_horizon_value": 367.7
+            },
+            {
+              "gameweek": 10,
+              "wildcard_gain": -13.29,
+              "wildcard_recommended": false,
+              "current_squad_horizon_value": 368.18
+            },
+            {
+              "gameweek": 11,
+              "wildcard_gain": -52.79,
+              "wildcard_recommended": false,
+              "current_squad_horizon_value": 392.71
+            },
+            {
+              "gameweek": 12,
+              "wildcard_gain": -13.17,
+              "wildcard_recommended": false,
+              "current_squad_horizon_value": 377.94
+            },
+            {
+              "gameweek": 13,
+              "wildcard_gain": -46.98,
+              "wildcard_recommended": false,
+              "current_squad_horizon_value": 388.5
+            },
+            {
+              "gameweek": 14,
+              "wildcard_gain": -40.7,
+              "wildcard_recommended": false,
+              "current_squad_horizon_value": 376.67
+            },
+            {
+              "gameweek": 15,
+              "wildcard_gain": -46.96,
+              "wildcard_recommended": false,
+              "current_squad_horizon_value": 393.73
+            },
+            {
+              "gameweek": 16,
+              "wildcard_gain": -74.27,
+              "wildcard_recommended": false,
+              "current_squad_horizon_value": 415.17
+            },
+            {
+              "gameweek": 17,
+              "wildcard_gain": -68.41,
+              "wildcard_recommended": false,
+              "current_squad_horizon_value": 414.35
+            },
+            {
+              "gameweek": 18,
+              "wildcard_gain": -16.99,
+              "wildcard_recommended": false,
+              "current_squad_horizon_value": 413.5
+            },
+            {
+              "gameweek": 19,
+              "wildcard_gain": -62.53,
+              "wildcard_recommended": false,
+              "current_squad_horizon_value": 406.18
+            },
+            {
+              "gameweek": 20,
+              "wildcard_gain": -59.55,
+              "wildcard_recommended": false,
+              "current_squad_horizon_value": 411.31
+            },
+            {
+              "gameweek": 21,
+              "wildcard_gain": -67.03,
+              "wildcard_recommended": false,
+              "current_squad_horizon_value": 413.75
+            },
+            {
+              "gameweek": 22,
+              "wildcard_gain": -53.69,
+              "wildcard_recommended": false,
+              "current_squad_horizon_value": 407.41
+            }
+          ],
+          "hold_recommendation": {
+            "gameweek": 3,
+            "projected_gain": 82.14
+          },
+          "greedy_swept_agree": null,
+          "disagreement_note": "No forced-Wildcard gameweek in the sweep window beats the hold-Wildcard baseline on total projected points -- the sweep says hold the chip, not that any particular week is best."
+        },
+        "bench_boost_window": [],
+        "free_hit_scan": [
+          {
+            "gameweek": 3,
+            "free_hit_gain": 25.91,
+            "recommended": true,
+            "clears_threshold": true
+          },
+          {
+            "gameweek": 4,
+            "free_hit_gain": 23.52,
+            "recommended": true,
+            "clears_threshold": true
+          },
+          {
+            "gameweek": 5,
+            "free_hit_gain": 19.04,
+            "recommended": true,
+            "clears_threshold": true
+          },
+          {
+            "gameweek": 6,
+            "free_hit_gain": 9.95,
+            "recommended": true,
+            "clears_threshold": true
+          },
+          {
+            "gameweek": 7,
+            "free_hit_gain": 17.78,
+            "recommended": true,
+            "clears_threshold": true
+          },
+          {
+            "gameweek": 8,
+            "free_hit_gain": 9.01,
+            "recommended": true,
+            "clears_threshold": true
+          },
+          {
+            "gameweek": 9,
+            "free_hit_gain": 3.98,
+            "recommended": true,
+            "clears_threshold": true
+          },
+          {
+            "gameweek": 10,
+            "free_hit_gain": 4.84,
+            "recommended": true,
+            "clears_threshold": true
+          },
+          {
+            "gameweek": 11,
+            "free_hit_gain": 3.57,
+            "recommended": true,
+            "clears_threshold": true
+          },
+          {
+            "gameweek": 12,
+            "free_hit_gain": 0.62,
+            "recommended": false,
+            "clears_threshold": false
+          },
+          {
+            "gameweek": 13,
+            "free_hit_gain": 8.02,
+            "recommended": true,
+            "clears_threshold": true
+          },
+          {
+            "gameweek": 14,
+            "free_hit_gain": -2.17,
+            "recommended": false,
+            "clears_threshold": false
+          },
+          {
+            "gameweek": 15,
+            "free_hit_gain": 1.22,
+            "recommended": false,
+            "clears_threshold": false
+          },
+          {
+            "gameweek": 16,
+            "free_hit_gain": 10.17,
+            "recommended": true,
+            "clears_threshold": true
+          },
+          {
+            "gameweek": 17,
+            "free_hit_gain": 2.23,
+            "recommended": true,
+            "clears_threshold": true
+          },
+          {
+            "gameweek": 18,
+            "free_hit_gain": 2.91,
+            "recommended": true,
+            "clears_threshold": true
+          },
+          {
+            "gameweek": 19,
+            "free_hit_gain": 4.42,
+            "recommended": true,
+            "clears_threshold": true
+          },
+          {
+            "gameweek": 20,
+            "free_hit_gain": 2.85,
+            "recommended": true,
+            "clears_threshold": true
+          },
+          {
+            "gameweek": 21,
+            "free_hit_gain": 2.76,
+            "recommended": true,
+            "clears_threshold": true
+          },
+          {
+            "gameweek": 22,
+            "free_hit_gain": 1.34,
+            "recommended": false,
+            "clears_threshold": false
+          }
+        ],
+        "robustness": null,
+        "sensitivity": {
+          "wildcard_week_by_bundle": {
+            "active": null
+          },
+          "greedy_week_by_bundle": {
+            "active": 4
+          },
+          "free_hit_weeks_by_bundle": {
+            "active": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              13,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21
+            ]
+          },
+          "wildcard_stable": true,
+          "note": "Wildcard week by bundle: {'active': None}. Stable across bundles."
         },
         "evidence_freshness_flags": [
           {
             "player_uid": "player_pascal_gross",
             "name": "Pascal Gro\u00df",
             "latest_observed": "2026-08-11",
-            "age_days": 23,
+            "age_days": 25,
             "status": "stale"
           },
           {
@@ -2257,21 +1408,22 @@
         "active": {
           "entry_id": 7139944,
           "entry_label": "Ahmad sucks",
-          "generated_at": "2026-09-03T02:19:24.793334+00:00",
+          "generated_at": "2026-09-05T01:47:54.182425+00:00",
           "active_param_bundle": "active (xi v2, rho_residual=0.0, lambda=0.15, kappa_tc=0.15)",
           "comparison": {
             "entry_label": "Ahmad sucks",
             "start_gameweek": 3,
             "eval_end_gameweek": 22,
             "sweep_gameweeks": [
+              4,
               5,
               6,
               7,
               8,
               9,
               10,
-              11,
               12,
+              13,
               14,
               15,
               16,
@@ -2279,733 +1431,381 @@
               18,
               19
             ],
-            "hold_total_points": 1005.1,
+            "hold_total_points": 1484.1,
             "hold_band": [
-              700.0,
-              1310.1
+              1079.5,
+              1888.8
             ],
-            "greedy_gameweek": 3,
-            "greedy_total_points": 1028.8,
-            "swept_best_gameweek": 10,
-            "swept_best_points": 1028.8,
+            "greedy_gameweek": 4,
+            "greedy_total_points": 1392.2,
+            "swept_best_gameweek": null,
+            "swept_best_points": null,
             "swept_table": [
               {
+                "gameweek": 4,
+                "total_projected_points": 1421.8,
+                "band_low": 1074.0,
+                "band_high": 1769.6,
+                "delta_vs_hold": -62.3
+              },
+              {
                 "gameweek": 5,
-                "total_projected_points": 1028.8,
-                "band_low": 761.2,
-                "band_high": 1296.5,
-                "delta_vs_hold": 23.7
+                "total_projected_points": 1409.1,
+                "band_low": 1066.9,
+                "band_high": 1751.2,
+                "delta_vs_hold": -75.0
               },
               {
                 "gameweek": 6,
-                "total_projected_points": 1028.8,
-                "band_low": 761.2,
-                "band_high": 1296.5,
-                "delta_vs_hold": 23.7
+                "total_projected_points": 1395.7,
+                "band_low": 1056.7,
+                "band_high": 1734.7,
+                "delta_vs_hold": -88.4
               },
               {
                 "gameweek": 7,
-                "total_projected_points": 1028.8,
-                "band_low": 761.2,
-                "band_high": 1296.5,
-                "delta_vs_hold": 23.7
+                "total_projected_points": 1421.8,
+                "band_low": 1074.0,
+                "band_high": 1769.6,
+                "delta_vs_hold": -62.3
               },
               {
                 "gameweek": 8,
-                "total_projected_points": 1028.8,
-                "band_low": 761.2,
-                "band_high": 1296.5,
-                "delta_vs_hold": 23.7
+                "total_projected_points": 1367.3,
+                "band_low": 1039.4,
+                "band_high": 1695.2,
+                "delta_vs_hold": -116.8
               },
               {
                 "gameweek": 9,
-                "total_projected_points": 1028.8,
-                "band_low": 761.2,
-                "band_high": 1296.5,
-                "delta_vs_hold": 23.7
+                "total_projected_points": 1404.2,
+                "band_low": 1061.9,
+                "band_high": 1746.5,
+                "delta_vs_hold": -79.9
               },
               {
                 "gameweek": 10,
-                "total_projected_points": 1028.8,
-                "band_low": 761.2,
-                "band_high": 1296.5,
-                "delta_vs_hold": 23.7
-              },
-              {
-                "gameweek": 11,
-                "total_projected_points": 1028.8,
-                "band_low": 761.2,
-                "band_high": 1296.5,
-                "delta_vs_hold": 23.7
+                "total_projected_points": 1404.2,
+                "band_low": 1061.9,
+                "band_high": 1746.5,
+                "delta_vs_hold": -79.9
               },
               {
                 "gameweek": 12,
-                "total_projected_points": 1028.8,
-                "band_low": 761.2,
-                "band_high": 1296.5,
-                "delta_vs_hold": 23.7
+                "total_projected_points": 1391.9,
+                "band_low": 1056.0,
+                "band_high": 1727.9,
+                "delta_vs_hold": -92.2
+              },
+              {
+                "gameweek": 13,
+                "total_projected_points": 1391.9,
+                "band_low": 1056.0,
+                "band_high": 1727.9,
+                "delta_vs_hold": -92.2
               },
               {
                 "gameweek": 14,
-                "total_projected_points": 1028.8,
-                "band_low": 761.2,
-                "band_high": 1296.5,
-                "delta_vs_hold": 23.7
+                "total_projected_points": 1391.9,
+                "band_low": 1056.0,
+                "band_high": 1727.9,
+                "delta_vs_hold": -92.2
               },
               {
                 "gameweek": 15,
-                "total_projected_points": 1028.8,
-                "band_low": 761.2,
-                "band_high": 1296.5,
-                "delta_vs_hold": 23.7
+                "total_projected_points": 1407.3,
+                "band_low": 1066.0,
+                "band_high": 1748.6,
+                "delta_vs_hold": -76.8
               },
               {
                 "gameweek": 16,
-                "total_projected_points": 1028.8,
-                "band_low": 761.2,
-                "band_high": 1296.5,
-                "delta_vs_hold": 23.7
+                "total_projected_points": 1421.8,
+                "band_low": 1074.0,
+                "band_high": 1769.6,
+                "delta_vs_hold": -62.3
               },
               {
                 "gameweek": 17,
-                "total_projected_points": 1028.8,
-                "band_low": 761.2,
-                "band_high": 1296.5,
-                "delta_vs_hold": 23.7
+                "total_projected_points": 1398.3,
+                "band_low": 1063.6,
+                "band_high": 1733.1,
+                "delta_vs_hold": -85.8
               },
               {
                 "gameweek": 18,
-                "total_projected_points": 1028.8,
-                "band_low": 761.2,
-                "band_high": 1296.5,
-                "delta_vs_hold": 23.7
+                "total_projected_points": 1391.9,
+                "band_low": 1056.0,
+                "band_high": 1727.9,
+                "delta_vs_hold": -92.2
               },
               {
                 "gameweek": 19,
-                "total_projected_points": 1028.8,
-                "band_low": 761.2,
-                "band_high": 1296.5,
-                "delta_vs_hold": 23.7
+                "total_projected_points": 1407.9,
+                "band_low": 1069.3,
+                "band_high": 1746.6,
+                "delta_vs_hold": -76.2
               }
             ],
             "trajectory": [
               {
                 "gameweek": 3,
-                "wildcard_gain": 31.33,
+                "wildcard_gain": 82.14,
                 "wildcard_recommended": true,
-                "current_squad_horizon_value": 191.06
+                "current_squad_horizon_value": 282.99
               },
               {
                 "gameweek": 4,
-                "wildcard_gain": 24.62,
+                "wildcard_gain": 52.27,
                 "wildcard_recommended": true,
-                "current_squad_horizon_value": 212.45
+                "current_squad_horizon_value": 280.54
               },
               {
                 "gameweek": 5,
-                "wildcard_gain": 40.98,
+                "wildcard_gain": 31.06,
                 "wildcard_recommended": true,
-                "current_squad_horizon_value": 210.26
+                "current_squad_horizon_value": 310.23
               },
               {
                 "gameweek": 6,
-                "wildcard_gain": 21.17,
-                "wildcard_recommended": true,
-                "current_squad_horizon_value": 227.41
+                "wildcard_gain": -22.72,
+                "wildcard_recommended": false,
+                "current_squad_horizon_value": 340.72
               },
               {
                 "gameweek": 7,
-                "wildcard_gain": 6.91,
-                "wildcard_recommended": false,
-                "current_squad_horizon_value": 240.78
+                "wildcard_gain": 13.59,
+                "wildcard_recommended": true,
+                "current_squad_horizon_value": 341.89
               },
               {
                 "gameweek": 8,
-                "wildcard_gain": -2.01,
+                "wildcard_gain": -27.52,
                 "wildcard_recommended": false,
-                "current_squad_horizon_value": 239.34
+                "current_squad_horizon_value": 352.06
               },
               {
                 "gameweek": 9,
-                "wildcard_gain": -19.11,
+                "wildcard_gain": -46.65,
                 "wildcard_recommended": false,
-                "current_squad_horizon_value": 252.21
+                "current_squad_horizon_value": 367.7
               },
               {
                 "gameweek": 10,
-                "wildcard_gain": -17.36,
+                "wildcard_gain": -13.29,
                 "wildcard_recommended": false,
-                "current_squad_horizon_value": 260.78
+                "current_squad_horizon_value": 368.18
               },
               {
                 "gameweek": 11,
-                "wildcard_gain": -18.25,
+                "wildcard_gain": -52.79,
                 "wildcard_recommended": false,
-                "current_squad_horizon_value": 264.14
+                "current_squad_horizon_value": 392.71
               },
               {
                 "gameweek": 12,
-                "wildcard_gain": -21.97,
+                "wildcard_gain": -13.17,
                 "wildcard_recommended": false,
-                "current_squad_horizon_value": 275.96
+                "current_squad_horizon_value": 377.94
               },
               {
                 "gameweek": 13,
-                "wildcard_gain": -40.55,
+                "wildcard_gain": -46.98,
                 "wildcard_recommended": false,
-                "current_squad_horizon_value": 280.66
+                "current_squad_horizon_value": 388.5
               },
               {
                 "gameweek": 14,
-                "wildcard_gain": -26.01,
+                "wildcard_gain": -40.7,
                 "wildcard_recommended": false,
-                "current_squad_horizon_value": 271.94
+                "current_squad_horizon_value": 376.67
               },
               {
                 "gameweek": 15,
-                "wildcard_gain": -48.94,
+                "wildcard_gain": -46.96,
                 "wildcard_recommended": false,
-                "current_squad_horizon_value": 279.52
+                "current_squad_horizon_value": 393.73
               },
               {
                 "gameweek": 16,
-                "wildcard_gain": -18.98,
+                "wildcard_gain": -74.27,
                 "wildcard_recommended": false,
-                "current_squad_horizon_value": 286.6
+                "current_squad_horizon_value": 415.17
               },
               {
                 "gameweek": 17,
-                "wildcard_gain": -31.09,
+                "wildcard_gain": -68.41,
                 "wildcard_recommended": false,
-                "current_squad_horizon_value": 293.36
+                "current_squad_horizon_value": 414.35
               },
               {
                 "gameweek": 18,
-                "wildcard_gain": -56.17,
+                "wildcard_gain": -16.99,
                 "wildcard_recommended": false,
-                "current_squad_horizon_value": 293.91
+                "current_squad_horizon_value": 413.5
               },
               {
                 "gameweek": 19,
-                "wildcard_gain": -10.61,
+                "wildcard_gain": -62.53,
                 "wildcard_recommended": false,
-                "current_squad_horizon_value": 291.73
+                "current_squad_horizon_value": 406.18
               },
               {
                 "gameweek": 20,
-                "wildcard_gain": -34.52,
+                "wildcard_gain": -59.55,
                 "wildcard_recommended": false,
-                "current_squad_horizon_value": 292.65
+                "current_squad_horizon_value": 411.31
               },
               {
                 "gameweek": 21,
-                "wildcard_gain": -25.52,
+                "wildcard_gain": -67.03,
                 "wildcard_recommended": false,
-                "current_squad_horizon_value": 287.42
+                "current_squad_horizon_value": 413.75
               },
               {
                 "gameweek": 22,
-                "wildcard_gain": -21.26,
+                "wildcard_gain": -53.69,
                 "wildcard_recommended": false,
-                "current_squad_horizon_value": 283.19
+                "current_squad_horizon_value": 407.41
               }
             ],
             "hold_recommendation": {
-              "gameweek": 5,
-              "projected_gain": 40.98
-            },
-            "greedy_swept_agree": false,
-            "disagreement_note": "Greedy plays GW3; full-horizon sweep prefers GW10 (+23.7 projected pts vs holding). At GW3 the model only sees GW3..GW7, so GW10 is outside its visible horizon and cannot be compared against GW3 at decision time. Per-GW evaluate_wildcard gain: GW3~31.3, GW10~-17.4."
-          },
-          "bench_boost_window": [
-            {
               "gameweek": 3,
-              "available": true,
-              "synergy_gain": -2.478332548415352,
-              "combo_value": 52.891311522875576,
-              "naive_independent_sum": 55.36964407129093,
-              "fresh_squad_bench_ep": 3.714459377905304,
-              "current_squad_bench_boost_value": 6.192791926320656,
-              "recommended_combo": false,
-              "reason": null
+              "projected_gain": 82.14
             },
-            {
-              "gameweek": 4,
-              "available": true,
-              "synergy_gain": -3.6898032468404267,
-              "combo_value": 44.81635812794832,
-              "naive_independent_sum": 48.506161374788746,
-              "fresh_squad_bench_ep": 3.6814021024043377,
-              "current_squad_bench_boost_value": 7.371205349244759,
-              "recommended_combo": false,
-              "reason": null
-            },
-            {
-              "gameweek": 5,
-              "available": true,
-              "synergy_gain": -2.9035856308823824,
-              "combo_value": 51.46554345738266,
-              "naive_independent_sum": 54.36912908826504,
-              "fresh_squad_bench_ep": 4.08632057548664,
-              "current_squad_bench_boost_value": 6.9899062063690245,
-              "recommended_combo": false,
-              "reason": null
-            },
-            {
-              "gameweek": 6,
-              "available": true,
-              "synergy_gain": -3.1461522484174154,
-              "combo_value": 44.40514371268068,
-              "naive_independent_sum": 47.5512959610981,
-              "fresh_squad_bench_ep": 3.6321068234207323,
-              "current_squad_bench_boost_value": 6.778259071838152,
-              "recommended_combo": false,
-              "reason": null
-            }
-          ],
+            "greedy_swept_agree": null,
+            "disagreement_note": "No forced-Wildcard gameweek in the sweep window beats the hold-Wildcard baseline on total projected points -- the sweep says hold the chip, not that any particular week is best."
+          },
+          "bench_boost_window": [],
           "free_hit_scan": [
             {
               "gameweek": 3,
-              "free_hit_gain": 18.41,
+              "free_hit_gain": 25.91,
               "recommended": true,
               "clears_threshold": true
             },
             {
               "gameweek": 4,
-              "free_hit_gain": 16.32,
+              "free_hit_gain": 23.52,
               "recommended": true,
               "clears_threshold": true
             },
             {
               "gameweek": 5,
-              "free_hit_gain": 20.13,
+              "free_hit_gain": 19.04,
               "recommended": true,
               "clears_threshold": true
             },
             {
               "gameweek": 6,
-              "free_hit_gain": 9.12,
+              "free_hit_gain": 9.95,
               "recommended": true,
               "clears_threshold": true
             },
             {
               "gameweek": 7,
-              "free_hit_gain": 11.09,
+              "free_hit_gain": 17.78,
               "recommended": true,
               "clears_threshold": true
             },
             {
               "gameweek": 8,
-              "free_hit_gain": 11.7,
+              "free_hit_gain": 9.01,
               "recommended": true,
               "clears_threshold": true
             },
             {
               "gameweek": 9,
-              "free_hit_gain": 5.89,
+              "free_hit_gain": 3.98,
               "recommended": true,
               "clears_threshold": true
             },
             {
               "gameweek": 10,
-              "free_hit_gain": 12.39,
+              "free_hit_gain": 4.84,
               "recommended": true,
               "clears_threshold": true
             },
             {
               "gameweek": 11,
-              "free_hit_gain": 8.95,
+              "free_hit_gain": 3.57,
               "recommended": true,
               "clears_threshold": true
             },
             {
               "gameweek": 12,
-              "free_hit_gain": 2.27,
-              "recommended": true,
-              "clears_threshold": true
+              "free_hit_gain": 0.62,
+              "recommended": false,
+              "clears_threshold": false
             },
             {
               "gameweek": 13,
-              "free_hit_gain": 7.39,
+              "free_hit_gain": 8.02,
               "recommended": true,
               "clears_threshold": true
             },
             {
               "gameweek": 14,
-              "free_hit_gain": 2.43,
-              "recommended": true,
-              "clears_threshold": true
+              "free_hit_gain": -2.17,
+              "recommended": false,
+              "clears_threshold": false
             },
             {
               "gameweek": 15,
-              "free_hit_gain": 1.96,
-              "recommended": true,
-              "clears_threshold": true
+              "free_hit_gain": 1.22,
+              "recommended": false,
+              "clears_threshold": false
             },
             {
               "gameweek": 16,
-              "free_hit_gain": 5.93,
+              "free_hit_gain": 10.17,
               "recommended": true,
               "clears_threshold": true
             },
             {
               "gameweek": 17,
-              "free_hit_gain": 7.49,
+              "free_hit_gain": 2.23,
               "recommended": true,
               "clears_threshold": true
             },
             {
               "gameweek": 18,
-              "free_hit_gain": 2.81,
+              "free_hit_gain": 2.91,
               "recommended": true,
               "clears_threshold": true
             },
             {
               "gameweek": 19,
-              "free_hit_gain": 4.66,
+              "free_hit_gain": 4.42,
               "recommended": true,
               "clears_threshold": true
             },
             {
               "gameweek": 20,
-              "free_hit_gain": 4.01,
+              "free_hit_gain": 2.85,
               "recommended": true,
               "clears_threshold": true
             },
             {
               "gameweek": 21,
-              "free_hit_gain": 6.26,
+              "free_hit_gain": 2.76,
               "recommended": true,
               "clears_threshold": true
             },
             {
               "gameweek": 22,
-              "free_hit_gain": 5.45,
-              "recommended": true,
-              "clears_threshold": true
+              "free_hit_gain": 1.34,
+              "recommended": false,
+              "clears_threshold": false
             }
           ],
-          "robustness": {
-            "entry_label": "Ahmad sucks",
-            "gameweek": 3,
-            "perturbations": [
-              {
-                "label": "base",
-                "lambda_value": 0.15,
-                "rho_residual_params_version": 2,
-                "ep_jitter_sigmas": 0.0
-              },
-              {
-                "label": "lambda=0.05",
-                "lambda_value": 0.05,
-                "rho_residual_params_version": 2,
-                "ep_jitter_sigmas": 0.0
-              },
-              {
-                "label": "lambda=0.1",
-                "lambda_value": 0.1,
-                "rho_residual_params_version": 2,
-                "ep_jitter_sigmas": 0.0
-              },
-              {
-                "label": "lambda=0.2",
-                "lambda_value": 0.2,
-                "rho_residual_params_version": 2,
-                "ep_jitter_sigmas": 0.0
-              },
-              {
-                "label": "lambda=0.3",
-                "lambda_value": 0.3,
-                "rho_residual_params_version": 2,
-                "ep_jitter_sigmas": 0.0
-              },
-              {
-                "label": "rho_residual_v1",
-                "lambda_value": 0.15,
-                "rho_residual_params_version": 1,
-                "ep_jitter_sigmas": 0.0
-              },
-              {
-                "label": "ep_jitter=0.25",
-                "lambda_value": 0.15,
-                "rho_residual_params_version": 2,
-                "ep_jitter_sigmas": 0.25
-              },
-              {
-                "label": "ep_jitter=0.5",
-                "lambda_value": 0.15,
-                "rho_residual_params_version": 2,
-                "ep_jitter_sigmas": 0.5
-              }
-            ],
-            "squads_by_label": {
-              "base": [
-                "player_bruno_borges_fernandes",
-                "player_declan_rice",
-                "player_elliot_anderson",
-                "player_ethan_ampadu",
-                "player_gianluigi_donnarumma",
-                "player_james_garner",
-                "player_marcos_senesi_baron",
-                "player_matheus_nunes",
-                "player_nathan_collins",
-                "player_nikola_milenkovic",
-                "player_ollie_watkins",
-                "player_shumaira_mheuka",
-                "player_sindre_walle_egeli",
-                "player_will_dennis",
-                "player_zach_abbott"
-              ],
-              "lambda=0.05": [
-                "player_bruno_borges_fernandes",
-                "player_bryan_mbeumo",
-                "player_elliot_anderson",
-                "player_enzo_fernandez",
-                "player_gianluigi_donnarumma",
-                "player_joachim_andersen",
-                "player_marcos_senesi_baron",
-                "player_matheus_nunes",
-                "player_nathan_collins",
-                "player_nikola_milenkovic",
-                "player_ollie_watkins",
-                "player_shumaira_mheuka",
-                "player_sindre_walle_egeli",
-                "player_will_dennis",
-                "player_will_hughes"
-              ],
-              "lambda=0.1": [
-                "player_bruno_borges_fernandes",
-                "player_declan_rice",
-                "player_elliot_anderson",
-                "player_ethan_ampadu",
-                "player_gianluigi_donnarumma",
-                "player_james_garner",
-                "player_marcos_senesi_baron",
-                "player_matheus_nunes",
-                "player_nathan_collins",
-                "player_nikola_milenkovic",
-                "player_ollie_watkins",
-                "player_shumaira_mheuka",
-                "player_sindre_walle_egeli",
-                "player_vitezslav_jaros",
-                "player_wellity_lucky"
-              ],
-              "lambda=0.2": [
-                "player_declan_rice",
-                "player_elliot_anderson",
-                "player_emiliano_martinez_romero",
-                "player_ethan_ampadu",
-                "player_gianluigi_donnarumma",
-                "player_james_garner",
-                "player_jorrel_hato",
-                "player_marcos_senesi_baron",
-                "player_matheus_nunes",
-                "player_moises_caicedo_corozo",
-                "player_nathan_collins",
-                "player_nikola_milenkovic",
-                "player_ollie_watkins",
-                "player_sindre_walle_egeli",
-                "player_william_osula"
-              ],
-              "lambda=0.3": [
-                "player_adrien_truffert",
-                "player_declan_rice",
-                "player_elliot_anderson",
-                "player_ethan_ampadu",
-                "player_francisco_evanilson_de_lima_barbosa",
-                "player_gianluigi_donnarumma",
-                "player_james_garner",
-                "player_marcos_senesi_baron",
-                "player_moises_caicedo_corozo",
-                "player_nathan_collins",
-                "player_nikola_milenkovic",
-                "player_ollie_watkins",
-                "player_robin_roefs",
-                "player_sindre_walle_egeli",
-                "player_zach_abbott"
-              ],
-              "rho_residual_v1": [
-                "player_declan_rice",
-                "player_elliot_anderson",
-                "player_emiliano_martinez_romero",
-                "player_ethan_ampadu",
-                "player_gianluigi_donnarumma",
-                "player_james_garner",
-                "player_marcos_senesi_baron",
-                "player_matheus_nunes",
-                "player_maxence_lacroix",
-                "player_moises_caicedo_corozo",
-                "player_nathan_collins",
-                "player_nikola_milenkovic",
-                "player_ollie_watkins",
-                "player_sindre_walle_egeli",
-                "player_yoane_wissa"
-              ],
-              "ep_jitter=0.25": [
-                "player_bruno_borges_fernandes",
-                "player_elliot_anderson",
-                "player_enzo_le_fee",
-                "player_ezri_konsa_ngoyo",
-                "player_gianluigi_donnarumma",
-                "player_iliman_ndiaye",
-                "player_liam_kitching",
-                "player_marcos_senesi_baron",
-                "player_martin_dubravka",
-                "player_matheus_nunes",
-                "player_matheus_santos_carneiro_da_cunha",
-                "player_mikkel_damsgaard",
-                "player_ryan_gravenberch",
-                "player_wellity_lucky",
-                "player_wilson_isidor"
-              ],
-              "ep_jitter=0.5": [
-                "player_adrien_truffert",
-                "player_bart_verbruggen",
-                "player_bryan_mbeumo",
-                "player_eberechi_eze",
-                "player_erling_haaland",
-                "player_james_garner",
-                "player_joelinton_cassio_apolinario_de_lira",
-                "player_morgan_rogers",
-                "player_nikola_milenkovic",
-                "player_ruben_dos_santos_gato_alves_dias",
-                "player_sepp_van_den_berg",
-                "player_tyler_fredricson",
-                "player_vitezslav_jaros",
-                "player_wilson_isidor",
-                "player_yoane_wissa"
-              ]
-            },
-            "summary": {
-              "n_solves": 8,
-              "core_players": [],
-              "fragile_players": [
-                "player_adrien_truffert",
-                "player_bart_verbruggen",
-                "player_bruno_borges_fernandes",
-                "player_bryan_mbeumo",
-                "player_declan_rice",
-                "player_eberechi_eze",
-                "player_elliot_anderson",
-                "player_emiliano_martinez_romero",
-                "player_enzo_fernandez",
-                "player_enzo_le_fee",
-                "player_erling_haaland",
-                "player_ethan_ampadu",
-                "player_ezri_konsa_ngoyo",
-                "player_francisco_evanilson_de_lima_barbosa",
-                "player_gianluigi_donnarumma",
-                "player_iliman_ndiaye",
-                "player_james_garner",
-                "player_joachim_andersen",
-                "player_joelinton_cassio_apolinario_de_lira",
-                "player_jorrel_hato",
-                "player_liam_kitching",
-                "player_marcos_senesi_baron",
-                "player_martin_dubravka",
-                "player_matheus_nunes",
-                "player_matheus_santos_carneiro_da_cunha",
-                "player_maxence_lacroix",
-                "player_mikkel_damsgaard",
-                "player_moises_caicedo_corozo",
-                "player_morgan_rogers",
-                "player_nathan_collins",
-                "player_nikola_milenkovic",
-                "player_ollie_watkins",
-                "player_robin_roefs",
-                "player_ruben_dos_santos_gato_alves_dias",
-                "player_ryan_gravenberch",
-                "player_sepp_van_den_berg",
-                "player_shumaira_mheuka",
-                "player_sindre_walle_egeli",
-                "player_tyler_fredricson",
-                "player_vitezslav_jaros",
-                "player_wellity_lucky",
-                "player_will_dennis",
-                "player_will_hughes",
-                "player_william_osula",
-                "player_wilson_isidor",
-                "player_yoane_wissa",
-                "player_zach_abbott"
-              ],
-              "core_count": 0,
-              "fragile_count": 47,
-              "core_fraction_of_15": 0.0,
-              "appearances": {
-                "player_adrien_truffert": 2,
-                "player_bart_verbruggen": 1,
-                "player_bruno_borges_fernandes": 4,
-                "player_bryan_mbeumo": 2,
-                "player_declan_rice": 5,
-                "player_eberechi_eze": 1,
-                "player_elliot_anderson": 7,
-                "player_emiliano_martinez_romero": 2,
-                "player_enzo_fernandez": 1,
-                "player_enzo_le_fee": 1,
-                "player_erling_haaland": 1,
-                "player_ethan_ampadu": 5,
-                "player_ezri_konsa_ngoyo": 1,
-                "player_francisco_evanilson_de_lima_barbosa": 1,
-                "player_gianluigi_donnarumma": 7,
-                "player_iliman_ndiaye": 1,
-                "player_james_garner": 6,
-                "player_joachim_andersen": 1,
-                "player_joelinton_cassio_apolinario_de_lira": 1,
-                "player_jorrel_hato": 1,
-                "player_liam_kitching": 1,
-                "player_marcos_senesi_baron": 7,
-                "player_martin_dubravka": 1,
-                "player_matheus_nunes": 6,
-                "player_matheus_santos_carneiro_da_cunha": 1,
-                "player_maxence_lacroix": 1,
-                "player_mikkel_damsgaard": 1,
-                "player_moises_caicedo_corozo": 3,
-                "player_morgan_rogers": 1,
-                "player_nathan_collins": 6,
-                "player_nikola_milenkovic": 7,
-                "player_ollie_watkins": 6,
-                "player_robin_roefs": 1,
-                "player_ruben_dos_santos_gato_alves_dias": 1,
-                "player_ryan_gravenberch": 1,
-                "player_sepp_van_den_berg": 1,
-                "player_shumaira_mheuka": 3,
-                "player_sindre_walle_egeli": 6,
-                "player_tyler_fredricson": 1,
-                "player_vitezslav_jaros": 2,
-                "player_wellity_lucky": 2,
-                "player_will_dennis": 2,
-                "player_will_hughes": 1,
-                "player_william_osula": 1,
-                "player_wilson_isidor": 2,
-                "player_yoane_wissa": 2,
-                "player_zach_abbott": 2
-              },
-              "verdict": "fragile"
-            },
-            "fresh_run_id_squad": [
-              "player_bruno_borges_fernandes",
-              "player_declan_rice",
-              "player_elliot_anderson",
-              "player_ethan_ampadu",
-              "player_gianluigi_donnarumma",
-              "player_james_garner",
-              "player_marcos_senesi_baron",
-              "player_matheus_nunes",
-              "player_nathan_collins",
-              "player_nikola_milenkovic",
-              "player_ollie_watkins",
-              "player_shumaira_mheuka",
-              "player_sindre_walle_egeli",
-              "player_will_dennis",
-              "player_zach_abbott"
-            ]
-          },
+          "robustness": null,
           "sensitivity": {
             "wildcard_week_by_bundle": {
-              "active": 10
+              "active": null
             },
             "greedy_week_by_bundle": {
-              "active": 3
+              "active": 4
             },
             "free_hit_weeks_by_bundle": {
               "active": [
@@ -3018,28 +1818,24 @@
                 9,
                 10,
                 11,
-                12,
                 13,
-                14,
-                15,
                 16,
                 17,
                 18,
                 19,
                 20,
-                21,
-                22
+                21
               ]
             },
             "wildcard_stable": true,
-            "note": "Wildcard week by bundle: {'active': 10}. Stable across bundles."
+            "note": "Wildcard week by bundle: {'active': None}. Stable across bundles."
           },
           "evidence_freshness_flags": [
             {
               "player_uid": "player_pascal_gross",
               "name": "Pascal Gro\u00df",
               "latest_observed": "2026-08-11",
-              "age_days": 23,
+              "age_days": 25,
               "status": "stale"
             },
             {
