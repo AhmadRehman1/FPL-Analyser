@@ -1,0 +1,47 @@
+{
+  "data_asof": "2026-09-20",
+  "season": "2026-2027",
+  "status": "ok",
+  "start_gameweek": 2,
+  "end_gameweek": 4,
+  "walked_gameweeks": 3,
+  "rows": [
+    {
+      "name": "FPL-Analyser (model)",
+      "total_points": 160.0,
+      "n_gameweeks": 3,
+      "is_baseline": false
+    },
+    {
+      "name": "recent-points baseline",
+      "total_points": 117.0,
+      "n_gameweeks": 3,
+      "n_gameweeks_skipped": 0,
+      "model_total_points_same_gameweeks": 160.0,
+      "model_beats_baseline_by": 43.0,
+      "is_baseline": true
+    },
+    {
+      "name": "price/ownership baseline",
+      "total_points": 233.0,
+      "n_gameweeks": 3,
+      "n_gameweeks_skipped": 0,
+      "model_total_points_same_gameweeks": 160.0,
+      "model_beats_baseline_by": -73.0,
+      "is_baseline": true
+    },
+    {
+      "name": "crowd-average baseline",
+      "total_points": 214.4,
+      "n_gameweeks": 3,
+      "n_gameweeks_skipped": 0,
+      "model_total_points_same_gameweeks": 160.0,
+      "model_beats_baseline_by": -54.4,
+      "is_baseline": true
+    }
+  ],
+  "honest_losses": [
+    "price/ownership baseline",
+    "crowd-average baseline"
+  ]
+}
