@@ -1,13 +1,13 @@
 {
   "action": "transfer_in:player_antonin_kinsky->player_bernd_leno",
   "action_display": "Anton\u00edn Kinsky -> Bernd Leno",
-  "data_asof": "2026-09-19",
+  "data_asof": "2026-09-20",
   "downside_ci": [
-    -8.451127913793734,
-    108.9773570918182
+    -6.8331576318337675,
+    110.5345218808854
   ],
   "entry_id": 7139944,
-  "ep_lift": 17.194112512623732,
+  "ep_lift": 16.53139250293883,
   "gw": 6,
   "price_hint": {
     "confidence": 0.0,
@@ -18,13 +18,42 @@
     "player_uid": "player_bernd_leno"
   },
   "provenance": {
-    "data_asof": "2026-09-19",
-    "model_version": "ep_v2/un_v2/plan_run3"
+    "data_asof": "2026-09-20",
+    "model_version": "ep_v2/un_v2/plan_run5"
   },
-  "runner_up": null,
+  "runner_up": {
+    "action": "transfer_in:player_antonin_kinsky->player_bart_verbruggen",
+    "action_display": "Anton\u00edn Kinsky -> Bart Verbruggen",
+    "downside_ci": [
+      0.0,
+      0.0
+    ],
+    "ep_lift": 16.24834557539638,
+    "provenance": {
+      "data_asof": "2026-09-20",
+      "model_version": "ep_v2/un_v2/plan_run5"
+    },
+    "runner_up": null,
+    "sensitivity": [],
+    "swaps": [
+      {
+        "delta_ep": 16.24834557539638,
+        "in_name": "Bart Verbruggen",
+        "in_player_uid": "player_bart_verbruggen",
+        "out_name": "Anton\u00edn Kinsky",
+        "out_player_uid": "player_antonin_kinsky",
+        "reason": "model-ranked transfer"
+      }
+    ],
+    "track_record": {
+      "optimal_in_n_of_71": null,
+      "pattern": "action_kind:transfer_in",
+      "sample_size": 0
+    }
+  },
   "sensitivity": [
     {
-      "delta_ep": 5.488331636691122,
+      "delta_ep": 6.131665656579372,
       "if_condition": "player_cole_palmer ruled out",
       "if_condition_display": "Cole Palmer ruled out",
       "then_action": "transfer_in:player_cole_palmer->player_bryan_mbeumo",
@@ -33,7 +62,7 @@
   ],
   "swaps": [
     {
-      "delta_ep": 17.194112512623732,
+      "delta_ep": 16.53139250293883,
       "in_name": "Bernd Leno",
       "in_player_uid": "player_bernd_leno",
       "out_name": "Anton\u00edn Kinsky",
