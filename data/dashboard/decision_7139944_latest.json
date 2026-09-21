@@ -1,49 +1,33 @@
 {
-  "action": "transfer_in:player_antonin_kinsky->player_bart_verbruggen",
-  "action_display": "Anton\u00edn Kinsky -> Bart Verbruggen",
-  "data_asof": "2026-09-20",
+  "action": "free_hit",
+  "action_display": "free_hit",
+  "data_asof": "2026-09-21",
   "downside_ci": [
-    -7.271098854645688,
-    110.4112844204304
+    -7.964557690343482,
+    104.80954005245336
   ],
   "entry_id": 7139944,
-  "ep_lift": 16.31435705274523,
+  "ep_lift": 12.164940306140913,
   "gw": 6,
-  "price_hint": {
-    "confidence": 0.0,
-    "delta_pence": 0,
-    "direction": "stable",
-    "estimated_date": null,
-    "player_name": "Bart Verbruggen",
-    "player_uid": "player_bart_verbruggen"
-  },
+  "price_hint": null,
   "provenance": {
-    "data_asof": "2026-09-20",
-    "model_version": "ep_v2/un_v2/plan_run3"
+    "data_asof": "2026-09-21",
+    "model_version": "ep_v2/un_v2/plan_run5"
   },
   "runner_up": null,
   "sensitivity": [
     {
-      "delta_ep": 5.474610184926714,
-      "if_condition": "player_cole_palmer ruled out",
-      "if_condition_display": "Cole Palmer ruled out",
-      "then_action": "transfer_in:player_cole_palmer->player_bryan_mbeumo",
-      "then_action_display": "Cole Palmer -> Bryan Mbeumo"
+      "delta_ep": 11.661717826885429,
+      "if_condition": "player_erling_haaland ruled out",
+      "if_condition_display": "Erling Haaland ruled out",
+      "then_action": "transfer_in:player_erling_haaland->player_igor_thiago_nascimento_rodrigues",
+      "then_action_display": "Erling Haaland -> Igor Thiago Nascimento Rodrigues"
     }
   ],
-  "swaps": [
-    {
-      "delta_ep": 16.31435705274523,
-      "in_name": "Bart Verbruggen",
-      "in_player_uid": "player_bart_verbruggen",
-      "out_name": "Anton\u00edn Kinsky",
-      "out_player_uid": "player_antonin_kinsky",
-      "reason": "model-ranked transfer"
-    }
-  ],
+  "swaps": [],
   "track_record": {
     "optimal_in_n_of_71": null,
-    "pattern": "action_kind:transfer_in",
+    "pattern": "action_kind:free_hit",
     "sample_size": 0
   }
 }
