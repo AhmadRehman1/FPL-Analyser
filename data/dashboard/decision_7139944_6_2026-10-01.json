@@ -1,0 +1,33 @@
+{
+  "action": "free_hit",
+  "action_display": "free_hit",
+  "data_asof": "2026-10-01",
+  "downside_ci": [
+    -9.179674754968374,
+    103.37195638204768
+  ],
+  "entry_id": 7139944,
+  "ep_lift": 14.809925496720972,
+  "gw": 6,
+  "price_hint": null,
+  "provenance": {
+    "data_asof": "2026-10-01",
+    "model_version": "ep_v2/un_v2/plan_run5"
+  },
+  "runner_up": null,
+  "sensitivity": [
+    {
+      "delta_ep": 8.186228244563,
+      "if_condition": "player_erling_haaland ruled out",
+      "if_condition_display": "Erling Haaland ruled out",
+      "then_action": "transfer_in:player_erling_haaland->player_igor_thiago_nascimento_rodrigues",
+      "then_action_display": "Erling Haaland -> Igor Thiago Nascimento Rodrigues"
+    }
+  ],
+  "swaps": [],
+  "track_record": {
+    "optimal_in_n_of_71": null,
+    "pattern": "action_kind:free_hit",
+    "sample_size": 0
+  }
+}
