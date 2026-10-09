@@ -1,25 +1,25 @@
 {
   "action": "transfer_in:player_joao_pedro_junqueira_de_jesus->player_gonzalo_garcia",
   "action_display": "Jo\u00e3o Pedro Junqueira de Jesus -> Gonzalo Garc\u00eda",
-  "data_asof": "2026-10-08",
+  "data_asof": "2026-10-09",
   "downside_ci": [
-    5.205390747303432,
-    129.71273057842896
+    5.2024256886727684,
+    129.69914087496716
   ],
   "entry_id": 7139944,
-  "ep_lift": 9.341993201637429,
+  "ep_lift": 9.33707683832024,
   "gw": 6,
   "price_hint": {
     "confidence": 1.0,
     "delta_pence": 10,
     "direction": "rise",
-    "estimated_date": "2026-10-09",
+    "estimated_date": "2026-10-10",
     "player_name": "Gonzalo Garc\u00eda",
     "player_uid": "player_gonzalo_garcia"
   },
   "provenance": {
-    "data_asof": "2026-10-08",
-    "model_version": "ep_v2/un_v2/plan_run3"
+    "data_asof": "2026-10-09",
+    "model_version": "ep_v2/un_v2/plan_run5"
   },
   "runner_up": {
     "action": "transfer_in:player_joao_pedro_junqueira_de_jesus->player_dominic_calvert_lewin",
@@ -28,16 +28,16 @@
       0.0,
       0.0
     ],
-    "ep_lift": 8.87686406294797,
+    "ep_lift": 8.877236978696093,
     "provenance": {
-      "data_asof": "2026-10-08",
-      "model_version": "ep_v2/un_v2/plan_run3"
+      "data_asof": "2026-10-09",
+      "model_version": "ep_v2/un_v2/plan_run5"
     },
     "runner_up": null,
     "sensitivity": [],
     "swaps": [
       {
-        "delta_ep": 8.87686406294797,
+        "delta_ep": 8.877236978696093,
         "in_name": "Dominic Calvert-Lewin",
         "in_player_uid": "player_dominic_calvert_lewin",
         "out_name": "Jo\u00e3o Pedro Junqueira de Jesus",
@@ -53,7 +53,7 @@
   },
   "sensitivity": [
     {
-      "delta_ep": 16.372278914319704,
+      "delta_ep": 16.37715876847356,
       "if_condition": "player_bukayo_saka ruled out",
       "if_condition_display": "Bukayo Saka ruled out",
       "then_action": "transfer_in:player_bukayo_saka->player_bryan_mbeumo",
@@ -62,7 +62,7 @@
   ],
   "swaps": [
     {
-      "delta_ep": 9.341993201637429,
+      "delta_ep": 9.33707683832024,
       "in_name": "Gonzalo Garc\u00eda",
       "in_player_uid": "player_gonzalo_garcia",
       "out_name": "Jo\u00e3o Pedro Junqueira de Jesus",
