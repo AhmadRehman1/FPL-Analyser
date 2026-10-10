@@ -1,0 +1,42 @@
+{
+  "action": "transfer_in:player_lewis_hall->player_antonio_joao_pereira_de_albuquerque_tavares_da_silva",
+  "action_display": "Lewis Hall -> Ant\u00f3nio Jo\u00e3o Pereira de Albuquerque Tavares da Silva",
+  "data_asof": "2026-10-10",
+  "downside_ci": [
+    7.764500261388888,
+    129.7242456363405
+  ],
+  "entry_id": 7139944,
+  "ep_lift": 6.646446110494853,
+  "gw": 7,
+  "price_hint": null,
+  "provenance": {
+    "data_asof": "2026-10-10",
+    "model_version": "ep_v2/un_v2/plan_run5"
+  },
+  "runner_up": null,
+  "sensitivity": [
+    {
+      "delta_ep": 18.54621032161284,
+      "if_condition": "player_erling_haaland ruled out",
+      "if_condition_display": "Erling Haaland ruled out",
+      "then_action": "transfer_in:player_erling_haaland->player_igor_thiago_nascimento_rodrigues",
+      "then_action_display": "Erling Haaland -> Igor Thiago Nascimento Rodrigues"
+    }
+  ],
+  "swaps": [
+    {
+      "delta_ep": 6.646446110494853,
+      "in_name": "Ant\u00f3nio Jo\u00e3o Pereira de Albuquerque Tavares da Silva",
+      "in_player_uid": "player_antonio_joao_pereira_de_albuquerque_tavares_da_silva",
+      "out_name": "Lewis Hall",
+      "out_player_uid": "player_lewis_hall",
+      "reason": "model-ranked transfer"
+    }
+  ],
+  "track_record": {
+    "optimal_in_n_of_71": null,
+    "pattern": "action_kind:transfer_in",
+    "sample_size": 0
+  }
+}
