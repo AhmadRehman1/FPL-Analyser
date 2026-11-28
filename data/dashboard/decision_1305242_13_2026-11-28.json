@@ -1,41 +1,41 @@
 {
-  "action": "transfer_in:player_bukayo_saka->player_bryan_mbeumo",
-  "action_display": "Bukayo Saka -> Bryan Mbeumo",
+  "action": "transfer_in:player_bukayo_saka->player_bruno_borges_fernandes",
+  "action_display": "Bukayo Saka -> Bruno Borges Fernandes",
   "data_asof": "2026-11-28",
   "downside_ci": [
-    6.1842847560574565,
-    120.89000526519796
+    5.676555583669796,
+    122.89721521607001
   ],
   "entry_id": 1305242,
-  "ep_lift": 23.849197355706146,
+  "ep_lift": 26.80654013919017,
   "gw": 13,
   "price_hint": {
     "confidence": 0.0,
     "delta_pence": 0,
     "direction": "stable",
     "estimated_date": null,
-    "player_name": "Bryan Mbeumo",
-    "player_uid": "player_bryan_mbeumo"
+    "player_name": "Bruno Borges Fernandes",
+    "player_uid": "player_bruno_borges_fernandes"
   },
   "provenance": {
     "data_asof": "2026-11-28",
-    "model_version": "ep_v2/un_v2/plan_run7"
+    "model_version": "ep_v2/un_v2/plan_run5"
   },
   "runner_up": null,
   "sensitivity": [
     {
-      "delta_ep": 0.17578943050377305,
+      "delta_ep": 0.17600745065090706,
       "if_condition": "player_cole_palmer ruled out",
       "if_condition_display": "Cole Palmer ruled out",
-      "then_action": "transfer_in:player_cole_palmer->player_bryan_mbeumo",
-      "then_action_display": "Cole Palmer -> Bryan Mbeumo"
+      "then_action": "transfer_in:player_cole_palmer->player_bruno_borges_fernandes",
+      "then_action_display": "Cole Palmer -> Bruno Borges Fernandes"
     }
   ],
   "swaps": [
     {
-      "delta_ep": 23.849197355706146,
-      "in_name": "Bryan Mbeumo",
-      "in_player_uid": "player_bryan_mbeumo",
+      "delta_ep": 26.80654013919017,
+      "in_name": "Bruno Borges Fernandes",
+      "in_player_uid": "player_bruno_borges_fernandes",
       "out_name": "Bukayo Saka",
       "out_player_uid": "player_bukayo_saka",
       "reason": "model-ranked transfer"
