@@ -1,49 +1,25 @@
 {
-  "action": "transfer_in:player_bukayo_saka->player_bruno_borges_fernandes",
-  "action_display": "Bukayo Saka -> Bruno Borges Fernandes",
-  "data_asof": "2026-11-29",
+  "action": "bench_boost",
+  "action_display": "bench_boost",
+  "data_asof": "2026-11-30",
   "downside_ci": [
-    5.817594558011469,
-    122.28314537685775
+    6.347552696385172,
+    107.7383157753355
   ],
   "entry_id": 1305242,
-  "ep_lift": 26.985813624945926,
+  "ep_lift": 10.66521493995676,
   "gw": 13,
-  "price_hint": {
-    "confidence": 0.0,
-    "delta_pence": 0,
-    "direction": "stable",
-    "estimated_date": null,
-    "player_name": "Bruno Borges Fernandes",
-    "player_uid": "player_bruno_borges_fernandes"
-  },
+  "price_hint": null,
   "provenance": {
-    "data_asof": "2026-11-29",
-    "model_version": "ep_v2/un_v2/plan_run5"
+    "data_asof": "2026-11-30",
+    "model_version": "ep_v2/un_v2/plan_run7"
   },
   "runner_up": null,
-  "sensitivity": [
-    {
-      "delta_ep": 0.1758251137643292,
-      "if_condition": "player_cole_palmer ruled out",
-      "if_condition_display": "Cole Palmer ruled out",
-      "then_action": "transfer_in:player_cole_palmer->player_bruno_borges_fernandes",
-      "then_action_display": "Cole Palmer -> Bruno Borges Fernandes"
-    }
-  ],
-  "swaps": [
-    {
-      "delta_ep": 26.985813624945926,
-      "in_name": "Bruno Borges Fernandes",
-      "in_player_uid": "player_bruno_borges_fernandes",
-      "out_name": "Bukayo Saka",
-      "out_player_uid": "player_bukayo_saka",
-      "reason": "model-ranked transfer"
-    }
-  ],
+  "sensitivity": [],
+  "swaps": [],
   "track_record": {
     "optimal_in_n_of_71": null,
-    "pattern": "action_kind:transfer_in",
+    "pattern": "action_kind:bench_boost",
     "sample_size": 0
   }
 }
