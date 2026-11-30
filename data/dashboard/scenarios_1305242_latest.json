@@ -1,59 +1,59 @@
 {
   "armband_what_ifs": [
     {
-      "baseline_action": "transfer_in:player_bukayo_saka->player_bruno_borges_fernandes",
-      "delta_ep": 0.1758729225262421,
+      "baseline_action": "bench_boost",
+      "delta_ep": 0.0,
       "flipped": false,
-      "perturbed_action": "transfer_in:player_bukayo_saka->player_bruno_borges_fernandes",
-      "player_name": "Bukayo Saka",
-      "player_uid": "player_bukayo_saka",
-      "role": "captain"
-    },
-    {
-      "baseline_action": "transfer_in:player_bukayo_saka->player_bruno_borges_fernandes",
-      "delta_ep": 0.1758251137643292,
-      "flipped": true,
-      "perturbed_action": "transfer_in:player_cole_palmer->player_bruno_borges_fernandes",
+      "perturbed_action": "bench_boost",
       "player_name": "Cole Palmer",
       "player_uid": "player_cole_palmer",
       "role": "vice_captain"
+    },
+    {
+      "baseline_action": "bench_boost",
+      "delta_ep": -0.030917894655695832,
+      "flipped": false,
+      "perturbed_action": "bench_boost",
+      "player_name": "Bukayo Saka",
+      "player_uid": "player_bukayo_saka",
+      "role": "captain"
     }
   ],
   "bench_what_ifs": [
     {
-      "baseline_action": "transfer_in:player_bukayo_saka->player_bruno_borges_fernandes",
-      "delta_ep": 7.92117916148527e-07,
+      "baseline_action": "bench_boost",
+      "delta_ep": 0.7332375825337518,
       "flipped": false,
-      "perturbed_action": "transfer_in:player_bukayo_saka->player_bruno_borges_fernandes",
+      "perturbed_action": "bench_boost",
+      "player_name": "Bobby Thomas",
+      "player_uid": "player_bobby_thomas"
+    },
+    {
+      "baseline_action": "bench_boost",
+      "delta_ep": 0.036279312407119235,
+      "flipped": false,
+      "perturbed_action": "bench_boost",
       "player_name": "Anton\u00edn Kinsky",
       "player_uid": "player_antonin_kinsky"
     },
     {
-      "baseline_action": "transfer_in:player_bukayo_saka->player_bruno_borges_fernandes",
-      "delta_ep": 0.0,
+      "baseline_action": "bench_boost",
+      "delta_ep": 0.033126881816464504,
       "flipped": false,
-      "perturbed_action": "transfer_in:player_bukayo_saka->player_bruno_borges_fernandes",
-      "player_name": "Pascal Gro\u00df",
-      "player_uid": "player_pascal_gross"
-    },
-    {
-      "baseline_action": "transfer_in:player_bukayo_saka->player_bruno_borges_fernandes",
-      "delta_ep": 0.0,
-      "flipped": false,
-      "perturbed_action": "transfer_in:player_bukayo_saka->player_bruno_borges_fernandes",
+      "perturbed_action": "bench_boost",
       "player_name": "James Justin",
       "player_uid": "player_james_justin"
     },
     {
-      "baseline_action": "transfer_in:player_bukayo_saka->player_bruno_borges_fernandes",
-      "delta_ep": -0.0031044215558679866,
-      "flipped": false,
-      "perturbed_action": "transfer_in:player_bukayo_saka->player_bruno_borges_fernandes",
-      "player_name": "Bobby Thomas",
-      "player_uid": "player_bobby_thomas"
+      "baseline_action": "bench_boost",
+      "delta_ep": -1.0752516410965196,
+      "flipped": true,
+      "perturbed_action": "transfer_in:player_bobby_thomas->player_maxim_de_cuyper",
+      "player_name": "Bukayo Saka",
+      "player_uid": "player_bukayo_saka"
     }
   ],
-  "data_asof": "2026-11-29",
+  "data_asof": "2026-11-30",
   "entry_id": 1305242,
   "gw": 13
 }
