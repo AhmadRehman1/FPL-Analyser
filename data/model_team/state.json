@@ -1,6 +1,6 @@
 {
   "season": "2026-2027",
-  "current_gameweek": 12,
+  "current_gameweek": 13,
   "ledger": [
     {
       "gameweek": 1,
@@ -1181,6 +1181,120 @@
       "simulated": false,
       "realized_final": true,
       "scoring_version": 2
+    },
+    {
+      "gameweek": 13,
+      "projected_points": 51.59,
+      "band_low": 37.33,
+      "band_high": 65.84,
+      "action": "transfer",
+      "action_detail": "player_cody_gakpo -> player_francisco_evanilson_de_lima_barbosa (net +21.27)",
+      "wildcard_gain": -26.61,
+      "wildcard_recommended": false,
+      "squad_uids": [
+        "player_bart_verbruggen",
+        "player_bernd_leno",
+        "player_bruno_borges_fernandes",
+        "player_dara_o_shea",
+        "player_declan_rice",
+        "player_dominic_calvert_lewin",
+        "player_elliot_anderson",
+        "player_ethan_ampadu",
+        "player_francisco_evanilson_de_lima_barbosa",
+        "player_gabriel_dos_santos_magalhaes",
+        "player_marc_guehi",
+        "player_maxim_de_cuyper",
+        "player_morgan_rogers",
+        "player_nicolas_jackson",
+        "player_virgil_van_dijk"
+      ],
+      "xi_uids": [
+        "player_bart_verbruggen",
+        "player_bruno_borges_fernandes",
+        "player_dominic_calvert_lewin",
+        "player_elliot_anderson",
+        "player_ethan_ampadu",
+        "player_francisco_evanilson_de_lima_barbosa",
+        "player_gabriel_dos_santos_magalhaes",
+        "player_maxim_de_cuyper",
+        "player_morgan_rogers",
+        "player_nicolas_jackson",
+        "player_virgil_van_dijk"
+      ],
+      "formation_xi_uids": [
+        "player_bart_verbruggen",
+        "player_bruno_borges_fernandes",
+        "player_dominic_calvert_lewin",
+        "player_elliot_anderson",
+        "player_ethan_ampadu",
+        "player_francisco_evanilson_de_lima_barbosa",
+        "player_gabriel_dos_santos_magalhaes",
+        "player_maxim_de_cuyper",
+        "player_morgan_rogers",
+        "player_nicolas_jackson",
+        "player_virgil_van_dijk"
+      ],
+      "captain_uid": "player_bruno_borges_fernandes",
+      "vice_captain_uid": "player_virgil_van_dijk",
+      "realized_points": null,
+      "current_squad_horizon_value": 289.22,
+      "chips_used": [
+        "bench_boost",
+        "free_hit",
+        "triple_captain"
+      ],
+      "free_hit_gain": 8.83,
+      "free_hit_recommended": true,
+      "free_hit_threshold": null,
+      "free_hit_fresh_run_id": null,
+      "carryforward_squad_uids": [
+        "player_bart_verbruggen",
+        "player_bernd_leno",
+        "player_bruno_borges_fernandes",
+        "player_dara_o_shea",
+        "player_declan_rice",
+        "player_dominic_calvert_lewin",
+        "player_elliot_anderson",
+        "player_ethan_ampadu",
+        "player_francisco_evanilson_de_lima_barbosa",
+        "player_gabriel_dos_santos_magalhaes",
+        "player_marc_guehi",
+        "player_maxim_de_cuyper",
+        "player_morgan_rogers",
+        "player_nicolas_jackson",
+        "player_virgil_van_dijk"
+      ],
+      "carryforward_xi_uids": [
+        "player_bart_verbruggen",
+        "player_bruno_borges_fernandes",
+        "player_dominic_calvert_lewin",
+        "player_elliot_anderson",
+        "player_ethan_ampadu",
+        "player_francisco_evanilson_de_lima_barbosa",
+        "player_gabriel_dos_santos_magalhaes",
+        "player_maxim_de_cuyper",
+        "player_morgan_rogers",
+        "player_nicolas_jackson",
+        "player_virgil_van_dijk"
+      ],
+      "carryforward_captain_uid": "player_bruno_borges_fernandes",
+      "carryforward_vice_captain_uid": "player_virgil_van_dijk",
+      "transfers": [
+        {
+          "out_uid": "player_cody_gakpo",
+          "in_uid": "player_francisco_evanilson_de_lima_barbosa",
+          "net": 21.27
+        }
+      ],
+      "bench_order": {
+        "player_bernd_leno": 1,
+        "player_marc_guehi": 2,
+        "player_dara_o_shea": 3,
+        "player_declan_rice": 4
+      },
+      "hit_cost": 0.0,
+      "entry_label": "FPL Quant Model Team",
+      "simulated": false
     }
   ],
   "chips_used_set1": [
