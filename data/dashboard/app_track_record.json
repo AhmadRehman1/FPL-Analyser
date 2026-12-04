@@ -535,14 +535,14 @@
   "parameters_still_invented": 53,
   "planner_decision_accuracy": {
     "ready": true,
-    "n_realized": 20,
+    "n_realized": 22,
     "min_gameweeks": 8,
     "n_uncounterfactualable_weeks": 2,
-    "mean_point_delta_if_followed": 0.7,
-    "total_point_delta_if_followed": 14,
+    "mean_point_delta_if_followed": 0.27,
+    "total_point_delta_if_followed": 6,
     "n_recommendation_would_have_scored_more": 7,
-    "n_actual_scored_more": 6,
-    "n_tied": 7,
+    "n_actual_scored_more": 7,
+    "n_tied": 8,
     "by_gameweek": [
       {
         "gameweek": 3,
@@ -703,10 +703,26 @@
         "actual": 55,
         "if_followed": 55,
         "delta": 0
+      },
+      {
+        "gameweek": 13,
+        "entry_id": 1305242,
+        "recommended_action": "transfer_now",
+        "actual": 44,
+        "if_followed": 36,
+        "delta": -8
+      },
+      {
+        "gameweek": 13,
+        "entry_id": 7139944,
+        "recommended_action": "transfer_now",
+        "actual": 37,
+        "if_followed": 37,
+        "delta": 0
       }
     ]
   },
-  "generated_at": "2026-12-04T03:17:49.330529",
+  "generated_at": "2026-12-04T14:34:18.422996",
   "transparency_log": {
     "backtest": {
       "n_gameweek_steps": 75,
@@ -922,7 +938,7 @@
       {
         "season": "2026-2027",
         "gameweek": 3,
-        "total_projected_ep": 63.90139719858371,
+        "total_projected_ep": 64.3058047405868,
         "captain_name": "Erling Haaland",
         "squad_size": 15,
         "in_xi_count": 11
@@ -944,15 +960,60 @@
         "in_xi_count": 11
       }
     ],
-    "latest_diff": null,
+    "latest_diff": {
+      "has_previous": true,
+      "previous_gameweek": 2,
+      "current_gameweek": 3,
+      "squad_changes": {
+        "in": [
+          "Kristoffer Ajer",
+          "Gabriel dos Santos Magalh\u00e3es",
+          "Will Hughes",
+          "Issa Diop",
+          "Alex Iwobi",
+          "Josh King",
+          "Jacob Greaves",
+          "Caoimhin Kelleher",
+          "Erling Haaland",
+          "Bruno Borges Fernandes",
+          "Alexander Isak",
+          "Maxim De Cuyper",
+          "Thierno Barry",
+          "Florian Wirtz",
+          "Dillon Phillips"
+        ],
+        "out": [
+          "Nathan Collins",
+          "Yankuba Minteh",
+          "Ollie Watkins",
+          "Will Dennis",
+          "Declan Rice",
+          "Mois\u00e9s Caicedo Corozo",
+          "Maxence Lacroix",
+          "Bernd Leno",
+          "William Osula",
+          "Elliot Anderson",
+          "Marcos Senesi Bar\u00f3n",
+          "Adrien Truffert",
+          "Ethan Ampadu",
+          "Igor Jesus Maciel da Cruz",
+          "Omar Alderete"
+        ]
+      },
+      "captain_changed": true,
+      "previous_captain": "Igor Jesus Maciel da Cruz",
+      "current_captain": "Erling Haaland",
+      "total_projected_ep_delta": 21.593231086919232,
+      "newly_doubtful_flags": []
+    },
     "provenance": {
-      "data_asof": "2026-12-03",
+      "data_asof": "2026-12-04",
       "evidence_workbook": {
         "sha256": "acecb7a71e0d4758fdce72e2b76ea7eea27edec08fcbb78dd832b704a47da927",
         "size_bytes": 695705
       },
-      "fpl_analyser_commit_sha": "dc6d0276378ee337cb9bf7a3f5651937c0f9e0f6",
-      "fpl_core_insights_commit_sha": "446399694640da64cecf2ee57b9532665243e223",
+      "fpl_analyser_commit_sha": "28fc17bb42992ee7b656ad8e9554b60e376da387",
+      "fpl_core_insights_commit_sha": "e72e69608b0bdee5d8b4fc50b5a141a1fddafab3",
       "installed_packages": {
         "duckdb": "1.5.5",
         "numpy": "2.4.6",
@@ -964,7 +1025,7 @@
         "requests": "2.34.2",
         "scipy": "1.17.1"
       },
-      "recorded_at": "2026-12-03T19:07:29.577953+00:00",
+      "recorded_at": "2026-12-04T14:20:22.920720+00:00",
       "research_pull_workbook": {
         "sha256": "fe2582b0f3ab9a2fcae1197c72b028db137117879b77c3949248991e8bb950a2",
         "size_bytes": 26584
