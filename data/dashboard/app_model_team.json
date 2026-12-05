@@ -1,7 +1,7 @@
 {
   "ready": true,
   "season": "2026-2027",
-  "current_gameweek": 13,
+  "current_gameweek": 14,
   "n_gameweeks_scored": 13,
   "n_gameweeks_simulated": 1,
   "total_realized_points": 657.0,
@@ -193,6 +193,20 @@
       "delta_vs_field": -7.0,
       "cumulative_points": 657.0,
       "cumulative_vs_field": -30.0
+    },
+    {
+      "gameweek": 14,
+      "simulated": false,
+      "action": "transfer",
+      "action_detail": "player_morgan_rogers -> player_cole_palmer (net +8.93)",
+      "projected_points": 60.04,
+      "realized_points": null,
+      "hit_cost": 0.0,
+      "provisional": false,
+      "field_average": null,
+      "delta_vs_field": null,
+      "cumulative_points": null,
+      "cumulative_vs_field": null
     }
   ],
   "free_hit_audit": {
@@ -222,6 +236,11 @@
       "name": "Bruno Borges Fernandes",
       "in_xi": true,
       "is_captain": true
+    },
+    {
+      "name": "Cole Palmer",
+      "in_xi": true,
+      "is_captain": false
     },
     {
       "name": "Dara O'Shea",
@@ -269,11 +288,6 @@
       "is_captain": false
     },
     {
-      "name": "Morgan Rogers",
-      "in_xi": true,
-      "is_captain": false
-    },
-    {
       "name": "Nicolas Jackson",
       "in_xi": true,
       "is_captain": false
@@ -285,10 +299,10 @@
     }
   ],
   "next_decision": {
-    "gameweek": 13,
+    "gameweek": 14,
     "action": "transfer",
-    "detail": "player_cody_gakpo -> player_francisco_evanilson_de_lima_barbosa (net +21.27)"
+    "detail": "player_morgan_rogers -> player_cole_palmer (net +8.93)"
   },
   "disclaimer": "GW1-2 backfilled by simulation with a per-gameweek data cutoff (nothing looks ahead); every gameweek since is a live, pre-deadline decision committed to the repo before kickoff. Realised FPL points; the FPL overall average is the field benchmark. A gameweek still in progress is shown as provisional and kept out of the cumulative totals until it is final.",
-  "generated_at": "2026-12-05T00:29:04.643906+00:00"
+  "generated_at": "2026-12-05T12:58:06.820625+00:00"
 }
