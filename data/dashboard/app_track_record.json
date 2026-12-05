@@ -722,7 +722,7 @@
       }
     ]
   },
-  "generated_at": "2026-12-05T10:28:58.732538",
+  "generated_at": "2026-12-05T15:30:21.056816",
   "transparency_log": {
     "backtest": {
       "n_gameweek_steps": 75,
@@ -929,6 +929,14 @@
     "snapshots": [
       {
         "season": "2026-2027",
+        "gameweek": 14,
+        "total_projected_ep": 61.41751572281265,
+        "captain_name": "Bruno Borges Fernandes",
+        "squad_size": 15,
+        "in_xi_count": 11
+      },
+      {
+        "season": "2026-2027",
         "gameweek": 4,
         "total_projected_ep": 51.61923523452669,
         "captain_name": "Erling Haaland",
@@ -960,15 +968,23 @@
         "in_xi_count": 11
       }
     ],
-    "latest_diff": null,
+    "latest_diff": {
+      "has_previous": false,
+      "previous_gameweek": null,
+      "current_gameweek": 14,
+      "squad_changes": null,
+      "captain_changed": null,
+      "total_projected_ep_delta": null,
+      "newly_doubtful_flags": null
+    },
     "provenance": {
       "data_asof": "2026-12-05",
       "evidence_workbook": {
         "sha256": "acecb7a71e0d4758fdce72e2b76ea7eea27edec08fcbb78dd832b704a47da927",
         "size_bytes": 695705
       },
-      "fpl_analyser_commit_sha": "6b938598c54191e0153e732312f4e91ea4810a6b",
-      "fpl_core_insights_commit_sha": "3cd3bad1b0e7121748392650e36dc98c1eace511",
+      "fpl_analyser_commit_sha": "d9a2a6b15fa6dddfc540ca408c7615a2406d7a36",
+      "fpl_core_insights_commit_sha": "0d9099db555f0a9a95a7229e0b607f3ef66d7180",
       "installed_packages": {
         "duckdb": "1.5.5",
         "numpy": "2.4.6",
@@ -980,7 +996,7 @@
         "requests": "2.34.2",
         "scipy": "1.17.1"
       },
-      "recorded_at": "2026-12-05T00:17:54.175848+00:00",
+      "recorded_at": "2026-12-05T15:13:32.311048+00:00",
       "research_pull_workbook": {
         "sha256": "fe2582b0f3ab9a2fcae1197c72b028db137117879b77c3949248991e8bb950a2",
         "size_bytes": 26584
