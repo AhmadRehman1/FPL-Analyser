@@ -4,14 +4,14 @@
   "gameweek": 14,
   "schema_version": 2,
   "is_live": true,
-  "live_total": 19,
+  "live_total": 27,
   "players": [
     {
       "player_id": 109,
       "web_name": "Verbruggen",
-      "live_points": 10,
-      "provisional_bonus": 2,
-      "contribution": 10
+      "live_points": 12,
+      "provisional_bonus": 3,
+      "contribution": 12
     },
     {
       "player_id": 31,
@@ -65,9 +65,9 @@
     {
       "player_id": 411,
       "web_name": "Haaland",
-      "live_points": 0,
+      "live_points": 6,
       "provisional_bonus": 0,
-      "contribution": 0
+      "contribution": 6
     },
     {
       "player_id": 569,
@@ -86,8 +86,8 @@
   ],
   "rank_estimate": {
     "sample_size": 100,
-    "percentile": 27.0,
-    "estimated_rank": 8309255
+    "percentile": 16.5,
+    "estimated_rank": 9505951
   },
   "fixtures": [
     {
@@ -191,6 +191,23 @@
         "name": "Brighton",
         "score": 0
       }
+    },
+    {
+      "id": 133,
+      "kickoff": "2026-12-05T20:00:00Z",
+      "minute": null,
+      "started": true,
+      "finished": false,
+      "home": {
+        "short_name": "BRE",
+        "name": "Brentford",
+        "score": 1
+      },
+      "away": {
+        "short_name": "MCI",
+        "name": "Man City",
+        "score": 1
+      }
     }
   ],
   "events": [
@@ -209,6 +226,14 @@
       "event": "goal",
       "count": 1,
       "fixture_id": 131
+    },
+    {
+      "player_id": 106,
+      "web_name": "Thiago",
+      "team": 4,
+      "event": "goal",
+      "count": 1,
+      "fixture_id": 133
     },
     {
       "player_id": 153,
@@ -331,6 +356,22 @@
       "fixture_id": 136
     },
     {
+      "player_id": 387,
+      "web_name": "O'Reilly",
+      "team": 15,
+      "event": "assist",
+      "count": 1,
+      "fixture_id": 133
+    },
+    {
+      "player_id": 411,
+      "web_name": "Haaland",
+      "team": 15,
+      "event": "goal",
+      "count": 1,
+      "fixture_id": 133
+    },
+    {
       "player_id": 417,
       "web_name": "Dalot",
       "team": 16,
@@ -419,5 +460,5 @@
       "fixture_id": 131
     }
   ],
-  "generated_at": "2026-12-05T19:11:09.492425+00:00"
+  "generated_at": "2026-12-06T01:03:21.324758+00:00"
 }
