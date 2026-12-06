@@ -4,28 +4,28 @@
   "gameweek": 14,
   "schema_version": 2,
   "is_live": true,
-  "live_total": 23,
+  "live_total": 42,
   "players": [
     {
       "player_id": 496,
       "web_name": "Kinsky",
-      "live_points": 0,
+      "live_points": 3,
       "provisional_bonus": 0,
-      "contribution": 0
+      "contribution": 3
     },
     {
       "player_id": 4,
       "web_name": "Gabriel",
-      "live_points": 0,
-      "provisional_bonus": 0,
-      "contribution": 0
+      "live_points": 12,
+      "provisional_bonus": 2,
+      "contribution": 12
     },
     {
       "player_id": 449,
       "web_name": "Hall",
-      "live_points": 0,
+      "live_points": 2,
       "provisional_bonus": 0,
-      "contribution": 0
+      "contribution": 2
     },
     {
       "player_id": 334,
@@ -51,9 +51,9 @@
     {
       "player_id": 15,
       "web_name": "\u00d8degaard",
-      "live_points": 0,
+      "live_points": 2,
       "provisional_bonus": 0,
-      "contribution": 0
+      "contribution": 2
     },
     {
       "player_id": 124,
@@ -86,8 +86,8 @@
   ],
   "rank_estimate": {
     "sample_size": 100,
-    "percentile": 9.0,
-    "estimated_rank": 10359779
+    "percentile": 22.5,
+    "estimated_rank": 8826323
   },
   "fixtures": [
     {
@@ -208,9 +208,76 @@
         "name": "Man City",
         "score": 1
       }
+    },
+    {
+      "id": 135,
+      "kickoff": "2026-12-06T14:00:00Z",
+      "minute": null,
+      "started": true,
+      "finished": false,
+      "home": {
+        "short_name": "EVE",
+        "name": "Everton",
+        "score": 2
+      },
+      "away": {
+        "short_name": "FUL",
+        "name": "Fulham",
+        "score": 2
+      }
+    },
+    {
+      "id": 138,
+      "kickoff": "2026-12-06T14:00:00Z",
+      "minute": null,
+      "started": true,
+      "finished": false,
+      "home": {
+        "short_name": "NEW",
+        "name": "Newcastle",
+        "score": 0
+      },
+      "away": {
+        "short_name": "SUN",
+        "name": "Sunderland",
+        "score": 1
+      }
+    },
+    {
+      "id": 140,
+      "kickoff": "2026-12-06T16:30:00Z",
+      "minute": null,
+      "started": true,
+      "finished": false,
+      "home": {
+        "short_name": "TOT",
+        "name": "Spurs",
+        "score": 1
+      },
+      "away": {
+        "short_name": "ARS",
+        "name": "Arsenal",
+        "score": 1
+      }
     }
   ],
   "events": [
+    {
+      "player_id": 4,
+      "web_name": "Gabriel",
+      "team": 1,
+      "event": "goal",
+      "count": 1,
+      "fixture_id": 140
+    },
+    {
+      "player_id": 13,
+      "web_name": "Rice",
+      "team": 1,
+      "event": "assist",
+      "count": 1,
+      "fixture_id": 140
+    },
     {
       "player_id": 41,
       "web_name": "Buend\u00eda",
@@ -324,6 +391,54 @@
       "fixture_id": 131
     },
     {
+      "player_id": 230,
+      "web_name": "Branthwaite",
+      "team": 9,
+      "event": "assist",
+      "count": 1,
+      "fixture_id": 135
+    },
+    {
+      "player_id": 236,
+      "web_name": "Dewsbury-Hall",
+      "team": 9,
+      "event": "goal",
+      "count": 1,
+      "fixture_id": 135
+    },
+    {
+      "player_id": 245,
+      "web_name": "Dibling",
+      "team": 9,
+      "event": "assist",
+      "count": 1,
+      "fixture_id": 135
+    },
+    {
+      "player_id": 249,
+      "web_name": "Barry",
+      "team": 9,
+      "event": "goal",
+      "count": 1,
+      "fixture_id": 135
+    },
+    {
+      "player_id": 256,
+      "web_name": "Tete",
+      "team": 10,
+      "event": "goal",
+      "count": 1,
+      "fixture_id": 135
+    },
+    {
+      "player_id": 271,
+      "web_name": "Muniz",
+      "team": 10,
+      "event": "assist",
+      "count": 1,
+      "fixture_id": 135
+    },
+    {
       "player_id": 286,
       "web_name": "Belloumi",
       "team": 11,
@@ -404,12 +519,52 @@
       "fixture_id": 137
     },
     {
+      "player_id": 502,
+      "web_name": "Robertson",
+      "team": 19,
+      "event": "assist",
+      "count": 1,
+      "fixture_id": 140
+    },
+    {
+      "player_id": 512,
+      "web_name": "Kudus",
+      "team": 19,
+      "event": "goal",
+      "count": 1,
+      "fixture_id": 140
+    },
+    {
+      "player_id": 534,
+      "web_name": "Hume",
+      "team": 20,
+      "event": "goal",
+      "count": 1,
+      "fixture_id": 138
+    },
+    {
+      "player_id": 553,
+      "web_name": "Isidor",
+      "team": 20,
+      "event": "assist",
+      "count": 1,
+      "fixture_id": 138
+    },
+    {
       "player_id": 571,
       "web_name": "Florentino",
       "team": 12,
       "event": "goal",
       "count": 1,
       "fixture_id": 136
+    },
+    {
+      "player_id": 580,
+      "web_name": "Charles",
+      "team": 10,
+      "event": "assist",
+      "count": 1,
+      "fixture_id": 135
     },
     {
       "player_id": 582,
@@ -452,6 +607,14 @@
       "fixture_id": 131
     },
     {
+      "player_id": 635,
+      "web_name": "Larsson",
+      "team": 10,
+      "event": "goal",
+      "count": 1,
+      "fixture_id": 135
+    },
+    {
       "player_id": 647,
       "web_name": "Osorio",
       "team": 8,
@@ -460,5 +623,5 @@
       "fixture_id": 131
     }
   ],
-  "generated_at": "2026-12-06T01:03:06.968796+00:00"
+  "generated_at": "2026-12-06T19:55:35.947977+00:00"
 }
