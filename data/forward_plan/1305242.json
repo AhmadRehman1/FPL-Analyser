@@ -6,26 +6,22 @@
   "base_gameweek": 14,
   "start_gameweek": 15,
   "end_gameweek": 18,
-  "total_projected_points": 233.5,
+  "total_projected_points": 228.0,
   "band": [
-    168.7,
-    298.4
+    163.0,
+    293.1
   ],
   "chips_planned": [
     {
       "chip": "free_hit",
       "gameweek": 15
-    },
-    {
-      "chip": "bench_boost",
-      "gameweek": 16
     }
   ],
   "wildcard": null,
   "wildcard_held_until": null,
   "free_hit": {
     "gameweek": 15,
-    "projected_gain": 13.9,
+    "projected_gain": 10.8,
     "squad": [
       {
         "player_name": "Alexander Isak",
@@ -142,12 +138,12 @@
       "transfers": [],
       "chip": "free_hit",
       "captain": "Erling Haaland",
-      "projected_points": 61.6,
+      "projected_points": 61.5,
       "band": [
-        44.9,
-        78.2
+        44.8,
+        78.1
       ],
-      "wildcard_gain": -7.5,
+      "wildcard_gain": -13.8,
       "wildcard_recommended": false,
       "squad": [
         {
@@ -259,17 +255,23 @@
     },
     {
       "gameweek": 16,
-      "action": "bench_boost",
-      "summary": "Bench Boost",
-      "transfers": [],
-      "chip": "bench_boost",
-      "captain": "Cole Palmer",
-      "projected_points": 62.9,
-      "band": [
-        46.4,
-        79.5
+      "action": "transfer",
+      "summary": "Bukayo Saka \u2192 Diego G\u00f3mez Amarilla",
+      "transfers": [
+        {
+          "out": "Bukayo Saka",
+          "in": "Diego G\u00f3mez Amarilla",
+          "net": 22.31
+        }
       ],
-      "wildcard_gain": -2.3,
+      "chip": null,
+      "captain": "Cole Palmer",
+      "projected_points": 56.0,
+      "band": [
+        39.9,
+        72.2
+      ],
+      "wildcard_gain": -8.7,
       "wildcard_recommended": false,
       "squad": [
         {
@@ -294,17 +296,17 @@
           "is_vice": false
         },
         {
-          "player_name": "Bukayo Saka",
-          "club": "Arsenal",
-          "in_xi": false,
-          "is_captain": false,
-          "is_vice": false
-        },
-        {
           "player_name": "Cole Palmer",
           "club": "Chelsea",
           "in_xi": true,
           "is_captain": true,
+          "is_vice": false
+        },
+        {
+          "player_name": "Diego G\u00f3mez Amarilla",
+          "club": "Brighton",
+          "in_xi": true,
+          "is_captain": false,
           "is_vice": false
         },
         {
@@ -338,7 +340,7 @@
         {
           "player_name": "Josh King",
           "club": "Fulham",
-          "in_xi": true,
+          "in_xi": false,
           "is_captain": false,
           "is_vice": false
         },
@@ -382,24 +384,31 @@
     {
       "gameweek": 17,
       "action": "transfer",
-      "summary": "Bukayo Saka \u2192 Florian Wirtz",
+      "summary": "Gonzalo Garc\u00eda \u2192 Alexander Isak",
       "transfers": [
         {
-          "out": "Bukayo Saka",
-          "in": "Florian Wirtz",
-          "net": 22.22
+          "out": "Gonzalo Garc\u00eda",
+          "in": "Alexander Isak",
+          "net": 11.26
         }
       ],
       "chip": null,
       "captain": "Cole Palmer",
-      "projected_points": 54.1,
+      "projected_points": 55.2,
       "band": [
-        38.3,
-        69.9
+        39.1,
+        71.2
       ],
-      "wildcard_gain": -17.3,
+      "wildcard_gain": -26.9,
       "wildcard_recommended": false,
       "squad": [
+        {
+          "player_name": "Alexander Isak",
+          "club": "Liverpool",
+          "in_xi": true,
+          "is_captain": false,
+          "is_vice": true
+        },
         {
           "player_name": "Anton\u00edn Kinsky",
           "club": "Spurs",
@@ -412,7 +421,7 @@
           "club": "Brighton",
           "in_xi": true,
           "is_captain": false,
-          "is_vice": true
+          "is_vice": false
         },
         {
           "player_name": "Bobby Thomas",
@@ -426,6 +435,13 @@
           "club": "Chelsea",
           "in_xi": true,
           "is_captain": true,
+          "is_vice": false
+        },
+        {
+          "player_name": "Diego G\u00f3mez Amarilla",
+          "club": "Brighton",
+          "in_xi": true,
+          "is_captain": false,
           "is_vice": false
         },
         {
@@ -443,20 +459,6 @@
           "is_vice": false
         },
         {
-          "player_name": "Florian Wirtz",
-          "club": "Liverpool",
-          "in_xi": true,
-          "is_captain": false,
-          "is_vice": false
-        },
-        {
-          "player_name": "Gonzalo Garc\u00eda",
-          "club": "Fulham",
-          "in_xi": false,
-          "is_captain": false,
-          "is_vice": false
-        },
-        {
           "player_name": "James Justin",
           "club": "Leeds",
           "in_xi": true,
@@ -466,7 +468,7 @@
         {
           "player_name": "Josh King",
           "club": "Fulham",
-          "in_xi": true,
+          "in_xi": false,
           "is_captain": false,
           "is_vice": false
         },
@@ -510,24 +512,31 @@
     {
       "gameweek": 18,
       "action": "transfer",
-      "summary": "Bobby Thomas \u2192 Maxim De Cuyper",
+      "summary": "Josh King \u2192 Marcus Tavernier",
       "transfers": [
         {
-          "out": "Bobby Thomas",
-          "in": "Maxim De Cuyper",
-          "net": 8.27
+          "out": "Josh King",
+          "in": "Marcus Tavernier",
+          "net": 9.17
         }
       ],
       "chip": null,
       "captain": "Cole Palmer",
-      "projected_points": 54.9,
+      "projected_points": 55.4,
       "band": [
-        39.1,
-        70.7
+        39.2,
+        71.6
       ],
-      "wildcard_gain": -13.2,
+      "wildcard_gain": -31.6,
       "wildcard_recommended": false,
       "squad": [
+        {
+          "player_name": "Alexander Isak",
+          "club": "Liverpool",
+          "in_xi": true,
+          "is_captain": false,
+          "is_vice": true
+        },
         {
           "player_name": "Anton\u00edn Kinsky",
           "club": "Spurs",
@@ -540,13 +549,27 @@
           "club": "Brighton",
           "in_xi": true,
           "is_captain": false,
-          "is_vice": true
+          "is_vice": false
+        },
+        {
+          "player_name": "Bobby Thomas",
+          "club": "Coventry City",
+          "in_xi": false,
+          "is_captain": false,
+          "is_vice": false
         },
         {
           "player_name": "Cole Palmer",
           "club": "Chelsea",
           "in_xi": true,
           "is_captain": true,
+          "is_vice": false
+        },
+        {
+          "player_name": "Diego G\u00f3mez Amarilla",
+          "club": "Brighton",
+          "in_xi": true,
+          "is_captain": false,
           "is_vice": false
         },
         {
@@ -559,34 +582,13 @@
         {
           "player_name": "Ezri Konsa Ngoyo",
           "club": "Arsenal",
-          "in_xi": false,
-          "is_captain": false,
-          "is_vice": false
-        },
-        {
-          "player_name": "Florian Wirtz",
-          "club": "Liverpool",
           "in_xi": true,
-          "is_captain": false,
-          "is_vice": false
-        },
-        {
-          "player_name": "Gonzalo Garc\u00eda",
-          "club": "Fulham",
-          "in_xi": false,
           "is_captain": false,
           "is_vice": false
         },
         {
           "player_name": "James Justin",
           "club": "Leeds",
-          "in_xi": true,
-          "is_captain": false,
-          "is_vice": false
-        },
-        {
-          "player_name": "Josh King",
-          "club": "Fulham",
           "in_xi": true,
           "is_captain": false,
           "is_vice": false
@@ -599,8 +601,8 @@
           "is_vice": false
         },
         {
-          "player_name": "Maxim De Cuyper",
-          "club": "Brighton",
+          "player_name": "Marcus Tavernier",
+          "club": "Bournemouth",
           "in_xi": true,
           "is_captain": false,
           "is_vice": false
@@ -615,7 +617,7 @@
         {
           "player_name": "Pascal Gro\u00df",
           "club": "Brighton",
-          "in_xi": true,
+          "in_xi": false,
           "is_captain": false,
           "is_vice": false
         },
@@ -636,7 +638,7 @@
       ]
     }
   ],
-  "generated_at": "2026-12-06T12:57:51.043306+00:00",
+  "generated_at": "2026-12-07T14:41:30.700631+00:00",
   "current_event": 14,
-  "elapsed_seconds": 224.1
+  "elapsed_seconds": 175.1
 }
