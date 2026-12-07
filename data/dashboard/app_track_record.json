@@ -535,13 +535,13 @@
   "parameters_still_invented": 53,
   "planner_decision_accuracy": {
     "ready": true,
-    "n_realized": 22,
+    "n_realized": 24,
     "min_gameweeks": 8,
     "n_uncounterfactualable_weeks": 2,
-    "mean_point_delta_if_followed": 0.27,
-    "total_point_delta_if_followed": 6,
+    "mean_point_delta_if_followed": 0.04,
+    "total_point_delta_if_followed": 1,
     "n_recommendation_would_have_scored_more": 7,
-    "n_actual_scored_more": 7,
+    "n_actual_scored_more": 9,
     "n_tied": 8,
     "by_gameweek": [
       {
@@ -719,10 +719,26 @@
         "actual": 37,
         "if_followed": 37,
         "delta": 0
+      },
+      {
+        "gameweek": 14,
+        "entry_id": 1305242,
+        "recommended_action": "transfer_now",
+        "actual": 47,
+        "if_followed": 43,
+        "delta": -4
+      },
+      {
+        "gameweek": 14,
+        "entry_id": 7139944,
+        "recommended_action": "transfer_now",
+        "actual": 45,
+        "if_followed": 44,
+        "delta": -1
       }
     ]
   },
-  "generated_at": "2026-12-07T11:17:12.012491",
+  "generated_at": "2026-12-07T18:46:30.758838",
   "transparency_log": {
     "backtest": {
       "n_gameweek_steps": 75,
@@ -930,7 +946,7 @@
       {
         "season": "2026-2027",
         "gameweek": 14,
-        "total_projected_ep": 61.06898293042791,
+        "total_projected_ep": 60.99747005747246,
         "captain_name": "Bruno Borges Fernandes",
         "squad_size": 15,
         "in_xi_count": 11
@@ -968,15 +984,23 @@
         "in_xi_count": 11
       }
     ],
-    "latest_diff": null,
+    "latest_diff": {
+      "has_previous": false,
+      "previous_gameweek": null,
+      "current_gameweek": 14,
+      "squad_changes": null,
+      "captain_changed": null,
+      "total_projected_ep_delta": null,
+      "newly_doubtful_flags": null
+    },
     "provenance": {
-      "data_asof": "2026-12-06",
+      "data_asof": "2026-12-07",
       "evidence_workbook": {
         "sha256": "acecb7a71e0d4758fdce72e2b76ea7eea27edec08fcbb78dd832b704a47da927",
         "size_bytes": 695705
       },
-      "fpl_analyser_commit_sha": "3d6a76cc0efa72624282d8f896a3e9d31a2b824f",
-      "fpl_core_insights_commit_sha": "370adaef05350218b31a266d544b1ff316b136f0",
+      "fpl_analyser_commit_sha": "b53ac5794c94168208d8b0d10faf0a48728fb576",
+      "fpl_core_insights_commit_sha": "f20328972b75f72d8e1e3e44b93bad56d826d514",
       "installed_packages": {
         "duckdb": "1.5.5",
         "numpy": "2.4.6",
@@ -988,7 +1012,7 @@
         "requests": "2.34.2",
         "scipy": "1.17.1"
       },
-      "recorded_at": "2026-12-06T23:41:23.981282+00:00",
+      "recorded_at": "2026-12-07T18:29:52.958281+00:00",
       "research_pull_workbook": {
         "sha256": "fe2582b0f3ab9a2fcae1197c72b028db137117879b77c3949248991e8bb950a2",
         "size_bytes": 26584

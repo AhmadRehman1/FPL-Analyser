@@ -4,7 +4,7 @@
   "target_season": "2026-2027",
   "current_gameweek": 14,
   "plan_for_gameweek": 15,
-  "generated_at": "2026-12-06T23:49:08.677013+00:00",
+  "generated_at": "2026-12-07T18:37:35.591074+00:00",
   "risk_posture": {
     "posture": "balanced",
     "label": "Balanced",
@@ -38,9 +38,9 @@
       "player_in": "Bruno Borges Fernandes",
       "player_out_club": "Arsenal",
       "player_in_club": "Man Utd",
-      "gain": 25.56,
+      "gain": 25.55,
       "cost": 0.0,
-      "net": 25.56
+      "net": 25.55
     },
     {
       "rank": 2,
@@ -68,9 +68,9 @@
       "player_in": "Florian Wirtz",
       "player_out_club": "Arsenal",
       "player_in_club": "Liverpool",
-      "gain": 21.44,
+      "gain": 21.45,
       "cost": 0.0,
-      "net": 21.44,
+      "net": 21.45,
       "data_quality_flags": [
         {
           "flag": "role_change_evidence_unvalidated",
@@ -90,9 +90,9 @@
       "player_in": "Martin \u00d8degaard",
       "player_out_club": "Arsenal",
       "player_in_club": "Arsenal",
-      "gain": 21.26,
+      "gain": 21.31,
       "cost": 0.0,
-      "net": 21.26
+      "net": 21.31
     }
   ],
   "hold_vs_transfer_now": {
@@ -104,7 +104,7 @@
     {
       "chip_type": "wildcard",
       "recommended": false,
-      "score": 12.033,
+      "score": -17.148,
       "preview_squad": [
         {
           "player_name": "Ant\u00f3nio Jo\u00e3o Pereira de Albuquerque Tavares da Silva",
@@ -117,6 +117,13 @@
           "player_name": "Bruno Borges Fernandes",
           "club": "Man Utd",
           "in_xi": true,
+          "is_captain": false,
+          "is_vice": false
+        },
+        {
+          "player_name": "C\u00e9dric Kipr\u00e9",
+          "club": "Ipswich",
+          "in_xi": false,
           "is_captain": false,
           "is_vice": false
         },
@@ -177,20 +184,6 @@
           "is_vice": false
         },
         {
-          "player_name": "Kristoffer Ajer",
-          "club": "Brentford",
-          "in_xi": false,
-          "is_captain": false,
-          "is_vice": false
-        },
-        {
-          "player_name": "Martin D\u00fabravka",
-          "club": "Spurs",
-          "in_xi": false,
-          "is_captain": false,
-          "is_vice": false
-        },
-        {
           "player_name": "Maxim De Cuyper",
           "club": "Brighton",
           "in_xi": true,
@@ -203,6 +196,13 @@
           "in_xi": true,
           "is_captain": false,
           "is_vice": true
+        },
+        {
+          "player_name": "Teddy Sharman-Lowe",
+          "club": "Chelsea",
+          "in_xi": false,
+          "is_captain": false,
+          "is_vice": false
         },
         {
           "player_name": "Will Hughes",
@@ -220,32 +220,25 @@
         "delta_vs_now": null,
         "stable_across_bundles": true
       },
-      "detail_timing": "Already played in GW4 -- back from GW20.",
-      "played_gameweek": 4
+      "played_gameweek": 4,
+      "detail_timing": "Already played in GW4 -- back from GW20."
     },
     {
       "chip_type": "free_hit",
       "recommended": false,
-      "score": 15.2,
+      "score": 10.778,
       "preview_squad": [
         {
           "player_name": "Alexander Isak",
           "club": "Liverpool",
           "in_xi": true,
           "is_captain": false,
-          "is_vice": true
+          "is_vice": false
         },
         {
           "player_name": "Bruno Borges Fernandes",
           "club": "Man Utd",
           "in_xi": true,
-          "is_captain": false,
-          "is_vice": false
-        },
-        {
-          "player_name": "C\u00e9dric Kipr\u00e9",
-          "club": "Ipswich",
-          "in_xi": false,
           "is_captain": false,
           "is_vice": false
         },
@@ -272,6 +265,13 @@
         },
         {
           "player_name": "Issa Diop",
+          "club": "Ipswich",
+          "in_xi": false,
+          "is_captain": false,
+          "is_vice": false
+        },
+        {
+          "player_name": "Jacob Greaves",
           "club": "Ipswich",
           "in_xi": false,
           "is_captain": false,
@@ -324,7 +324,7 @@
           "club": "Brighton",
           "in_xi": true,
           "is_captain": false,
-          "is_vice": false
+          "is_vice": true
         },
         {
           "player_name": "Will Hughes",
@@ -346,7 +346,7 @@
     {
       "chip_type": "bench_boost",
       "recommended": false,
-      "score": 15.65,
+      "score": 10.552,
       "timing": {
         "available": true,
         "recommended_gameweeks": [],
@@ -358,7 +358,7 @@
     {
       "chip_type": "triple_captain",
       "recommended": false,
-      "score": 5.398,
+      "score": 5.35,
       "timing": {
         "available": false,
         "reason": "per-week call, not swept"
@@ -373,9 +373,9 @@
     "recommended_expected_points": 7.02,
     "current_uid": "player_bukayo_saka",
     "current_name": "Bukayo Saka",
-    "current_expected_points": 0.04,
+    "current_expected_points": null,
     "matches_current": false,
-    "potential_gain": 6.98
+    "potential_gain": 0.0
   },
   "explain": {
     "run_id": 2,
@@ -386,41 +386,41 @@
         "rank": 1,
         "player_out": "player_bukayo_saka",
         "player_in": "player_bruno_borges_fernandes",
-        "horizon_value_gain": 25.55767623303824,
+        "horizon_value_gain": 25.55303825971645,
         "transfer_cost": 0.0,
-        "net_value": 25.55767623303824
+        "net_value": 25.55303825971645
       },
       {
         "rank": 2,
         "player_out": "player_bukayo_saka",
         "player_in": "player_diego_gomez_amarilla",
-        "horizon_value_gain": 22.43703701261785,
+        "horizon_value_gain": 22.43659608783586,
         "transfer_cost": 0.0,
-        "net_value": 22.43703701261785
+        "net_value": 22.43659608783586
       },
       {
         "rank": 3,
         "player_out": "player_bukayo_saka",
         "player_in": "player_marcus_tavernier",
-        "horizon_value_gain": 21.91999969380942,
+        "horizon_value_gain": 21.917460522936896,
         "transfer_cost": 0.0,
-        "net_value": 21.91999969380942
+        "net_value": 21.917460522936896
       },
       {
         "rank": 4,
         "player_out": "player_bukayo_saka",
         "player_in": "player_florian_wirtz",
-        "horizon_value_gain": 21.44484780639772,
+        "horizon_value_gain": 21.453353225647565,
         "transfer_cost": 0.0,
-        "net_value": 21.44484780639772
+        "net_value": 21.453353225647565
       },
       {
         "rank": 5,
         "player_out": "player_bukayo_saka",
         "player_in": "player_martin_degaard",
-        "horizon_value_gain": 21.261716479996014,
+        "horizon_value_gain": 21.313718433688734,
         "transfer_cost": 0.0,
-        "net_value": 21.261716479996014
+        "net_value": 21.313718433688734
       }
     ],
     "top_multi_transfers": [
@@ -436,9 +436,9 @@
         ],
         "combined_price_out": 14.600000000000001,
         "combined_price_in": 16.7,
-        "horizon_value_gain": 35.72681600595389,
+        "horizon_value_gain": 35.726021441865086,
         "transfer_cost": 0.0,
-        "net_value": 35.72681600595389
+        "net_value": 35.726021441865086
       },
       {
         "rank": 2,
@@ -452,9 +452,9 @@
         ],
         "combined_price_out": 14.2,
         "combined_price_in": 17.3,
-        "horizon_value_gain": 35.157673875459615,
+        "horizon_value_gain": 34.78255531337675,
         "transfer_cost": 0.0,
-        "net_value": 35.157673875459615
+        "net_value": 34.78255531337675
       },
       {
         "rank": 3,
@@ -468,9 +468,9 @@
         ],
         "combined_price_out": 13.4,
         "combined_price_in": 12.7,
-        "horizon_value_gain": 34.686898234541005,
+        "horizon_value_gain": 34.68322262839313,
         "transfer_cost": 0.0,
-        "net_value": 34.686898234541005
+        "net_value": 34.68322262839313
       },
       {
         "rank": 4,
@@ -484,9 +484,9 @@
         ],
         "combined_price_out": 14.600000000000001,
         "combined_price_in": 18.0,
-        "horizon_value_gain": 34.33384545285611,
+        "horizon_value_gain": 34.33300802373447,
         "transfer_cost": 0.0,
-        "net_value": 34.33384545285611
+        "net_value": 34.33300802373447
       },
       {
         "rank": 5,
@@ -499,28 +499,28 @@
           "player_maxim_de_cuyper"
         ],
         "combined_price_out": 13.4,
-        "combined_price_in": 13.600000000000001,
-        "horizon_value_gain": 34.211746347129306,
+        "combined_price_in": 13.7,
+        "horizon_value_gain": 34.2191153311038,
         "transfer_cost": 0.0,
-        "net_value": 34.211746347129306
+        "net_value": 34.2191153311038
       }
     ],
     "hold_recommendation": {
       "recommended_action": "transfer_now",
-      "transfer_now_value": 35.72681600595389,
-      "hold_value": 25.02119288418796,
+      "transfer_now_value": 35.726021441865086,
+      "hold_value": 25.019422089856647,
       "detail": {
         "recommended_action": "transfer_now",
-        "transfer_now_value": 35.72681600595389,
-        "hold_value": 25.02119288418796,
+        "transfer_now_value": 35.726021441865086,
+        "hold_value": 25.019422089856647,
         "best_transfer_now": {
           "player_out": "player_bukayo_saka",
           "player_in": "player_bruno_borges_fernandes",
           "price_out": 9.4,
           "price_in": 11.6,
-          "horizon_value_gain": 25.55767623303824,
+          "horizon_value_gain": 25.55303825971645,
           "transfer_cost": 0.0,
-          "net_value": 25.55767623303824,
+          "net_value": 25.55303825971645,
           "rank": 1
         },
         "best_multi_transfer_now": {
@@ -534,9 +534,9 @@
           ],
           "combined_price_out": 14.600000000000001,
           "combined_price_in": 16.7,
-          "horizon_value_gain": 35.72681600595389,
+          "horizon_value_gain": 35.726021441865086,
           "transfer_cost": 0.0,
-          "net_value": 35.72681600595389,
+          "net_value": 35.726021441865086,
           "rank": 1
         },
         "best_hold_single_next_week": {
@@ -544,9 +544,9 @@
           "player_in": "player_bruno_borges_fernandes",
           "price_out": 9.4,
           "price_in": 11.6,
-          "horizon_value_gain": 19.795629863200944,
+          "horizon_value_gain": 19.79159435391029,
           "transfer_cost": 0.0,
-          "net_value": 19.795629863200944,
+          "net_value": 19.79159435391029,
           "rank": 1
         },
         "best_hold_multi_next_week": {
@@ -560,9 +560,9 @@
           ],
           "combined_price_out": 13.4,
           "combined_price_in": 12.7,
-          "horizon_value_gain": 29.02119288418796,
+          "horizon_value_gain": 29.019422089856647,
           "transfer_cost": 0.0,
-          "net_value": 29.02119288418796,
+          "net_value": 29.019422089856647,
           "rank": 1
         },
         "wasted_free_transfer_cost": 4.0
@@ -570,244 +570,244 @@
     },
     "chips": {
       "wildcard": {
-        "recommended": true,
-        "score_or_gain": 12.03293493895029,
+        "recommended": false,
+        "score_or_gain": -17.148071146331972,
         "gw19_urgent": false,
         "detail": {
-          "recommended": true,
+          "recommended": false,
           "fresh_run_id": 7,
-          "fresh_squad_horizon_value": 311.28529529628526,
-          "baseline_value": 299.25236035733496,
-          "gain": 12.03293493895029,
+          "fresh_squad_horizon_value": 282.83227256108637,
+          "baseline_value": 299.98034370741834,
+          "gain": -17.148071146331972,
           "current_squad_value_per_gw": {
-            "15": 53.892594970773786,
-            "16": 55.42414411801846,
-            "17": 55.0588367357265,
-            "18": 54.39547908769547,
-            "19": 54.92362921208254
+            "15": 54.035161571584716,
+            "16": 55.57079430597265,
+            "17": 55.199720238138134,
+            "18": 54.53326136939756,
+            "19": 55.08836796260886
           }
         }
       },
       "free_hit": {
         "recommended": true,
-        "score_or_gain": 15.200041297347411,
+        "score_or_gain": 10.777883321881745,
         "gw19_urgent": false,
         "detail": {
           "recommended": true,
           "fresh_run_id": 8,
-          "fresh_gw_value": 54.4432447775738,
-          "current_gw_value": 39.24320348022639,
-          "gain": 15.200041297347411,
+          "fresh_gw_value": 54.43968309645865,
+          "current_gw_value": 43.661799774576906,
+          "gain": 10.777883321881745,
           "threshold": 1.5,
           "current_xi_value_per_gw": {
-            "15": 39.24320348022639,
-            "16": 39.77402609793715,
-            "17": 40.838595892746866,
-            "18": 40.02501528629033,
-            "19": 40.0821028170375
+            "15": 43.661799774576906,
+            "16": 45.01895983682105,
+            "17": 44.96676383040721,
+            "18": 44.12690247798343,
+            "19": 44.597332585057565
           }
         }
       },
       "triple_captain": {
         "recommended": true,
-        "score_or_gain": 5.398253440173382,
+        "score_or_gain": 5.349515313425963,
         "gw19_urgent": false,
         "detail": {
           "recommended": true,
           "captain_candidate": "player_erling_haaland",
-          "tc_score": 5.398253440173382,
+          "tc_score": 5.349515313425963,
           "all_candidates": [
             {
               "player_uid": "player_erling_haaland",
-              "tc_score": 5.398253440173382,
-              "mean_total": 6.1591,
-              "var_total": 14.472187189999971
+              "tc_score": 5.349515313425963,
+              "mean_total": 6.0971,
+              "var_total": 13.972071590000024
             },
             {
               "player_uid": "player_bart_verbruggen",
-              "tc_score": 3.8318374967126423,
-              "mean_total": 4.3176,
-              "var_total": 5.899130239999997
+              "tc_score": 3.82711956826253,
+              "mean_total": 4.3126,
+              "var_total": 5.892281239999999
+            },
+            {
+              "player_uid": "player_pascal_gross",
+              "tc_score": 3.79546568913272,
+              "mean_total": 4.3321,
+              "var_total": 7.199409590000012
             },
             {
               "player_uid": "player_cole_palmer",
-              "tc_score": 3.806644812377594,
-              "mean_total": 4.4371,
-              "var_total": 9.936843590000073
+              "tc_score": 3.7745956353763574,
+              "mean_total": 4.3911,
+              "var_total": 9.501940790000019
             },
             {
               "player_uid": "player_riccardo_calafiori",
-              "tc_score": 3.038056662370984,
-              "mean_total": 3.7041,
-              "var_total": 11.090343189999988
-            },
-            {
-              "player_uid": "player_thierno_barry",
-              "tc_score": 3.0321318110518862,
-              "mean_total": 3.4941,
-              "var_total": 5.335365190000003
+              "tc_score": 3.1282301471307816,
+              "mean_total": 3.8028,
+              "var_total": 11.376112159999963
             },
             {
               "player_uid": "player_morgan_rogers",
-              "tc_score": 3.019462021525271,
-              "mean_total": 3.4897,
-              "var_total": 5.528093909999985
+              "tc_score": 3.063067103616254,
+              "mean_total": 3.5335,
+              "var_total": 5.532677750000007
+            },
+            {
+              "player_uid": "player_thierno_barry",
+              "tc_score": 3.0624431426459098,
+              "mean_total": 3.526,
+              "var_total": 5.3721239999999995
             },
             {
               "player_uid": "player_ezri_konsa_ngoyo",
-              "tc_score": 2.60207345973302,
-              "mean_total": 3.1782,
-              "var_total": 8.298044760000005
+              "tc_score": 2.7038302829437217,
+              "mean_total": 3.2808,
+              "var_total": 8.322351360000049
             },
             {
               "player_uid": "player_leif_davis",
-              "tc_score": 2.539733707122074,
-              "mean_total": 3.0786,
-              "var_total": 7.259422039999961
+              "tc_score": 2.5337812045150434,
+              "mean_total": 3.0779,
+              "var_total": 7.40163159
             },
             {
-              "player_uid": "player_gonzalo_garcia",
-              "tc_score": 2.4745429838641693,
-              "mean_total": 3.006,
-              "var_total": 7.061164000000016
+              "player_uid": "player_bobby_thomas",
+              "tc_score": 2.2903648438760698,
+              "mean_total": 2.8296,
+              "var_total": 7.269363839999993
             },
             {
               "player_uid": "player_josh_king",
-              "tc_score": 2.0507047010575397,
-              "mean_total": 2.5434,
-              "var_total": 6.06871644000001
-            },
-            {
-              "player_uid": "player_bukayo_saka",
-              "tc_score": -0.061237810252092795,
-              "mean_total": 0.0427,
-              "var_total": 0.27007671000000116
+              "tc_score": 2.061847147560696,
+              "mean_total": 2.5593,
+              "var_total": 6.186483509999996
             }
           ],
           "captain_value_per_gw": {
-            "15": 7.017944400422108,
-            "16": 6.046332577257601,
-            "17": 5.545097111618914,
-            "18": 5.5000388646056235,
-            "19": 6.1483884902476955
+            "15": 7.017658664564875,
+            "16": 6.046493916503295,
+            "17": 5.544876066344475,
+            "18": 5.500289729811836,
+            "19": 6.14751326789389
           },
           "best_captain_value_per_gw": {
-            "15": 7.017944400422108,
-            "16": 6.163679574381494,
-            "17": 6.49913807863271,
-            "18": 6.48414495983699,
-            "19": 6.1483884902476955
+            "15": 7.017658664564875,
+            "16": 6.16338125042966,
+            "17": 6.498909915899037,
+            "18": 6.483686484804748,
+            "19": 6.14751326789389
           },
           "vice_captain_uid": "player_cole_palmer",
           "vice_fallback_adjusted_candidates": [
             {
               "player_uid": "player_erling_haaland",
-              "tc_score": 5.398253440173382,
-              "mean_total": 6.1591,
-              "var_total": 14.472187189999971,
-              "vice_fallback_correction": 0.02218887510201867,
-              "tc_score_vice_adjusted": 5.4204423152754
-            },
-            {
-              "player_uid": "player_bukayo_saka",
-              "tc_score": -0.061237810252092795,
-              "mean_total": 0.0427,
-              "var_total": 0.27007671000000116,
-              "vice_fallback_correction": 4.392729,
-              "tc_score_vice_adjusted": 4.331491189747907
+              "tc_score": 5.349515313425963,
+              "mean_total": 6.0971,
+              "var_total": 13.972071590000024,
+              "vice_fallback_correction": 0.021958838721146248,
+              "tc_score_vice_adjusted": 5.371474152147109
             },
             {
               "player_uid": "player_bart_verbruggen",
-              "tc_score": 3.8318374967126423,
-              "mean_total": 4.3176,
-              "var_total": 5.899130239999997,
-              "vice_fallback_correction": 0.02218985693578621,
-              "tc_score_vice_adjusted": 3.8540273536484286
+              "tc_score": 3.82711956826253,
+              "mean_total": 4.3126,
+              "var_total": 5.892281239999999,
+              "vice_fallback_correction": 0.021959811784115244,
+              "tc_score_vice_adjusted": 3.8490793800466454
+            },
+            {
+              "player_uid": "player_pascal_gross",
+              "tc_score": 3.79546568913272,
+              "mean_total": 4.3321,
+              "var_total": 7.199409590000012,
+              "vice_fallback_correction": 0.021959384326519803,
+              "tc_score_vice_adjusted": 3.8174250734592396
             },
             {
               "player_uid": "player_cole_palmer",
-              "tc_score": 3.806644812377594,
-              "mean_total": 4.4371,
-              "var_total": 9.936843590000073,
-              "vice_fallback_correction": 0.02218877794132658,
-              "tc_score_vice_adjusted": 3.828833590318921
+              "tc_score": 3.7745956353763574,
+              "mean_total": 4.3911,
+              "var_total": 9.501940790000019,
+              "vice_fallback_correction": 0.021958743252035534,
+              "tc_score_vice_adjusted": 3.796554378628393
             },
             {
               "player_uid": "player_riccardo_calafiori",
-              "tc_score": 3.038056662370984,
-              "mean_total": 3.7041,
-              "var_total": 11.090343189999988,
-              "vice_fallback_correction": 0.5104060294398567,
-              "tc_score_vice_adjusted": 3.5484626918108404
+              "tc_score": 3.1282301471307816,
+              "mean_total": 3.8028,
+              "var_total": 11.376112159999963,
+              "vice_fallback_correction": 0.46441033380819674,
+              "tc_score_vice_adjusted": 3.5926404809389783
             },
             {
               "player_uid": "player_ezri_konsa_ngoyo",
-              "tc_score": 2.60207345973302,
-              "mean_total": 3.1782,
-              "var_total": 8.298044760000005,
-              "vice_fallback_correction": 0.8055545950953568,
-              "tc_score_vice_adjusted": 3.407628054828377
-            },
-            {
-              "player_uid": "player_gonzalo_garcia",
-              "tc_score": 2.4745429838641693,
-              "mean_total": 3.006,
-              "var_total": 7.061164000000016,
-              "vice_fallback_correction": 0.663584314213281,
-              "tc_score_vice_adjusted": 3.13812729807745
+              "tc_score": 2.7038302829437217,
+              "mean_total": 3.2808,
+              "var_total": 8.322351360000049,
+              "vice_fallback_correction": 0.7319115571557174,
+              "tc_score_vice_adjusted": 3.435741840099439
             },
             {
               "player_uid": "player_josh_king",
-              "tc_score": 2.0507047010575397,
-              "mean_total": 2.5434,
-              "var_total": 6.06871644000001,
-              "vice_fallback_correction": 1.0681945610074932,
-              "tc_score_vice_adjusted": 3.1188992620650327
-            },
-            {
-              "player_uid": "player_thierno_barry",
-              "tc_score": 3.0321318110518862,
-              "mean_total": 3.4941,
-              "var_total": 5.335365190000003,
-              "vice_fallback_correction": 0.022186650952511176,
-              "tc_score_vice_adjusted": 3.0543184620043973
+              "tc_score": 2.061847147560696,
+              "mean_total": 2.5593,
+              "var_total": 6.186483509999996,
+              "vice_fallback_correction": 1.0577826435618887,
+              "tc_score_vice_adjusted": 3.1196297911225845
             },
             {
               "player_uid": "player_morgan_rogers",
-              "tc_score": 3.019462021525271,
-              "mean_total": 3.4897,
-              "var_total": 5.528093909999985,
-              "vice_fallback_correction": 0.022188713207512423,
-              "tc_score_vice_adjusted": 3.0416507347327837
+              "tc_score": 3.063067103616254,
+              "mean_total": 3.5335,
+              "var_total": 5.532677750000007,
+              "vice_fallback_correction": 0.021958678875351287,
+              "tc_score_vice_adjusted": 3.085025782491605
+            },
+            {
+              "player_uid": "player_thierno_barry",
+              "tc_score": 3.0624431426459098,
+              "mean_total": 3.526,
+              "var_total": 5.3721239999999995,
+              "vice_fallback_correction": 0.021956638185987722,
+              "tc_score_vice_adjusted": 3.0843997808318977
+            },
+            {
+              "player_uid": "player_bobby_thomas",
+              "tc_score": 2.2903648438760698,
+              "mean_total": 2.8296,
+              "var_total": 7.269363839999993,
+              "vice_fallback_correction": 0.5851368211288803,
+              "tc_score_vice_adjusted": 2.87550166500495
             },
             {
               "player_uid": "player_leif_davis",
-              "tc_score": 2.539733707122074,
-              "mean_total": 3.0786,
-              "var_total": 7.259422039999961,
-              "vice_fallback_correction": 0.022189081365086495,
-              "tc_score_vice_adjusted": 2.5619227884871605
+              "tc_score": 2.5337812045150434,
+              "mean_total": 3.0779,
+              "var_total": 7.40163159,
+              "vice_fallback_correction": 0.021959044453145306,
+              "tc_score_vice_adjusted": 2.555740248968189
             }
           ]
         }
       },
       "bench_boost": {
         "recommended": true,
-        "score_or_gain": 15.650118020081305,
+        "score_or_gain": 10.551834469151595,
         "gw19_urgent": false,
         "detail": {
           "recommended": true,
           "target_gameweek": 16,
-          "bench_ep_sum": 15.650118020081305,
+          "bench_ep_sum": 10.551834469151595,
           "all_gameweeks": {
-            "15": 14.6493914905474,
-            "16": 15.650118020081305,
-            "17": 14.220240842979639,
-            "18": 14.37046380140513,
-            "19": 14.84152639504503
+            "15": 10.373361797007808,
+            "16": 10.551834469151595,
+            "17": 10.23295640773092,
+            "18": 10.406358891414133,
+            "19": 10.49103537755129
           },
           "crowded_chip_week": {
-            "crowded_score": 0.017619768354773,
+            "crowded_score": 0.017614933294491236,
             "caveat": "an ownership+fixture-swing-based PROXY for field-wide chip timing, not measured rival-manager chip usage -- no such data is ingested anywhere in this project"
           }
         }
@@ -834,31 +834,31 @@
             "player_uid": "player_bruno_borges_fernandes",
             "fixture_match_id": "26-27-prem-crystal-palace-vs-manchester-united",
             "categories": {
-              "appearance": 1.8596084996578617,
-              "goals": 1.8291660878299818,
-              "assists": 1.115990553124211,
-              "clean_sheet": 0.18299096980462734,
+              "appearance": 1.8596200987968592,
+              "goals": 1.8289529370756221,
+              "assists": 1.1157235657734594,
+              "clean_sheet": 0.18297500428525643,
               "goals_conceded": 0.0,
-              "defcon": 0.3325269810020299,
-              "bonus": 0.47706246672437086,
+              "defcon": 0.33246310477445246,
+              "bonus": 0.4770013991552594,
               "saves": 0.0,
               "penalty_save": 0.0,
               "cards": 0.0,
               "own_goal": 0.0
             },
-            "total": 5.797345558143083,
-            "expected_bps": 18.2679980481893
+            "total": 5.79673610986091,
+            "expected_bps": 18.266375887166177
           },
           "risk": {
             "player_uid": "player_bruno_borges_fernandes",
             "fixture_match_id": "26-27-prem-crystal-palace-vs-manchester-united",
-            "floor": 0.49458130300132996,
-            "q25": 2.832795245910145,
-            "q75": 8.090697161310514,
-            "ceiling": 13.200339241924672,
-            "var_total": 15.630404986872787,
-            "skew": 0.9344156207151146,
-            "excess_kurtosis": 1.0686596187299453,
+            "floor": 0.4944932171987846,
+            "q25": 2.832382383392591,
+            "q75": 8.089880426031666,
+            "ceiling": 13.1992419160939,
+            "var_total": 15.628052871387823,
+            "skew": 0.9345008345833395,
+            "excess_kurtosis": 1.0688448242953084,
             "caveat": "Cornish-Fisher floor/ceiling quantiles, carried through with their 'unvalidated pending per-gameweek panel reconciliation' caveat attached at the display layer, not buried only in internal docs."
           }
         },
@@ -870,30 +870,30 @@
             "fixture_match_id": "26-27-prem-arsenal-vs-afc-bournemouth",
             "categories": {
               "appearance": 0.015,
-              "goals": 0.011635660145871692,
-              "assists": 0.005715707403624631,
-              "clean_sheet": 0.0020781862505862944,
+              "goals": 0.011634386862457017,
+              "assists": 0.005714599801216561,
+              "clean_sheet": 0.0020779077661672745,
               "goals_conceded": 0.0,
-              "defcon": 2.0898018646908767e-05,
-              "bonus": 0.0008487364870556095,
+              "defcon": 2.087813654055637e-05,
+              "bonus": 0.0008444314883735223,
               "saves": 0.0,
               "penalty_save": 0.0,
               "cards": 0.0,
               "own_goal": 0.0
             },
-            "total": 0.035299188305785135,
-            "expected_bps": 0.11758123688907189
+            "total": 0.03529220405475493,
+            "expected_bps": 0.11757178739993773
           },
           "risk": {
             "player_uid": "player_bukayo_saka",
             "fixture_match_id": "26-27-prem-arsenal-vs-afc-bournemouth",
-            "floor": 0.4714986192251231,
-            "q25": 0.26689703745341364,
-            "q75": -0.565874947795685,
-            "ceiling": 0.7555307568866946,
-            "var_total": 0.19339095139974047,
-            "skew": 4.625515235505434,
-            "excess_kurtosis": 45.590576367294304,
+            "floor": 0.47160811634783334,
+            "q25": 0.26700566220963207,
+            "q75": -0.5659967616818601,
+            "ceiling": 0.7554048525500993,
+            "var_total": 0.193358035151457,
+            "skew": 4.625899175127033,
+            "excess_kurtosis": 45.59917201492273,
             "caveat": "Cornish-Fisher floor/ceiling quantiles, carried through with their 'unvalidated pending per-gameweek panel reconciliation' caveat attached at the display layer, not buried only in internal docs."
           }
         }
@@ -908,31 +908,31 @@
             "player_uid": "player_diego_gomez_amarilla",
             "fixture_match_id": "26-27-prem-brighton-hove-albion-vs-everton",
             "categories": {
-              "appearance": 1.9849980704070391,
-              "goals": 1.2243963130760709,
-              "assists": 0.3033833671708537,
-              "clean_sheet": 0.4423037363798568,
+              "appearance": 1.9849980704425594,
+              "goals": 1.2244614684334179,
+              "assists": 0.3035096538110533,
+              "clean_sheet": 0.442245069503902,
               "goals_conceded": 0.0,
-              "defcon": 0.17435245031965405,
-              "bonus": 0.34206983333139085,
+              "defcon": 0.1743644402418126,
+              "bonus": 0.34208464283875395,
               "saves": 0.0,
               "penalty_save": 0.0,
               "cards": 0.0,
               "own_goal": 0.0
             },
-            "total": 4.4715037706848655,
-            "expected_bps": 13.806434030045573
+            "total": 4.471663345271499,
+            "expected_bps": 13.80707951685528
           },
           "risk": {
             "player_uid": "player_diego_gomez_amarilla",
             "fixture_match_id": "26-27-prem-brighton-hove-albion-vs-everton",
-            "floor": 1.1399123825047868,
-            "q25": 2.153574193238029,
-            "q75": 6.029351146543478,
-            "ceiling": 10.181447480465057,
-            "var_total": 8.408656005899594,
-            "skew": 1.4426844901146243,
-            "excess_kurtosis": 2.3165890609113338,
+            "floor": 1.1398388621214002,
+            "q25": 2.1536475761000275,
+            "q75": 6.02960221319584,
+            "ceiling": 10.181823564870111,
+            "var_total": 8.409396060816103,
+            "skew": 1.4426109482504488,
+            "excess_kurtosis": 2.3163445309149675,
             "caveat": "Cornish-Fisher floor/ceiling quantiles, carried through with their 'unvalidated pending per-gameweek panel reconciliation' caveat attached at the display layer, not buried only in internal docs."
           }
         },
@@ -944,30 +944,30 @@
             "fixture_match_id": "26-27-prem-arsenal-vs-afc-bournemouth",
             "categories": {
               "appearance": 0.015,
-              "goals": 0.011635660145871692,
-              "assists": 0.005715707403624631,
-              "clean_sheet": 0.0020781862505862944,
+              "goals": 0.011634386862457017,
+              "assists": 0.005714599801216561,
+              "clean_sheet": 0.0020779077661672745,
               "goals_conceded": 0.0,
-              "defcon": 2.0898018646908767e-05,
-              "bonus": 0.0008487364870556095,
+              "defcon": 2.087813654055637e-05,
+              "bonus": 0.0008444314883735223,
               "saves": 0.0,
               "penalty_save": 0.0,
               "cards": 0.0,
               "own_goal": 0.0
             },
-            "total": 0.035299188305785135,
-            "expected_bps": 0.11758123688907189
+            "total": 0.03529220405475493,
+            "expected_bps": 0.11757178739993773
           },
           "risk": {
             "player_uid": "player_bukayo_saka",
             "fixture_match_id": "26-27-prem-arsenal-vs-afc-bournemouth",
-            "floor": 0.4714986192251231,
-            "q25": 0.26689703745341364,
-            "q75": -0.565874947795685,
-            "ceiling": 0.7555307568866946,
-            "var_total": 0.19339095139974047,
-            "skew": 4.625515235505434,
-            "excess_kurtosis": 45.590576367294304,
+            "floor": 0.47160811634783334,
+            "q25": 0.26700566220963207,
+            "q75": -0.5659967616818601,
+            "ceiling": 0.7554048525500993,
+            "var_total": 0.193358035151457,
+            "skew": 4.625899175127033,
+            "excess_kurtosis": 45.59917201492273,
             "caveat": "Cornish-Fisher floor/ceiling quantiles, carried through with their 'unvalidated pending per-gameweek panel reconciliation' caveat attached at the display layer, not buried only in internal docs."
           }
         }
@@ -982,31 +982,31 @@
           "player_uid": "player_erling_haaland",
           "fixture_match_id": "26-27-prem-manchester-city-vs-chelsea",
           "categories": {
-            "appearance": 1.9193316542561094,
-            "goals": 3.6611581506795,
-            "assists": 0.2666264555003756,
+            "appearance": 1.919331654572266,
+            "goals": 3.6610890522782107,
+            "assists": 0.26648515308642495,
             "clean_sheet": 0.0,
             "goals_conceded": 0.0,
-            "defcon": 0.0001242801663408887,
-            "bonus": 1.1707038598197814,
+            "defcon": 0.00012413983909615074,
+            "bonus": 1.1706286647888766,
             "saves": 0.0,
             "penalty_save": 0.0,
             "cards": 0.0,
             "own_goal": 0.0
           },
-          "total": 7.017944400422108,
-          "expected_bps": 29.50562626217754
+          "total": 7.017658664564875,
+          "expected_bps": 29.50466892395862
         },
         "risk": {
           "player_uid": "player_erling_haaland",
           "fixture_match_id": "26-27-prem-manchester-city-vs-chelsea",
-          "floor": 1.169865392737174,
-          "q25": 3.865034369090953,
-          "q75": 9.543142252818487,
-          "ceiling": 14.830180330801271,
-          "var_total": 17.838125791936427,
-          "skew": 0.8180126818876923,
-          "excess_kurtosis": 0.7489154443595605,
+          "floor": 1.1697235266527137,
+          "q25": 3.864803567131999,
+          "q75": 9.542799210424343,
+          "ceiling": 14.829758149329589,
+          "var_total": 17.83742190799391,
+          "skew": 0.8180319135617931,
+          "excess_kurtosis": 0.7489495046467486,
           "caveat": "Cornish-Fisher floor/ceiling quantiles, carried through with their 'unvalidated pending per-gameweek panel reconciliation' caveat attached at the display layer, not buried only in internal docs."
         }
       },
@@ -1018,30 +1018,30 @@
           "fixture_match_id": "26-27-prem-arsenal-vs-afc-bournemouth",
           "categories": {
             "appearance": 0.015,
-            "goals": 0.011635660145871692,
-            "assists": 0.005715707403624631,
-            "clean_sheet": 0.0020781862505862944,
+            "goals": 0.011634386862457017,
+            "assists": 0.005714599801216561,
+            "clean_sheet": 0.0020779077661672745,
             "goals_conceded": 0.0,
-            "defcon": 2.0898018646908767e-05,
-            "bonus": 0.0008487364870556095,
+            "defcon": 2.087813654055637e-05,
+            "bonus": 0.0008444314883735223,
             "saves": 0.0,
             "penalty_save": 0.0,
             "cards": 0.0,
             "own_goal": 0.0
           },
-          "total": 0.035299188305785135,
-          "expected_bps": 0.11758123688907189
+          "total": 0.03529220405475493,
+          "expected_bps": 0.11757178739993773
         },
         "risk": {
           "player_uid": "player_bukayo_saka",
           "fixture_match_id": "26-27-prem-arsenal-vs-afc-bournemouth",
-          "floor": 0.4714986192251231,
-          "q25": 0.26689703745341364,
-          "q75": -0.565874947795685,
-          "ceiling": 0.7555307568866946,
-          "var_total": 0.19339095139974047,
-          "skew": 4.625515235505434,
-          "excess_kurtosis": 45.590576367294304,
+          "floor": 0.47160811634783334,
+          "q25": 0.26700566220963207,
+          "q75": -0.5659967616818601,
+          "ceiling": 0.7554048525500993,
+          "var_total": 0.193358035151457,
+          "skew": 4.625899175127033,
+          "excess_kurtosis": 45.59917201492273,
           "caveat": "Cornish-Fisher floor/ceiling quantiles, carried through with their 'unvalidated pending per-gameweek panel reconciliation' caveat attached at the display layer, not buried only in internal docs."
         }
       }
