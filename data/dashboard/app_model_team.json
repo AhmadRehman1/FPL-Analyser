@@ -1,7 +1,7 @@
 {
   "ready": true,
   "season": "2026-2027",
-  "current_gameweek": 14,
+  "current_gameweek": 15,
   "n_gameweeks_scored": 14,
   "n_gameweeks_simulated": 1,
   "total_realized_points": 739.0,
@@ -207,6 +207,20 @@
       "delta_vs_field": 34.0,
       "cumulative_points": 739.0,
       "cumulative_vs_field": 4.0
+    },
+    {
+      "gameweek": 15,
+      "simulated": false,
+      "action": "transfer",
+      "action_detail": "player_virgil_van_dijk -> player_james_hill (net +11.00)",
+      "projected_points": 55.22,
+      "realized_points": null,
+      "hit_cost": 0.0,
+      "provisional": false,
+      "field_average": null,
+      "delta_vs_field": null,
+      "cumulative_points": null,
+      "cumulative_vs_field": null
     }
   ],
   "free_hit_audit": {
@@ -249,7 +263,7 @@
     },
     {
       "name": "Declan Rice",
-      "in_xi": false,
+      "in_xi": true,
       "is_captain": false
     },
     {
@@ -269,11 +283,16 @@
     },
     {
       "name": "Francisco Evanilson de Lima Barbosa",
-      "in_xi": true,
+      "in_xi": false,
       "is_captain": false
     },
     {
       "name": "Gabriel dos Santos Magalh\u00e3es",
+      "in_xi": true,
+      "is_captain": false
+    },
+    {
+      "name": "James Hill",
       "in_xi": true,
       "is_captain": false
     },
@@ -291,18 +310,13 @@
       "name": "Nicolas Jackson",
       "in_xi": true,
       "is_captain": false
-    },
-    {
-      "name": "Virgil van Dijk",
-      "in_xi": true,
-      "is_captain": false
     }
   ],
   "next_decision": {
-    "gameweek": 14,
+    "gameweek": 15,
     "action": "transfer",
-    "detail": "player_morgan_rogers -> player_cole_palmer (net +8.93)"
+    "detail": "player_virgil_van_dijk -> player_james_hill (net +11.00)"
   },
   "disclaimer": "GW1-2 backfilled by simulation with a per-gameweek data cutoff (nothing looks ahead); every gameweek since is a live, pre-deadline decision committed to the repo before kickoff. Realised FPL points; the FPL overall average is the field benchmark. A gameweek still in progress is shown as provisional and kept out of the cumulative totals until it is final.",
-  "generated_at": "2026-12-12T09:11:29.656782+00:00"
+  "generated_at": "2026-12-12T19:18:42.088542+00:00"
 }
