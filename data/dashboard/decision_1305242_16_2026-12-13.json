@@ -1,0 +1,78 @@
+{
+  "action": "transfer_in:player_leif_davis->player_semi_ajayi",
+  "action_display": "Leif Davis -> Semi Ajayi",
+  "data_asof": "2026-12-13",
+  "downside_ci": [
+    7.417790319227673,
+    133.31225685146075
+  ],
+  "entry_id": 1305242,
+  "ep_lift": 4.637483935762779,
+  "gw": 16,
+  "price_hint": {
+    "confidence": 0.0,
+    "delta_pence": 0,
+    "direction": "stable",
+    "estimated_date": null,
+    "player_name": "Semi Ajayi",
+    "player_uid": "player_semi_ajayi"
+  },
+  "provenance": {
+    "data_asof": "2026-12-13",
+    "model_version": "ep_v2/un_v2/plan_run5"
+  },
+  "runner_up": {
+    "action": "transfer_in:player_antonin_kinsky->player_konstantinos_tzolakis",
+    "action_display": "Anton\u00edn Kinsky -> Konstantinos Tzolakis",
+    "downside_ci": [
+      0.0,
+      0.0
+    ],
+    "ep_lift": 4.570560792544661,
+    "provenance": {
+      "data_asof": "2026-12-13",
+      "model_version": "ep_v2/un_v2/plan_run5"
+    },
+    "runner_up": null,
+    "sensitivity": [],
+    "swaps": [
+      {
+        "delta_ep": 4.570560792544661,
+        "in_name": "Konstantinos Tzolakis",
+        "in_player_uid": "player_konstantinos_tzolakis",
+        "out_name": "Anton\u00edn Kinsky",
+        "out_player_uid": "player_antonin_kinsky",
+        "reason": "model-ranked transfer"
+      }
+    ],
+    "track_record": {
+      "optimal_in_n_of_71": null,
+      "pattern": "action_kind:transfer_in",
+      "sample_size": 0
+    }
+  },
+  "sensitivity": [
+    {
+      "delta_ep": 20.445868945694173,
+      "if_condition": "player_erling_haaland ruled out",
+      "if_condition_display": "Erling Haaland ruled out",
+      "then_action": "transfer_in:player_erling_haaland->player_alexander_isak",
+      "then_action_display": "Erling Haaland -> Alexander Isak"
+    }
+  ],
+  "swaps": [
+    {
+      "delta_ep": 4.637483935762779,
+      "in_name": "Semi Ajayi",
+      "in_player_uid": "player_semi_ajayi",
+      "out_name": "Leif Davis",
+      "out_player_uid": "player_leif_davis",
+      "reason": "model-ranked transfer"
+    }
+  ],
+  "track_record": {
+    "optimal_in_n_of_71": null,
+    "pattern": "action_kind:transfer_in",
+    "sample_size": 0
+  }
+}
