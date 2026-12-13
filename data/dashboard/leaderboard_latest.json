@@ -1,15 +1,15 @@
 {
-  "data_asof": "2026-12-06",
+  "data_asof": "2026-12-13",
   "season": "2026-2027",
   "status": "ok",
   "start_gameweek": 2,
-  "end_gameweek": 13,
-  "walked_gameweeks": 12,
+  "end_gameweek": 14,
+  "walked_gameweeks": 13,
   "rows": [
     {
       "name": "FPL-Analyser (model)",
-      "total_points": 573.0,
-      "n_gameweeks": 12,
+      "total_points": 654.0,
+      "n_gameweeks": 13,
       "is_baseline": false,
       "weekly_points": {
         "2": 93.0,
@@ -23,7 +23,8 @@
         "10": 52.0,
         "11": 31.0,
         "12": 32.0,
-        "13": 29.0
+        "13": 29.0,
+        "14": 81.0
       },
       "weekly_hits": {
         "2": 0.0,
@@ -37,17 +38,18 @@
         "10": 0.0,
         "11": 0.0,
         "12": 0.0,
-        "13": 0.0
+        "13": 0.0,
+        "14": 0.0
       }
     },
     {
       "name": "recent-points baseline",
       "kind": "recent_points",
-      "total_points": 589.0,
-      "n_gameweeks": 12,
+      "total_points": 621.0,
+      "n_gameweeks": 13,
       "n_gameweeks_skipped": 0,
-      "model_total_points_same_gameweeks": 573.0,
-      "model_beats_baseline_by": -16.0,
+      "model_total_points_same_gameweeks": 654.0,
+      "model_beats_baseline_by": 33.0,
       "is_baseline": true,
       "weekly_points": {
         "2": 47.0,
@@ -61,18 +63,19 @@
         "10": 67.0,
         "11": 55.0,
         "12": 58.0,
-        "13": 47.0
+        "13": 47.0,
+        "14": 32.0
       },
-      "oracle_model_beats_baseline_by": 102.0
+      "oracle_model_beats_baseline_by": 141.0
     },
     {
       "name": "price/ownership baseline",
       "kind": "ownership_popularity",
-      "total_points": 658.0,
-      "n_gameweeks": 12,
+      "total_points": 696.0,
+      "n_gameweeks": 13,
       "n_gameweeks_skipped": 0,
-      "model_total_points_same_gameweeks": 573.0,
-      "model_beats_baseline_by": -85.0,
+      "model_total_points_same_gameweeks": 654.0,
+      "model_beats_baseline_by": -42.0,
       "is_baseline": true,
       "weekly_points": {
         "2": 102.0,
@@ -86,23 +89,24 @@
         "10": 57.0,
         "11": 28.0,
         "12": 46.0,
-        "13": 37.0
+        "13": 37.0,
+        "14": 38.0
       },
-      "oracle_model_beats_baseline_by": 33.0
+      "oracle_model_beats_baseline_by": 66.0
     },
     {
       "name": "synthetic EO crowd (not FPL's average)",
       "kind": "crowd",
-      "total_points": 861.7,
-      "n_gameweeks": 12,
+      "total_points": 930.3,
+      "n_gameweeks": 13,
       "n_gameweeks_skipped": 0,
-      "model_total_points_same_gameweeks": 573.0,
-      "model_beats_baseline_by": -288.7,
+      "model_total_points_same_gameweeks": 654.0,
+      "model_beats_baseline_by": -276.3,
       "is_baseline": true,
       "weekly_points": {
-        "2": 94.0,
-        "3": 64.9,
-        "4": 99.5,
+        "2": 93.7,
+        "3": 64.8,
+        "4": 98.8,
         "5": 67.4,
         "6": 80.5,
         "7": 74.3,
@@ -111,18 +115,19 @@
         "10": 78.4,
         "11": 54.0,
         "12": 58.6,
-        "13": 56.3
+        "13": 56.3,
+        "14": 69.8
       },
-      "oracle_model_beats_baseline_by": -170.7
+      "oracle_model_beats_baseline_by": -168.3
     },
     {
       "name": "model (oracle)",
       "kind": "model_oracle",
-      "total_points": 691.0,
-      "n_gameweeks": 12,
+      "total_points": 762.0,
+      "n_gameweeks": 13,
       "n_gameweeks_skipped": 0,
-      "model_total_points_same_gameweeks": 573.0,
-      "model_beats_baseline_by": -118.0,
+      "model_total_points_same_gameweeks": 654.0,
+      "model_beats_baseline_by": -108.0,
       "is_baseline": true,
       "weekly_points": {
         "2": 93.0,
@@ -136,17 +141,18 @@
         "10": 68.0,
         "11": 53.0,
         "12": 40.0,
-        "13": 52.0
+        "13": 52.0,
+        "14": 71.0
       }
     },
     {
       "name": "ownership template (available)",
       "kind": "template_gated",
-      "total_points": 687.0,
-      "n_gameweeks": 12,
+      "total_points": 725.0,
+      "n_gameweeks": 13,
       "n_gameweeks_skipped": 0,
-      "model_total_points_same_gameweeks": 573.0,
-      "model_beats_baseline_by": -114.0,
+      "model_total_points_same_gameweeks": 654.0,
+      "model_beats_baseline_by": -71.0,
       "is_baseline": true,
       "weekly_points": {
         "2": 102.0,
@@ -160,13 +166,13 @@
         "10": 67.0,
         "11": 33.0,
         "12": 46.0,
-        "13": 34.0
+        "13": 34.0,
+        "14": 38.0
       },
-      "oracle_model_beats_baseline_by": 4.0
+      "oracle_model_beats_baseline_by": 37.0
     }
   ],
   "honest_losses": [
-    "recent-points baseline",
     "price/ownership baseline",
     "synthetic EO crowd (not FPL's average)",
     "ownership template (available)"
