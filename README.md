@@ -2,6 +2,8 @@
 
 A Fantasy Premier League decision tool. It reads a real FPL squad and gives a weekly second opinion on transfers, captaincy and chips, with the evidence behind each call shown alongside it.
 
+**Live app:** https://ahmadrehman1.github.io/FPL-Analyser/
+
 It runs as an installable web app on free infrastructure: a Python modelling pipeline on GitHub Actions, and a static front end on GitHub Pages and Cloudflare. Nothing is ever submitted to FPL - the app is read-only.
 
 > **Status:** working end to end, but the model is still early. It hasn't been fully recalibrated or walk-forward backtested yet, and the public track record page says so. Treat its picks as decision support, not a points guarantee.
