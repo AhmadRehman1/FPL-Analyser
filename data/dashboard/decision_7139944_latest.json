@@ -1,30 +1,30 @@
 {
   "action": "transfer_in:player_joao_pedro_junqueira_de_jesus->player_dominic_calvert_lewin",
   "action_display": "Jo\u00e3o Pedro Junqueira de Jesus -> Dominic Calvert-Lewin",
-  "data_asof": "2026-12-13",
+  "data_asof": "2026-12-14",
   "downside_ci": [
-    6.703976912913769,
-    117.22582888984462
+    6.667342305810848,
+    117.04723113527507
   ],
   "entry_id": 7139944,
-  "ep_lift": 23.416679206809206,
+  "ep_lift": 23.255961815296985,
   "gw": 16,
   "price_hint": {
-    "confidence": 0.0,
-    "delta_pence": 0,
-    "direction": "stable",
-    "estimated_date": null,
+    "confidence": 1.0,
+    "delta_pence": 10,
+    "direction": "rise",
+    "estimated_date": "2026-12-15",
     "player_name": "Dominic Calvert-Lewin",
     "player_uid": "player_dominic_calvert_lewin"
   },
   "provenance": {
-    "data_asof": "2026-12-13",
-    "model_version": "ep_v2/un_v2/plan_run5"
+    "data_asof": "2026-12-14",
+    "model_version": "ep_v2/un_v2/plan_run3"
   },
   "runner_up": null,
   "sensitivity": [
     {
-      "delta_ep": 1.6666736746477469,
+      "delta_ep": 2.2068063758158694,
       "if_condition": "player_erling_haaland ruled out",
       "if_condition_display": "Erling Haaland ruled out",
       "then_action": "transfer_in:player_erling_haaland->player_alexander_isak",
@@ -33,7 +33,7 @@
   ],
   "swaps": [
     {
-      "delta_ep": 23.416679206809206,
+      "delta_ep": 23.255961815296985,
       "in_name": "Dominic Calvert-Lewin",
       "in_player_uid": "player_dominic_calvert_lewin",
       "out_name": "Jo\u00e3o Pedro Junqueira de Jesus",
