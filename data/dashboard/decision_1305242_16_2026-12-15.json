@@ -1,47 +1,47 @@
 {
-  "action": "transfer_in:player_bobby_thomas->player_semi_ajayi",
-  "action_display": "Bobby Thomas -> Semi Ajayi",
+  "action": "transfer_in:player_antonin_kinsky->player_konstantinos_tzolakis",
+  "action_display": "Anton\u00edn Kinsky -> Konstantinos Tzolakis",
   "data_asof": "2026-12-15",
   "downside_ci": [
-    7.554804646933509,
-    125.79797591526405
+    9.843198811869984,
+    134.36757571378524
   ],
   "entry_id": 1305242,
-  "ep_lift": 4.6724991500563675,
+  "ep_lift": 5.268752690190844,
   "gw": 16,
   "price_hint": {
     "confidence": 0.0,
     "delta_pence": 0,
     "direction": "stable",
     "estimated_date": null,
-    "player_name": "Semi Ajayi",
-    "player_uid": "player_semi_ajayi"
+    "player_name": "Konstantinos Tzolakis",
+    "player_uid": "player_konstantinos_tzolakis"
   },
   "provenance": {
     "data_asof": "2026-12-15",
-    "model_version": "ep_v2/un_v2/plan_run7"
+    "model_version": "ep_v2/un_v2/plan_run5"
   },
   "runner_up": {
-    "action": "transfer_in:player_antonin_kinsky->player_konstantinos_tzolakis",
-    "action_display": "Anton\u00edn Kinsky -> Konstantinos Tzolakis",
+    "action": "transfer_in:player_bobby_thomas->player_semi_ajayi",
+    "action_display": "Bobby Thomas -> Semi Ajayi",
     "downside_ci": [
       0.0,
       0.0
     ],
-    "ep_lift": 4.5700624142584125,
+    "ep_lift": 5.155518758038294,
     "provenance": {
       "data_asof": "2026-12-15",
-      "model_version": "ep_v2/un_v2/plan_run7"
+      "model_version": "ep_v2/un_v2/plan_run5"
     },
     "runner_up": null,
     "sensitivity": [],
     "swaps": [
       {
-        "delta_ep": 4.5700624142584125,
-        "in_name": "Konstantinos Tzolakis",
-        "in_player_uid": "player_konstantinos_tzolakis",
-        "out_name": "Anton\u00edn Kinsky",
-        "out_player_uid": "player_antonin_kinsky",
+        "delta_ep": 5.155518758038294,
+        "in_name": "Semi Ajayi",
+        "in_player_uid": "player_semi_ajayi",
+        "out_name": "Bobby Thomas",
+        "out_player_uid": "player_bobby_thomas",
         "reason": "model-ranked transfer"
       }
     ],
@@ -53,20 +53,20 @@
   },
   "sensitivity": [
     {
-      "delta_ep": 20.78974430463455,
-      "if_condition": "player_erling_haaland ruled out",
-      "if_condition_display": "Erling Haaland ruled out",
-      "then_action": "transfer_in:player_erling_haaland->player_alexander_isak",
-      "then_action_display": "Erling Haaland -> Alexander Isak"
+      "delta_ep": 17.39079669720951,
+      "if_condition": "player_cole_palmer ruled out",
+      "if_condition_display": "Cole Palmer ruled out",
+      "then_action": "transfer_in:player_cole_palmer->player_diego_gomez_amarilla",
+      "then_action_display": "Cole Palmer -> Diego G\u00f3mez Amarilla"
     }
   ],
   "swaps": [
     {
-      "delta_ep": 4.6724991500563675,
-      "in_name": "Semi Ajayi",
-      "in_player_uid": "player_semi_ajayi",
-      "out_name": "Bobby Thomas",
-      "out_player_uid": "player_bobby_thomas",
+      "delta_ep": 5.268752690190844,
+      "in_name": "Konstantinos Tzolakis",
+      "in_player_uid": "player_konstantinos_tzolakis",
+      "out_name": "Anton\u00edn Kinsky",
+      "out_player_uid": "player_antonin_kinsky",
       "reason": "model-ranked transfer"
     }
   ],
