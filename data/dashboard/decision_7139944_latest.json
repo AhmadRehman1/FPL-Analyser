@@ -1,35 +1,72 @@
 {
-  "action": "transfer_in:player_joao_pedro_junqueira_de_jesus->player_dominic_calvert_lewin",
-  "action_display": "Jo\u00e3o Pedro Junqueira de Jesus -> Dominic Calvert-Lewin",
+  "action": "transfer_in:player_bukayo_saka->player_diego_gomez_amarilla",
+  "action_display": "Bukayo Saka -> Diego G\u00f3mez Amarilla",
   "data_asof": "2026-12-17",
   "downside_ci": [
-    7.130174877704864,
-    129.67329420344487
+    7.341094634765164,
+    130.34141726861284
   ],
   "entry_id": 7139944,
-  "ep_lift": 23.18363969773835,
+  "ep_lift": 22.464513198523974,
   "gw": 16,
   "price_hint": {
-    "confidence": 1.0,
-    "delta_pence": 10,
-    "direction": "rise",
-    "estimated_date": "2026-12-18",
-    "player_name": "Dominic Calvert-Lewin",
-    "player_uid": "player_dominic_calvert_lewin"
+    "confidence": 0.0,
+    "delta_pence": 0,
+    "direction": "stable",
+    "estimated_date": null,
+    "player_name": "Diego G\u00f3mez Amarilla",
+    "player_uid": "player_diego_gomez_amarilla"
   },
   "provenance": {
     "data_asof": "2026-12-17",
-    "model_version": "ep_v2/un_v2/plan_run5"
+    "model_version": "ep_v2/un_v2/plan_run3"
   },
-  "runner_up": null,
-  "sensitivity": [],
+  "runner_up": {
+    "action": "transfer_in:player_bukayo_saka->player_florian_wirtz",
+    "action_display": "Bukayo Saka -> Florian Wirtz",
+    "downside_ci": [
+      0.0,
+      0.0
+    ],
+    "ep_lift": 22.013501994192993,
+    "provenance": {
+      "data_asof": "2026-12-17",
+      "model_version": "ep_v2/un_v2/plan_run3"
+    },
+    "runner_up": null,
+    "sensitivity": [],
+    "swaps": [
+      {
+        "delta_ep": 22.013501994192993,
+        "in_name": "Florian Wirtz",
+        "in_player_uid": "player_florian_wirtz",
+        "out_name": "Bukayo Saka",
+        "out_player_uid": "player_bukayo_saka",
+        "reason": "model-ranked transfer"
+      }
+    ],
+    "track_record": {
+      "optimal_in_n_of_71": null,
+      "pattern": "action_kind:transfer_in",
+      "sample_size": 0
+    }
+  },
+  "sensitivity": [
+    {
+      "delta_ep": 0.18958386307372166,
+      "if_condition": "player_cole_palmer ruled out",
+      "if_condition_display": "Cole Palmer ruled out",
+      "then_action": "transfer_in:player_cole_palmer->player_diego_gomez_amarilla",
+      "then_action_display": "Cole Palmer -> Diego G\u00f3mez Amarilla"
+    }
+  ],
   "swaps": [
     {
-      "delta_ep": 23.18363969773835,
-      "in_name": "Dominic Calvert-Lewin",
-      "in_player_uid": "player_dominic_calvert_lewin",
-      "out_name": "Jo\u00e3o Pedro Junqueira de Jesus",
-      "out_player_uid": "player_joao_pedro_junqueira_de_jesus",
+      "delta_ep": 22.464513198523974,
+      "in_name": "Diego G\u00f3mez Amarilla",
+      "in_player_uid": "player_diego_gomez_amarilla",
+      "out_name": "Bukayo Saka",
+      "out_player_uid": "player_bukayo_saka",
       "reason": "model-ranked transfer"
     }
   ],
