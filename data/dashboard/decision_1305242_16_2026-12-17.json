@@ -1,47 +1,47 @@
 {
-  "action": "transfer_in:player_antonin_kinsky->player_konstantinos_tzolakis",
-  "action_display": "Anton\u00edn Kinsky -> Konstantinos Tzolakis",
+  "action": "transfer_in:player_james_justin->player_sepp_van_den_berg",
+  "action_display": "James Justin -> Sepp van den Berg",
   "data_asof": "2026-12-17",
   "downside_ci": [
-    9.842730961181715,
-    134.3716735818357
+    7.780801356744881,
+    125.93146180908327
   ],
   "entry_id": 1305242,
-  "ep_lift": 5.271286695179164,
+  "ep_lift": 5.680950226002281,
   "gw": 16,
   "price_hint": {
     "confidence": 0.0,
     "delta_pence": 0,
     "direction": "stable",
     "estimated_date": null,
-    "player_name": "Konstantinos Tzolakis",
-    "player_uid": "player_konstantinos_tzolakis"
+    "player_name": "Sepp van den Berg",
+    "player_uid": "player_sepp_van_den_berg"
   },
   "provenance": {
     "data_asof": "2026-12-17",
-    "model_version": "ep_v2/un_v2/plan_run7"
+    "model_version": "ep_v2/un_v2/plan_run5"
   },
   "runner_up": {
-    "action": "transfer_in:player_bobby_thomas->player_semi_ajayi",
-    "action_display": "Bobby Thomas -> Semi Ajayi",
+    "action": "transfer_in:player_james_justin->player_neco_williams",
+    "action_display": "James Justin -> Neco Williams",
     "downside_ci": [
       0.0,
       0.0
     ],
-    "ep_lift": 5.156735697668726,
+    "ep_lift": 5.431559846775308,
     "provenance": {
       "data_asof": "2026-12-17",
-      "model_version": "ep_v2/un_v2/plan_run7"
+      "model_version": "ep_v2/un_v2/plan_run5"
     },
     "runner_up": null,
     "sensitivity": [],
     "swaps": [
       {
-        "delta_ep": 5.156735697668726,
-        "in_name": "Semi Ajayi",
-        "in_player_uid": "player_semi_ajayi",
-        "out_name": "Bobby Thomas",
-        "out_player_uid": "player_bobby_thomas",
+        "delta_ep": 5.431559846775308,
+        "in_name": "Neco Williams",
+        "in_player_uid": "player_neco_williams",
+        "out_name": "James Justin",
+        "out_player_uid": "player_james_justin",
         "reason": "model-ranked transfer"
       }
     ],
@@ -53,7 +53,7 @@
   },
   "sensitivity": [
     {
-      "delta_ep": 17.388828001449852,
+      "delta_ep": 16.973146835595415,
       "if_condition": "player_cole_palmer ruled out",
       "if_condition_display": "Cole Palmer ruled out",
       "then_action": "transfer_in:player_cole_palmer->player_diego_gomez_amarilla",
@@ -62,11 +62,11 @@
   ],
   "swaps": [
     {
-      "delta_ep": 5.271286695179164,
-      "in_name": "Konstantinos Tzolakis",
-      "in_player_uid": "player_konstantinos_tzolakis",
-      "out_name": "Anton\u00edn Kinsky",
-      "out_player_uid": "player_antonin_kinsky",
+      "delta_ep": 5.680950226002281,
+      "in_name": "Sepp van den Berg",
+      "in_player_uid": "player_sepp_van_den_berg",
+      "out_name": "James Justin",
+      "out_player_uid": "player_james_justin",
       "reason": "model-ranked transfer"
     }
   ],
