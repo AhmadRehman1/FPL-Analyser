@@ -1,13 +1,13 @@
 {
   "action": "transfer_in:player_antonin_kinsky->player_konstantinos_tzolakis",
   "action_display": "Anton\u00edn Kinsky -> Konstantinos Tzolakis",
-  "data_asof": "2026-12-16",
+  "data_asof": "2026-12-17",
   "downside_ci": [
-    9.843450500427762,
-    134.371375658924
+    9.842730961181715,
+    134.3716735818357
   ],
   "entry_id": 1305242,
-  "ep_lift": 5.273452406994764,
+  "ep_lift": 5.271286695179164,
   "gw": 16,
   "price_hint": {
     "confidence": 0.0,
@@ -18,8 +18,8 @@
     "player_uid": "player_konstantinos_tzolakis"
   },
   "provenance": {
-    "data_asof": "2026-12-16",
-    "model_version": "ep_v2/un_v2/plan_run5"
+    "data_asof": "2026-12-17",
+    "model_version": "ep_v2/un_v2/plan_run7"
   },
   "runner_up": {
     "action": "transfer_in:player_bobby_thomas->player_semi_ajayi",
@@ -28,16 +28,16 @@
       0.0,
       0.0
     ],
-    "ep_lift": 5.157600498634855,
+    "ep_lift": 5.156735697668726,
     "provenance": {
-      "data_asof": "2026-12-16",
-      "model_version": "ep_v2/un_v2/plan_run5"
+      "data_asof": "2026-12-17",
+      "model_version": "ep_v2/un_v2/plan_run7"
     },
     "runner_up": null,
     "sensitivity": [],
     "swaps": [
       {
-        "delta_ep": 5.157600498634855,
+        "delta_ep": 5.156735697668726,
         "in_name": "Semi Ajayi",
         "in_player_uid": "player_semi_ajayi",
         "out_name": "Bobby Thomas",
@@ -53,7 +53,7 @@
   },
   "sensitivity": [
     {
-      "delta_ep": 17.386094260402206,
+      "delta_ep": 17.388828001449852,
       "if_condition": "player_cole_palmer ruled out",
       "if_condition_display": "Cole Palmer ruled out",
       "then_action": "transfer_in:player_cole_palmer->player_diego_gomez_amarilla",
@@ -62,7 +62,7 @@
   ],
   "swaps": [
     {
-      "delta_ep": 5.273452406994764,
+      "delta_ep": 5.271286695179164,
       "in_name": "Konstantinos Tzolakis",
       "in_player_uid": "player_konstantinos_tzolakis",
       "out_name": "Anton\u00edn Kinsky",
