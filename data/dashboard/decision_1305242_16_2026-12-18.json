@@ -1,0 +1,78 @@
+{
+  "action": "transfer_in:player_james_justin->player_sepp_van_den_berg",
+  "action_display": "James Justin -> Sepp van den Berg",
+  "data_asof": "2026-12-18",
+  "downside_ci": [
+    7.795783877873883,
+    125.95872296549315
+  ],
+  "entry_id": 1305242,
+  "ep_lift": 5.677631091157323,
+  "gw": 16,
+  "price_hint": {
+    "confidence": 0.0,
+    "delta_pence": 0,
+    "direction": "stable",
+    "estimated_date": null,
+    "player_name": "Sepp van den Berg",
+    "player_uid": "player_sepp_van_den_berg"
+  },
+  "provenance": {
+    "data_asof": "2026-12-18",
+    "model_version": "ep_v2/un_v2/plan_run7"
+  },
+  "runner_up": {
+    "action": "transfer_in:player_antonin_kinsky->player_konstantinos_tzolakis",
+    "action_display": "Anton\u00edn Kinsky -> Konstantinos Tzolakis",
+    "downside_ci": [
+      0.0,
+      0.0
+    ],
+    "ep_lift": 5.482230004528088,
+    "provenance": {
+      "data_asof": "2026-12-18",
+      "model_version": "ep_v2/un_v2/plan_run7"
+    },
+    "runner_up": null,
+    "sensitivity": [],
+    "swaps": [
+      {
+        "delta_ep": 5.482230004528088,
+        "in_name": "Konstantinos Tzolakis",
+        "in_player_uid": "player_konstantinos_tzolakis",
+        "out_name": "Anton\u00edn Kinsky",
+        "out_player_uid": "player_antonin_kinsky",
+        "reason": "model-ranked transfer"
+      }
+    ],
+    "track_record": {
+      "optimal_in_n_of_71": null,
+      "pattern": "action_kind:transfer_in",
+      "sample_size": 0
+    }
+  },
+  "sensitivity": [
+    {
+      "delta_ep": 16.97640151381063,
+      "if_condition": "player_cole_palmer ruled out",
+      "if_condition_display": "Cole Palmer ruled out",
+      "then_action": "transfer_in:player_cole_palmer->player_diego_gomez_amarilla",
+      "then_action_display": "Cole Palmer -> Diego G\u00f3mez Amarilla"
+    }
+  ],
+  "swaps": [
+    {
+      "delta_ep": 5.677631091157323,
+      "in_name": "Sepp van den Berg",
+      "in_player_uid": "player_sepp_van_den_berg",
+      "out_name": "James Justin",
+      "out_player_uid": "player_james_justin",
+      "reason": "model-ranked transfer"
+    }
+  ],
+  "track_record": {
+    "optimal_in_n_of_71": null,
+    "pattern": "action_kind:transfer_in",
+    "sample_size": 0
+  }
+}
