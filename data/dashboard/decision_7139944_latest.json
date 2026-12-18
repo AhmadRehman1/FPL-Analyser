@@ -1,13 +1,13 @@
 {
   "action": "transfer_in:player_bukayo_saka->player_diego_gomez_amarilla",
   "action_display": "Bukayo Saka -> Diego G\u00f3mez Amarilla",
-  "data_asof": "2026-12-17",
+  "data_asof": "2026-12-18",
   "downside_ci": [
-    7.341094634765164,
-    130.34141726861284
+    7.347051142518308,
+    130.36122327713363
   ],
   "entry_id": 7139944,
-  "ep_lift": 22.464513198523974,
+  "ep_lift": 22.464448000365312,
   "gw": 16,
   "price_hint": {
     "confidence": 0.0,
@@ -18,8 +18,8 @@
     "player_uid": "player_diego_gomez_amarilla"
   },
   "provenance": {
-    "data_asof": "2026-12-17",
-    "model_version": "ep_v2/un_v2/plan_run3"
+    "data_asof": "2026-12-18",
+    "model_version": "ep_v2/un_v2/plan_run5"
   },
   "runner_up": {
     "action": "transfer_in:player_bukayo_saka->player_florian_wirtz",
@@ -28,16 +28,16 @@
       0.0,
       0.0
     ],
-    "ep_lift": 22.013501994192993,
+    "ep_lift": 22.019307535545266,
     "provenance": {
-      "data_asof": "2026-12-17",
-      "model_version": "ep_v2/un_v2/plan_run3"
+      "data_asof": "2026-12-18",
+      "model_version": "ep_v2/un_v2/plan_run5"
     },
     "runner_up": null,
     "sensitivity": [],
     "swaps": [
       {
-        "delta_ep": 22.013501994192993,
+        "delta_ep": 22.019307535545266,
         "in_name": "Florian Wirtz",
         "in_player_uid": "player_florian_wirtz",
         "out_name": "Bukayo Saka",
@@ -53,7 +53,7 @@
   },
   "sensitivity": [
     {
-      "delta_ep": 0.18958386307372166,
+      "delta_ep": 0.18958460460263993,
       "if_condition": "player_cole_palmer ruled out",
       "if_condition_display": "Cole Palmer ruled out",
       "then_action": "transfer_in:player_cole_palmer->player_diego_gomez_amarilla",
@@ -62,7 +62,7 @@
   ],
   "swaps": [
     {
-      "delta_ep": 22.464513198523974,
+      "delta_ep": 22.464448000365312,
       "in_name": "Diego G\u00f3mez Amarilla",
       "in_player_uid": "player_diego_gomez_amarilla",
       "out_name": "Bukayo Saka",
