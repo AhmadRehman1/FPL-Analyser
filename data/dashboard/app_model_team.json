@@ -1,7 +1,7 @@
 {
   "ready": true,
   "season": "2026-2027",
-  "current_gameweek": 15,
+  "current_gameweek": 16,
   "n_gameweeks_scored": 15,
   "n_gameweeks_simulated": 1,
   "total_realized_points": 803.0,
@@ -221,6 +221,20 @@
       "delta_vs_field": 9.0,
       "cumulative_points": 803.0,
       "cumulative_vs_field": 13.0
+    },
+    {
+      "gameweek": 16,
+      "simulated": false,
+      "action": "transfer",
+      "action_detail": "player_marc_guehi -> player_luka_vuskovic (net +4.44)",
+      "projected_points": 59.82,
+      "realized_points": null,
+      "hit_cost": 0.0,
+      "provisional": false,
+      "field_average": null,
+      "delta_vs_field": null,
+      "cumulative_points": null,
+      "cumulative_vs_field": null
     }
   ],
   "free_hit_audit": {
@@ -249,7 +263,7 @@
     {
       "name": "Bruno Borges Fernandes",
       "in_xi": true,
-      "is_captain": true
+      "is_captain": false
     },
     {
       "name": "Cole Palmer",
@@ -268,7 +282,7 @@
     },
     {
       "name": "Dominic Calvert-Lewin",
-      "in_xi": true,
+      "in_xi": false,
       "is_captain": false
     },
     {
@@ -278,12 +292,12 @@
     },
     {
       "name": "Ethan Ampadu",
-      "in_xi": true,
+      "in_xi": false,
       "is_captain": false
     },
     {
       "name": "Francisco Evanilson de Lima Barbosa",
-      "in_xi": false,
+      "in_xi": true,
       "is_captain": false
     },
     {
@@ -297,14 +311,14 @@
       "is_captain": false
     },
     {
-      "name": "Marc Gu\u00e9hi",
-      "in_xi": false,
+      "name": "Luka Vu\u0161kovi\u0107",
+      "in_xi": true,
       "is_captain": false
     },
     {
       "name": "Maxim De Cuyper",
       "in_xi": true,
-      "is_captain": false
+      "is_captain": true
     },
     {
       "name": "Nicolas Jackson",
@@ -313,10 +327,10 @@
     }
   ],
   "next_decision": {
-    "gameweek": 15,
+    "gameweek": 16,
     "action": "transfer",
-    "detail": "player_virgil_van_dijk -> player_james_hill (net +11.00)"
+    "detail": "player_marc_guehi -> player_luka_vuskovic (net +4.44)"
   },
   "disclaimer": "GW1-2 backfilled by simulation with a per-gameweek data cutoff (nothing looks ahead); every gameweek since is a live, pre-deadline decision committed to the repo before kickoff. Realised FPL points; the FPL overall average is the field benchmark. A gameweek still in progress is shown as provisional and kept out of the cumulative totals until it is final.",
-  "generated_at": "2026-12-19T09:54:26.387601+00:00"
+  "generated_at": "2026-12-19T11:49:34.963468+00:00"
 }

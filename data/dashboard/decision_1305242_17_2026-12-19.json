@@ -1,0 +1,42 @@
+{
+  "action": "transfer_in:player_james_justin->player_sepp_van_den_berg",
+  "action_display": "James Justin -> Sepp van den Berg",
+  "data_asof": "2026-12-19",
+  "downside_ci": [
+    6.783066970411287,
+    134.59408438560268
+  ],
+  "entry_id": 1305242,
+  "ep_lift": 5.73908149086034,
+  "gw": 17,
+  "price_hint": null,
+  "provenance": {
+    "data_asof": "2026-12-19",
+    "model_version": "ep_v2/un_v2/plan_run7"
+  },
+  "runner_up": null,
+  "sensitivity": [
+    {
+      "delta_ep": 15.878445575073286,
+      "if_condition": "player_cole_palmer ruled out",
+      "if_condition_display": "Cole Palmer ruled out",
+      "then_action": "transfer_in:player_cole_palmer->player_diego_gomez_amarilla",
+      "then_action_display": "Cole Palmer -> Diego G\u00f3mez Amarilla"
+    }
+  ],
+  "swaps": [
+    {
+      "delta_ep": 5.73908149086034,
+      "in_name": "Sepp van den Berg",
+      "in_player_uid": "player_sepp_van_den_berg",
+      "out_name": "James Justin",
+      "out_player_uid": "player_james_justin",
+      "reason": "model-ranked transfer"
+    }
+  ],
+  "track_record": {
+    "optimal_in_n_of_71": null,
+    "pattern": "action_kind:transfer_in",
+    "sample_size": 0
+  }
+}

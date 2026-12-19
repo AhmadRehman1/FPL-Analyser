@@ -1,0 +1,42 @@
+{
+  "action": "transfer_in:player_bukayo_saka->player_florian_wirtz",
+  "action_display": "Bukayo Saka -> Florian Wirtz",
+  "data_asof": "2026-12-19",
+  "downside_ci": [
+    4.868536784504398,
+    122.70856215559328
+  ],
+  "entry_id": 7139944,
+  "ep_lift": 22.68041137522937,
+  "gw": 17,
+  "price_hint": null,
+  "provenance": {
+    "data_asof": "2026-12-19",
+    "model_version": "ep_v2/un_v2/plan_run5"
+  },
+  "runner_up": null,
+  "sensitivity": [
+    {
+      "delta_ep": 0.18194940961693717,
+      "if_condition": "player_cole_palmer ruled out",
+      "if_condition_display": "Cole Palmer ruled out",
+      "then_action": "transfer_in:player_cole_palmer->player_florian_wirtz",
+      "then_action_display": "Cole Palmer -> Florian Wirtz"
+    }
+  ],
+  "swaps": [
+    {
+      "delta_ep": 22.68041137522937,
+      "in_name": "Florian Wirtz",
+      "in_player_uid": "player_florian_wirtz",
+      "out_name": "Bukayo Saka",
+      "out_player_uid": "player_bukayo_saka",
+      "reason": "model-ranked transfer"
+    }
+  ],
+  "track_record": {
+    "optimal_in_n_of_71": null,
+    "pattern": "action_kind:transfer_in",
+    "sample_size": 0
+  }
+}
