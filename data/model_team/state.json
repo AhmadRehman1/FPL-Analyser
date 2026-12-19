@@ -1,6 +1,6 @@
 {
   "season": "2026-2027",
-  "current_gameweek": 15,
+  "current_gameweek": 16,
   "ledger": [
     {
       "gameweek": 1,
@@ -1529,6 +1529,120 @@
       "simulated": false,
       "realized_final": true,
       "scoring_version": 2
+    },
+    {
+      "gameweek": 16,
+      "projected_points": 59.82,
+      "band_low": 43.69,
+      "band_high": 75.95,
+      "action": "transfer",
+      "action_detail": "player_marc_guehi -> player_luka_vuskovic (net +4.44)",
+      "wildcard_gain": -30.97,
+      "wildcard_recommended": false,
+      "squad_uids": [
+        "player_bart_verbruggen",
+        "player_bernd_leno",
+        "player_bruno_borges_fernandes",
+        "player_cole_palmer",
+        "player_dara_o_shea",
+        "player_declan_rice",
+        "player_dominic_calvert_lewin",
+        "player_elliot_anderson",
+        "player_ethan_ampadu",
+        "player_francisco_evanilson_de_lima_barbosa",
+        "player_gabriel_dos_santos_magalhaes",
+        "player_james_hill",
+        "player_luka_vuskovic",
+        "player_maxim_de_cuyper",
+        "player_nicolas_jackson"
+      ],
+      "xi_uids": [
+        "player_bart_verbruggen",
+        "player_bruno_borges_fernandes",
+        "player_cole_palmer",
+        "player_declan_rice",
+        "player_elliot_anderson",
+        "player_francisco_evanilson_de_lima_barbosa",
+        "player_gabriel_dos_santos_magalhaes",
+        "player_james_hill",
+        "player_luka_vuskovic",
+        "player_maxim_de_cuyper",
+        "player_nicolas_jackson"
+      ],
+      "formation_xi_uids": [
+        "player_bart_verbruggen",
+        "player_bruno_borges_fernandes",
+        "player_cole_palmer",
+        "player_declan_rice",
+        "player_elliot_anderson",
+        "player_francisco_evanilson_de_lima_barbosa",
+        "player_gabriel_dos_santos_magalhaes",
+        "player_james_hill",
+        "player_luka_vuskovic",
+        "player_maxim_de_cuyper",
+        "player_nicolas_jackson"
+      ],
+      "captain_uid": "player_maxim_de_cuyper",
+      "vice_captain_uid": "player_cole_palmer",
+      "realized_points": null,
+      "current_squad_horizon_value": 321.17,
+      "chips_used": [
+        "bench_boost",
+        "free_hit",
+        "triple_captain"
+      ],
+      "free_hit_gain": 8.54,
+      "free_hit_recommended": true,
+      "free_hit_threshold": null,
+      "free_hit_fresh_run_id": null,
+      "carryforward_squad_uids": [
+        "player_bart_verbruggen",
+        "player_bernd_leno",
+        "player_bruno_borges_fernandes",
+        "player_cole_palmer",
+        "player_dara_o_shea",
+        "player_declan_rice",
+        "player_dominic_calvert_lewin",
+        "player_elliot_anderson",
+        "player_ethan_ampadu",
+        "player_francisco_evanilson_de_lima_barbosa",
+        "player_gabriel_dos_santos_magalhaes",
+        "player_james_hill",
+        "player_luka_vuskovic",
+        "player_maxim_de_cuyper",
+        "player_nicolas_jackson"
+      ],
+      "carryforward_xi_uids": [
+        "player_bart_verbruggen",
+        "player_bruno_borges_fernandes",
+        "player_cole_palmer",
+        "player_declan_rice",
+        "player_elliot_anderson",
+        "player_francisco_evanilson_de_lima_barbosa",
+        "player_gabriel_dos_santos_magalhaes",
+        "player_james_hill",
+        "player_luka_vuskovic",
+        "player_maxim_de_cuyper",
+        "player_nicolas_jackson"
+      ],
+      "carryforward_captain_uid": "player_maxim_de_cuyper",
+      "carryforward_vice_captain_uid": "player_cole_palmer",
+      "transfers": [
+        {
+          "out_uid": "player_marc_guehi",
+          "in_uid": "player_luka_vuskovic",
+          "net": 4.44
+        }
+      ],
+      "bench_order": {
+        "player_bernd_leno": 1,
+        "player_dominic_calvert_lewin": 2,
+        "player_ethan_ampadu": 3,
+        "player_dara_o_shea": 4
+      },
+      "hit_cost": 0.0,
+      "entry_label": "FPL Quant Model Team",
+      "simulated": false
     }
   ],
   "chips_used_set1": [

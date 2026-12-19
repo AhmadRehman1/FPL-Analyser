@@ -1,70 +1,34 @@
 {
-  "action": "transfer_in:player_bukayo_saka->player_diego_gomez_amarilla",
-  "action_display": "Bukayo Saka -> Diego G\u00f3mez Amarilla",
-  "data_asof": "2026-12-18",
+  "action": "transfer_in:player_bukayo_saka->player_florian_wirtz",
+  "action_display": "Bukayo Saka -> Florian Wirtz",
+  "data_asof": "2026-12-19",
   "downside_ci": [
-    7.368347254488334,
-    130.39817880252184
+    4.868536784504398,
+    122.70856215559328
   ],
   "entry_id": 7139944,
-  "ep_lift": 22.46721968353168,
-  "gw": 16,
-  "price_hint": {
-    "confidence": 0.0,
-    "delta_pence": 0,
-    "direction": "stable",
-    "estimated_date": null,
-    "player_name": "Diego G\u00f3mez Amarilla",
-    "player_uid": "player_diego_gomez_amarilla"
-  },
+  "ep_lift": 22.68041137522937,
+  "gw": 17,
+  "price_hint": null,
   "provenance": {
-    "data_asof": "2026-12-18",
-    "model_version": "ep_v2/un_v2/plan_run3"
+    "data_asof": "2026-12-19",
+    "model_version": "ep_v2/un_v2/plan_run5"
   },
-  "runner_up": {
-    "action": "transfer_in:player_bukayo_saka->player_florian_wirtz",
-    "action_display": "Bukayo Saka -> Florian Wirtz",
-    "downside_ci": [
-      0.0,
-      0.0
-    ],
-    "ep_lift": 22.030435150220594,
-    "provenance": {
-      "data_asof": "2026-12-18",
-      "model_version": "ep_v2/un_v2/plan_run3"
-    },
-    "runner_up": null,
-    "sensitivity": [],
-    "swaps": [
-      {
-        "delta_ep": 22.030435150220594,
-        "in_name": "Florian Wirtz",
-        "in_player_uid": "player_florian_wirtz",
-        "out_name": "Bukayo Saka",
-        "out_player_uid": "player_bukayo_saka",
-        "reason": "model-ranked transfer"
-      }
-    ],
-    "track_record": {
-      "optimal_in_n_of_71": null,
-      "pattern": "action_kind:transfer_in",
-      "sample_size": 0
-    }
-  },
+  "runner_up": null,
   "sensitivity": [
     {
-      "delta_ep": 0.18960301884289876,
+      "delta_ep": 0.18194940961693717,
       "if_condition": "player_cole_palmer ruled out",
       "if_condition_display": "Cole Palmer ruled out",
-      "then_action": "transfer_in:player_cole_palmer->player_diego_gomez_amarilla",
-      "then_action_display": "Cole Palmer -> Diego G\u00f3mez Amarilla"
+      "then_action": "transfer_in:player_cole_palmer->player_florian_wirtz",
+      "then_action_display": "Cole Palmer -> Florian Wirtz"
     }
   ],
   "swaps": [
     {
-      "delta_ep": 22.46721968353168,
-      "in_name": "Diego G\u00f3mez Amarilla",
-      "in_player_uid": "player_diego_gomez_amarilla",
+      "delta_ep": 22.68041137522937,
+      "in_name": "Florian Wirtz",
+      "in_player_uid": "player_florian_wirtz",
       "out_name": "Bukayo Saka",
       "out_player_uid": "player_bukayo_saka",
       "reason": "model-ranked transfer"
