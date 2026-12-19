@@ -4,7 +4,7 @@
   "gameweek": 16,
   "schema_version": 2,
   "is_live": true,
-  "live_total": 30,
+  "live_total": 64,
   "players": [
     {
       "player_id": 109,
@@ -30,16 +30,16 @@
     {
       "player_id": 173,
       "web_name": "Thomas",
-      "live_points": 1,
+      "live_points": 4,
       "provisional_bonus": 0,
-      "contribution": 1
+      "contribution": 4
     },
     {
       "player_id": 366,
       "web_name": "Wirtz",
-      "live_points": 0,
-      "provisional_bonus": 0,
-      "contribution": 0
+      "live_points": 7,
+      "provisional_bonus": 1,
+      "contribution": 7
     },
     {
       "player_id": 453,
@@ -72,9 +72,9 @@
     {
       "player_id": 411,
       "web_name": "Haaland",
-      "live_points": 4,
-      "provisional_bonus": 0,
-      "contribution": 8
+      "live_points": 16,
+      "provisional_bonus": 3,
+      "contribution": 32
     },
     {
       "player_id": 249,
@@ -87,7 +87,7 @@
   "rank_estimate": {
     "sample_size": 100,
     "percentile": 98.0,
-    "estimated_rank": 229000
+    "estimated_rank": 229044
   },
   "fixtures": [
     {
@@ -116,12 +116,12 @@
       "home": {
         "short_name": "BOU",
         "name": "Bournemouth",
-        "score": 0
+        "score": 1
       },
       "away": {
         "short_name": "COV",
         "name": "Coventry City",
-        "score": 0
+        "score": 1
       }
     },
     {
@@ -133,7 +133,7 @@
       "home": {
         "short_name": "LEE",
         "name": "Leeds",
-        "score": 0
+        "score": 3
       },
       "away": {
         "short_name": "FUL",
@@ -150,16 +150,41 @@
       "home": {
         "short_name": "MCI",
         "name": "Man City",
-        "score": 1
+        "score": 2
       },
       "away": {
         "short_name": "HUL",
         "name": "Hull City",
-        "score": 0
+        "score": 1
+      }
+    },
+    {
+      "id": 157,
+      "kickoff": "2026-12-19T17:30:00Z",
+      "minute": null,
+      "started": true,
+      "finished": false,
+      "home": {
+        "short_name": "LIV",
+        "name": "Liverpool",
+        "score": 2
+      },
+      "away": {
+        "short_name": "TOT",
+        "name": "Spurs",
+        "score": 1
       }
     }
   ],
   "events": [
+    {
+      "player_id": 60,
+      "web_name": "Hill",
+      "team": 3,
+      "event": "assist",
+      "count": 1,
+      "fixture_id": 152
+    },
     {
       "player_id": 95,
       "web_name": "O.Dango",
@@ -180,7 +205,87 @@
       "player_id": 155,
       "web_name": "Enzo",
       "team": 15,
+      "event": "assist",
+      "count": 1,
+      "fixture_id": 158
+    },
+    {
+      "player_id": 185,
+      "web_name": "Sakamoto",
+      "team": 7,
       "event": "goal",
+      "count": 1,
+      "fixture_id": 152
+    },
+    {
+      "player_id": 250,
+      "web_name": "Leno",
+      "team": 10,
+      "event": "pen_saved",
+      "count": 1,
+      "fixture_id": 156
+    },
+    {
+      "player_id": 260,
+      "web_name": "Wilson",
+      "team": 13,
+      "event": "assist",
+      "count": 1,
+      "fixture_id": 156
+    },
+    {
+      "player_id": 343,
+      "web_name": "James",
+      "team": 13,
+      "event": "goal",
+      "count": 1,
+      "fixture_id": 156
+    },
+    {
+      "player_id": 343,
+      "web_name": "James",
+      "team": 13,
+      "event": "assist",
+      "count": 1,
+      "fixture_id": 156
+    },
+    {
+      "player_id": 346,
+      "web_name": "Calvert-Lewin",
+      "team": 13,
+      "event": "goal",
+      "count": 2,
+      "fixture_id": 156
+    },
+    {
+      "player_id": 346,
+      "web_name": "Calvert-Lewin",
+      "team": 13,
+      "event": "pen_missed",
+      "count": 1,
+      "fixture_id": 156
+    },
+    {
+      "player_id": 366,
+      "web_name": "Wirtz",
+      "team": 14,
+      "event": "assist",
+      "count": 1,
+      "fixture_id": 157
+    },
+    {
+      "player_id": 367,
+      "web_name": "Gakpo",
+      "team": 14,
+      "event": "goal",
+      "count": 2,
+      "fixture_id": 157
+    },
+    {
+      "player_id": 391,
+      "web_name": "Gvardiol",
+      "team": 15,
+      "event": "assist",
       "count": 1,
       "fixture_id": 158
     },
@@ -188,8 +293,8 @@
       "player_id": 411,
       "web_name": "Haaland",
       "team": 15,
-      "event": "assist",
-      "count": 1,
+      "event": "goal",
+      "count": 2,
       "fixture_id": 158
     },
     {
@@ -241,6 +346,54 @@
       "fixture_id": 153
     },
     {
+      "player_id": 512,
+      "web_name": "Kudus",
+      "team": 19,
+      "event": "assist",
+      "count": 1,
+      "fixture_id": 157
+    },
+    {
+      "player_id": 515,
+      "web_name": "Maddison",
+      "team": 19,
+      "event": "goal",
+      "count": 1,
+      "fixture_id": 157
+    },
+    {
+      "player_id": 566,
+      "web_name": "Silva",
+      "team": 3,
+      "event": "goal",
+      "count": 1,
+      "fixture_id": 152
+    },
+    {
+      "player_id": 584,
+      "web_name": "Hamer",
+      "team": 7,
+      "event": "assist",
+      "count": 1,
+      "fixture_id": 152
+    },
+    {
+      "player_id": 627,
+      "web_name": "Barcola",
+      "team": 14,
+      "event": "assist",
+      "count": 1,
+      "fixture_id": 157
+    },
+    {
+      "player_id": 632,
+      "web_name": "Ansah",
+      "team": 11,
+      "event": "goal",
+      "count": 1,
+      "fixture_id": 158
+    },
+    {
       "player_id": 634,
       "web_name": "Fernandez-Pardo",
       "team": 17,
@@ -249,5 +402,5 @@
       "fixture_id": 153
     }
   ],
-  "generated_at": "2026-12-19T15:47:41.825861+00:00"
+  "generated_at": "2026-12-19T19:23:01.835932+00:00"
 }
