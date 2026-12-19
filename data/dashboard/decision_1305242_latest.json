@@ -1,23 +1,59 @@
 {
-  "action": "transfer_in:player_james_justin->player_sepp_van_den_berg",
-  "action_display": "James Justin -> Sepp van den Berg",
+  "action": "transfer_in:player_leif_davis->player_semi_ajayi",
+  "action_display": "Leif Davis -> Semi Ajayi",
   "data_asof": "2026-12-19",
   "downside_ci": [
-    6.783066970411287,
-    134.59408438560268
+    7.141011701972784,
+    132.94204890793395
   ],
   "entry_id": 1305242,
-  "ep_lift": 5.73908149086034,
+  "ep_lift": 4.758811770710775,
   "gw": 17,
-  "price_hint": null,
+  "price_hint": {
+    "confidence": 0.0,
+    "delta_pence": 0,
+    "direction": "stable",
+    "estimated_date": null,
+    "player_name": "Semi Ajayi",
+    "player_uid": "player_semi_ajayi"
+  },
   "provenance": {
     "data_asof": "2026-12-19",
-    "model_version": "ep_v2/un_v2/plan_run7"
+    "model_version": "ep_v2/un_v2/plan_run5"
   },
-  "runner_up": null,
+  "runner_up": {
+    "action": "transfer_in:player_antonin_kinsky->player_konstantinos_tzolakis",
+    "action_display": "Anton\u00edn Kinsky -> Konstantinos Tzolakis",
+    "downside_ci": [
+      0.0,
+      0.0
+    ],
+    "ep_lift": 4.555068817311184,
+    "provenance": {
+      "data_asof": "2026-12-19",
+      "model_version": "ep_v2/un_v2/plan_run5"
+    },
+    "runner_up": null,
+    "sensitivity": [],
+    "swaps": [
+      {
+        "delta_ep": 4.555068817311184,
+        "in_name": "Konstantinos Tzolakis",
+        "in_player_uid": "player_konstantinos_tzolakis",
+        "out_name": "Anton\u00edn Kinsky",
+        "out_player_uid": "player_antonin_kinsky",
+        "reason": "model-ranked transfer"
+      }
+    ],
+    "track_record": {
+      "optimal_in_n_of_71": null,
+      "pattern": "action_kind:transfer_in",
+      "sample_size": 0
+    }
+  },
   "sensitivity": [
     {
-      "delta_ep": 15.878445575073286,
+      "delta_ep": 16.977204857863345,
       "if_condition": "player_cole_palmer ruled out",
       "if_condition_display": "Cole Palmer ruled out",
       "then_action": "transfer_in:player_cole_palmer->player_diego_gomez_amarilla",
@@ -26,11 +62,11 @@
   ],
   "swaps": [
     {
-      "delta_ep": 5.73908149086034,
-      "in_name": "Sepp van den Berg",
-      "in_player_uid": "player_sepp_van_den_berg",
-      "out_name": "James Justin",
-      "out_player_uid": "player_james_justin",
+      "delta_ep": 4.758811770710775,
+      "in_name": "Semi Ajayi",
+      "in_player_uid": "player_semi_ajayi",
+      "out_name": "Leif Davis",
+      "out_player_uid": "player_leif_davis",
       "reason": "model-ranked transfer"
     }
   ],
