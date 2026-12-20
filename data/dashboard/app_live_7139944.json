@@ -4,7 +4,7 @@
   "gameweek": 16,
   "schema_version": 2,
   "is_live": true,
-  "live_total": 48,
+  "live_total": 44,
   "players": [
     {
       "player_id": 496,
@@ -16,9 +16,9 @@
     {
       "player_id": 4,
       "web_name": "Gabriel",
-      "live_points": 8,
-      "provisional_bonus": 2,
-      "contribution": 8
+      "live_points": 3,
+      "provisional_bonus": 0,
+      "contribution": 3
     },
     {
       "player_id": 449,
@@ -51,9 +51,9 @@
     {
       "player_id": 15,
       "web_name": "\u00d8degaard",
-      "live_points": 1,
+      "live_points": 2,
       "provisional_bonus": 0,
-      "contribution": 1
+      "contribution": 2
     },
     {
       "player_id": 124,
@@ -86,8 +86,8 @@
   ],
   "rank_estimate": {
     "sample_size": 100,
-    "percentile": 29.0,
-    "estimated_rank": 8134445
+    "percentile": 7.0,
+    "estimated_rank": 10656887
   },
   "fixtures": [
     {
@@ -235,12 +235,12 @@
       "home": {
         "short_name": "ARS",
         "name": "Arsenal",
-        "score": 1
+        "score": 3
       },
       "away": {
         "short_name": "MUN",
         "name": "Man Utd",
-        "score": 0
+        "score": 2
       }
     }
   ],
@@ -250,6 +250,30 @@
       "web_name": "Gabriel",
       "team": 1,
       "event": "assist",
+      "count": 1,
+      "fixture_id": 151
+    },
+    {
+      "player_id": 9,
+      "web_name": "Hincapie",
+      "team": 1,
+      "event": "goal",
+      "count": 1,
+      "fixture_id": 151
+    },
+    {
+      "player_id": 10,
+      "web_name": "White",
+      "team": 1,
+      "event": "assist",
+      "count": 2,
+      "fixture_id": 151
+    },
+    {
+      "player_id": 26,
+      "web_name": "Havertz",
+      "team": 1,
+      "event": "goal",
       "count": 1,
       "fixture_id": 151
     },
@@ -454,6 +478,30 @@
       "fixture_id": 158
     },
     {
+      "player_id": 418,
+      "web_name": "Maguire",
+      "team": 16,
+      "event": "assist",
+      "count": 1,
+      "fixture_id": 151
+    },
+    {
+      "player_id": 426,
+      "web_name": "B.Fernandes",
+      "team": 16,
+      "event": "goal",
+      "count": 2,
+      "fixture_id": 151
+    },
+    {
+      "player_id": 429,
+      "web_name": "Rashford",
+      "team": 16,
+      "event": "assist",
+      "count": 1,
+      "fixture_id": 151
+    },
+    {
       "player_id": 449,
       "web_name": "Hall",
       "team": 17,
@@ -630,5 +678,5 @@
       "fixture_id": 160
     }
   ],
-  "generated_at": "2026-12-20T16:55:06.325304+00:00"
+  "generated_at": "2026-12-20T20:28:43.692886+00:00"
 }

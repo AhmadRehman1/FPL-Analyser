@@ -4,7 +4,7 @@
   "gameweek": 16,
   "schema_version": 2,
   "is_live": true,
-  "live_total": 92,
+  "live_total": 87,
   "players": [
     {
       "player_id": 109,
@@ -23,9 +23,9 @@
     {
       "player_id": 4,
       "web_name": "Gabriel",
-      "live_points": 8,
-      "provisional_bonus": 2,
-      "contribution": 8
+      "live_points": 3,
+      "provisional_bonus": 0,
+      "contribution": 3
     },
     {
       "player_id": 173,
@@ -86,8 +86,8 @@
   ],
   "rank_estimate": {
     "sample_size": 100,
-    "percentile": 95.0,
-    "estimated_rank": 572848
+    "percentile": 90.5,
+    "estimated_rank": 1088607
   },
   "fixtures": [
     {
@@ -235,12 +235,12 @@
       "home": {
         "short_name": "ARS",
         "name": "Arsenal",
-        "score": 1
+        "score": 3
       },
       "away": {
         "short_name": "MUN",
         "name": "Man Utd",
-        "score": 0
+        "score": 2
       }
     }
   ],
@@ -250,6 +250,30 @@
       "web_name": "Gabriel",
       "team": 1,
       "event": "assist",
+      "count": 1,
+      "fixture_id": 151
+    },
+    {
+      "player_id": 9,
+      "web_name": "Hincapie",
+      "team": 1,
+      "event": "goal",
+      "count": 1,
+      "fixture_id": 151
+    },
+    {
+      "player_id": 10,
+      "web_name": "White",
+      "team": 1,
+      "event": "assist",
+      "count": 2,
+      "fixture_id": 151
+    },
+    {
+      "player_id": 26,
+      "web_name": "Havertz",
+      "team": 1,
+      "event": "goal",
       "count": 1,
       "fixture_id": 151
     },
@@ -454,6 +478,30 @@
       "fixture_id": 158
     },
     {
+      "player_id": 418,
+      "web_name": "Maguire",
+      "team": 16,
+      "event": "assist",
+      "count": 1,
+      "fixture_id": 151
+    },
+    {
+      "player_id": 426,
+      "web_name": "B.Fernandes",
+      "team": 16,
+      "event": "goal",
+      "count": 2,
+      "fixture_id": 151
+    },
+    {
+      "player_id": 429,
+      "web_name": "Rashford",
+      "team": 16,
+      "event": "assist",
+      "count": 1,
+      "fixture_id": 151
+    },
+    {
       "player_id": 449,
       "web_name": "Hall",
       "team": 17,
@@ -630,5 +678,5 @@
       "fixture_id": 160
     }
   ],
-  "generated_at": "2026-12-20T16:55:24.101456+00:00"
+  "generated_at": "2026-12-20T20:28:58.960041+00:00"
 }
