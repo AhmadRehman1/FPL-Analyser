@@ -1,13 +1,13 @@
 {
   "action": "transfer_in:player_leif_davis->player_semi_ajayi",
   "action_display": "Leif Davis -> Semi Ajayi",
-  "data_asof": "2026-12-20",
+  "data_asof": "2026-12-21",
   "downside_ci": [
-    7.292467441635764,
-    132.90084938518032
+    7.384499752951346,
+    132.97343307076844
   ],
   "entry_id": 1305242,
-  "ep_lift": 7.99122211887922,
+  "ep_lift": 8.35065997754723,
   "gw": 17,
   "price_hint": {
     "confidence": 0.0,
@@ -18,13 +18,13 @@
     "player_uid": "player_semi_ajayi"
   },
   "provenance": {
-    "data_asof": "2026-12-20",
-    "model_version": "ep_v2/un_v2/plan_run5"
+    "data_asof": "2026-12-21",
+    "model_version": "ep_v2/un_v2/plan_run7"
   },
   "runner_up": null,
   "sensitivity": [
     {
-      "delta_ep": 14.065594272841777,
+      "delta_ep": 13.641893874383959,
       "if_condition": "player_cole_palmer ruled out",
       "if_condition_display": "Cole Palmer ruled out",
       "then_action": "transfer_in:player_cole_palmer->player_diego_gomez_amarilla",
@@ -33,7 +33,7 @@
   ],
   "swaps": [
     {
-      "delta_ep": 7.99122211887922,
+      "delta_ep": 8.35065997754723,
       "in_name": "Semi Ajayi",
       "in_player_uid": "player_semi_ajayi",
       "out_name": "Leif Davis",
