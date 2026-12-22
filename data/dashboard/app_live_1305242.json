@@ -4,7 +4,7 @@
   "gameweek": 16,
   "schema_version": 2,
   "is_live": true,
-  "live_total": 87,
+  "live_total": 90,
   "players": [
     {
       "player_id": 109,
@@ -58,16 +58,16 @@
     {
       "player_id": 40,
       "web_name": "Rogers",
-      "live_points": 0,
+      "live_points": 2,
       "provisional_bonus": 0,
-      "contribution": 0
+      "contribution": 2
     },
     {
       "player_id": 154,
       "web_name": "Palmer",
-      "live_points": 0,
+      "live_points": 1,
       "provisional_bonus": 0,
-      "contribution": 0
+      "contribution": 1
     },
     {
       "player_id": 411,
@@ -86,8 +86,8 @@
   ],
   "rank_estimate": {
     "sample_size": 100,
-    "percentile": 89.5,
-    "estimated_rank": 1203281
+    "percentile": 91.5,
+    "estimated_rank": 974457
   },
   "fixtures": [
     {
@@ -242,6 +242,23 @@
         "name": "Man Utd",
         "score": 2
       }
+    },
+    {
+      "id": 155,
+      "kickoff": "2026-12-21T20:00:00Z",
+      "minute": null,
+      "started": true,
+      "finished": false,
+      "home": {
+        "short_name": "CHE",
+        "name": "Chelsea",
+        "score": 0
+      },
+      "away": {
+        "short_name": "AVL",
+        "name": "Aston Villa",
+        "score": 2
+      }
     }
   ],
   "events": [
@@ -276,6 +293,22 @@
       "event": "goal",
       "count": 1,
       "fixture_id": 151
+    },
+    {
+      "player_id": 52,
+      "web_name": "Alysson",
+      "team": 2,
+      "event": "goal",
+      "count": 2,
+      "fixture_id": 155
+    },
+    {
+      "player_id": 53,
+      "web_name": "Manzambi",
+      "team": 2,
+      "event": "assist",
+      "count": 2,
+      "fixture_id": 155
     },
     {
       "player_id": 60,
@@ -678,5 +711,5 @@
       "fixture_id": 160
     }
   ],
-  "generated_at": "2026-12-20T23:48:17.400900+00:00"
+  "generated_at": "2026-12-22T00:07:34.144851+00:00"
 }
