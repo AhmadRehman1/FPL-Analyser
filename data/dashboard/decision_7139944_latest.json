@@ -1,13 +1,13 @@
 {
   "action": "transfer_in:player_bukayo_saka->player_florian_wirtz",
   "action_display": "Bukayo Saka -> Florian Wirtz",
-  "data_asof": "2026-12-22",
+  "data_asof": "2026-12-23",
   "downside_ci": [
-    6.815369510355843,
-    121.94451167118225
+    6.814837450766368,
+    121.9416850396552
   ],
   "entry_id": 7139944,
-  "ep_lift": 22.567401199949494,
+  "ep_lift": 22.566687135146843,
   "gw": 17,
   "price_hint": {
     "confidence": 0.0,
@@ -18,8 +18,8 @@
     "player_uid": "player_florian_wirtz"
   },
   "provenance": {
-    "data_asof": "2026-12-22",
-    "model_version": "ep_v2/un_v2/plan_run3"
+    "data_asof": "2026-12-23",
+    "model_version": "ep_v2/un_v2/plan_run5"
   },
   "runner_up": {
     "action": "transfer_in:player_yoane_wissa->player_thierno_barry",
@@ -28,16 +28,16 @@
       0.0,
       0.0
     ],
-    "ep_lift": 22.56303303319684,
+    "ep_lift": 22.56288952003368,
     "provenance": {
-      "data_asof": "2026-12-22",
-      "model_version": "ep_v2/un_v2/plan_run3"
+      "data_asof": "2026-12-23",
+      "model_version": "ep_v2/un_v2/plan_run5"
     },
     "runner_up": null,
     "sensitivity": [],
     "swaps": [
       {
-        "delta_ep": 22.56303303319684,
+        "delta_ep": 22.56288952003368,
         "in_name": "Thierno Barry",
         "in_player_uid": "player_thierno_barry",
         "out_name": "Yoane Wissa",
@@ -53,7 +53,7 @@
   },
   "sensitivity": [
     {
-      "delta_ep": 0.18501623193252925,
+      "delta_ep": 0.18501054900883673,
       "if_condition": "player_cole_palmer ruled out",
       "if_condition_display": "Cole Palmer ruled out",
       "then_action": "transfer_in:player_cole_palmer->player_florian_wirtz",
@@ -62,7 +62,7 @@
   ],
   "swaps": [
     {
-      "delta_ep": 22.567401199949494,
+      "delta_ep": 22.566687135146843,
       "in_name": "Florian Wirtz",
       "in_player_uid": "player_florian_wirtz",
       "out_name": "Bukayo Saka",
