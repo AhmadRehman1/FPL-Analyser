@@ -1,18 +1,21 @@
-// App-shell service worker: caches the static PWA shell (HTML/CSS/JS/icons/manifest) for
-// installability and offline load, but never touches data/dashboard/*.json -- those are fetched
-// directly from raw.githubusercontent.com with cache: "no-store" by index.html itself, and must
-// always hit the network for fresh gameweek data. Bumping CACHE_NAME is the only thing needed to
-// invalidate old shells on a deploy.
+// App-shell service worker: caches the static PWA shell (HTML/CSS/JS/fonts/icons/manifest) for
+// installability and offline load, but never touches data/ -- the pages fetch that themselves with
+// cache: "no-store", and it must always hit the network for fresh gameweek data. Bumping CACHE_NAME
+// is the only thing needed to invalidate old shells on a deploy.
 //
 // App gap 1: also handles real Web Push -- `push` renders the deadline/injury alert the
 // scheduled pipeline sent via scripts/push_notify.py; `notificationclick` opens the app.
-const CACHE_NAME = "fq-shell-v10";
+const CACHE_NAME = "fq-shell-v12";
 const SHELL_URLS = [
   "./",
   "./index.html",
   "./landing.html",
   "./track-record.html",
   "./manifest.json",
+  "./assets/ui.css",
+  "./assets/ui.js",
+  "./assets/fonts/archivo.woff2",
+  "./assets/fonts/archivo-ext.woff2",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-512-maskable.png",
@@ -55,10 +58,9 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
-  // Only ever intercept same-origin GETs for the app shell -- everything else (in particular
-  // every data/dashboard/*.json fetch, which lives on a different origin entirely) passes
-  // straight through to the network untouched.
-  if (event.request.method !== "GET" || url.origin !== self.location.origin) return;
+  // Only same-origin GETs for the app shell. Data passes straight through: it lives on another origin
+  // in production, and next to the app in local and staging copies.
+  if (event.request.method !== "GET" || url.origin !== self.location.origin || url.pathname.includes("/data/")) return;
 
   event.respondWith(
     caches.match(event.request).then((cached) => {

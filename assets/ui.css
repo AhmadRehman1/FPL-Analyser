@@ -143,7 +143,7 @@ select.field{appearance:none;-webkit-appearance:none;padding-right:40px;backgrou
 .row-v{flex-shrink:0;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;}
 .row-v small{display:block;font-size:var(--t-1);font-weight:450;color:var(--ink-3);}
 .row>.i{color:var(--ink-3);}
-.kv .row{min-height:42px;padding:6px 0;} .kv .row-t{font-weight:450;color:var(--ink-2);}
+.kv .row{min-height:42px;padding:6px 0;} .kv .row-t{font-weight:450;color:var(--ink-2);} .kv .row-main{flex:1 0 34%;} .kv .row-v{flex-shrink:1;}
 @media (hover:hover){ a.row:hover,button.row:hover{background:color-mix(in oklab,var(--sunk) 55%,transparent);} }
 
 .stats{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));}

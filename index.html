@@ -130,7 +130,7 @@
   .sheet h3.sheet-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:var(--s-5) 0 var(--s-2);font-size:var(--t-4);font-weight:740;}
   .sheet-h small{font-size:var(--t-1);font-weight:450;color:var(--ink-3);}
   .sheet-end{margin-top:var(--s-5);}
-  .sheet-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--s-5);} .sheet-acts .btn{flex:1 1 180px;}
+  .sheet-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--s-5);} .sheet-acts .btn{flex:1 1 auto;}
   @media (min-width:700px){ .sheet-overlay{align-items:center;padding:28px;} .sheet{max-width:620px;max-height:86vh;border-radius:22px;padding-inline:28px;} .sheet-bar{margin-right:-14px;} }
 
   /* ==== HOME ==== */
@@ -221,7 +221,7 @@
     .player-list{display:none;} .player-table{display:block;}
     .ptable-scroll{max-height:min(72vh,840px);overflow:auto;border:1px solid var(--line);border-radius:var(--r-3);background:var(--panel);overscroll-behavior:contain;}
     .ptable{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:var(--t-2);}
-    .ptable .c-player{width:25%;} .ptable .c-fix{width:168px;} .ptable .c-cmp{width:50px;}
+    .ptable col{width:54px;} .ptable .c-player{width:auto;} .ptable .c-price,.ptable .c-value,.ptable .c-ownership,.ptable .c-ict{width:66px;} .ptable .c-x5{width:82px;} .ptable .c-fix{width:180px;} .ptable .c-cmp{width:50px;}
     .ptable th{position:sticky;top:0;z-index:2;padding:0;background:var(--panel);border-bottom:1px solid var(--line-2);text-align:right;font-weight:600;} .ptable th:first-child,.ptable .pt-h-fix{text-align:left;}
     .pt-sort{display:inline-flex;align-items:center;gap:2px;min-height:44px;padding:0 8px;font-size:var(--t-1);font-weight:600;color:var(--ink-2);white-space:nowrap;} .is-sorted .pt-sort{color:var(--ink);font-weight:750;}
     .pt-n{font-size:var(--t-1);color:var(--ink-3);}
@@ -241,7 +241,6 @@
   /* ==== PLAYER, PROFILE AND OTHER SHEETS ==== */
   .player-head{display:flex;align-items:center;gap:14px;margin-bottom:10px;} .player-head p{margin-top:3px;}
   .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;} .tags:empty{display:none;} a.tag{text-decoration:none;}
-  .sheet-acts.three .btn{flex-basis:90px;}
   .xp{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);}
   .xp-c{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0 6px;border-radius:var(--r-2);font-size:var(--t-1);font-variant-numeric:tabular-nums;text-align:center;} .xp-c b{font-weight:600;} .xp-c.pick{background:var(--sunk);} .xp-c.pick b{font-weight:800;}
   .xp-c .fine{line-height:1.3;} .xp-c .fd{min-width:0;padding:1px 4px;gap:2px;font-stretch:78%;}
@@ -2768,7 +2767,7 @@ function resolvePreviewSquad(previewSquad) {
 const CHIP_PREVIEW_TITLES = {
   wildcard: "What Wildcard would look like",
   free_hit: "What Free Hit would look like",
-  "model-team": "The model's current squad",
+  "model-team": "The engine's current squad",
   plan: "The squad that week",
 };
 
@@ -2777,7 +2776,7 @@ function chipPreviewSquadBlock(chipType, previewSquad) {
   const card = p => ({ name: p.web_name, club: p.team_name, pos: p.position, value: p.price != null ? fmtMoney(p.price) : null, arm: p.isCaptain ? "C" : p.isVice ? "V" : "", href: p.id != null ? `#player-${p.id}` : null });
   const squad = resolvePreviewSquad(previewSquad), bench = squad.filter(p => !p.in_xi);
   const note = {
-    "model-team": "The model's actual 15, committed before the last deadline. It plays this team itself, with no human in the loop.",
+    "model-team": "The engine's actual 15, committed before the last deadline. It plays this team itself, with no human in the loop.",
     plan: "The projected line-up for that gameweek. Not a pick, and never submitted to FPL.",
   }[chipType] || "The squad the engine solved for while valuing this chip. Not a pick, and never submitted to FPL.";
   return `
@@ -3375,7 +3374,7 @@ function renderTransferTable() {
     <div class="ptable-scroll" id="ptable-scroll" onscroll="onPlayerTableScroll()" tabindex="0" role="region" aria-label="Players">
       <table class="ptable num">
         <caption class="sr-only">${rows.length} players. Activate a column header to sort by it; Shift plus click adds a second sort.</caption>
-        <colgroup><col class="c-player">${TABLE_COLUMNS.slice(1, -1).map(() => "<col>").join("")}<col class="c-fix"><col class="c-cmp"></colgroup>
+        <colgroup><col class="c-player">${TABLE_COLUMNS.slice(1, -1).map(k => `<col class="c-${k}">`).join("")}<col class="c-fix"><col class="c-cmp"></colgroup>
         <thead><tr>${TABLE_COLUMNS.map(k => playerTableHeaderCell(k, sortKeys)).join("")}<th><span class="sr-only">Compare</span></th></tr></thead>
         <tbody id="ptable-body"></tbody>
       </table>
@@ -5140,7 +5139,7 @@ function openPlayerSheet(id) {
     ${isFlagged(p) ? `<div class="note ${isSevereFlag(p) ? "note-out" : "note-hot"}" style="margin-bottom:14px;">${icon("alert", 18)}<span><b>${escapeHtml(p.news || "Flagged by the club")}</b>${p.chance_of_playing_next_round != null ? `<br>${p.chance_of_playing_next_round}% chance of playing next` : ""}</span></div>` : ""}
     <div class="stats four" style="--n:4;">${stat("next 5 GWs", m.x5 != null ? m.x5.toFixed(1) : "&ndash;")}${stat("price", fmtMoney(p.price))}${stat("form", p.form ?? "&ndash;")}${stat("owned", p.selected_by_percent != null ? `${p.selected_by_percent}%` : "&ndash;")}</div>
     ${playerWhyLine(p, upcoming[0])}
-    <div class="sheet-acts three" style="margin-top:14px;">
+    <div class="sheet-acts" style="margin-top:14px;">
       <button class="btn ${picked ? "btn-you" : ""}" aria-pressed="${picked}" onclick="toggleCompare(${p.id});openPlayerSheet(${p.id});">${icon(picked ? "check" : "compare", 18)}${picked ? "Comparing" : "Compare"}</button>
       <button class="btn ${watched ? "btn-you" : ""}" aria-pressed="${watched}" onclick="togglePlanWatchlist(${p.id}, true);openPlayerSheet(${p.id});">${icon("star", 18)}${watched ? "Watching" : "Watch"}</button>
     </div>
@@ -5170,7 +5169,7 @@ function playerSheetLocalActions(p) {
   const btn = (on, label, act) => `<button class="btn ${on ? "btn-you" : ""}" aria-pressed="${on}" onclick="${act};openPlayerSheet(${p.id});">${on ? icon("check", 16) : ""}${label}</button>`;
   return `
     <h3 class="sheet-h">Try on your pitch</h3>
-    <div class="sheet-acts three" style="margin-top:0;">${btn(cap, "Captain", `setLocalCaptain(${cap ? "null" : p.id})`)}${btn(vice, "Vice", `setLocalVice(${vice ? "null" : p.id})`)}${btn(locked, locked ? "Locked" : "Lock", `toggleLock(${p.id})`)}</div>
+    <div class="sheet-acts" style="margin-top:0;">${btn(cap, "Captain", `setLocalCaptain(${cap ? "null" : p.id})`)}${btn(vice, "Vice", `setLocalVice(${vice ? "null" : p.id})`)}${btn(locked, locked ? "Locked" : "Lock", `toggleLock(${p.id})`)}</div>
     <p class="fine sheet-end">Shown on your Team tab on this device only. A locked player is kept out of transfer ideas. Nothing is sent to FPL.</p>`;
 }
 
@@ -5193,8 +5192,8 @@ function leaderboardBlock() {
   const rows = [model, ...others].sort((a, b) => b.total_points - a.total_points);
   return `
     <h3 class="sheet-h">Against simple strategies<small>${escapeHtml(lb.season || "")}, GW${lb.start_gameweek ?? "?"} to GW${lb.end_gameweek ?? "?"}</small></h3>
-    <div class="rows kv">${rows.map(r => `<div class="row"><div class="row-main row-t" ${r === model ? `style="font-weight:700;color:var(--ink);"` : ""}>${escapeHtml(r.name)}${r.n_gameweeks_skipped ? `, ${r.n_gameweeks_skipped} skipped` : ""}</div><div class="row-v">${r.total_points.toFixed(0)}<small>${r === model ? `over ${plural(r.n_gameweeks, "gameweek")}` : r.model_beats_baseline_by === 0 ? "level with the model" : `model ${Math.abs(r.model_beats_baseline_by).toFixed(0)} ${r.model_beats_baseline_by > 0 ? "ahead" : "behind"}`}</small></div></div>`).join("")}</div>
-    <p class="small" style="margin-top:8px;">One evolving squad for the whole run, not a fresh pick each week. ${lb.honest_losses && lb.honest_losses.length ? `The model did <b>not</b> beat ${listOf(lb.honest_losses.map(escapeHtml))} over this stretch.` : "The model beat every one of them over this stretch."}</p>`;
+    <div class="rows kv">${rows.map(r => `<div class="row"><div class="row-main row-t" ${r === model ? `style="font-weight:700;color:var(--ink);"` : ""}>${escapeHtml(r.name)}${r.n_gameweeks_skipped ? `, ${r.n_gameweeks_skipped} skipped` : ""}</div><div class="row-v">${r.total_points.toFixed(0)}<small>${r === model ? `over ${plural(r.n_gameweeks, "gameweek")}` : r.model_beats_baseline_by === 0 ? "level with the engine" : `engine ${Math.abs(r.model_beats_baseline_by).toFixed(0)} ${r.model_beats_baseline_by > 0 ? "ahead" : "behind"}`}</small></div></div>`).join("")}</div>
+    <p class="small" style="margin-top:8px;">One evolving squad for the whole run, not a fresh pick each week. ${lb.honest_losses && lb.honest_losses.length ? `The engine did <b>not</b> beat ${listOf(lb.honest_losses.map(escapeHtml))} over this stretch.` : "It beat every one of them over this stretch."}</p>`;
 }
 
 function modelTeamBlock() {
@@ -5204,7 +5203,7 @@ function modelTeamBlock() {
   const squad = (mt.current_squad || []).map(p => ({ player_name: p.name, club: null, in_xi: p.in_xi, is_captain: p.is_captain, is_vice: false }));
   const kv = (label, value, cls) => `<div class="row"><div class="row-main row-t">${label}</div><div class="row-v ${cls || ""}">${value}</div></div>`, tone = n => n > 0 ? "up" : n < 0 ? "down" : "";
   return `
-    <h3 class="sheet-h">The model's own team</h3>
+    <h3 class="sheet-h">Its own team</h3>
     <p class="small" style="margin-bottom:10px;">It plays FPL itself. Every call is published before the deadline with no human in the loop, then scored by FPL's rules.</p>
     <div class="stats" style="margin-bottom:12px;">${stat(`points after GW${mt.current_gameweek}`, mt.total_realized_points)}${stat("against the average", sign(mt.total_vs_field), tone(mt.total_vs_field))}${stat("gameweeks scored", mt.n_gameweeks_scored)}</div>
     <div class="rows kv">
@@ -5414,7 +5413,7 @@ function appearanceBlock() {
 }
 
 // Three views, so settings aren't at the bottom of the model's whole history.
-const PROFILE_VIEWS = { you: "You", model: "The model", app: "App" };
+const PROFILE_VIEWS = { you: "You", model: "The engine", app: "App" };
 function setProfileView(view) { state.profileView = view; openProfileSheet(); }
 function openProfileSheet() {
   const p = state.profile, view = PROFILE_VIEWS[state.profileView] ? state.profileView : "you";
