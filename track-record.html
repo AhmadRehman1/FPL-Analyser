@@ -84,9 +84,8 @@
   .key{display:inline-flex;align-items:center;gap:6px;} .key i{width:10px;height:10px;border-radius:2px;background:var(--line-2);}
   .key .k-tick{width:2px;height:14px;border-radius:0;background:var(--ink);} .key .k-in{background:var(--in-fill);} .key .k-out{background:var(--out-fill);} .key .k-ink{background:var(--ink);} .key .k-was{background:var(--ink-3);}
   .scrub{position:relative;cursor:crosshair;touch-action:pan-y;user-select:none;-webkit-user-select:none;}
-  .readout{display:flex;align-items:flex-start;gap:4px;min-height:74px;margin-top:10px;padding-top:4px;}
-  .readout-t{flex:1 1 auto;min-width:0;padding-top:7px;} .readout-t b{font-weight:700;}
-  .readout-n{padding-top:6px;font-size:var(--t-4);font-weight:760;}
+  .says{margin-top:10px;min-height:40px;font-size:var(--t-2);line-height:1.45;color:var(--ink-2);} .says b{color:var(--ink);}
+  .readout{display:flex;align-items:flex-start;gap:4px;margin-top:10px;} .readout .says{flex:1 1 auto;min-width:0;min-height:66px;margin-top:8px;}
   .step{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;color:var(--ink-2);} .step:last-child{margin-right:-12px;} .step:disabled{opacity:.3;}
   @media (hover:hover){ .step:hover:enabled{background:var(--sunk);} }
 
@@ -97,7 +96,7 @@
   .lead-t i{position:absolute;top:14px;height:14px;background:var(--in-fill);border-radius:0 4px 4px 0;} .lead-t i.down{background:var(--out-fill);border-radius:4px 0 0 4px;}
   .lead-t b{position:absolute;top:10px;width:2px;height:22px;margin-left:-1px;background:var(--ink);box-shadow:0 0 0 1.5px var(--page);}
   .lead-v{text-align:right;line-height:1.2;} .lead-v b{font-size:var(--t-3);font-weight:750;} .lead-v small{display:block;font-size:var(--t-1);color:var(--ink-3);}
-  .lead.on .lead-n{font-weight:750;}
+  .lead.on .lead-n,.pair.on small{font-weight:750;color:var(--ink);}
 
   /* the season from GW1 to GW38: what is still blank hasn't been played */
   .eras{display:grid;}
@@ -115,15 +114,15 @@
   .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin-top:var(--s-4);} .two h3{margin-bottom:6px;}
   .two .row{min-height:44px;padding:5px 0;gap:8px;font-size:var(--t-2);} .two .row-main{color:var(--ink-2);} .two .row b{color:var(--ink);}
 
-  .split{display:flex;gap:2px;height:28px;margin:8px 0 6px;} .split i{display:flex;align-items:center;min-width:26px;padding:0 9px;border-radius:4px;background:var(--line-2);color:#111413;font-size:var(--t-2);font-weight:750;font-style:normal;}
-  .split .better{background:var(--fd-1);color:var(--fd-1-ink);} .split .worse{background:var(--fd-5);color:var(--fd-5-ink);}
-  .split-k{display:flex;flex-wrap:wrap;gap:2px 16px;}
-  .tally{padding:12px 0 14px;border-top:1px solid var(--line);} .tally:last-of-type{border-bottom:1px solid var(--line);} .tally .why-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;}
+  .tally{padding:12px 0 14px;border-top:1px solid var(--line);} .tally:last-of-type{border-bottom:1px solid var(--line);}
+  .tally-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;} .tally-h b{white-space:nowrap;}
+  .split{display:flex;gap:2px;height:10px;margin:10px 0 8px;} .split i{border-radius:3px;background:var(--line-2);} .split .k-in{background:var(--in-fill);} .split .k-out{background:var(--out-fill);}
+  .tally .chart-t{font-size:var(--t-2);color:var(--ink-2);} .tally .chart-t b{color:var(--ink);}
 
-  .pairs{display:flex;height:150px;border-bottom:1px solid var(--line-2);}
-  .pair{position:relative;flex:1 1 0;display:flex;align-items:flex-end;justify-content:center;gap:2px;font-size:var(--t-1);font-variant-numeric:tabular-nums;}
+  .pairs{display:flex;height:172px;}
+  .pair{position:relative;flex:1 1 0;display:flex;align-items:flex-end;justify-content:center;gap:2px;padding-bottom:23px;font-size:var(--t-1);font-variant-numeric:tabular-nums;}
   .pair i{width:min(16px,30%);border-radius:3px 3px 0 0;background:var(--line-2);} .pair i+i{background:var(--ink);} .pair em{position:absolute;left:0;right:0;text-align:center;font-style:normal;font-weight:700;line-height:18px;}
-  .pairs-x{display:flex;margin-top:5px;} .pairs-x span{flex:1 1 0;text-align:center;font-size:var(--t-1);color:var(--ink-3);white-space:nowrap;} .pairs-x .on{color:var(--ink);font-weight:750;}
+  .pair small{position:absolute;left:0;right:0;bottom:0;padding-top:4px;border-top:1px solid var(--line-2);font-size:var(--t-1);line-height:18px;text-align:center;white-space:nowrap;color:var(--ink-3);}
 
   /* ==== TABLES ==== */
   .data{width:100%;border-collapse:collapse;font-size:var(--t-2);line-height:1.35;font-variant-numeric:tabular-nums;}
@@ -132,12 +131,12 @@
   .data th:first-child,.data td:first-child,.data .l{text-align:left;} .data th:first-child,.data td:first-child{padding-left:0;}
   .data tr:last-child td{border-bottom:1px solid var(--line);} .data .strong{font-weight:750;}
   .data .grp th{padding:16px 0 6px;font-size:var(--t-2);font-weight:700;color:var(--ink);}
-  .data .i{color:var(--ink-3);margin:0 1px;vertical-align:-.16em;}
+  .to{color:var(--ink-3);margin:0 3px;vertical-align:-.16em;}
 
   @media (min-width:1080px){
     .record{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:0 72px;align-items:start;}
     .answer{position:sticky;top:8px;} .evidence>.sec:first-child{margin-top:var(--s-3);}
-    .lead{grid-template-columns:74px minmax(0,1fr) 78px;}
+    .lead{grid-template-columns:74px minmax(0,1fr) 78px;} .last .btn{width:auto;min-width:220px;}
   }
 </style>
 </head>
@@ -204,6 +203,7 @@ const plural = (n, one) => `${n} ${n === 1 ? one : one + "s"}`;
 const versus = (n) => n > 0 ? `${plural(n, "point")} ahead of` : n < 0 ? `${plural(-n, "point")} behind` : "level with";
 const fmtTime = (iso) => iso ? new Date(iso).toLocaleString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
 const stat = (label, value) => `<div class="stat"><div class="stat-v">${value}</div><div class="stat-l">${label}</div></div>`;
+const arrow = `<svg class="i to" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">${FQUI.ICONS["arrow-right"]}</svg><span class="sr-only"> out for </span>`;
 const fold = (label, body) => `<details class="fold"><summary>${label}${icon("down", 18)}</summary>${body}</details>`;
 const missing = (what) => `<p class="note" style="margin-top:12px;">${icon("info", 18)}<span>${what} didn't load. <a href="track-record.html">Try again</a></span></p>`;
 
@@ -242,7 +242,7 @@ function seasonsSection(bt) {
   const seasons = fullSeasons(bt), live = Object.values((bt && bt.seasons) || {}).find(s => s.in_progress);
   if (!seasons.length) return `<section class="sec"><h2>Past seasons, replayed</h2>${missing("The replayed seasons")}</section>`;
   const lo = Math.min(0, ...seasons.map(s => s.lead)) * 1.04, hi = Math.max(...seasons.flatMap(s => [s.lead, s.real.top_100k - s.real.median])) * 1.03;
-  const at = (v) => (100 * (v - lo) / (hi - lo)).toFixed(2);
+  const at = (v) => (100 * (v - lo) / (hi - lo)).toFixed(2), least = Math.min(...seasons.map(s => s.lead));
   const row = (s, i) => `
     <div class="lead" data-i="${i}"><span class="lead-n">${esc(s.name)}</span>
       <span class="lead-t"><i class="${s.lead < 0 ? "down" : ""}" style="left:${at(Math.min(0, s.lead))}%;width:${(at(Math.max(0, s.lead)) - at(Math.min(0, s.lead))).toFixed(2)}%"></i>${["top_1m", "top_500k", "top_100k"].map(k => `<b style="left:${at(s.real[k] - s.real.median)}%"></b>`).join("")}</span>
@@ -254,6 +254,7 @@ function seasonsSection(bt) {
       <div class="chart">
         <p class="chart-t"><span class="key"><i class="k-in"></i>Points ahead of the median manager</span><span class="key"><i class="k-tick"></i>What made the top 1m, 500k and 100k</span></p>
         <div class="scrub" data-chart="seasons" style="--zero:${at(0)}%">${seasons.map(row).join("")}</div>
+        <p class="says" data-says="seasons"></p>
       </div>
       ${fold("Season totals", `<table class="data">
         <thead><tr><th>Season</th><th>Engine</th><th>Median</th><th>Top 1m</th><th>Top 500k</th><th>Top 100k</th></tr></thead>
@@ -261,14 +262,16 @@ function seasonsSection(bt) {
       ${live ? `<p class="small" style="margin-top:8px;">This season, replayed the same way over GW1 to GW${live.gameweeks}: <b>${live.points}</b> points against the average manager's ${live.real.average}.</p>` : ""}
       <h3 style="margin:var(--s-5) 0 var(--s-2);">How sure is that?</h3>
       <div class="rows">
-        ${[["It is a replay, not a promise", "A backtest is evidence about the past. Next season is a new one."],
-          ["Luck alone moves a season by about 100 points", "Either way. Read each lead above with that in mind."],
+        ${[["It is a replay", "A backtest is evidence, not a promise: these seasons had already been played."],
+          ["Luck alone moves a season by about 100 points either way", least < 100 ? "Not every lead above is bigger than that." : `Every lead above is bigger than that. The smallest is ${least}.`],
           ["It saw the final fixture list", "So it knew about rearranged matches earlier than a real manager could."],
-          ["The rank lines are estimates", "They come from a random sample of 900 real managers."]]
+          ["The lines it is measured against are estimates", "The median, which half of managers finish above, and the top 1m, 500k and 100k come from a random sample of 900 real managers."]]
           .map(([t, s]) => `<div class="row"><div class="row-main"><div class="row-t">${t}</div><div class="row-s">${s}</div></div></div>`).join("")}
       </div>
     </section>`;
 }
+
+const seasonSays = ({ name, points, real }) => `<b>${esc(name)}: ${points} points.</b> The median manager had ${real.median}. It took ${real.top_1m} to make the top 1m, ${real.top_500k} for the top 500k and ${real.top_100k} for the top 100k.`;
 
 // ---- this season, live ----------------------------------------------------------------------
 const NOW = "engine-v2", LAST_GW = 38, ENOUGH = 8; // fewer gameweeks than this says nothing, the advice log's own bar
@@ -293,7 +296,7 @@ function decision(w) {
 }
 function decisionHtml(w, most = 99) {
   const { what, moves } = decision(w);
-  const list = moves.slice(0, most).map(([o, i]) => `${esc(o)}${icon("arrow-right", 13)}<span class="sr-only"> out for </span>${esc(i)}`);
+  const list = moves.slice(0, most).map(([o, i]) => `${esc(o)}${arrow}${esc(i)}`);
   return [what && esc(what), ...list].filter(Boolean).join(", ") + (moves.length > most ? ` and ${moves.length - most} more` : "");
 }
 // Points are before hits; the difference isn't.
@@ -331,11 +334,11 @@ function weeksChart(team) {
       <div class="eras" style="grid-template-columns:${spans.map(s => `${s.to - s.from + 1}fr`).join(" ")}">${spans.map(s => `<div class="era ${s.cls}"><h3>${s.name}</h3><p>${s.value}</p><small>${s.note}</small></div>`).join("")}</div>
       <div class="scrub weeks" data-chart="weeks" style="--zero:${px(0).toFixed(1)}px">${weeks.map(bar).join("")}</div>
       <div class="weeks-x" aria-hidden="true"><span style="left:0">GW1</span>${took ? `<span style="left:${(100 * (took - .5) / LAST_GW).toFixed(1)}%">GW${took}</span>` : ""}<span style="left:100%">GW${LAST_GW}</span></div>
-      <div class="readout"><div class="readout-t" data-says="weeks"></div><button class="step" data-step="-1" aria-label="Previous gameweek">${icon("left", 20)}</button><button class="step" data-step="1" aria-label="Next gameweek">${icon("right", 20)}</button></div>
+      <div class="readout"><div class="says" data-says="weeks"></div><button class="step" data-step="-1" aria-label="Previous gameweek">${icon("left", 20)}</button><button class="step" data-step="1" aria-label="Next gameweek">${icon("right", 20)}</button></div>
     </div>`;
 }
 function weekSays(w) {
-  return `<div class="row-t">GW${w.gameweek}${w.delta_vs_field == null ? "" : `: ${signed(w.delta_vs_field)}`}</div><div class="row-s">${decisionHtml(w, 2)}</div><div class="row-s">${scoreText(w)}</div>`;
+  return `<div><b>GW${w.gameweek}${w.delta_vs_field == null ? "" : `: ${signed(w.delta_vs_field)}`}</b></div><div>${decisionHtml(w, 2)}</div><div>${scoreText(w)}</div>`;
 }
 
 // Three each way, from whichever of the two has played enough gameweeks to have a best and a worst.
@@ -368,7 +371,7 @@ function liveSection(team) {
   return `
     <section class="sec" id="live">
       <h2>This season, live</h2>
-      <p class="small">The engine plays a team of its own, with no human in the loop. Every decision is committed to the public repository before its deadline and scored by FPL's own rules, against the average manager. The current engine took the squad and its score over mid-season, so the two are kept apart.</p>
+      <p class="small">The engine also plays a team of its own, with no human in the loop. Every decision is committed to the public repository before its deadline and scored by FPL's own rules. The current engine took this team over mid-season, so the two are kept apart.</p>
       ${weeksChart(team)}
       ${bestAndWorst(team)}
       <p class="small" style="margin-top:var(--s-3);">Together: <b>${team.total_realized_points}</b> points after GW${team.current_gameweek}, ${versus(team.total_vs_field)} the average manager.${chips.length ? ` Chips: ${chips.join(", ")}.` : ""}</p>
@@ -378,13 +381,14 @@ function liveSection(team) {
 }
 
 // ---- how its advice turned out --------------------------------------------------------------
-function tally(name, a) {
-  const parts = [["better", a.n_recommendation_would_have_scored_more, "better"], ["", a.n_tied, "the same"], ["worse", a.n_actual_scored_more, "worse"]];
+function tally(name, a, since) {
+  const parts = [["k-in", a.n_recommendation_would_have_scored_more, "better"], ["", a.n_tied, "the same"], ["k-out", a.n_actual_scored_more, "worse"]];
   return `
     <div class="tally">
-      <div class="why-h"><h3>${name}</h3><b class="num">${signed(a.total_point_delta_if_followed)} points</b></div>
-      <div class="split" aria-hidden="true">${parts.filter(p => p[1]).map(([cls, n]) => `<i class="${cls}" style="flex:${n} 1 0">${n}</i>`).join("")}</div>
-      <p class="small">Over ${plural(a.n_realized, "decision")}, following it would have scored better ${a.n_recommendation_would_have_scored_more} times, worse ${a.n_actual_scored_more} times and the same ${a.n_tied} times: ${signed(a.mean_point_delta_if_followed, 1)} points a decision.</p>
+      <div class="tally-h"><h3>${name}</h3><b class="num">${signed(a.total_point_delta_if_followed)} points</b></div>
+      <p class="small">${since || ""}Over ${plural(a.n_realized, "decision")}, following it would have changed the score by ${signed(a.mean_point_delta_if_followed, 1)} points a time.</p>
+      <div class="split" aria-hidden="true">${parts.filter(p => p[1]).map(([cls, n]) => `<i class="${cls}" style="flex:${n} 1 0"></i>`).join("")}</div>
+      <p class="chart-t">${parts.map(([cls, n, word]) => `<span class="key"><i class="${cls}"></i><span><b>${n}</b> ${word}</span></span>`).join("")}</p>
     </div>`;
 }
 function adviceSection(data) {
@@ -396,7 +400,7 @@ function adviceSection(data) {
       <p class="small">The line-up it recommended to each tracked team, logged before the deadline and scored against what the manager really got, hits included.</p>
       <div style="margin-top:var(--s-3);">
         ${now.n_realized ? tally("Current engine", now) : `<div class="tally"><h3>Current engine</h3><p class="small">Logging started with this engine. The first results land when its first gameweek finishes.</p></div>`}
-        ${before.n_realized ? tally("Original model, retired December 2026", before) : ""}
+        ${before.n_realized ? tally("Original model", before, "Retired in December 2026. ") : ""}
       </div>
       ${now.n_realized && !now.ready ? `<p class="small" style="margin-top:8px;">Too few gameweeks to draw a conclusion from yet.</p>` : ""}
       ${now.n_realized ? fold("Every logged decision", `<table class="data"><thead><tr><th>Week</th><th class="l">Advice</th><th>Manager</th><th>If followed</th><th>Difference</th></tr></thead><tbody>
@@ -412,16 +416,18 @@ function reliabilitySection(rows) {
   return `
     <section class="sec" id="projections">
       <h2>When it says 5 points, do they score 5?</h2>
-      <p class="small">On average, yes. Players it put at ${five.from} to ${five.to > 20 ? "more" : five.to} points averaged <b>${five.projected.toFixed(2)}</b> projected and <b>${five.scored.toFixed(2)}</b> scored. That covers every player in every gameweek of 2021\u201326, projected by a model that had not seen that season. Any one player can still land a long way from his number.</p>
+      <p class="small">${Math.abs(five.scored - five.projected) < .25 ? "On average, yes." : "Not quite."} Players it put at ${binName(five)} points were projected <b>${five.projected.toFixed(2)}</b> on average and scored <b>${five.scored.toFixed(2)}</b>. The check covers every player-gameweek of 2021\u201326, each projected by a model that had not seen that season. These are averages: any one player can still land a long way from their number.</p>
       <div class="chart">
         <p class="chart-t"><span class="key"><i></i>Projected points</span><span class="key"><i class="k-ink"></i>Points scored</span></p>
-        <div class="pairs" role="img" aria-label="Projected and scored points by projected range. The table below has the numbers.">${rows.map(r => `<span class="pair"><em style="bottom:${(Number(px(Math.max(r.projected, r.scored))) + 1).toFixed(1)}px">${r.scored.toFixed(1)}</em><i style="height:${px(r.projected)}px"></i><i style="height:${px(r.scored)}px"></i></span>`).join("")}</div>
-        <div class="pairs-x" aria-hidden="true">${rows.map(r => `<span class="${r === five ? "on" : ""}">${binName(r)}</span>`).join("")}</div>
+        <div class="scrub pairs" data-chart="pairs">${rows.map((r, i) => `<span class="pair" data-i="${i}"><em style="bottom:${(Number(px(Math.max(r.projected, r.scored))) + 24).toFixed(1)}px">${r.scored.toFixed(1)}</em><i style="height:${px(r.projected)}px"></i><i style="height:${px(r.scored)}px"></i><small>${binName(r)}</small></span>`).join("")}</div>
+        <p class="says" data-says="pairs"></p>
       </div>
-      ${fold("The numbers", `<table class="data"><thead><tr><th>Projected</th><th>Player gameweeks</th><th>Average projected</th><th>Average scored</th></tr></thead>
+      ${fold("The numbers", `<table class="data"><thead><tr><th>Projected</th><th>Player-gameweeks</th><th>Average projected</th><th>Average scored</th></tr></thead>
         <tbody>${rows.map(r => `<tr><td>${binName(r)}</td><td>${r.players.toLocaleString("en-GB")}</td><td>${r.projected.toFixed(2)}</td><td class="strong">${r.scored.toFixed(2)}</td></tr>`).join("")}</tbody></table>`)}
     </section>`;
 }
+
+const pairSays = (r) => `<b>Projected ${binName(r)} points:</b> ${r.players.toLocaleString("en-GB")} player-gameweeks, ${r.projected.toFixed(2)} projected on average, ${r.scored.toFixed(2)} scored.`;
 
 // ---- the page -------------------------------------------------------------------------------
 function page({ team, record, backtest }) {
@@ -430,39 +436,42 @@ function page({ team, record, backtest }) {
     answer: `${pastAnswer(seasons)}${liveAnswer(team)}
       ${record ? `<p class="fine as-of">Updated ${fmtTime(record.generated_at)}.${model && model.seasons ? ` The model is trained on ${plural(model.seasons.length, "season")}.` : ""}</p>` : ""}`,
     evidence: `${seasonsSection(bt)}${liveSection(team)}${adviceSection(record)}${reliabilitySection(record && record.outcome)}
-      <div class="sec"><a class="btn btn-main btn-wide" href="index.html">Open the app</a></div>`,
+      <div class="sec last"><a class="btn btn-main btn-wide" href="index.html">Open the app</a></div>`,
   };
 }
 
-// Point at, tap, slide along or step through the gameweeks, and the line below says what happened in each.
-function wireWeeks(weeks) {
-  const chart = document.querySelector('[data-chart="weeks"]');
+// Point at, tap, slide along or arrow through a chart, and the line under it says what that mark is.
+// The tables hold the same numbers. `slot` is where an item sits along the chart, `rows` a chart read downwards.
+function wire(name, label, items, say, { slot = (item, i) => i, slots = items.length, rows = false, start = 0 } = {}) {
+  const chart = document.querySelector(`[data-chart="${name}"]`), line = document.querySelector(`[data-says="${name}"]`);
   if (!chart) return;
-  const says = document.querySelector('[data-says="weeks"]'), marks = [...chart.querySelectorAll("[data-i]")], steps = [...document.querySelectorAll("[data-step]")];
-  let at = -1;
+  const marks = [...chart.querySelectorAll("[data-i]")], steps = name === "weeks" ? [...document.querySelectorAll("[data-step]")] : [];
+  let now = -1;
   const pick = (i) => {
-    i = Math.max(0, Math.min(weeks.length - 1, i));
-    if (i === at) return;
-    marks.forEach((m, n) => m.classList.toggle("on", n === i));
-    says.innerHTML = weekSays(weeks[at = i]);
-    steps.forEach(b => { b.disabled = weeks[i + Number(b.dataset.step)] === undefined; });
-    chart.setAttribute("aria-valuenow", weeks[i].gameweek);
-    chart.setAttribute("aria-valuetext", [...says.children].map(c => c.textContent).join(". "));
+    i = Math.max(0, Math.min(items.length - 1, i));
+    if (i === now) return;
+    now = i;
+    marks.forEach(m => m.classList.toggle("on", Number(m.dataset.i) === i));
+    line.innerHTML = say(items[i]);
+    steps.forEach(b => { b.disabled = !items[i + Number(b.dataset.step)]; });
+    chart.setAttribute("aria-valuenow", i + 1);
+    chart.setAttribute("aria-valuetext", line.innerText.replace(/\s*\n\s*/g, ". "));
   };
-  const near = (e) => {
-    const r = chart.getBoundingClientRect(), gw = 1 + LAST_GW * (e.clientX - r.left) / r.width - .5;
-    pick(weeks.reduce((best, w, i) => Math.abs(w.gameweek - gw) < Math.abs(weeks[best].gameweek - gw) ? i : best, 0));
+  const nearest = (e) => {
+    const r = chart.getBoundingClientRect(), pos = slots * (rows ? (e.clientY - r.top) / r.height : (e.clientX - r.left) / r.width) - .5;
+    const far = items.map((item, i) => Math.abs(slot(item, i) - pos));
+    pick(far.indexOf(Math.min(...far)));
   };
-  for (const [k, v] of Object.entries({ role: "slider", tabindex: 0, "aria-label": "Points against the average manager, gameweek by gameweek", "aria-valuemin": weeks[0].gameweek, "aria-valuemax": weeks[weeks.length - 1].gameweek })) chart.setAttribute(k, v);
-  chart.addEventListener("pointerdown", near);
-  chart.addEventListener("pointermove", near);
+  const attrs = { role: "slider", tabindex: 0, "aria-label": label, "aria-valuemin": 1, "aria-valuemax": items.length, "aria-orientation": rows ? "vertical" : "horizontal" };
+  Object.entries(attrs).forEach(([k, v]) => chart.setAttribute(k, v));
+  chart.addEventListener("pointerdown", nearest);
+  chart.addEventListener("pointermove", nearest);
   chart.addEventListener("keydown", (e) => {
-    const to = { ArrowLeft: at - 1, ArrowDown: at - 1, ArrowRight: at + 1, ArrowUp: at + 1, Home: 0, End: weeks.length - 1 }[e.key];
+    const down = rows ? 1 : -1, to = { ArrowLeft: now - 1, ArrowRight: now + 1, ArrowDown: now + down, ArrowUp: now - down, Home: 0, End: items.length - 1 }[e.key];
     if (to !== undefined) { e.preventDefault(); pick(to); }
   });
-  steps.forEach(b => b.addEventListener("click", () => pick(at + Number(b.dataset.step))));
-  // start on the last gameweek with a result
-  pick(weeks.reduce((last, w, i) => w.delta_vs_field != null ? i : last, 0));
+  steps.forEach(b => b.addEventListener("click", () => pick(now + Number(b.dataset.step))));
+  pick(start);
 }
 
 async function load() {
@@ -476,7 +485,11 @@ async function load() {
   const html = page({ team, record, backtest });
   answer.innerHTML = html.answer;
   document.getElementById("evidence").innerHTML = html.evidence;
-  if (team && team.weeks && team.weeks.length) wireWeeks(team.weeks);
+  const seasons = fullSeasons(newest(record && record.backtest, backtest)), weeks = (team && team.weeks) || [], ranges = (record && record.outcome) || [];
+  if (seasons.length) wire("seasons", "Points ahead of the median manager, season by season", seasons, seasonSays, { rows: true });
+  // both start on what the text beside them is about: the last gameweek with a result, and 5 points
+  if (weeks.length) wire("weeks", "Points against the average manager, gameweek by gameweek", weeks, weekSays, { slot: w => w.gameweek - 1, slots: LAST_GW, start: weeks.filter(w => w.delta_vs_field != null).length - 1 });
+  if (ranges.length) wire("pairs", "Projected and scored points, by projected range", ranges, pairSays, { start: ranges.findIndex(r => r.from <= 5 && r.to > 5) });
 }
 load();
 </script>
