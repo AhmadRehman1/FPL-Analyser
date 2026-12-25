@@ -74,7 +74,7 @@
   .figure{display:flex;align-items:center;gap:14px;margin:var(--s-4) 0;}
   .figure b{font-size:64px;font-weight:830;font-stretch:106%;line-height:.86;letter-spacing:-.045em;white-space:nowrap;}
   .figure span{font-size:var(--t-3);line-height:1.35;}
-  .answer .stats{margin-bottom:var(--s-5);}
+  .answer .stats,#answer .note{margin-bottom:var(--s-5);}
   .as-of{margin-top:var(--s-3);}
 
   /* ==== CHARTS ==== */
@@ -90,7 +90,7 @@
   @media (hover:hover){ .step:hover:enabled{background:var(--sunk);} }
 
   /* points ahead of the median, one row a season; the ticks are that season's rank lines */
-  .lead{display:grid;grid-template-columns:58px minmax(0,1fr) 62px;align-items:center;height:42px;font-size:var(--t-2);font-variant-numeric:tabular-nums;}
+  .lead{display:grid;grid-template-columns:62px minmax(0,1fr) 62px;align-items:center;height:42px;font-size:var(--t-2);font-variant-numeric:tabular-nums;}
   .lead-t{position:relative;height:100%;}
   .lead-t::before{content:"";position:absolute;left:var(--zero);top:0;bottom:0;border-left:1px solid var(--line-2);}
   .lead-t i{position:absolute;top:14px;height:14px;background:var(--in-fill);border-radius:0 4px 4px 0;} .lead-t i.down{background:var(--out-fill);border-radius:4px 0 0 4px;}
@@ -227,14 +227,14 @@ const meanLead = (seasons) => Math.round(seasons.reduce((t, s) => t + s.lead, 0)
 
 function pastAnswer(seasons) {
   if (!seasons.length) return missing("The replayed seasons");
-  const n = seasons.length, won = seasons.filter(s => s.lead > 0).length, least = seasons.reduce((a, b) => b.lead < a.lead ? b : a);
+  const n = seasons.length, won = seasons.filter(s => s.lead > 0).length, worst = seasons.reduce((a, b) => b.lead < a.lead ? b : a);
   return `
-    <p class="say"><b>Over past seasons, ${won === n ? "yes" : won > n / 2 ? "mostly" : "no"}.</b> Replayed through ${n === 1 ? "one full season" : `${n} full seasons`}, the engine beat the median manager in ${won === n ? (n === 1 ? "it" : "every one") : won ? `${won} of them` : "none of them"}.</p>
+    <p class="say"><b>Over past seasons, ${won === n ? "yes" : won > n / 2 ? "mostly" : "not reliably"}.</b> Replayed through ${n === 1 ? "one full season" : `${n} full seasons`}, the engine beat the median manager in ${won === n ? (n === 1 ? "it" : "every one") : won ? `${won} of them` : "none of them"}.</p>
     <div class="figure"><b>${signed(meanLead(seasons))}</b><span>points a season against the median manager, on average</span></div>
     <div class="stats">
       ${stat("seasons above the median", `${won} of ${n}`)}
       ${stat("seasons in the top 1m", `${seasons.filter(s => s.points >= s.real.top_1m).length} of ${n}`)}
-      ${stat(`smallest lead, in ${least.name}`, signed(least.lead))}
+      ${stat(`its worst season, ${worst.name}`, signed(worst.lead))}
     </div>`;
 }
 
@@ -271,7 +271,7 @@ function seasonsSection(bt) {
     </section>`;
 }
 
-const seasonSays = ({ name, points, real }) => `<b>${esc(name)}: ${points} points.</b> The median manager had ${real.median}. It took ${real.top_1m} to make the top 1m, ${real.top_500k} for the top 500k and ${real.top_100k} for the top 100k.`;
+const seasonSays = ({ name, points, real }) => `<b>${esc(name)}: ${points} points.</b> Median ${real.median}, top 1m ${real.top_1m}, top 500k ${real.top_500k}, top 100k ${real.top_100k}.`;
 
 // ---- this season, live ----------------------------------------------------------------------
 const NOW = "engine-v2", LAST_GW = 38, ENOUGH = 8; // fewer gameweeks than this says nothing, the advice log's own bar
@@ -356,12 +356,12 @@ function bestAndWorst(team) {
 function weeksTable(team) {
   const row = (w) => {
     const { gain } = decision(w);
-    return `<tr><td>GW${w.gameweek}</td><td class="l">${decisionHtml(w)}<small>${[w.simulated ? "Filled in afterwards, from what was known at the time" : "", w.projected_points != null ? `${w.projected_points.toFixed(0)} points expected` : "", gain != null ? `move worth ${signed(gain, 1)}` : "", hitOf(w) ? `\u2212${hitOf(w)} hit` : ""].filter(Boolean).join(", ")}</small></td>
+    return `<tr><td>GW${w.gameweek}</td><td class="l">${decisionHtml(w)}<small>${[w.simulated ? "Filled in afterwards, from what was known at the time" : "", w.projected_points != null ? `${w.projected_points.toFixed(0)} expected` : "", gain != null ? `move worth ${signed(gain, 1)}` : "", hitOf(w) ? `\u2212${hitOf(w)} hit` : ""].filter(Boolean).join(", ")}</small></td>
       <td>${w.realized_points ?? "\u2013"}</td><td>${w.field_average ?? "\u2013"}</td><td class="strong">${w.delta_vs_field == null ? (w.realized_points == null ? "Next" : "Live") : signed(w.delta_vs_field)}</td></tr>`;
   };
   const group = (name, rows) => rows.length ? `<tbody><tr class="grp"><th colspan="5">${name}</th></tr>${rows.map(row).join("")}</tbody>` : "";
   const weeks = [...(team.weeks || [])].reverse();
-  return `<table class="data"><thead><tr><th>Week</th><th class="l">Decision</th><th>Points</th><th>Average</th><th>Difference</th></tr></thead>
+  return `<table class="data"><thead><tr><th>Week</th><th class="l">Decision</th><th>Points</th><th>Average</th><th><span aria-hidden="true">+/\u2212</span><span class="sr-only">Difference</span></th></tr></thead>
     ${group("Current engine", weeks.filter(w => w.engine === NOW))}${group("Original model", weeks.filter(w => w.engine !== NOW))}</table>`;
 }
 
@@ -382,11 +382,11 @@ function liveSection(team) {
 
 // ---- how its advice turned out --------------------------------------------------------------
 function tally(name, a, since) {
-  const parts = [["k-in", a.n_recommendation_would_have_scored_more, "better"], ["", a.n_tied, "the same"], ["k-out", a.n_actual_scored_more, "worse"]];
+  const mean = a.mean_point_delta_if_followed, parts = [["k-in", a.n_recommendation_would_have_scored_more, "better"], ["", a.n_tied, "the same"], ["k-out", a.n_actual_scored_more, "worse"]];
   return `
     <div class="tally">
       <div class="tally-h"><h3>${name}</h3><b class="num">${signed(a.total_point_delta_if_followed)} points</b></div>
-      <p class="small">${since || ""}Over ${plural(a.n_realized, "decision")}, following it would have changed the score by ${signed(a.mean_point_delta_if_followed, 1)} points a time.</p>
+      <p class="small">${since || ""}Over ${plural(a.n_realized, "decision")}, its line-up scored ${mean ? `${Math.abs(mean).toFixed(1)} points ${mean > 0 ? "more" : "fewer"} than` : "the same as"} the manager's on average.</p>
       <div class="split" aria-hidden="true">${parts.filter(p => p[1]).map(([cls, n]) => `<i class="${cls}" style="flex:${n} 1 0"></i>`).join("")}</div>
       <p class="chart-t">${parts.map(([cls, n, word]) => `<span class="key"><i class="${cls}"></i><span><b>${n}</b> ${word}</span></span>`).join("")}</p>
     </div>`;
@@ -403,7 +403,7 @@ function adviceSection(data) {
         ${before.n_realized ? tally("Original model", before, "Retired in December 2026. ") : ""}
       </div>
       ${now.n_realized && !now.ready ? `<p class="small" style="margin-top:8px;">Too few gameweeks to draw a conclusion from yet.</p>` : ""}
-      ${now.n_realized ? fold("Every logged decision", `<table class="data"><thead><tr><th>Week</th><th class="l">Advice</th><th>Manager</th><th>If followed</th><th>Difference</th></tr></thead><tbody>
+      ${now.n_realized ? fold("Every logged decision", `<table class="data"><thead><tr><th>Week</th><th class="l">Advice</th><th>Manager</th><th>If followed</th><th><span aria-hidden="true">+/\u2212</span><span class="sr-only">Difference</span></th></tr></thead><tbody>
         ${[...now.by_gameweek].reverse().map(g => `<tr><td>GW${g.gameweek}</td><td class="l">${esc(CHIPS[g.recommended_action] || (g.recommended_action === "hold" ? "Hold" : g.recommended_action === "transfer" ? "Transfer" : String(g.recommended_action).replace(/_/g, " ")))}<small>Team ${esc(g.entry_id)}</small></td><td>${g.actual}</td><td>${g.if_followed}</td><td class="strong">${signed(g.delta)}</td></tr>`).join("")}</tbody></table>`) : ""}
     </section>`;
 }
