@@ -11,7 +11,7 @@ const assert = require("node:assert");
 const { extractHtmlFn: extractFn } = require("./_extract_html_fn");
 
 const FN_NAMES = [
-  "sheetHead", "arrows", "realSquadExplain", "epBreakdownBlock", "riskRangeBlock", "playerBreakdownSection",
+  "sheetHead", "arrows", "signed", "realSquadExplain", "epBreakdownBlock", "riskRangeBlock", "playerBreakdownSection",
   "whatWouldChangeBlock", "openExplainSheet", "explainTransfer", "explainCaptain",
 ];
 

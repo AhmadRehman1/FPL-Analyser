@@ -188,7 +188,7 @@
   .pitch-row.n5 .pl{flex-basis:20%;}
   .pl-kit{position:relative;}
   .pl-arm{position:absolute;top:-4px;right:-9px;display:flex;align-items:center;justify-content:center;min-width:19px;height:19px;border-radius:5px;background:var(--hot-fill);color:#201500;font-size:var(--t-1);font-weight:800;line-height:1;box-shadow:0 0 0 1.5px var(--turf);}
-  .pl-arm.vice{background:var(--panel);color:var(--ink);}
+  .pl-arm.vice{background:var(--ink);color:var(--page);}
   .pl-flag{position:absolute;top:-4px;left:-12px;display:flex;align-items:center;gap:1px;height:18px;padding:0 4px;border-radius:5px;background:var(--out);color:var(--page);font-size:var(--t-1);font-weight:700;line-height:1;} .pl-flag.doubt{background:var(--hot-fill);color:#201500;}
   .pl-n{max-width:100%;padding:0 3px;font-size:var(--t-2);font-weight:680;font-stretch:84%;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
   .pl-v{font-size:var(--t-2);font-weight:750;line-height:1.2;font-variant-numeric:tabular-nums;} .pl-v small{font-size:var(--t-1);font-weight:500;color:var(--ink-2);}
@@ -1549,7 +1549,10 @@ function route() {
   };
   if (sheets[hash]) return sheets[hash]();
   closeSheet();
-  const tab = TABS.includes(hash) ? hash : "home";
+  showTab(TABS.includes(hash) ? hash : "home");
+}
+
+function showTab(tab) {
   if (tab !== state.lastTab) window.scrollTo(0, 0);
   state.lastTab = tab;
   document.querySelectorAll(".screen").forEach(el => el.classList.toggle("active", el.dataset.tab === tab));
@@ -1559,6 +1562,19 @@ function route() {
     if (on) el.setAttribute("aria-current", "page"); else el.removeAttribute("aria-current");
   });
   renderCurrentTab();
+}
+
+// A sheet opened straight from a link has nothing behind it, so "back", which is how sheets close, would
+// do nothing or leave the app. Put the right screen there first.
+function seatDeepLink() {
+  const hash = location.hash.slice(1);
+  if (!hash || TABS.includes(hash)) return;
+  const behind = /^(plan-|forward-plan-|planner)/.test(hash) ? "plan" : hash === "compare" || hash === "transfer-review" ? "transfers" : "home";
+  if (!(history.state && history.state.seated)) {
+    history.replaceState(null, "", `#${behind}`);
+    history.pushState({ seated: true }, "", `#${hash}`);
+  }
+  showTab(behind);
 }
 
 let pendingReviewRec = null;
@@ -2072,7 +2088,7 @@ function whatWouldChangeBlock() {
   if (!d || !d.sensitivity || !d.sensitivity.length) return "";
   return `
     <h3 class="sheet-h">What would change its mind</h3>
-    <div class="rows">${d.sensitivity.map(s => `<div class="row"><div class="row-main"><div class="row-t">${escapeHtml(s.if_condition_display || s.if_condition)}</div><div class="row-s">${arrows(s.then_action_display || s.then_action)}</div></div><div class="row-v">${(+s.delta_ep) >= 0 ? "+" : "\u2212"}${Math.abs(+s.delta_ep).toFixed(1)}</div></div>`).join("")}</div>`;
+    <div class="rows">${d.sensitivity.map(s => `<div class="row"><div class="row-main"><div class="row-t">${escapeHtml(s.if_condition_display || s.if_condition)}</div><div class="row-s">${arrows(s.then_action_display || s.then_action)}</div></div><div class="row-v">${signed(+s.delta_ep)}</div></div>`).join("")}</div>`;
 }
 
 // #why-captain and #why-swap-<out id>-<in id>: the reasons behind one line of the board.
@@ -2421,7 +2437,7 @@ function newsBlock() {
   return `
     <section class="sec">
       ${secHead("If the news changes")}
-      ${changes.length ? `<div class="rows">${changes.map(s => `<div class="row"><div class="row-main"><div class="row-t">${escapeHtml(s.if_condition_display || s.if_condition)}</div><div class="row-s">${arrows(s.then_action_display || s.then_action)}</div></div><div class="row-v">${Math.abs(s.delta_ep) < 0.05 ? "0.0" : signed(s.delta_ep)}<small>pts this week</small></div></div>`).join("")}</div>`
+      ${changes.length ? `<div class="rows">${changes.map(s => `<div class="row"><div class="row-main"><div class="row-t">${escapeHtml(s.if_condition_display || s.if_condition)}</div><div class="row-s">${arrows(s.then_action_display || s.then_action)}</div></div><div class="row-v">${signed(s.delta_ep)}<small>pts this week</small></div></div>`).join("")}</div>`
         : d ? `<p class="small">Losing any one player wouldn't change the call.</p>` : ""}
       ${flagged.length ? `<div class="sub-head"><h3>Flagged in your squad now</h3></div>${flagStripBlock(flagged)}` : `<p class="small" style="padding-top:10px;">Nobody in your squad is flagged right now.</p>`}
     </section>`;
@@ -2655,7 +2671,7 @@ function renderHome() {
           ${rs ? freshnessBadge(freshnessTsOf(rs), "model", "Plan") : ""}
           ${freshnessBadge(state.liveDataTs, "live", "Player news")}
         </div>
-        ${posture !== "balanced" ? `<div class="note" style="margin-top:12px;">${icon("info", 18)}<span>This is the <b>${RISK_POSTURES[posture].label}</b> call. <a href="#plan">Change it in Plan</a>.</span></div>` : ""}
+        ${posture !== "balanced" ? `<div class="note" style="margin-top:12px;">${icon("info", 18)}<span>This is the <b>${RISK_POSTURES[posture].label}</b> call. <a href="#plan" onclick="state.planView='engine'">Change it in Plan</a>.</span></div>` : ""}
         ${logPanel()}
         ${proofNote()}
       </div>
@@ -5575,6 +5591,7 @@ async function init() {
     populateAccountSwitcher();
     await Promise.all([loadShared(), loadAccount(state.accountId)]);
     updateStaleBanner();
+    seatDeepLink();
     route();
     // Only on a plain fresh open, never over a deep link someone was sent to. It gets its own hash entry,
     // so closing it comes back to Home.
