@@ -192,15 +192,45 @@
   .pl-flag{position:absolute;top:-4px;left:-12px;display:flex;align-items:center;gap:1px;height:18px;padding:0 4px;border-radius:5px;background:var(--out-fill);color:#fff;font-size:var(--t-1);font-weight:700;line-height:1;} .pl-flag.doubt{background:var(--hot-fill);color:#201500;}
   .pl-n{max-width:100%;padding:0 3px;font-size:var(--t-2);font-weight:680;font-stretch:84%;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
   .pl-v{font-size:var(--t-2);font-weight:750;line-height:1.2;font-variant-numeric:tabular-nums;} .pl-v small{font-size:var(--t-1);font-weight:500;color:var(--ink-2);}
-  .pl.new .pl-n{color:var(--in);} .pl.new .pl-n::before{content:"\2191\00a0";}
+  .pl-n.long{font-stretch:75%;letter-spacing:-.012em;padding:0;}
+  .pl.new .pl-n{color:var(--in);} .pl.new .pl-kit::after{content:"\2191";position:absolute;top:-4px;left:-10px;width:18px;height:18px;border-radius:5px;background:var(--in-fill);color:#fff;font-size:var(--t-1);font-weight:800;line-height:18px;text-align:center;}
+  :root[data-theme="light"] .pitch .fd3{background:var(--panel);}
   .pl.sel{background:var(--you-soft);box-shadow:0 0 0 2px var(--you-fill);} .pl.drag-over{box-shadow:0 0 0 2px var(--you-fill);}
   .bench{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:8px;padding:12px 4px 10px;border-radius:var(--r-3);background:var(--sunk);}
   .bench .pl{max-width:none;} .bench-h{margin:10px 2px 0;font-size:var(--t-1);font-weight:600;color:var(--ink-3);}
   @media (hover:hover){ a.pl:hover .pl-n,button.pl:hover .pl-n{text-decoration:underline;} }
 
   /* ==== TEAM ==== */
+  .pl.mine .pl-n{color:var(--you);} .pl .fd{min-width:0;margin-top:1px;}
+  .bench-move{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 4px;} .bench-move span{display:flex;justify-content:center;} .bench-move button{display:flex;align-items:center;justify-content:center;width:38px;height:40px;color:var(--ink-2);} .bench-move button:disabled{opacity:.25;}
+  .grade{display:flex;align-items:center;gap:16px;} .grade>b{font-size:60px;font-weight:860;font-stretch:118%;line-height:.9;letter-spacing:-.03em;} .grade-bar{margin-top:14px;border:0;border-radius:4px;background:var(--sunk);height:10px;} .grade-bar i{border-radius:4px;background:var(--ink);}
+  @media (min-width:1080px){ .team{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 56px;align-items:start;} .team>div:last-child>.sec:first-child{margin-top:0;} }
 
   /* ==== TRANSFERS ==== */
+  .views{max-width:420px;margin-bottom:var(--s-4);}
+  .two>*>.sec:first-child,.two>.sec:first-child{margin-top:var(--s-3);}
+  @media (min-width:1080px){ .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;align-items:start;} .two>*>.sec:first-child,.two>.sec{margin-top:0;} }
+  .player-tools{display:grid;gap:10px;}
+  .player-row{gap:4px;padding:0;} .player-link{flex:1;min-width:0;display:flex;align-items:center;gap:11px;padding:10px 0;color:inherit;text-decoration:none;}
+  .player-row .row-s{display:block;font-stretch:93%;} .player-fix{display:flex;gap:4px;margin-top:5px;} .player-v{font-size:var(--t-4);}
+  .cmp{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-right:-8px;border-radius:var(--r-2);color:var(--ink-3);flex-shrink:0;} .cmp.on{background:var(--you-fill);color:#fff;}
+  .player-table{display:none;}
+  @media (min-width:700px){ .player-tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;} }
+  @media (min-width:1080px){
+    .filter-groups{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:0 32px;padding-bottom:12px;}
+    .player-list{display:none;} .player-table{display:block;}
+    .ptable-scroll{max-height:min(72vh,840px);overflow:auto;border:1px solid var(--line);border-radius:var(--r-3);background:var(--panel);overscroll-behavior:contain;}
+    .ptable{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:var(--t-2);}
+    .ptable .c-player{width:25%;} .ptable .c-fix{width:168px;} .ptable .c-cmp{width:50px;}
+    .ptable th{position:sticky;top:0;z-index:2;padding:0;background:var(--panel);border-bottom:1px solid var(--line-2);text-align:right;font-weight:600;} .ptable th:first-child,.ptable .pt-h-fix{text-align:left;}
+    .pt-sort{display:inline-flex;align-items:center;gap:2px;min-height:44px;padding:0 8px;font-size:var(--t-1);font-weight:600;color:var(--ink-2);white-space:nowrap;} .is-sorted .pt-sort{color:var(--ink);font-weight:750;}
+    .pt-n{font-size:var(--t-1);color:var(--ink-3);}
+    .pt-row{height:46px;cursor:pointer;} .pt-row td{padding:0 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .pt-row .pt-player{text-align:left;padding-left:14px;} .pt-player>div{display:flex;align-items:center;gap:8px;} .pt-player .row-t{overflow:hidden;text-overflow:ellipsis;text-decoration:none;} .pt-player>div>.soft:last-child{margin-left:auto;font-size:var(--t-1);}
+    .pt-row .pt-fix{text-align:left;} .pt-fix .fd{margin-right:4px;} .pt-row .pt-cmp{padding:0 2px;text-align:center;} .pt-cmp .cmp{margin:0;} .pt-strong{font-weight:750;}
+    .pt-spacer td{padding:0;border:0;}
+    @media (hover:hover){ .pt-row:hover td{background-color:color-mix(in oklab,var(--sunk) 60%,transparent);} }
+  }
 
   /* ==== PLAN ==== */
 
@@ -209,6 +239,21 @@
   /* ==== LEAGUES ==== */
 
   /* ==== PLAYER, PROFILE AND OTHER SHEETS ==== */
+  .player-head{display:flex;align-items:center;gap:14px;margin-bottom:10px;} .player-head p{margin-top:3px;}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;} .tags:empty{display:none;} a.tag{text-decoration:none;}
+  .sheet-acts.three .btn{flex-basis:90px;}
+  .xp{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);}
+  .xp-c{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0 6px;border-radius:var(--r-2);font-size:var(--t-1);font-variant-numeric:tabular-nums;text-align:center;} .xp-c b{font-weight:600;} .xp-c.pick{background:var(--sunk);} .xp-c.pick b{font-weight:800;}
+  .xp-c .fine{line-height:1.3;} .xp-c .fd{min-width:0;padding:1px 4px;gap:2px;font-stretch:78%;}
+  .xp-p{position:relative;width:100%;height:118px;border-bottom:1px solid var(--line-2);margin-bottom:3px;}
+  .xp-b{position:absolute;bottom:0;left:50%;width:min(20px,56%);transform:translateX(-50%);border-radius:4px 4px 0 0;background:var(--line-2);} .xp-c.pick .xp-b{background:var(--ink);}
+  .xp-r{position:absolute;left:50%;width:min(28px,84%);transform:translateX(-50%);border-radius:4px;background:color-mix(in oklab,var(--line-2) 34%,transparent);}
+  .xp-tip{margin-top:8px;}
+  .peer{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(76px,30%) 76px;align-items:center;gap:0 12px;min-height:38px;border-top:1px solid var(--line);font-size:var(--t-2);font-variant-numeric:tabular-nums;} .peer:last-child{border-bottom:1px solid var(--line);} .peer .fine{text-align:right;color:var(--ink-2);}
+  .peer-t{position:relative;height:4px;border-radius:2px;background:var(--sunk);} .peer-t::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--line-2);} .peer-t i{position:absolute;top:-4px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px var(--page);}
+  .versus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;} .versus>a{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;text-decoration:none;} .versus>a b{margin-top:5px;font-size:var(--t-4);font-weight:740;} .versus>.player-fix{justify-content:center;flex-wrap:wrap;}
+  .compare{width:100%;margin-top:14px;border-collapse:collapse;font-size:var(--t-4);} .compare td{width:27%;padding:11px 0;border-top:1px solid var(--line);text-align:center;color:var(--ink-2);} .compare th{padding:11px 4px;border-top:1px solid var(--line);font-size:var(--t-2);font-weight:450;line-height:1.3;color:var(--ink-2);} .compare .win{font-weight:800;color:var(--ink);} .compare tr:last-child>*{border-bottom:1px solid var(--line);}
+  .picked{padding:8px 12px;border:1.5px solid var(--line-2);border-radius:var(--r-2);background:var(--panel);}
 
   /* ==== TOASTS AND THE COMPARE BAR ==== */
   .toast-stack{position:fixed;left:0;right:0;bottom:calc(72px + env(safe-area-inset-bottom));z-index:80;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 12px;pointer-events:none;}
@@ -218,7 +263,8 @@
   .compare-bar{position:fixed;left:0;right:0;bottom:calc(59px + env(safe-area-inset-bottom));z-index:35;padding:8px 12px;}
   .compare-bar-inner{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:536px;margin:0 auto;padding:6px 6px 6px 16px;border-radius:var(--r-3);background:var(--you-fill);color:#fff;font-size:var(--t-2);font-weight:650;box-shadow:var(--shadow);}
   .compare-bar .btn{background:rgb(255 255 255 / .18);color:#fff;} .compare-bar .btn-main{background:#fff;color:#0b1b4d;}
-  @media (min-width:700px){ .toast-stack{bottom:24px;} .compare-bar{bottom:16px;left:88px;} }
+  body:has(.compare-bar) .toast-stack{bottom:calc(136px + env(safe-area-inset-bottom));}
+  @media (min-width:700px){ .toast-stack{bottom:24px;} body:has(.compare-bar) .toast-stack{bottom:96px;} .compare-bar{bottom:16px;left:88px;} }
 </style>
 </head>
 <body>
@@ -410,7 +456,8 @@ const state = {
   fixtures: null, roadmap: null,
   team: null, profile: null, leagues: null, realSquad: null, live: null,
   lastTab: "home",
-  transferFilter: { position: "All", strategy: "all", priceBand: "any", sort: "form", query: "" },
+  transferFilter: { position: "All", strategy: "all", priceBand: "any", sort: "x5", query: "" },
+  transferView: "week",
   isMock: false,
   expandedRows: new Set(),
   lastLiveTotal: null,
@@ -589,20 +636,16 @@ function clearPlannerTransfer() {
 
 function toggleCompare(playerId, quiet) {
   const name = (state.playersById[playerId] || {}).web_name || "Player";
-  const before = [...state.compareSelection];
-  const i = state.compareSelection.indexOf(playerId);
-  let msg;
-  if (i >= 0) { state.compareSelection.splice(i, 1); msg = `${name} removed from comparison`; }
+  const before = [...state.compareSelection], i = state.compareSelection.indexOf(playerId);
+  let dropped = null;
+  if (i >= 0) state.compareSelection.splice(i, 1);
   else {
-    let dropped = null;
     if (state.compareSelection.length >= 2) dropped = state.compareSelection.shift();
     state.compareSelection.push(playerId);
-    msg = dropped != null
-      ? `${name} added, replacing ${(state.playersById[dropped] || {}).web_name || "the oldest pick"}`
-      : `${name} added to comparison${state.compareSelection.length === 2 ? " — ready to compare" : ""}`;
   }
   renderCurrentTab();
-  if (!quiet) toast(msg, { type: i >= 0 ? "info" : "success", action: { label: "Undo", onClick: () => { state.compareSelection = before; renderCurrentTab(); } } });
+  // the bar at the bottom shows who is picked; only say something when a third pick pushed one out
+  if (dropped != null && !quiet) toast(`${name} replaced ${(state.playersById[dropped] || {}).web_name || "the first pick"}`, { type: "success", action: { label: "Undo", onClick: () => { state.compareSelection = before; renderCurrentTab(); } } });
 }
 
 function compareBarBlock() {
@@ -619,39 +662,40 @@ function compareBarBlock() {
     </div></div>`;
 }
 
-function compareStatRow(label, a, b, higherIsBetter) {
-  const av = a == null ? null : Number(a), bv = b == null ? null : Number(b);
+// "–" for a missing figure; the better one is bold, unless neither is better (position, price).
+function compareStatRow(label, a, b, higherIsBetter, fmt) {
+  const av = a == null ? null : Number(a), bv = b == null ? null : Number(b), show = v => v == null ? "&ndash;" : fmt ? fmt(v) : v;
   const aWin = higherIsBetter && av != null && bv != null && av > bv;
   const bWin = higherIsBetter && av != null && bv != null && bv > av;
-  return `<tr><td>${label}</td><td class="${aWin ? "win" : ""}">${a ?? "&mdash;"}</td><td class="${bWin ? "win" : ""}">${b ?? "&mdash;"}</td></tr>`;
+  return `<tr><td class="${aWin ? "win" : ""}">${show(a)}</td><th scope="row">${label}</th><td class="${bWin ? "win" : ""}">${show(b)}</td></tr>`;
 }
 
 function openCompareSheet() {
   const [a, b] = state.compareSelection.map(id => state.playersById[id]);
   const content = document.getElementById("sheet-content");
-  if (!a || !b) { content.innerHTML = `<p class="empty-state">Pick two players to compare.</p>`; openSheet(); return; }
+  if (!a || !b) { content.innerHTML = `${sheetHead("Compare players")}<p class="empty">Pick two players in Transfers, under Players, then come back here.</p>`; openSheet(); return; }
+  const m = playerMetricsMap(), ma = m.get(a.id) || {}, mb = m.get(b.id) || {}, one = v => Number(v).toFixed(1), pct = v => `${v}%`;
+  const head = p => `<a href="#player-${p.id}">${kit(p.team, 44)}<b>${escapeHtml(p.web_name)}</b><span class="small">${escapeHtml(p.team || "")} ${escapeHtml(p.position || "")}</span></a>`;
   content.innerHTML = `
-    <div class="section-title" style="color:var(--on-dark);margin-bottom:12px;"><span>Compare players</span></div>
-    <table class="compare-table" style="background:var(--card);border-radius:16px;overflow:hidden;">
-      <thead><tr><th></th><th>${escapeHtml(a.web_name)}</th><th>${escapeHtml(b.web_name)}</th></tr></thead>
+    ${sheetHead("Compare players")}
+    <div class="versus">${head(a)}${head(b)}</div>
+    <table class="compare num">
+      <caption class="sr-only">${escapeHtml(a.web_name)} on the left, ${escapeHtml(b.web_name)} on the right. The better figure is bold.</caption>
       <tbody>
-        ${compareStatRow("Position", a.position, b.position, false)}
-        ${compareStatRow("Price", fmtMoney(a.price).replace(/&mdash;/, "-"), fmtMoney(b.price).replace(/&mdash;/, "-"), false)}
+        ${compareStatRow("Expected points, next 5 gameweeks", ma.x5, mb.x5, true, one)}
+        ${compareStatRow("Expected points, next gameweek", ma.xNext, mb.xNext, true, one)}
+        ${compareStatRow("Price", a.price, b.price, false, fmtMoney)}
         ${compareStatRow("Form", a.form, b.form, true)}
-        ${compareStatRow("Points / game", a.points_per_game, b.points_per_game, true)}
+        ${compareStatRow("Points per game", a.points_per_game, b.points_per_game, true)}
         ${compareStatRow("Total points", a.total_points, b.total_points, true)}
-        ${compareStatRow("Owned %", a.selected_by_percent, b.selected_by_percent, true)}
+        ${compareStatRow("Owned by", a.selected_by_percent, b.selected_by_percent, true, pct)}
         ${compareStatRow("ICT index", a.ict_index, b.ict_index, true)}
         ${compareStatRow("Minutes", a.minutes, b.minutes, true)}
       </tbody>
     </table>
-    <p style="font-size:10.5px;color:var(--on-dark-dim);line-height:1.6;margin-top:12px;">
-      Real season stats from the official FPL API. Expected-points/minutes-probability figures
-      the model computes internally aren't in this export yet, so they're not shown here rather
-      than estimated on the fly.
-    </p>
-    <button class="profile-menu-link" style="margin-top:4px;" onclick="state.compareSelection=[];closeSheet();renderCurrentTab();">Clear comparison</button>
-  `;
+    <div class="versus" style="margin-top:14px;"><span class="player-fix">${fixtureChips(ma.fix)}</span><span class="player-fix">${fixtureChips(mb.fix)}</span></div>
+    <p class="fine sheet-end">Season figures from FPL; expected points from the engine.</p>
+    <button class="btn btn-wide" style="margin-top:12px;" onclick="state.compareSelection=[];history.back();">Clear comparison</button>`;
   openSheet();
 }
 
@@ -1684,125 +1728,71 @@ function setReviewIn(id) { reviewSelection.inId = id ? Number(id) : null; review
 function setReviewInQuery(q) { reviewSelection.inQuery = q; renderReviewInResults(); }
 function clearReviewIn() { reviewSelection.inId = null; reviewSelection.inQuery = ""; reviewSelection.rec = null; renderTransferReviewBody(); }
 
-// Real FPL rule: a transfer replaces like-for-like position -- the picker only ever offered
-// every player in the game regardless of position (a real gap, found while fixing the search
-// UX below: a GK could be "selected" as a MID's replacement and the sheet would happily show a
-// comparison for a transfer FPL itself would reject). Filters once an outgoing player is
-// picked; before that there's no position to filter against yet.
+// FPL only swaps like for like, so the list follows the position of whoever is going out.
 function reviewInCandidates(query, outPlayer) {
-  const q = (query || "").trim().toLowerCase();
+  const m = playerMetricsMap(), x5 = p => (m.get(p.id) || {}).x5 ?? -1;
   return (state.players || [])
-    .filter(p => !outPlayer || p.position === outPlayer.position)
-    .filter(p => !q || p.web_name.toLowerCase().includes(q) || (p.full_name || "").toLowerCase().includes(q))
-    .sort((a, b) => (b.form ?? -1) - (a.form ?? -1));
+    .filter(p => (!outPlayer || (p.position === outPlayer.position && p.id !== outPlayer.id)) && fuzzyMatch(query || "", (m.get(p.id) || {}).search || p.web_name))
+    .sort((a, b) => x5(b) - x5(a) || (b.form ?? -1) - (a.form ?? -1));
 }
 
 const REVIEW_IN_RESULTS_LIMIT = 8;
 
 function reviewInResultRow(p) {
-  return `
-    <div class="p-row" style="cursor:pointer;" onclick="setReviewIn(${p.id})">
-      <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:0;">
-        <div class="p-avatar-sm" style="background:${clubColor(p.team_name)}">${jerseyIcon()}</div>
-        <div class="p-info">
-          <div class="p-name-row">${escapeHtml(p.web_name)}</div>
-          <div class="p-meta">${p.team || ""} &middot; ${p.position || ""} &middot; Form ${p.form ?? "&mdash;"}</div>
-        </div>
-      </div>
-      <div class="p-form-col">
-        <div class="p-price">${fmtMoney(p.price)}</div>
-        <div class="p-own">${p.selected_by_percent ?? "&mdash;"}% owned</div>
-      </div>
-    </div>`;
+  const x5 = (playerMetricsMap().get(p.id) || {}).x5;
+  return `<button class="row" onclick="setReviewIn(${p.id})">${kit(p.team, 28)}<span class="row-main"><span class="row-t">${escapeHtml(p.web_name)}</span><br><span class="row-s">${escapeHtml(p.team || "")} ${escapeHtml(p.position || "")}, ${fmtMoney(p.price)}, form ${p.form ?? "&ndash;"}</span></span><span class="row-v">${x5 != null ? x5.toFixed(1) : "&ndash;"}<small>next 5 GWs</small></span></button>`;
 }
 
 function renderReviewInResults() {
   const el = document.getElementById("review-in-results");
   if (!el) return;
   const outPlayer = reviewSelection.outId != null ? state.playersById[reviewSelection.outId] : null;
-  const matches = reviewInCandidates(reviewSelection.inQuery, outPlayer);
-  const shown = matches.slice(0, REVIEW_IN_RESULTS_LIMIT);
-  el.innerHTML = shown.map(reviewInResultRow).join("")
-    || `<p class="empty-state" style="padding:14px 10px;">No ${outPlayer ? escapeHtml(outPlayer.position) + " " : ""}players match &ldquo;${escapeHtml(reviewSelection.inQuery)}&rdquo;.</p>`;
-  if (matches.length > REVIEW_IN_RESULTS_LIMIT) {
-    el.innerHTML += `<p style="font-size:10.5px;color:var(--ink-dim2);text-align:center;padding:6px 0 0;">+${matches.length - REVIEW_IN_RESULTS_LIMIT} more &mdash; keep typing to narrow it down</p>`;
-  }
+  const matches = reviewInCandidates(reviewSelection.inQuery, outPlayer), shown = matches.slice(0, REVIEW_IN_RESULTS_LIMIT);
+  el.innerHTML = shown.length
+    ? `<div class="rows">${shown.map(reviewInResultRow).join("")}</div>${matches.length > shown.length ? `<p class="fine" style="padding-top:8px;">${matches.length - shown.length} more. Keep typing to narrow it down.</p>` : ""}`
+    : `<p class="empty">No ${outPlayer ? escapeHtml(outPlayer.position) + " " : ""}player matches &ldquo;${escapeHtml(reviewSelection.inQuery)}&rdquo;.</p>`;
 }
 
 function renderTransferReviewBody() {
   const body = document.getElementById("review-body");
   if (!body) return;
-  const squad = (state.team && state.team.squad) || [];
-  const outPlayer = reviewSelection.outId != null ? state.playersById[reviewSelection.outId] : null;
-  const inPlayer = reviewSelection.inId != null ? state.playersById[reviewSelection.inId] : null;
-  const rec = reviewSelection.rec;
-
-  const squadOptions = squad.map(s => `<option value="${s.player_id}" ${reviewSelection.outId === s.player_id ? "selected" : ""}>${escapeHtml(s.web_name)} (${s.position})</option>`).join("");
-
-  const priceDiff = (outPlayer && inPlayer) ? (inPlayer.price - outPlayer.price) : null;
-  const formDiff = (outPlayer && inPlayer && outPlayer.form != null && inPlayer.form != null) ? (inPlayer.form - outPlayer.form) : null;
-  const ownDiff = (outPlayer && inPlayer) ? (inPlayer.selected_by_percent ?? 0) - (outPlayer.selected_by_percent ?? 0) : null;
-  const alreadyConfirmed = outPlayer && inPlayer && loadConfirmedTransfers().some(c => c.outId === outPlayer.id && c.inId === inPlayer.id);
-
+  const squad = (state.team && state.team.squad) || [], rec = reviewSelection.rec;
+  const out = reviewSelection.outId != null ? state.playersById[reviewSelection.outId] : null;
+  const inn = reviewSelection.inId != null ? state.playersById[reviewSelection.inId] : null;
+  const m = playerMetricsMap(), a = out && (m.get(out.id) || {}).x5, b = inn && (m.get(inn.id) || {}).x5;
+  const saved = out && inn && loadConfirmedTransfers().some(c => c.outId === out.id && c.inId === inn.id);
+  const bank = state.team && state.team.bank, cost = out && inn ? inn.price - out.price : 0, over = bank != null && cost > bank + 1e-9;
+  const line = (label, from, to, better) => `<div class="row"><div class="row-main row-t">${label}</div><div class="row-v">${from} ${icon("arrow-right", 13)} <span class="${better == null ? "" : better ? "up" : "down"}">${to}</span></div></div>`;
+  const diff = (x, y) => x == null || y == null || x === y ? null : y > x;
   body.innerHTML = `
-    <div class="player-hero" style="padding-bottom:8px;">
-      <div class="name" style="font-size:18px;">Review transfer</div>
-      <div class="sub" style="max-width:260px;text-align:center;">Local review only &mdash; nothing here is ever submitted to FPL.</div>
-    </div>
-    <label class="sr-only" for="review-out-select">Outgoing player</label>
-    <div class="review-row">
-      <select id="review-out-select" class="review-select ${outPlayer ? "filled" : ""}" onchange="setReviewOut(this.value)">
-        <option value="">Select outgoing player from your squad&hellip;</option>
-        ${squadOptions}
-      </select>
-    </div>
-    <div class="review-row" style="justify-content:center;"><span class="review-arrow" aria-hidden="true">&darr;</span></div>
-    ${inPlayer ? `
-      <div class="review-row">
-        <div class="p-row" style="width:100%;">
-          <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:0;">
-            <div class="p-avatar-sm" style="background:${clubColor(inPlayer.team_name)}">${jerseyIcon()}</div>
-            <div class="p-info">
-              <div class="p-name-row">${escapeHtml(inPlayer.web_name)}</div>
-              <div class="p-meta">${inPlayer.team || ""} &middot; ${inPlayer.position || ""} &middot; ${fmtMoney(inPlayer.price)}</div>
-            </div>
-          </div>
-          <button style="background:none;border:none;font-size:11.5px;font-weight:700;color:var(--ink-dim2);flex-shrink:0;cursor:pointer;font-family:inherit;" onclick="clearReviewIn()">Change</button>
-        </div>
+    ${sheetHead("Check a transfer", "Compare any swap before you make it. Nothing here is submitted to FPL.")}
+    <label class="label" for="review-out-select">Out</label>
+    <select id="review-out-select" class="field" onchange="setReviewOut(this.value)">
+      <option value="">Choose from your squad</option>
+      ${squad.map(s => `<option value="${s.player_id}" ${reviewSelection.outId === s.player_id ? "selected" : ""}>${escapeHtml(s.web_name)}, ${escapeHtml(s.position)}, ${fmtMoney(s.price)}</option>`).join("")}
+    </select>
+    <p class="label" style="margin-top:16px;" id="review-in-label">In</p>
+    ${inn ? `<div class="row picked">${kit(inn.team, 30)}<div class="row-main"><div class="row-t">${escapeHtml(inn.web_name)}</div><div class="row-s">${escapeHtml(inn.team || "")} ${escapeHtml(inn.position || "")}, ${fmtMoney(inn.price)}</div></div><button class="btn btn-sm" onclick="clearReviewIn()">Change</button></div>`
+      : `<div class="field-icon">${icon("search", 20)}<input class="field" id="review-in-search" type="search" autocomplete="off" aria-labelledby="review-in-label" placeholder="${out ? `Search ${escapeHtml(out.position)} players` : "Search players"}" value="${escapeHtml(reviewSelection.inQuery)}" oninput="setReviewInQuery(this.value)"></div>
+         <div id="review-in-results" style="margin-top:8px;"></div>`}
+    ${out && inn ? `
+      <section class="sec">
+        <h3 class="sheet-h">Expected points, next five gameweeks</h3>
+        ${a != null && b != null ? dumbbell(out.web_name, a, inn.web_name, b, Math.max(a, b, 1)) : `<p class="small">No projection for one of these players yet.</p>`}
+        <p class="small" style="margin-top:8px;">${rec && rec.net != null ? `The engine values this move at <b>${signed(rec.net)}</b> points over its plan${rec.cost ? `, after a \u2212${rec.cost} hit` : ""}. <a href="${whyHref(rec)}"><b>See why</b></a>` : "This swap isn't one the engine recommends this week, so there is no value for it here, only each player's own projection."}</p>
+        ${riskForPlayerName(inn.web_name) ? `<p style="margin-top:10px;">${riskBadge(riskForPlayerName(inn.web_name))}</p>` : ""}
+      </section>
+      <div class="rows kv" style="margin-top:12px;">
+        ${line("Price", fmtMoney(out.price), fmtMoney(inn.price), null)}
+        ${line("Form", out.form ?? "&ndash;", inn.form ?? "&ndash;", diff(out.form, inn.form))}
+        ${line("Owned by", `${out.selected_by_percent ?? "&ndash;"}%`, `${inn.selected_by_percent ?? "&ndash;"}%`, null)}
+        ${bank != null ? `<div class="row"><div class="row-main row-t">Bank after</div><div class="row-v ${over ? "down" : ""}">${over ? `\u2212£${(cost - bank).toFixed(1)}m, you can't afford it` : fmtMoney(bank - cost)}</div></div>` : ""}
       </div>
-    ` : `
-      <label class="sr-only" for="review-in-search">Search replacement player</label>
-      <div class="review-row">
-        <input class="search-input" id="review-in-search" type="text" placeholder="${outPlayer ? `Search ${escapeHtml(outPlayer.position)} replacements…` : "Search replacement players…"}" value="${escapeHtml(reviewSelection.inQuery)}" oninput="setReviewInQuery(this.value)">
-      </div>
-      <div id="review-in-results" style="margin-bottom:14px;"></div>
-    `}
-    ${outPlayer && inPlayer ? `
-      <div class="stat-grid4" style="grid-template-columns:repeat(3,1fr);">
-        <div class="g-tile"><div class="g-label">Price change</div><div class="g-value" style="color:${priceDiff > 0 ? "var(--neg-text)" : priceDiff < 0 ? "var(--pos-text)" : "var(--ink)"};font-size:13px;">${priceDiff > 0 ? "+" : ""}${priceDiff.toFixed(1)}m</div></div>
-        <div class="g-tile"><div class="g-label">Form change</div><div class="g-value" style="color:${formDiff > 0 ? "var(--pos-text)" : formDiff < 0 ? "var(--neg-text)" : "var(--ink)"};font-size:13px;">${formDiff != null ? (formDiff > 0 ? "+" : "") + formDiff.toFixed(1) : "&mdash;"}</div></div>
-        <div class="g-tile"><div class="g-label">Owned % change</div><div class="g-value" style="font-size:13px;">${ownDiff != null ? (ownDiff >= 0 ? "+" : "") + ownDiff.toFixed(1) : "&mdash;"}</div></div>
-      </div>
-      <div class="section-title" style="color:var(--on-dark);"><span>Why</span></div>
-      <div class="stat-list">
-        ${rec ? `
-          <div class="sl-row"><div class="sl-label">Projected gain (horizon)</div><div class="sl-value">+${rec.gain.toFixed(1)}</div></div>
-          <div class="sl-row"><div class="sl-label">Transfer cost</div><div class="sl-value">${rec.cost}</div></div>
-          <div class="sl-row"><div class="sl-label">Net value</div><div class="sl-value">+${rec.net.toFixed(1)}</div></div>
-        ` : `<div class="sl-row"><div class="sl-label">This exact pairing isn't one of the model's current top recommendations, so no projected-points gain is shown &mdash; only real, available stats above.</div></div>`}
-      </div>
-      ${rec ? `<button class="local-btn active" style="margin-bottom:12px;" onclick="explainTransfer(${JSON.stringify(rec.player_in).replace(/"/g, "&quot;")}, ${JSON.stringify(rec.player_out).replace(/"/g, "&quot;")})">Explain this pick</button>` : ""}
-      ${riskForPlayerName(inPlayer.web_name) ? `<div class="badges" style="margin-bottom:12px;">${riskBadge(riskForPlayerName(inPlayer.web_name))}</div>` : ""}
-      <button class="confirm-btn ${alreadyConfirmed ? "success" : ""}" onclick="confirmTransferReview(${outPlayer.id}, ${inPlayer.id})">
-        ${alreadyConfirmed ? "Confirmed locally ✓" : "Confirm locally"}
-      </button>
-      <p style="font-size:10.5px;color:var(--on-dark-dim);line-height:1.6;margin-top:10px;">
-        Confirming only saves this review on your device. Make the actual change yourself on the official FPL site.
-      </p>
-      <a class="profile-menu-link" href="${FPL_TRANSFERS_URL}" target="_blank" rel="noopener">Open FPL transfers &rsaquo;</a>
-    ` : `<p class="empty-state">Pick an outgoing squad player and a replacement to compare.</p>`}
-  `;
-  if (!inPlayer) renderReviewInResults();
+      <button class="btn ${saved ? "" : "btn-main"} btn-wide" style="margin-top:16px;" onclick="confirmTransferReview(${out.id}, ${inn.id})">${saved ? `${icon("check", 18)}Saved on this device` : "Save this as my move"}</button>
+      <a class="btn btn-line btn-wide" style="margin-top:8px;" href="${FPL_TRANSFERS_URL}" target="_blank" rel="noopener">Make it on FPL${icon("out", 17)}</a>
+      <p class="fine sheet-end">Saving only notes the move here and in your decision log. The transfer itself is always made by you, on FPL.</p>`
+      : out || inn ? "" : `<p class="fine" style="margin-top:12px;">Pick who goes out first and the list shows only players in the same position.</p>`}`;
+  if (!inn) renderReviewInResults();
 }
 
 function confirmTransferReview(outId, inId) {
@@ -2741,7 +2731,7 @@ function pitchPlayer(p) {
   const tag = p.href ? "a" : p.attrs ? "button" : "div";
   return `<${tag} class="pl ${p.cls || ""}" ${p.href ? `href="${p.href}"` : ""} ${p.attrs || ""}>
     <span class="pl-kit">${kit(p.club, 38)}${p.arm ? `<span class="pl-arm ${p.arm === "V" ? "vice" : ""}"><span class="sr-only">${p.arm === "V" ? "Vice-captain" : "Captain"}</span><span aria-hidden="true">${p.arm}</span></span>` : ""}${p.flag ? `<span class="pl-flag ${p.flag.doubt ? "doubt" : ""}" title="${escapeHtml(p.flag.title || "")}">${p.flag.text}</span>` : ""}</span>
-    <span class="pl-n">${escapeHtml(p.name)}</span>${p.value != null ? `<span class="pl-v">${p.value}</span>` : ""}${p.fix || ""}</${tag}>`;
+    <span class="pl-n ${p.name.length > 10 ? "long" : ""}">${escapeHtml(p.name)}</span>${p.value != null ? `<span class="pl-v">${p.value}</span>` : ""}${p.fix || ""}</${tag}>`;
 }
 function pitchHtml(players) {
   const line = (list) => list.length ? `<div class="pitch-row n${list.length}">${list.map(pitchPlayer).join("")}</div>` : "";
@@ -2871,54 +2861,33 @@ const INJURY_WATCH_FILTERS = {
 
 function openInjuryWatchSheet(filterKey) {
   state.injuryWatchFilter = filterKey || state.injuryWatchFilter || "all";
-  const content = document.getElementById("sheet-content");
-  const flagged = leagueFlaggedPlayers();
-  const squadIds = squadPlayerIds();
+  const flagged = leagueFlaggedPlayers(), squadIds = squadPlayerIds();
   const active = INJURY_WATCH_FILTERS[state.injuryWatchFilter] ? state.injuryWatchFilter : "all";
   const rows = flagged.filter(p => INJURY_WATCH_FILTERS[active].test(p, squadIds));
-  content.innerHTML = `
-    <div class="section-title" style="color:var(--on-dark);margin-bottom:10px;"><span>League injury watch</span></div>
-    <div class="filter-row" style="margin-top:0;">
-      ${Object.entries(INJURY_WATCH_FILTERS).map(([key, f]) => `<button class="filter-chip ${key === active ? "active" : ""}" onclick="openInjuryWatchSheet('${key}')">${f.label}</button>`).join("")}
-    </div>
-    <div class="flag-strip">${rows.length ? rows.map(p => injuryWatchRow(p, squadIds)).join("") : `<p class="empty-state">No players match this filter.</p>`}</div>
-    <p style="font-size:10.5px;color:var(--on-dark-dim);line-height:1.6;margin-top:4px;">
-      ${flagged.length} flagged league-wide right now &mdash; sorted worst status first (injured/suspended/unavailable/not
-      eligible ahead of doubtful), ties broken by ownership so the players most likely to affect your
-      leagues surface first. Real FPL status codes, not a model prediction.
-    </p>
-  `;
+  document.getElementById("sheet-content").innerHTML = `
+    ${sheetHead("Injuries around the league", `${flagged.length} players are flagged. Worst news first, then most owned.`)}
+    <div class="opts" role="group" aria-label="Show" style="margin-bottom:12px;">${Object.entries(INJURY_WATCH_FILTERS).map(([key, f]) => `<button class="opt ${key === active ? "on" : ""}" aria-pressed="${key === active}" onclick="openInjuryWatchSheet('${key}')">${f.label}</button>`).join("")}</div>
+    ${rows.length ? `<div class="rows">${rows.map(p => injuryWatchRow(p, squadIds)).join("")}</div>` : `<p class="empty">Nobody here right now.</p>`}
+    <p class="fine sheet-end">These are FPL's own status flags and chances of playing, not a prediction.</p>`;
   openSheet();
 }
 
-// ---- Roadmap Feature 2: "Rate my team" -- the manager's real squad graded against the
-// best squad the same money could buy, both scored by their best XI and captain each week, at the same fixed
-// budget (see squad_grade.py's own disclosed simplification note). Absent entirely (no card,
-// not a fabricated "N/A" grade) when squad_grade_<id>_latest.json hasn't been generated yet
-// for this account -- graceful per-panel degradation, same convention as every other optional
-// section on this screen.
+// ---- The squad as it is, against the best one the same money could buy, both playing their best XI and
+// captain each week. No feed, no section.
 function squadGradeCard() {
   const g = state.squadGrade;
   if (!g) return "";
-  const gradeColor = { A: "var(--green)", B: "oklch(0.62 0.14 145)", C: "var(--amber)", D: "var(--red)" }[g.grade] || "var(--ink)";
+  const weeks = g.weeks || 5, share = g.optimal_ep > 0 ? Math.min(1, g.user_squad_ep / g.optimal_ep) : 0;
+  const verdict = { A: "Close to the best this money can buy", B: "A few points a week short of the best", C: "Noticeably short of the best", D: "A long way short of the best" }[g.grade] || "";
   return `
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <div class="card-title" style="margin:0;">Rate my team</div>
-        <div style="font-family:'Anton',sans-serif;font-size:28px;color:${gradeColor};line-height:1;">${g.grade}</div>
-      </div>
-      <div class="stat-list" style="margin-bottom:${g.top_swaps.length ? "12px" : "0"};">
-        <div class="sl-row"><div class="sl-label">${g.points_gap < 0 ? "Points ahead of optimal" : "Points behind optimal"}</div><div class="sl-value">${Math.abs(g.points_gap).toFixed(1)}</div></div>
-        <div class="sl-row"><div class="sl-label">Your squad EP</div><div class="sl-value">${g.user_squad_ep.toFixed(1)}</div></div>
-        <div class="sl-row"><div class="sl-label">Optimal squad EP</div><div class="sl-value">${g.optimal_ep.toFixed(1)}</div></div>
-      </div>
-      ${g.top_swaps.length ? `
-      <div style="font-size:10.5px;font-weight:700;color:var(--ink-dim2);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">Top upgrades toward optimal</div>
-      ${g.top_swaps.map(s => `
-        <div class="rec"><span class="move"><span class="out">${escapeHtml(s.out_name)}</span> &rarr; <span class="in">${escapeHtml(s.in_name)}</span></span><span class="net">+${s.delta_ep.toFixed(1)}</span></div>`).join("")}
-      ` : `<p style="font-size:11px;color:var(--ink-dim);margin:0;">No same-position upgrade found within the model's own candidate pool.</p>`}
+    <section class="sec">
+      ${secHead("Squad grade")}
+      <div class="grade"><b>${escapeHtml(g.grade)}</b><div><p class="row-t">${verdict}</p><p class="small">Expected to score ${g.user_squad_ep.toFixed(0)} over the next ${plural(weeks, "gameweek")}, against ${g.optimal_ep.toFixed(0)} for the ideal squad at the same budget.</p></div></div>
+      <div class="hbar-t grade-bar" role="img" aria-label="${(share * 100).toFixed(0)}% of the ideal squad's points"><i style="width:${(share * 100).toFixed(1)}%"></i></div>
+      <div class="sub-head"><h3>${g.top_swaps.length ? "What would close the gap" : "No single upgrade stands out"}</h3></div>
+      ${g.top_swaps.length ? `<div class="rows">${g.top_swaps.map(s => `<div class="row"><div class="row-main"><div class="row-t">${escapeHtml(s.out_name)}${icon("arrow-right", 14)} ${escapeHtml(s.in_name)}</div></div><div class="row-v">${signed(s.delta_ep)}</div></div>`).join("")}</div>` : ""}
       ${provenanceLine(g.provenance)}
-    </div>`;
+    </section>`;
 }
 
 // ---- Roadmap Feature 4: "What if...?" -- a precomputed subset of scenario.py's own
@@ -2929,177 +2898,142 @@ function squadGradeCard() {
 // backend to support). Absent entirely (no card) when scenarios_<id>_latest.json hasn't
 // been generated yet for this account, same graceful per-panel degradation as squadGradeCard().
 const ARMBAND_ROLE_LABELS = { captain: "Captain", vice_captain: "Vice-captain" };
+// Each what-if is measured against the engine's line-up for the week, with everything else fixed.
 function whatIfRow(label, r) {
-  return `
-    <div class="sl-row">
-      <div class="sl-label">${label}${r.flipped ? ` <span style="color:var(--ink-dim2);">&middot; flips plan to '${escapeHtml(r.perturbed_action)}'</span>` : ""}</div>
-      <div class="sl-value" style="color:${r.delta_ep > 0 ? "var(--pos-text)" : r.delta_ep < 0 ? "var(--neg-text)" : "var(--ink-dim)"};">${r.delta_ep >= 0 ? "+" : ""}${r.delta_ep.toFixed(1)}</div>
-    </div>`;
+  return `<div class="row"><div class="row-main"><div class="row-t">${label}</div>${r.perturbed_action ? `<div class="row-s">${escapeHtml(r.perturbed_action.charAt(0).toUpperCase() + r.perturbed_action.slice(1))} instead${r.flipped ? ". This changes the plan" : ""}</div>` : ""}</div><div class="row-v ${r.delta_ep > 0.04 ? "up" : ""}">${signed(r.delta_ep)}</div></div>`;
 }
 function whatIfCard() {
   const s = state.scenarios;
-  const hasBench = s && s.bench_what_ifs && s.bench_what_ifs.length;
-  const hasArmband = s && s.armband_what_ifs && s.armband_what_ifs.length;
-  if (!hasBench && !hasArmband) return "";
+  const bench = (s && s.bench_what_ifs) || [], armband = (s && s.armband_what_ifs) || [];
+  if (!bench.length && !armband.length) return "";
   return `
-    <div class="card">
-      <div class="card-title" style="margin-bottom:4px;">What if&hellip;?</div>
-      <p style="font-size:11px;color:var(--ink-dim);margin:0 0 10px;">
-        Projected change to the model's own recommended plan, holding everything else fixed.
-      </p>
-      ${hasArmband ? `
-      <div style="font-size:10.5px;font-weight:700;color:var(--ink-dim2);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px;">If they don't play at all</div>
-      <div class="stat-list" style="margin-bottom:${hasBench ? "12px" : "0"};">
-        ${s.armband_what_ifs.map(r => whatIfRow(`${ARMBAND_ROLE_LABELS[r.role] || r.role} (${escapeHtml(r.player_name)}) is out`, r)).join("")}
-      </div>` : ""}
-      ${hasBench ? `
-      <div style="font-size:10.5px;font-weight:700;color:var(--ink-dim2);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px;">Starting a bench player instead</div>
-      <div class="stat-list">
-        ${s.bench_what_ifs.map(r => whatIfRow(`${escapeHtml(r.player_name)} starts`, r)).join("")}
-      </div>` : ""}
+    <section class="sec">
+      ${secHead("What if")}
+      <p class="small" style="margin-bottom:8px;">Expected points gained or lost this week, compared with the line-up the engine recommends.</p>
+      <div class="rows">
+        ${armband.map(r => whatIfRow(`${escapeHtml(r.player_name)} doesn't play <span class="soft" style="font-weight:450;">(${ARMBAND_ROLE_LABELS[r.role] || escapeHtml(r.role)})</span>`, r)).join("")}
+        ${bench.map(r => whatIfRow(`${escapeHtml(r.player_name)} starts`, r)).join("")}
+      </div>
       ${provenanceLine({ data_asof: s.data_asof })}
-    </div>`;
+    </section>`;
+}
+
+function setTeamView(view) { state.teamView = view; renderCurrentTab(); }
+
+// The next fixture for a player's club. The squad feed is for the last gameweek, so look past it.
+const nextFixtureChip = (club) => (f => f ? fixtureChip(f) : "")(fixturesForClub(club, tickerStartGw(), 1)[0]);
+
+// The squad as it stands: last week's points, next fixture, and your own local captain, vice, locks and bench order.
+function teamNowView() {
+  const squad = state.team.squad, ls = loadLocalState(state.accountId);
+  const bench = effectiveBenchOrder(squad.filter(p => !p.in_xi).sort((a, b) => a.squad_position - b.squad_position), ls), ids = bench.map(p => p.player_id);
+  const local = ls.captainId != null || ls.viceId != null || (ls.lockedIds || []).length > 0 || (ls.benchOrder || []).length > 0;
+  const card = p => {
+    const bonus = liveBonusFor(p.player_id), times = p.multiplier || 1; // FPL doubles (or triples) the armband's score, bonus included
+    const cap = ls.captainId != null ? ls.captainId === p.player_id : p.is_captain, vice = ls.viceId != null ? ls.viceId === p.player_id : p.is_vice_captain;
+    const mine = ls.captainId === p.player_id || ls.viceId === p.player_id || (ls.lockedIds || []).includes(p.player_id);
+    return { name: p.web_name, club: p.team, pos: p.position, href: `#player-${p.player_id}`, arm: cap ? "C" : vice ? "V" : "", flag: playerFlag(p.player_id), cls: mine ? "mine" : "",
+      value: `${(p.event_points + bonus) * times}${bonus ? ` <small>+${bonus * times} bonus</small>` : ""}${(ls.lockedIds || []).includes(p.player_id) ? ` ${icon("lock", 12, "Locked")}` : ""}`, fix: nextFixtureChip(p.team) };
+  };
+  return `
+    ${pitchHtml(squad.filter(p => p.in_xi).map(card))}
+    ${benchHtml(bench.map(p => ({ ...card(p), value: `${p.event_points} <small>${p.position}</small>` })), "Bench")}
+    ${bench.length > 1 ? `<div class="bench-move">${bench.map((p, i) => `<span><button aria-label="Move ${escapeHtml(p.web_name)} earlier on the bench" ${i === 0 ? "disabled" : ""} onclick="moveBenchLocal(${JSON.stringify(ids)}, ${p.player_id}, -1)">${icon("left", 16)}</button><button aria-label="Move ${escapeHtml(p.web_name)} later on the bench" ${i === bench.length - 1 ? "disabled" : ""} onclick="moveBenchLocal(${JSON.stringify(ids)}, ${p.player_id}, 1)">${icon("right", 16)}</button></span>`).join("")}</div>` : ""}
+    <p class="fine" style="margin-top:10px;">Gameweek ${state.team.gameweek ?? ""} points and the next fixture. Tap a player to try him as captain or vice, or to lock him out of transfer ideas; the arrows reorder the bench. Those changes are <span class="tag tag-you">Yours</span>: kept on this device and never sent to FPL.</p>
+    ${local ? `<button class="btn btn-sm" style="margin-top:10px;" onclick="resetLocalOverrides()">${icon("undo", 16)}Reset my changes</button>` : ""}`;
+}
+
+// The same side after this week's call: who comes in, who starts, who wears the armband.
+function teamNextView(plan) {
+  const proj = projectionsByElementId(), before = new Set(state.team.squad.map(p => p.player_id)), bb = plan.chip === "bench_boost";
+  const card = p => {
+    const full = state.playersById[p.player_id] || {}, ep = epForElementAtGw(proj, p.player_id, plan.gameweek);
+    return { name: full.web_name || p.player_name, club: full.team || p.club, pos: full.position, href: `#player-${p.player_id}`, arm: p.is_captain ? "C" : p.is_vice ? "V" : "", flag: playerFlag(p.player_id), cls: before.has(p.player_id) ? "" : "new",
+      value: ep == null ? null : ep.toFixed(1), fix: nextFixtureChip(full.team) };
+  };
+  return `
+    ${pitchHtml(plan.squad.filter(p => p.in_xi).map(card))}
+    ${benchHtml(plan.squad.filter(p => !p.in_xi).map(card), bb ? "Bench, which counts this week" : "Bench")}
+    <p class="fine" style="margin-top:10px;">Expected points for each player in gameweek ${plan.gameweek}, before the armband doubles them. <span class="up">\u2191</span> marks a player this week's transfers bring in. ${plan.projected_points.toFixed(0)} points expected in all.</p>`;
 }
 
 function renderTeam() {
-  const el = document.getElementById("team-content");
-  if (!state.team) { el.innerHTML = `<p class="empty-state">No live team data yet for this account.</p>`; return; }
-  const squad = state.team.squad;
-  const xi = squad.filter(p => p.in_xi);
-  const bench = squad.filter(p => !p.in_xi).sort((a, b) => a.squad_position - b.squad_position);
-  const byPos = (pos) => xi.filter(p => p.position === pos).sort((a, b) => a.squad_position - b.squad_position);
-  const flagged = flaggedSquadRows();
-  const ls = loadLocalState(state.accountId);
-  const orderedBench = effectiveBenchOrder(bench, ls);
-  const benchIds = orderedBench.map(p => p.player_id);
-  const hasLocalOverrides = ls.captainId != null || ls.viceId != null || (ls.lockedIds || []).length > 0 || (ls.benchOrder || []).length > 0;
-
+  const el = document.getElementById("team-content"), t = state.team;
+  if (!t) { el.innerHTML = `<div class="screen-title"><h1 class="display">Team</h1></div><p class="empty">There is no squad for this team yet. If you have just added it, give it a couple of minutes.</p>`; return; }
+  const plan = planThisWeek(), next = state.teamView === "next" && plan, flagged = flaggedSquadRows();
   el.innerHTML = `
-    <div class="section-title" style="margin-bottom:12px;"><span>${state.team.team_name || "My Team"}</span><span class="link-sm">GW ${state.team.gameweek ?? ""}</span></div>
-    <div class="stat-row">
-      <div class="stat-tile"><div class="k">Points</div><div class="v g">${state.team.gameweek_points ?? "&mdash;"}</div></div>
-      <div class="stat-tile"><div class="k">Bank</div><div class="v">${fmtMoney(state.team.bank)}</div></div>
-      <div class="stat-tile"><div class="k">Value</div><div class="v">${fmtMoney(state.team.team_value)}</div></div>
-      <div class="stat-tile"><div class="k">Free Transfers</div><div class="v">${state.team.free_transfers ?? "&mdash;"}</div></div>
+    <div class="screen-title"><h1 class="display">${escapeHtml(t.team_name || "My team")}</h1></div>
+    <div class="stats four" style="--n:4;">
+      ${stat(`GW${t.gameweek ?? ""} points`, t.gameweek_points ?? "&ndash;")}${stat("bank", fmtMoney(t.bank))}${stat("value", fmtMoney(t.team_value))}${stat(t.free_transfers === 1 ? "free transfer" : "free transfers", t.free_transfers ?? "&ndash;")}
     </div>
-    ${flagStripBlock(flagged)}
-    <!-- Phase 2: .team-layout is a plain block on phone (source order unchanged: rate-my-team
-         card, then pitch, then bench/what-if, exactly as before) and only becomes a real 2/3-col
-         grid at >=700px/1024px (see the .team-layout media rules) -- .team-main (pitch/bench)
-         and .team-rail (decision content: Rate my team + What if) are named grid areas so wider
-         layouts can place them side by side without reordering the DOM. -->
-    <div class="team-layout">
-      <div class="team-rail">
-        ${squadGradeCard()}
-        ${whatIfCard()}
-      </div>
-      <div class="team-main">
-        <div class="pitch-wrap">
-          <div class="pitch-stripe"></div>
-          <div class="pitch-lines">
-            <div class="ln" style="left:8px;right:8px;top:8px;bottom:8px;"></div>
-            <div class="ln" style="left:8px;right:8px;top:50%;height:0;"></div>
-            <div class="circle" style="width:70px;height:70px;left:50%;top:50%;transform:translate(-50%,-50%);"></div>
-            <div class="ln" style="left:26%;right:26%;top:8px;height:40px;border-top:0;"></div>
-            <div class="ln" style="left:26%;right:26%;bottom:8px;height:40px;border-bottom:0;"></div>
-          </div>
-          <div class="pitch-rows">
-            ${pitchRow(byPos("GKP"), 0, ls)}
-            ${pitchRow(byPos("DEF"), 110, ls)}
-            ${pitchRow(byPos("MID"), 260, ls)}
-            ${pitchRow(byPos("FWD"), 420, ls)}
-          </div>
-        </div>
-        <div class="bench-section">
-          <div class="bench-label">Bench ${orderedBench.length > 1 ? "&middot; use the arrows to reorder locally" : ""}</div>
-          <div class="bench-row">
-            ${orderedBench.map((p, i) => {
-              const locked = (ls.lockedIds || []).includes(p.player_id);
-              return `
-              <div class="bcard">
-                ${locked ? `<div class="lock-badge" style="top:-2px;left:2px;">&#128274;</div>` : ""}
-                ${pitchCardRiskBadge(p)}
-                <div onclick="location.hash='player-${p.player_id}'" style="display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;">
-                  <div class="b-avatar" style="background:${clubColor(p.team_name)}">${jerseyIcon()}</div>
-                  <div class="b-name">${p.web_name}</div>
-                  <div class="b-pts">${p.position} &middot; ${p.event_points}</div>
-                  ${pitchCardFixtureBadge(p)}
-                </div>
-                <div class="bench-reorder">
-                  <button aria-label="Move ${escapeHtml(p.web_name)} earlier on the bench" ${i === 0 ? "disabled" : ""} onclick="moveBenchLocal(${JSON.stringify(benchIds)}, ${p.player_id}, -1)">&larr;</button>
-                  <button aria-label="Move ${escapeHtml(p.web_name)} later on the bench" ${i === orderedBench.length - 1 ? "disabled" : ""} onclick="moveBenchLocal(${JSON.stringify(benchIds)}, ${p.player_id}, 1)">&rarr;</button>
-                </div>
-              </div>`;
-            }).join("")}
-          </div>
+    ${plan ? `<div class="seg views" style="margin:var(--s-4) 0 var(--s-3);" role="group" aria-label="Line-up"><button class="${next ? "" : "on"}" aria-pressed="${!next}" onclick="setTeamView('now')">Now</button><button class="${next ? "on" : ""}" aria-pressed="${!!next}" onclick="setTeamView('next')">After this week's moves</button></div>` : `<div style="height:var(--s-4);"></div>`}
+    <div class="team">
+      <div>
+        ${next ? teamNextView(plan) : teamNowView()}
+        ${flagged.length ? `<section class="sec">${secHead("Flagged")}${flagStripBlock(flagged)}</section>` : ""}
+        <div class="rows" style="margin-top:var(--s-5);">
+          <a class="row" href="#planner">${icon("fixtures", 21)}<span class="row-main"><span class="row-t">Your best side in the weeks ahead</span><br><span class="row-s">Line-up and captain for each gameweek, with one transfer to try</span></span>${icon("right", 14)}</a>
+          <a class="row" href="https://fantasy.premierleague.com/entry/${t.entry_id}/event/${t.gameweek}" target="_blank" rel="noopener">${icon("out", 21)}<span class="row-main row-t">See this team on FPL</span></a>
         </div>
       </div>
-    </div>
-    <div class="local-note">
-      <b style="color:var(--ink);">Local captain/vice/lock/bench changes</b> only live on this device and are never
-      submitted to FPL &mdash; they're a "what if" workspace for planning. Tap a player, then use the actions in
-      their sheet. Live points shown are real FPL scores for this gameweek; for a full-squad projection across
-      future gameweeks (and a hypothetical transfer), see the Planner below.
-      ${hasLocalOverrides ? `<br><button class="local-btn" style="margin-top:8px;" onclick="resetLocalOverrides()">Reset local changes</button>` : ""}
-    </div>
-    <button class="local-btn active" style="width:100%;text-align:center;margin-top:10px;" onclick="location.hash='planner'">See my team in future gameweeks &rsaquo;</button>
-    <a class="profile-menu-link" style="margin-top:14px;" href="https://fantasy.premierleague.com/entry/${state.team.entry_id}/event/${state.team.gameweek}" target="_blank" rel="noopener">View on official FPL site &rsaquo;</a>
-  `;
+      <div>${squadGradeCard()}${whatIfCard()}</div>
+    </div>`;
 }
 
 // ============================================================
 // TRANSFERS
 // ============================================================
 
+// One player in the phone list. The figure on the right is whatever the list is sorted by.
 function playerRow(p, m) {
   m = m || {};
-  const inCompare = state.compareSelection.includes(p.id);
+  const picked = state.compareSelection.includes(p.id), key = transferSortKeys()[0].key, col = PLAYER_COLUMNS[key];
+  const v = key === "name" || key === "fix" ? m.x5 : col.get(p, m), label = key === "name" || key === "fix" ? SORTS.x5.unit : (SORTS[key] || {}).unit || col.label;
+  const shown = v == null ? "&ndash;" : key === "price" ? fmtMoney(v) : key === "ownership" ? `${v}%` : key === "points" ? v : Number(v).toFixed(1);
   return `
-    <div class="p-row">
-      <button class="compare-check ${inCompare ? "checked" : ""}" aria-label="${inCompare ? "Remove" : "Add"} ${escapeHtml(p.web_name)} ${inCompare ? "from" : "to"} comparison" onclick="toggleCompare(${p.id})">${inCompare ? "&check;" : ""}</button>
-      <div class="p-main" role="button" tabindex="0" onclick="location.hash='player-${p.id}'" onkeydown="if(event.key==='Enter'){location.hash='player-${p.id}'}">
-        ${kitBadge(p, 32)}
-        <div class="p-info">
-          <div class="p-name-row">${escapeHtml(p.web_name)}${isFlagged(p) ? ` <span class="pt-flag ${isSevereFlag(p) ? "severe" : ""}">${p.chance_of_playing_next_round != null ? p.chance_of_playing_next_round + "%" : "!"}</span>` : ""}${p.penalties_order === 1 ? ` <span class="badge badge-setpiece" style="padding:1px 5px;font-size:8px;vertical-align:middle;">Pens</span>` : ""}</div>
-          <div class="p-meta">${escapeHtml(p.team || "")} &middot; ${escapeHtml(p.position || "")} &middot; Form ${p.form ?? "&mdash;"}</div>
-          <div class="p-fix">${fixtureChips(m.fix, "p-fx")}</div>
-        </div>
-      </div>
-      <div class="p-form-col">
-        <div class="p-price">${fmtMoney(p.price)}</div>
-        <div class="p-own">${m.x5 != null ? `<b>${m.x5.toFixed(1)}</b> xPts 5GW` : `${p.selected_by_percent ?? "&mdash;"}% owned`}</div>
-        ${m.x5 != null ? `<div class="p-own">${p.selected_by_percent ?? "&mdash;"}% owned</div>` : ""}
-      </div>
+    <div class="row player-row">
+      <a class="player-link" href="#player-${p.id}">
+        ${kit(p.team, 32)}
+        <span class="row-main">
+          <span class="row-t">${escapeHtml(p.web_name)}</span>${playerTags(p)}
+          <span class="row-s">${escapeHtml(p.team || "")} ${escapeHtml(p.position || "")}, ${fmtMoney(p.price)}, ${p.selected_by_percent ?? "&ndash;"}% owned</span>
+          <span class="player-fix">${fixtureChips(m.fix)}</span>
+        </span>
+        <span class="row-v player-v">${shown}<small>${label}</small></span>
+      </a>
+      ${compareToggle(p, picked)}
     </div>`;
+}
+function playerTags(p) {
+  return `${isFlagged(p) ? ` <span class="tag ${isSevereFlag(p) ? "tag-out" : "tag-hot"}" title="${escapeHtml(p.news || "Flagged by the club")}">${icon("alert", 11)}${p.chance_of_playing_next_round != null ? p.chance_of_playing_next_round + "%" : INJURY_STATUS_LABEL[p.status] || "Flagged"}</span>` : ""}${p.penalties_order === 1 ? ` <span class="tag" title="First-choice penalty taker">Pens</span>` : ""}`;
+}
+function compareToggle(p, picked) {
+  return `<button class="cmp ${picked ? "on" : ""}" aria-pressed="${picked}" aria-label="Compare ${escapeHtml(p.web_name)}" title="${picked ? "Remove from comparison" : "Compare"}" onclick="event.stopPropagation();toggleCompare(${p.id})">${icon(picked ? "check" : "compare", 18)}</button>`;
 }
 
 // Community-standard-ish thresholds, not an official FPL definition -- labeled as such in the UI.
 const DIFFERENTIAL_MAX_OWNED = 10;
 const TEMPLATE_MIN_OWNED = 30;
 
-// Real, exported fields only. Expected-points/start-probability filters aren't offered here --
-// app_players.json is a direct bootstrap-static pass-through (see app_export.py's module
-// docstring) with no model output attached per-player yet, and a filter that silently did
-// nothing (or worse, invented a number) would be worse than not offering it.
 const PRICE_BANDS = {
-  any: { label: "Any price", test: () => true },
-  budget: { label: "&le;£5.5m", test: (p) => (p.price ?? 0) <= 5.5 },
+  any: { label: "Any", test: () => true },
+  budget: { label: "Up to £5.5m", test: (p) => (p.price ?? 0) <= 5.5 },
   mid: { label: "£5.5&ndash;8.5m", test: (p) => (p.price ?? 0) > 5.5 && (p.price ?? 0) <= 8.5 },
-  premium: { label: "£8.5m+", test: (p) => (p.price ?? 0) > 8.5 },
+  premium: { label: "Over £8.5m", test: (p) => (p.price ?? 0) > 8.5 },
 };
 // ---- Players table: derived metrics, fuzzy search, multi-column sort ----------------------
 // Metrics are computed once per data load (cached on the source arrays' identity) and the
 // filtered + sorted list once per filter change; the card list, the table and the live count
 // all read that one cached result.
 
-// Quick-sort chips. Any column in PLAYER_COLUMNS can also be sorted from the table header.
+// Quick sorts for the phone list; `unit` labels the figure. The desktop table sorts by any column.
 const SORTS = {
-  form: { label: "Form" },
-  x5: { label: "xPts 5GW" },
-  value: { label: "Pts / £m" },
-  price: { label: "Price" },
-  ownership: { label: "Ownership" },
-  ict: { label: "ICT Index" },
+  x5: { label: "Expected points", unit: "next 5 GWs" },
+  form: { label: "Form", unit: "form" },
+  value: { label: "Points per £m", unit: "pts per £m" },
+  price: { label: "Price", unit: "price" },
+  ownership: { label: "Ownership", unit: "owned" },
+  ict: { label: "ICT index", unit: "ICT index" },
 };
 
 // get(player, metrics) -> sortable value (null sorts last in either direction).
@@ -3204,7 +3138,10 @@ function playerMetricsMap() {
 
 function transferSortKeys() {
   const f = state.transferFilter;
-  if (!f.sortKeys || !f.sortKeys.length) f.sortKeys = [{ key: f.sort || "form", dir: (PLAYER_COLUMNS[f.sort] || {}).dir || "desc" }];
+  if (!f.sortKeys || !f.sortKeys.length) {
+    if (f.sort === "x5" && !state.projections) f.sort = "form"; // nothing to sort by yet
+    f.sortKeys = [{ key: f.sort, dir: (PLAYER_COLUMNS[f.sort] || {}).dir || "desc" }];
+  }
   return f.sortKeys;
 }
 
@@ -3230,11 +3167,10 @@ function filteredPlayers() {
 
 function emptyPlayersState() {
   return `
-    <div class="empty-card" role="status">
-      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M8.5 11h5"/></svg>
-      <div class="empty-title">No players match</div>
-      <div class="empty-sub">Try a shorter search, or clear the filters to see all ${(state.players || []).length} players.</div>
-      <button class="local-btn active" onclick="resetTransferFilters()">Clear filters</button>
+    <div class="empty" role="status">
+      <h3>No players match</h3>
+      <p class="small" style="margin:4px 0 14px;">Try a shorter search, or clear the filters to see all ${(state.players || []).length} players.</p>
+      <button class="btn" onclick="resetTransferFilters()">Clear filters</button>
     </div>`;
 }
 
@@ -3244,12 +3180,10 @@ let _cardObserver = null;
 function renderTransferCards() {
   const listEl = document.getElementById("transfer-list");
   if (!listEl) return;
-  const all = filteredPlayers();
-  const rows = all.slice(0, cardLimit);
-  const metrics = playerMetricsMap();
+  const all = filteredPlayers(), rows = all.slice(0, cardLimit), metrics = playerMetricsMap();
   listEl.innerHTML = rows.length
-    ? rows.map(p => playerRow(p, metrics.get(p.id))).join("")
-      + (all.length > rows.length ? `<button class="load-more" id="transfer-more" onclick="loadMoreCards()">Show more &middot; ${all.length - rows.length} more</button>` : "")
+    ? `<div class="rows">${rows.map(p => playerRow(p, metrics.get(p.id))).join("")}</div>`
+      + (all.length > rows.length ? `<button class="btn btn-wide" style="margin-top:12px;" id="transfer-more" onclick="loadMoreCards()">Show more (${all.length - rows.length} left)</button>` : "")
     : emptyPlayersState();
   if (_cardObserver) _cardObserver.disconnect();
   const more = document.getElementById("transfer-more");
@@ -3275,12 +3209,19 @@ function renderTransferList() {
 }
 
 function syncFilterChips() {
-  const f = state.transferFilter;
-  const primary = transferSortKeys()[0].key;
-  document.querySelectorAll(".filter-chip[data-pos]").forEach(el => el.classList.toggle("active", el.dataset.pos === f.position));
-  document.querySelectorAll(".filter-chip[data-strategy]").forEach(el => el.classList.toggle("active", el.dataset.strategy === f.strategy));
-  document.querySelectorAll(".filter-chip[data-price]").forEach(el => el.classList.toggle("active", el.dataset.price === f.priceBand));
-  document.querySelectorAll(".filter-chip[data-sort]").forEach(el => el.classList.toggle("active", el.dataset.sort === primary));
+  const f = state.transferFilter, now = { pos: f.position, strategy: f.strategy, price: f.priceBand, sort: transferSortKeys()[0].key };
+  document.querySelectorAll("#transfer-filters button[data-f]").forEach(el => {
+    const on = now[el.dataset.f] === el.dataset.v;
+    el.classList.toggle("on", on);
+    el.setAttribute("aria-pressed", String(on));
+  });
+  const summary = document.getElementById("transfer-filter-summary");
+  if (summary) summary.textContent = filterSummary();
+}
+// What the folded filters are set to: "Expected points, under 10% owned".
+function filterSummary() {
+  const f = state.transferFilter, key = transferSortKeys()[0].key;
+  return [(SORTS[key] || PLAYER_COLUMNS[key]).label, { differentials: `under ${DIFFERENTIAL_MAX_OWNED}% owned`, template: `over ${TEMPLATE_MIN_OWNED}% owned` }[f.strategy], f.priceBand !== "any" && PRICE_BANDS[f.priceBand].label.replace("&ndash;", "\u2013").toLowerCase()].filter(Boolean).join(", ");
 }
 
 function resetTransferFilters() {
@@ -3330,26 +3271,23 @@ function priceWatchBlock(opts) {
     </section>`;
 }
 
-// ---- Captaincy ranking across every player, not just this manager's squad. The band is where
-// players projected at that level have actually scored, 5th to 95th percentile.
+// ---- The best captains in the whole game, not only this squad.
 function captainRankingBlock() {
   const proj = state.projections;
   if (!proj || !proj.captain_ranking || !proj.captain_ranking.length) return "";
-  const gw = proj.gameweeks && proj.gameweeks[0];
+  const gw = proj.gameweeks && proj.gameweeks[0], owned = squadPlayerIds(), byName = new Map((proj.players || []).map(p => [p.name, state.playersById[p.fpl_element_id]]));
   return `
-    <div class="section">
-      <div class="card">
-        <div class="card-title">Top captain picks${gw ? ` &middot; GW${gw}` : ""}</div>
-        ${proj.captain_ranking.slice(0, 5).map(c => `
-          <div class="rec">
-            <span class="move"><span style="font-family:'Anton',sans-serif;font-size:13px;color:var(--ink-dim2);width:18px;display:inline-block;">${c.rank}</span>${escapeHtml(c.name)} <span style="color:var(--ink-dim2);font-weight:500;">(${escapeHtml(c.team)})</span></span>
-            <span class="net">${c.ep.toFixed(1)} <span style="font-size:9.5px;color:var(--ink-dim2);font-weight:600;">[${c.ci_low.toFixed(1)},${c.ci_high.toFixed(1)}]</span></span>
-          </div>
-          ${c.vice_captain_reason ? `<p style="font-size:10px;color:var(--ink-dim2);margin:-4px 0 6px 24px;line-height:1.4;">${escapeHtml(c.vice_captain_reason)}</p>` : ""}
-        `).join("")}
-        ${provenanceLine({ model_version: proj.model_version, data_asof: proj.data_asof })}
-      </div>
-    </div>`;
+    <section class="sec">
+      ${secHead(`Best captains${gw ? ` in GW${gw}` : ""}`)}
+      <div class="rows">${proj.captain_ranking.slice(0, 5).map(c => {
+        const p = byName.get(c.name);
+        return `<a class="row" ${p ? `href="#player-${p.id}"` : ""}><span class="num soft" style="width:12px;">${c.rank}</span>${kit(c.team, 28)}
+          <span class="row-main"><span class="row-t">${escapeHtml(p ? p.web_name : c.name)}</span>${p && owned.has(p.id) ? ` <span class="tag tag-you">Yours</span>` : ""}<br><span class="row-s">Likely ${c.ci_low.toFixed(0)} to ${c.ci_high.toFixed(0)}</span></span>
+          <span class="row-v">${c.ep.toFixed(1)}<small>expected</small></span></a>`;
+      }).join("")}</div>
+      <p class="fine" style="margin-top:8px;">Before the armband doubles them. Nine in ten land in the likely range.</p>
+      ${provenanceLine({ model_version: proj.model_version, data_asof: proj.data_asof })}
+    </section>`;
 }
 
 // ---- Desktop players table (>=1024px): every matching player, virtualized ---------------
@@ -3387,60 +3325,40 @@ function playerTableHeaderCell(key, sortKeys) {
   const idx = sortKeys.findIndex(k => k.key === key);
   const active = idx >= 0 ? sortKeys[idx] : null;
   const ariaSort = idx === 0 ? (active.dir === "asc" ? "ascending" : "descending") : "none";
-  const arrow = active
-    ? (active.dir === "asc" ? '<path d="M7 14l5-5 5 5"/>' : '<path d="M7 10l5 5 5-5"/>')
-    : '<path d="M7 10l5-5 5 5M7 14l5 5 5-5"/>';
   return `<th scope="col" aria-sort="${ariaSort}" class="pt-h-${key}${active ? " is-sorted" : ""}">
-    <button type="button" class="pt-sort" onclick="onSortHeader(event,'${key}')" ${col.title ? `title="${escapeHtml(col.title)}"` : ""}>
-      <span>${escapeHtml(col.label)}</span>
-      <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${arrow}</svg>
-      ${active && sortKeys.length > 1 ? `<span class="pt-sort-n" aria-label="sort priority ${idx + 1}">${idx + 1}</span>` : ""}
-    </button>
+    <button type="button" class="pt-sort" onclick="onSortHeader(event,'${key}')" ${col.title ? `title="${escapeHtml(col.title)}"` : ""}>${escapeHtml(col.label)}${active ? icon(active.dir === "asc" ? "arrow-up" : "arrow-down", 12) : ""}${active && sortKeys.length > 1 ? `<span class="pt-n" aria-label="sort priority ${idx + 1}">${idx + 1}</span>` : ""}</button>
   </th>`;
 }
 
-function fixtureChips(fix, cls) {
-  if (!fix || !fix.length) return `<span class="pt-na">&ndash;</span>`;
-  return fix.map(f => `<span class="${cls}" style="${fdrStyle(f.difficulty)}" title="${escapeHtml(f.opp)} ${f.home ? "(home)" : "(away)"}, difficulty ${f.difficulty ?? "?"}">${escapeHtml(f.home ? f.opp : String(f.opp).toLowerCase())}</span>`).join("");
+function fixtureChips(fix) {
+  return fix && fix.length ? fix.map(fixtureChip).join("") : `<span class="soft">&ndash;</span>`;
 }
 
-// A soft green wash behind a number, stronger for the column's best values.
+// A wash behind a number, stronger for the column's best values.
 function heatStyle(v, max) {
   if (v == null || !(max > 0)) return "";
   const a = Math.max(0, Math.min(1, v / max));
-  return `background:oklch(0.72 0.15 150 / ${(0.04 + a * a * 0.32).toFixed(3)});`;
+  return `background:color-mix(in oklab,var(--in-fill) ${(a * a * 34).toFixed(0)}%,transparent);`;
 }
 
 function playerTableRow(p, m) {
   m = m || {};
-  const metrics = playerMetricsMap();
-  const inCompare = state.compareSelection.includes(p.id);
-  const num = (v, d) => (v == null || Number.isNaN(v) ? `<span class="pt-na">&ndash;</span>` : Number(v).toFixed(d));
-  const flag = isFlagged(p)
-    ? `<span class="pt-flag ${isSevereFlag(p) ? "severe" : ""}" title="${escapeHtml(p.news || "Flagged")}">${p.chance_of_playing_next_round != null ? p.chance_of_playing_next_round + "%" : "!"}</span>`
-    : "";
+  const metrics = playerMetricsMap(), picked = state.compareSelection.includes(p.id);
+  const num = (v, d) => (v == null || Number.isNaN(v) ? `<span class="soft">&ndash;</span>` : Number(v).toFixed(d));
   return `
-    <tr class="pt-row" tabindex="0" onclick="location.hash='player-${p.id}'" onkeydown="if(event.key==='Enter'){location.hash='player-${p.id}'}">
-      <td class="pt-player">
-        <div class="pt-player-in">
-          <button class="compare-check ${inCompare ? "checked" : ""}" aria-label="${inCompare ? "Remove" : "Add"} ${escapeHtml(p.web_name)} ${inCompare ? "from" : "to"} comparison" onclick="event.stopPropagation();toggleCompare(${p.id})">${inCompare ? "&check;" : ""}</button>
-          ${kitBadge(p, 24)}
-          <span class="pt-name">${escapeHtml(p.web_name)}</span>
-          ${flag}
-          ${p.penalties_order === 1 ? `<span class="badge badge-setpiece">Pens</span>` : ""}
-          <span class="pt-meta">${escapeHtml(p.team || "")} &middot; ${escapeHtml(p.position || "")}</span>
-        </div>
-      </td>
-      <td class="pt-num pt-price">${fmtMoney(p.price)}</td>
-      <td class="pt-num">${num(p.form, 1)}</td>
-      <td class="pt-num">${p.total_points ?? `<span class="pt-na">&ndash;</span>`}</td>
-      <td class="pt-num">${num(p.points_per_game, 1)}</td>
-      <td class="pt-num" style="${heatStyle(m.value, metrics.maxValue)}">${num(m.value, 1)}</td>
-      <td class="pt-num">${num(m.xNext, 1)}</td>
-      <td class="pt-num pt-strong" style="${heatStyle(m.x5, metrics.maxX5)}">${num(m.x5, 1)}</td>
-      <td class="pt-num">${p.selected_by_percent != null ? `${p.selected_by_percent}%` : `<span class="pt-na">&ndash;</span>`}</td>
-      <td class="pt-num">${num(p.ict_index, 1)}</td>
-      <td class="pt-fix">${fixtureChips(m.fix, "pt-fx")}</td>
+    <tr class="pt-row" onclick="location.hash='player-${p.id}'">
+      <td class="pt-player"><div>${kit(p.team, 24)}<a class="row-t" href="#player-${p.id}">${escapeHtml(p.web_name)}</a>${playerTags(p)}<span class="soft">${escapeHtml(p.team || "")} ${escapeHtml(p.position || "")}</span></div></td>
+      <td>${fmtMoney(p.price)}</td>
+      <td>${num(p.form, 1)}</td>
+      <td>${p.total_points ?? `<span class="soft">&ndash;</span>`}</td>
+      <td>${num(p.points_per_game, 1)}</td>
+      <td style="${heatStyle(m.value, metrics.maxValue)}">${num(m.value, 1)}</td>
+      <td>${num(m.xNext, 1)}</td>
+      <td class="pt-strong" style="${heatStyle(m.x5, metrics.maxX5)}">${num(m.x5, 1)}</td>
+      <td>${p.selected_by_percent != null ? `${p.selected_by_percent}%` : `<span class="soft">&ndash;</span>`}</td>
+      <td>${num(p.ict_index, 1)}</td>
+      <td class="pt-fix">${fixtureChips(m.fix)}</td>
+      <td class="pt-cmp">${compareToggle(p, picked)}</td>
     </tr>`;
 }
 
@@ -3451,18 +3369,15 @@ function renderTransferTable() {
   if (!rows.length) { wrap.innerHTML = emptyPlayersState(); return; }
   const sortKeys = transferSortKeys();
   wrap.innerHTML = `
-    <div class="ptable-scroll" id="ptable-scroll" onscroll="onPlayerTableScroll()">
-      <table class="ptable">
-        <caption class="sr-only">${rows.length} players. Activate a column header to sort by it; Shift plus click adds a secondary sort.</caption>
-        <colgroup><col class="c-player">${TABLE_COLUMNS.slice(1, -1).map(() => "<col>").join("")}<col class="c-fix"></colgroup>
-        <thead><tr>${TABLE_COLUMNS.map(k => playerTableHeaderCell(k, sortKeys)).join("")}</tr></thead>
+    <div class="ptable-scroll" id="ptable-scroll" onscroll="onPlayerTableScroll()" tabindex="0" role="region" aria-label="Players">
+      <table class="ptable num">
+        <caption class="sr-only">${rows.length} players. Activate a column header to sort by it; Shift plus click adds a second sort.</caption>
+        <colgroup><col class="c-player">${TABLE_COLUMNS.slice(1, -1).map(() => "<col>").join("")}<col class="c-fix"><col class="c-cmp"></colgroup>
+        <thead><tr>${TABLE_COLUMNS.map(k => playerTableHeaderCell(k, sortKeys)).join("")}<th><span class="sr-only">Compare</span></th></tr></thead>
         <tbody id="ptable-body"></tbody>
       </table>
     </div>
-    <div class="ptable-foot">
-      <span>${sortKeys.map((k, i) => `${i ? "then " : "Sorted by "}${escapeHtml(PLAYER_COLUMNS[k.key].label)} ${k.dir === "asc" ? "&uarr;" : "&darr;"}`).join(", ")}</span>
-      <span>Shift+click a column to add a second sort &middot; xPts from the model's projections</span>
-    </div>`;
+    <p class="fine" style="margin-top:8px;">Sorted by ${sortKeys.map(k => `${escapeHtml(PLAYER_COLUMNS[k.key].title || PLAYER_COLUMNS[k.key].label)} ${k.dir === "asc" ? "(lowest first)" : "(highest first)"}`).join(", then ")}. Shift+click a column to add a second sort. xPts are the engine's expected points.</p>`;
   _ptStart = -1;
   paintPlayerTableRows(true);
 }
@@ -3479,7 +3394,7 @@ function paintPlayerTableRows(force) {
   _ptStart = start;
   const end = Math.min(rows.length, start + Math.ceil(viewH / PT_ROW_H) + PT_OVERSCAN * 2 + 4);
   const metrics = playerMetricsMap();
-  const span = TABLE_COLUMNS.length;
+  const span = TABLE_COLUMNS.length + 1;
   const spacer = (h) => `<tr class="pt-spacer" aria-hidden="true"><td colspan="${span}" style="height:${h}px"></td></tr>`;
   body.innerHTML = (start > 0 ? spacer(start * PT_ROW_H) : "")
     + rows.slice(start, end).map(p => playerTableRow(p, metrics.get(p.id))).join("")
@@ -3491,95 +3406,73 @@ function onPlayerTableScroll() {
   _ptRaf = requestAnimationFrame(() => { _ptRaf = 0; paintPlayerTableRows(false); });
 }
 
-// ---- Phase 2: mobile filter sheet toggle -- filters stay in the normal document flow (so
-// tablet/desktop just show them inline, unchanged), but on phone .transfer-filters is visually
-// promoted into a real bottom sheet via .filters-open (see the <700px media rule) instead of
-// occupying permanent vertical space above the list. aria-live announces the applied filter so
-// a screen-reader user gets the same "filter applied" feedback a sighted user gets from the
-// list changing underneath the (now-closed) sheet.
-function toggleTransferFilterSheet(forceOpen) {
-  const panel = document.getElementById("transfer-filters");
-  const backdrop = document.getElementById("transfer-filters-backdrop");
-  if (!panel) return;
-  const open = forceOpen != null ? forceOpen : !panel.classList.contains("filters-open");
-  panel.classList.toggle("filters-open", open);
-  if (backdrop) backdrop.hidden = !open;
-  const trigger = document.getElementById("transfer-filters-trigger");
-  if (trigger) trigger.setAttribute("aria-expanded", String(open));
-  if (open) { const firstChip = panel.querySelector("input, button"); if (firstChip) firstChip.focus(); }
-}
 function announceTransferFilterChange() {
   const el = document.getElementById("transfer-filter-status");
-  if (!el) return;
-  const n = filteredPlayers().length;
-  el.textContent = `Filters applied &mdash; ${n} player${n === 1 ? "" : "s"} match.`.replace("&mdash;", "\u2014");
+  if (el) el.textContent = `${plural(filteredPlayers().length, "player")} match.`;
 }
+// Three views: the engine's moves and the ones it passed over, every player, and what the crowd is doing.
+const TRANSFER_VIEWS = { week: "This week", players: "Players", market: "Market" };
+function setTransferView(view) { state.transferView = view; renderCurrentTab(); }
+
+function transferWeekView() {
+  const rs = activeRealSquad();
+  if (!rs) return `<p class="empty">No call for this team yet. You can still browse players.</p>`;
+  const recs = rs.transfer_recommendations || [], gw = rs.plan_for_gameweek, chip = (rs.chip_evaluations || []).find(c => c.recommended), rebuild = chip && TRANSFER_SUPERSEDING_CHIPS[chip.chip_type];
+  const moves = movesNow(rs), others = recs.filter(r => !moves.includes(r)), t = transferDirective(rs.hold_vs_transfer_now, recs[0], recs);
+  const m = playerMetricsMap(), max = Math.max(1, ...others.flatMap(r => [r.player_out_id, r.player_in_id]).map(id => (m.get(id) || {}).x5 || 0));
+  const net = moves.reduce((sum, r) => sum + r.net, 0), cost = moves.reduce((sum, r) => sum + r.cost, 0);
+  return `
+    <div class="two">
+      <div>
+        <div class="board">
+          <div class="board-cap" style="padding-bottom:10px;">Gameweek ${gw}</div>
+          <div class="board-sec">${rebuild ? `<a class="board-pick" href="#chip-${chip.chip_type}"><span class="board-lead">Play ${rebuild} instead</span><p class="board-say" style="margin-top:5px;">It replaces the whole transfer decision this week. See the squad it would pick.</p></a>`
+            : moves.length ? swapRows(moves) : `<p class="board-lead">Hold your transfer</p><p class="board-say" style="margin-top:5px;">No move available now is worth more than having an extra one later.</p>`}</div>
+          ${moves.length && !rebuild ? `<div class="board-sec"><p class="board-say">Worth <b style="color:var(--board-ink);">${signed(net)}</b> points over the plan${cost ? `, after a \u2212${cost} hit` : ", with no hit"}. ${moves.length > 1 ? "Make them together: some free up money for the others." : ""}</p>
+            <div class="board-acts"><a class="board-go" href="${FPL_TRANSFERS_URL}" target="_blank" rel="noopener" onclick="openedFpl(${gw})">${moves.length > 1 ? "Make transfers" : "Make transfer"} on FPL${icon("out", 17)}</a></div></div>` : ""}
+        </div>
+        <div class="after-board">${freshnessBadge(freshnessTsOf(rs), "model", "Plan")}${t ? confidenceBadge(t.confidence) : ""}</div>
+        <section class="sec">
+          ${secHead(moves.length ? "Other moves it looked at" : "The best moves available")}
+          ${others.length ? `<p class="small" style="margin-bottom:4px;">${moves.length ? "Each is valued on its own, instead of the plan above." : "Not worth using the transfer on this week."} Dots show expected points over the next five gameweeks.</p>${others.map(r => moveEvidence(r, max)).join("")}`
+            : `<p class="small">Nothing else came out ahead of holding.</p>`}
+        </section>
+        <a class="btn btn-wide" style="margin-top:var(--s-4);" href="#transfer-review" onclick="pendingReviewRec=null;">Check a move of your own</a>
+      </div>
+      <div>${captainRankingBlock()}</div>
+    </div>`;
+}
+
+function transferPlayersView() {
+  const f = state.transferFilter, now = { pos: f.position, strategy: f.strategy, price: f.priceBand, sort: transferSortKeys()[0].key };
+  const opt = (kind, value, label, fn, cls) => `<button class="${cls} ${now[kind] === value ? "on" : ""}" aria-pressed="${now[kind] === value}" data-f="${kind}" data-v="${value}" onclick="${fn}('${value}')">${label}</button>`;
+  const group = (title, html) => `<div role="group" aria-label="${title}"><p class="label" style="margin-top:12px;">${title}</p><div class="opts">${html}</div></div>`;
+  return `
+    <div class="sr-only" aria-live="polite" id="transfer-filter-status"></div>
+    <div id="transfer-filters">
+      <div class="player-tools">
+        <div class="field-icon">${icon("search", 20)}<input class="field" id="player-search" type="search" autocomplete="off" spellcheck="false" aria-label="Search players by name or club" placeholder="Player or club" value="${escapeHtml(f.query)}"></div>
+        <div class="seg" role="group" aria-label="Position">${[["All", "All"], ["GKP", "GK"], ["DEF", "DEF"], ["MID", "MID"], ["FWD", "FWD"]].map(([v, l]) => opt("pos", v, l, "setTransferFilter", "")).join("")}</div>
+      </div>
+      ${fold("player-filters", `<span>Sort and filter <span class="small" id="transfer-filter-summary" style="font-weight:450;">${filterSummary()}</span></span>`, `
+        <div class="filter-groups">
+          ${group("Sort by", Object.entries(SORTS).map(([k, s]) => opt("sort", k, s.label, "setSortFilter", "opt")).join(""))}
+          ${group("Owned by", opt("strategy", "all", "Anyone", "setStrategyFilter", "opt") + opt("strategy", "differentials", `Under ${DIFFERENTIAL_MAX_OWNED}% of managers`, "setStrategyFilter", "opt") + opt("strategy", "template", `Over ${TEMPLATE_MIN_OWNED}%`, "setStrategyFilter", "opt"))}
+          ${group("Price", Object.entries(PRICE_BANDS).map(([k, b]) => opt("price", k, b.label, "setPriceFilter", "opt")).join(""))}
+        </div>`)}
+    </div>
+    <p class="fine" style="padding:2px 0 8px;"><span id="transfer-count"></span>. Pick two with ${icon("compare", 13)} to compare them.</p>
+    <div id="transfer-list" class="player-list"></div>
+    <div id="transfer-table-wrap" class="player-table"></div>`;
+}
+
 function renderTransfers() {
-  const el = document.getElementById("transfers-content");
-  const recs = activeRealSquad();
+  const el = document.getElementById("transfers-content"), view = TRANSFER_VIEWS[state.transferView] ? state.transferView : "week";
   el.innerHTML = `
-    <div class="section anim-in">
-      <div class="card">
-        <div class="card-title">Model recommendation</div>
-        ${verdictBlock(recs && recs.hold_vs_transfer_now)}
-        ${recListBlock(recs && recs.transfer_recommendations, 5)}
-        ${actionRow("transfer-screen", transferDirective(recs && recs.hold_vs_transfer_now, recs && recs.transfer_recommendations && recs.transfer_recommendations[0]), FPL_TRANSFERS_URL, recs && recs.plan_for_gameweek)}
-        <button class="local-btn active" style="margin-top:10px;" onclick="goToTransferReview(null)">Start a manual transfer review</button>
-      </div>
-    </div>
-    <!-- Phase 2: .transfers-rail (captain picks + momentum -- supporting context) sits beside
-         the recommendation card on tablet/desktop and below it on phone, same named-grid-area
-         technique as the Team screen's .team-layout. DOM order unchanged from before this
-         phase (captainRankingBlock then priceWatchBlock then Browse players), so phone is
-         pixel-identical to what it was. -->
-    <div class="transfers-rail">
-      ${captainRankingBlock()}
-      ${priceWatchBlock()}
-    </div>
-    <div class="section">
-      <div class="section-title" style="align-items:center;">
-        <span>Browse players</span>
-        <button class="filter-trigger-btn" id="transfer-filters-trigger" aria-expanded="false" aria-controls="transfer-filters" onclick="toggleTransferFilterSheet()">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
-          Filters
-        </button>
-      </div>
-      <div class="sr-only" aria-live="polite" id="transfer-filter-status"></div>
-      <div class="transfer-filters-backdrop" id="transfer-filters-backdrop" hidden onclick="toggleTransferFilterSheet(false)"></div>
-      <div class="transfer-filters" id="transfer-filters">
-        <div class="transfer-filters-head">
-          <span>Filter &amp; sort players</span>
-          <button class="sheet-close" style="position:static;width:36px;height:36px;" aria-label="Close filters" onclick="toggleTransferFilterSheet(false)">&times;</button>
-        </div>
-        <div class="search-wrap">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-          <input class="search-input" id="player-search" type="search" autocomplete="off" spellcheck="false" aria-label="Search players by name or club" placeholder="Search name or club &mdash; typos are fine" value="${escapeHtml(state.transferFilter.query)}">
-        </div>
-        <div class="filter-row">
-          ${["All", "GKP", "DEF", "MID", "FWD"].map(pos => `<button class="filter-chip ${pos === state.transferFilter.position ? "active" : ""}" data-pos="${pos}" onclick="setTransferFilter('${pos}')">${pos}</button>`).join("")}
-        </div>
-        <div class="filter-row">
-          <button class="filter-chip ${state.transferFilter.strategy === "all" ? "active" : ""}" data-strategy="all" onclick="setStrategyFilter('all')">All ownership</button>
-          <button class="filter-chip ${state.transferFilter.strategy === "differentials" ? "active" : ""}" data-strategy="differentials" onclick="setStrategyFilter('differentials')">Differentials &lt;${DIFFERENTIAL_MAX_OWNED}%</button>
-          <button class="filter-chip ${state.transferFilter.strategy === "template" ? "active" : ""}" data-strategy="template" onclick="setStrategyFilter('template')">Template ${TEMPLATE_MIN_OWNED}%+</button>
-        </div>
-        <div class="filter-row">
-          ${Object.entries(PRICE_BANDS).map(([key, band]) => `<button class="filter-chip ${state.transferFilter.priceBand === key ? "active" : ""}" data-price="${key}" onclick="setPriceFilter('${key}')">${band.label}</button>`).join("")}
-        </div>
-        <div class="filter-row">
-          <span style="align-self:center;font-size:10.5px;color:var(--ink-dim2);font-weight:700;flex-shrink:0;">Sort:</span>
-          ${Object.entries(SORTS).map(([key, s]) => `<button class="filter-chip ${state.transferFilter.sort === key ? "active" : ""}" data-sort="${key}" onclick="setSortFilter('${key}')">${s.label}</button>`).join("")}
-        </div>
-        <button class="local-btn active filters-done" style="width:100%;text-align:center;margin-top:4px;" onclick="toggleTransferFilterSheet(false)">Show results</button>
-      </div>
-      <div class="browse-meta">
-        <span id="transfer-count" class="browse-count"></span>
-        <span class="browse-hint">Tick to compare two players &middot; open a row for the full profile</span>
-      </div>
-      <div id="transfer-list" class="transfer-card-list"></div>
-      <div id="transfer-table-wrap" class="transfer-table-wrap"></div>
-    </div>
-  `;
+    <div class="screen-title"><h1 class="display">Transfers</h1></div>
+    <div class="seg views" role="group" aria-label="Transfers view">${Object.entries(TRANSFER_VIEWS).map(([k, label]) => `<button class="${k === view ? "on" : ""}" aria-pressed="${k === view}" onclick="setTransferView('${k}')">${label}</button>`).join("")}</div>
+    ${view === "players" ? transferPlayersView() : view === "market" ? `<div class="two">${priceWatchBlock() || `<p class="empty">No transfer figures right now.</p>`}${injuryWatchBlock()}</div>` : transferWeekView()}`;
+  if (view !== "players") return;
   let searchTimer = null;
   document.getElementById("player-search").oninput = (e) => {
     clearTimeout(searchTimer);
@@ -5130,28 +5023,17 @@ function setPieceOrdinal(n) {
   return n === 1 ? "1st" : n === 2 ? "2nd" : n === 3 ? "3rd" : `${n}th`;
 }
 function setPieceBadgeRow(p) {
-  const items = [
-    p.penalties_order != null ? { label: "Penalties", order: p.penalties_order } : null,
-    p.direct_freekicks_order != null ? { label: "Free-kicks", order: p.direct_freekicks_order } : null,
-    p.corners_and_indirect_freekicks_order != null ? { label: "Corners", order: p.corners_and_indirect_freekicks_order } : null,
-  ].filter(Boolean);
-  if (!items.length) return "";
-  return `<div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:10px;">
-    ${items.map(it => `<span class="badge badge-setpiece">${escapeHtml(it.label)} &middot; ${setPieceOrdinal(it.order)}</span>`).join("")}
-  </div>`;
+  const items = [["Penalties", p.penalties_order], ["Free kicks", p.direct_freekicks_order], ["Corners", p.corners_and_indirect_freekicks_order]].filter(([, n]) => n != null);
+  return items.map(([label, n]) => `<span class="tag">${label}, ${setPieceOrdinal(n)} choice</span>`).join(" ");
 }
 
-// A short, plain-English "why" line built only from fields the sheet already displays
-// elsewhere (form/fixture difficulty/flag/ownership) -- never a new invented signal, just a
-// synthesis of the real ones so a manager doesn't have to piece it together themselves.
+// One sentence made only of figures the sheet already shows.
 function playerWhyLine(p, nextFixture) {
   const bits = [];
-  if (p.form != null) bits.push(`recent form ${p.form}`);
-  if (nextFixture) bits.push(`a ${DIFFICULTY_WORD(nextFixture.difficulty)} next fixture (${nextFixture.opp}, ${nextFixture.home ? "home" : "away"})`);
-  if (isFlagged(p)) bits.push(isSevereFlag(p) ? "a live injury/availability flag" : "a fitness doubt");
+  if (nextFixture) bits.push(`a ${DIFFICULTY_WORD(nextFixture.difficulty)} next match (${nextFixture.opp}, ${nextFixture.home ? "home" : "away"})`);
+  if (p.form != null) bits.push(`form of ${p.form}`);
   if (p.selected_by_percent != null) bits.push(`${p.selected_by_percent}% ownership`);
-  if (!bits.length) return "";
-  return `<p class="why-line"><b>Why this view:</b> ${escapeHtml(bits.join(", "))}.</p>`;
+  return bits.length ? `<p class="small" style="margin-top:12px;">${escapeHtml(listOf(bits)).replace(/^./, c => c.toUpperCase())}.</p>` : "";
 }
 // Share of values this one beats (ties count half), as 0-100. null when there's nothing to rank.
 function percentileRank(value, values) {
@@ -5194,218 +5076,99 @@ function peerPools() {
   return pools;
 }
 
+// Against everyone in his position who has played this season: how many he beats on each measure.
 function peerComparisonBlock(p) {
   const pool = peerPools()[p.position];
   if (!pool || pool.n < 5) return "";
   const m = playerMetricsMap().get(p.id) || {};
   const rows = PEER_METRICS.map(pm => {
-    const v = pm.get(p, m);
-    const pct = percentileRank(v, pool[pm.key]);
+    const v = pm.get(p, m), pct = percentileRank(v, pool[pm.key]);
     if (pct == null) return "";
-    const top = Math.max(1, 100 - pct);
-    return `
-      <div class="peer-row">
-        <div class="peer-label">${pm.label}</div>
-        <div class="peer-bar" role="img" aria-label="${pm.label}: ${pm.fmt(v)}, better than ${pct}% of ${escapeHtml(p.position)}s">
-          <span class="peer-fill" style="width:${Math.max(2, pct)}%"></span>
-          <span class="peer-mid" aria-hidden="true"></span>
-        </div>
-        <div class="peer-val">${pm.fmt(v)}</div>
-        <div class="peer-rank">${pct >= 50 ? `Top ${top}%` : `Bottom ${Math.max(1, pct)}%`}</div>
-      </div>`;
+    const place = pct >= 50 ? `Top ${Math.max(1, 100 - pct)}%` : `Bottom ${Math.max(1, pct)}%`;
+    return `<div class="peer" role="img" aria-label="${pm.label}: ${pm.fmt(v)}, better than ${pct}% of ${escapeHtml(p.position)}s"><span>${pm.label}</span><b>${pm.fmt(v)}</b><span class="peer-t"><i style="left:${pct}%"></i></span><span class="fine">${place}</span></div>`;
   }).join("");
-  return `
-    <div class="sheet-section-title"><span>Against other ${escapeHtml(p.position)}s</span><span class="sheet-section-note">${pool.n} with minutes this season</span></div>
-    <div class="sheet-card peer-card">${rows}</div>`;
+  return `<h3 class="sheet-h">Against other ${escapeHtml(p.position)}s<small>${pool.n} who have played</small></h3><div class="peers">${rows}</div>`;
 }
 
-// Next eight gameweeks of model expected points: bar = central estimate, whisker = the
-// model's uncertainty band. Chips under each bar show the opponent(s) coloured by difficulty.
+// Expected points for the next eight gameweeks: a column for the estimate, a line for the likely range.
+// Plain HTML, so the labels stay readable at any width.
 function xptsHorizonChart(p) {
   const row = projectionsByElementId().get(p.id);
   const bands = row && row.ep_per_gw ? row.ep_per_gw.slice(0, 8) : [];
   if (!bands.length) return "";
-  const W = 600, H = 220, padL = 30, padR = 6, padT = 16, padB = 50;
-  const innerW = W - padL - padR, innerH = H - padT - padB;
-  const top = Math.max(4, ...bands.map(b => Math.max(b.ep || 0, b.ci_high || 0)));
-  const step = top <= 8 ? 2 : top <= 16 ? 4 : 5;
-  const maxY = Math.ceil(top / step) * step;
-  const y = (v) => padT + innerH - (Math.max(0, Math.min(maxY, v)) / maxY) * innerH;
-  const slot = innerW / bands.length;
-  const barW = Math.min(30, slot * 0.46);
-  const total = bands.reduce((s, b) => s + (b.ep || 0), 0);
-  const peak = bands.reduce((best, b) => (b.ep > best.ep ? b : best), bands[0]);
-  const ticks = [];
-  for (let v = 0; v <= maxY; v += step) ticks.push(v);
-  const opps = bands.map(b => fixturesForClubAtGw(p.team, b.gw));
-  const bars = bands.map((b, i) => {
-    const cx = padL + slot * i + slot / 2;
-    const yTop = y(b.ep), y0 = y(0);
-    const h = Math.max(0, y0 - yTop);
-    const r = Math.min(4, h / 2, barW / 2);
-    const x1 = cx - barW / 2, x2 = cx + barW / 2;
-    const barPath = h > 0.5
-      ? `M${x1},${y0} V${yTop + r} Q${x1},${yTop} ${x1 + r},${yTop} H${x2 - r} Q${x2},${yTop} ${x2},${yTop + r} V${y0} Z`
-      : "";
-    const lo = y(b.ci_low), hi = y(b.ci_high);
-    const games = opps[i];
-    const chipW = Math.min(slot - 6, 44);
-    const chips = games.length
-      ? games.map((g, gi) => {
-        const chipH = games.length > 1 ? 11 : 16;
-        const cy = y0 + 22 + gi * (chipH + 2);
-        const n = fdrLevel(g.difficulty);
-        return `<g class="xp-chip"><rect x="${cx - chipW / 2}" y="${cy}" width="${chipW}" height="${chipH}" rx="4" fill="var(--fdr-${n || "none"})"/><text x="${cx}" y="${cy + chipH / 2 + 3.5}" text-anchor="middle" fill="${FDR_INK(g.difficulty)}" font-size="${games.length > 1 ? 7.5 : 9.5}" font-weight="800">${escapeHtml(g.home ? g.opp : String(g.opp).toLowerCase())}</text></g>`;
-      }).join("")
-      : `<text x="${cx}" y="${y0 + 34}" text-anchor="middle" class="xp-axis">blank</text>`;
-    const oppText = games.length ? games.map(g => `${g.opp} (${g.home ? "H" : "A"})`).join(" + ") : "no fixture";
-    const tip = `GW${b.gw} vs ${oppText}: ${b.ep.toFixed(1)} xPts, likely range ${Math.max(0, b.ci_low).toFixed(1)}–${b.ci_high.toFixed(1)}`;
-    const showLabel = i === 0 || b === peak;
-    return `
-      <g class="xp-slot" tabindex="0" role="img" aria-label="${escapeHtml(tip)}" data-tip="${escapeHtml(tip)}">
-        <rect class="xp-hit" x="${padL + slot * i}" y="${padT}" width="${slot}" height="${innerH + 50}" fill="transparent"/>
-        ${barPath ? `<path class="xp-bar${i === 0 ? " is-next" : ""}" d="${barPath}"/>` : ""}
-        <line class="xp-ci" x1="${cx}" x2="${cx}" y1="${hi}" y2="${lo}"/>
-        <line class="xp-ci" x1="${cx - 5}" x2="${cx + 5}" y1="${hi}" y2="${hi}"/>
-        ${lo < y0 - 0.5 ? `<line class="xp-ci" x1="${cx - 5}" x2="${cx + 5}" y1="${lo}" y2="${lo}"/>` : ""}
-        ${showLabel ? `<text class="xp-val" x="${cx + barW / 2 + 5}" y="${yTop + 4}">${b.ep.toFixed(1)}</text>` : ""}
-        <text class="xp-axis" x="${cx}" y="${y0 + 15}" text-anchor="middle">GW${b.gw}</text>
-        ${chips}
-      </g>`;
-  }).join("");
+  const max = Math.max(4, ...bands.map(b => Math.max(b.ep || 0, b.ci_high || 0))), h = v => `${(100 * Math.max(0, v || 0) / max).toFixed(1)}%`;
+  const total = bands.reduce((s, b) => s + (b.ep || 0), 0), peak = bands.reduce((best, b) => (b.ep > best.ep ? b : best), bands[0]);
+  const range = b => `${Math.max(0, b.ci_low).toFixed(1)} to ${b.ci_high.toFixed(1)}`;
+  const opp = b => fixturesForClubAtGw(p.team, b.gw), oppText = b => opp(b).map(g => `${g.opp} ${g.home ? "at home" : "away"}`).join(" and ") || "no match";
   return `
-    <div class="sheet-section-title"><span>Expected points, next ${bands.length} GWs</span><span class="sheet-section-note">${total.toFixed(1)} total &middot; peak GW${peak.gw}</span></div>
-    <div class="sheet-card xp-card">
-      <div class="xp-chart" onmousemove="xpChartHover(event)" onmouseleave="xpChartHover(null)" onfocusin="xpChartHover(event)" onfocusout="xpChartHover(null)">
-        <svg viewBox="0 0 ${W} ${H}" width="100%" preserveAspectRatio="xMidYMid meet" aria-label="Expected points by gameweek for ${escapeHtml(p.web_name)}">
-          ${ticks.map(t => `<line class="xp-grid" x1="${padL}" x2="${W - padR}" y1="${y(t)}" y2="${y(t)}"/><text class="xp-axis" x="${padL - 6}" y="${y(t) + 3.5}" text-anchor="end">${t}</text>`).join("")}
-          ${bars}
-        </svg>
-        <div class="xp-tip" hidden></div>
-      </div>
-      <div class="xp-foot"><span class="xp-key"><span class="xp-key-bar"></span>Expected points</span><span class="xp-key"><span class="xp-key-ci"></span>Model's likely range</span></div>
-      <table class="sr-only">
-        <caption>Expected points by gameweek</caption>
-        <thead><tr><th>Gameweek</th><th>Opponent</th><th>xPts</th><th>Range</th></tr></thead>
-        <tbody>${bands.map((b, i) => `<tr><td>GW${b.gw}</td><td>${escapeHtml(opps[i].map(g => `${g.opp} (${g.home ? "H" : "A"})`).join(", ") || "none")}</td><td>${b.ep.toFixed(1)}</td><td>${Math.max(0, b.ci_low).toFixed(1)}–${b.ci_high.toFixed(1)}</td></tr>`).join("")}</tbody>
-      </table>
-    </div>`;
+    <h3 class="sheet-h">Expected points<small>${total.toFixed(1)} over ${plural(bands.length, "gameweek")}, best in GW${peak.gw}</small></h3>
+    <div class="xp" aria-hidden="true">${bands.map((b, i) => `
+      <button class="xp-c ${i === 0 ? "pick" : ""}" tabindex="-1" onclick="xpPick(this)" onmouseenter="xpPick(this)" data-tip="GW${b.gw}, ${escapeHtml(oppText(b))}: ${b.ep.toFixed(1)} expected, likely ${range(b)}">
+        <span class="xp-p"><i class="xp-r" style="bottom:${h(b.ci_low)};height:${(100 * Math.max(0, b.ci_high - Math.max(0, b.ci_low)) / max).toFixed(1)}%"></i><i class="xp-b" style="height:${h(b.ep)}"></i></span>
+        <b>${b.ep.toFixed(1)}</b><span class="fine">GW${b.gw}</span>${opp(b).length ? opp(b).map(fixtureChip).join("") : `<span class="fd fd0">none</span>`}
+      </button>`).join("")}</div>
+    <p class="small xp-tip" id="xp-tip">GW${bands[0].gw}, ${escapeHtml(oppText(bands[0]))}: ${bands[0].ep.toFixed(1)} expected, likely ${range(bands[0])}</p>
+    <table class="sr-only"><caption>Expected points by gameweek</caption><thead><tr><th>Gameweek</th><th>Opponent</th><th>Expected</th><th>Likely range</th></tr></thead>
+      <tbody>${bands.map(b => `<tr><td>GW${b.gw}</td><td>${escapeHtml(oppText(b))}</td><td>${b.ep.toFixed(1)}</td><td>${range(b)}</td></tr>`).join("")}</tbody></table>`;
 }
 
-function xpChartHover(event) {
-  const chart = event ? event.currentTarget : document.querySelector(".xp-chart.is-hovering");
-  document.querySelectorAll(".xp-slot.is-active").forEach(el => el.classList.remove("is-active"));
-  if (!chart) return;
-  const tipEl = chart.querySelector(".xp-tip");
-  const slot = event && event.target && event.target.closest ? event.target.closest(".xp-slot") : null;
-  if (!slot) { chart.classList.remove("is-hovering"); if (tipEl) tipEl.hidden = true; return; }
-  chart.classList.add("is-hovering");
-  slot.classList.add("is-active");
-  const box = chart.getBoundingClientRect();
-  const r = slot.querySelector(".xp-hit").getBoundingClientRect();
-  tipEl.textContent = slot.dataset.tip;
-  tipEl.hidden = false;
-  const left = Math.min(Math.max(r.left - box.left + r.width / 2, 90), box.width - 90);
-  tipEl.style.left = `${left}px`;
+function xpPick(el) {
+  el.parentElement.querySelectorAll(".pick").forEach(c => c.classList.remove("pick"));
+  el.classList.add("pick");
+  document.getElementById("xp-tip").textContent = el.dataset.tip;
 }
 
 function openPlayerSheet(id) {
-  const p = state.playersById && state.playersById[id];
-  const content = document.getElementById("sheet-content");
+  const p = state.playersById && state.playersById[id], content = document.getElementById("sheet-content");
   if (!p) {
-    content.innerHTML = `<div class="empty-card"><div class="empty-title">Player not found</div><div class="empty-sub">They may have left the league since this link was made.</div></div>`;
+    content.innerHTML = `${sheetHead("Player not found")}<p class="empty">He may have left the league since this link was made.</p>`;
     openSheet();
     return;
   }
-  const m = playerMetricsMap().get(p.id) || {};
-  const currentGw = tickerStartGw();
-  const upcoming = fixturesForClub(p.team, currentGw, 5);
-  const inSquad = state.team && state.team.squad.some(s => s.player_id === p.id);
-  const recs = state.realSquad && state.realSquad.transfer_recommendations;
-  const recTopIn = recs && recs.find(r => r.player_in === p.web_name);
-  const recTopOut = recs && recs.find(r => r.player_out === p.web_name);
-  let recStatus = "";
-  if (inSquad) recStatus = "In your squad";
-  else if (recTopIn) recStatus = `Model's suggested transfer target (+${recTopIn.net.toFixed(1)} vs current)`;
-  else if (recTopOut) recStatus = "Model suggests moving this player on";
-  const watched = (state.planWatchlist || loadPlanWatchlist()).includes(p.id);
-  const inCompare = state.compareSelection.includes(p.id);
-  const stat = (label, value, sub) => `<div class="hero-stat"><div class="hero-stat-v">${value}</div><div class="hero-stat-l">${label}</div>${sub ? `<div class="hero-stat-s">${sub}</div>` : ""}</div>`;
+  const m = playerMetricsMap().get(p.id) || {}, upcoming = fixturesForClub(p.team, tickerStartGw(), 5);
+  const inSquad = squadPlayerIds().has(p.id), moves = movesNow(activeRealSquad());
+  const into = moves.find(r => r.player_in_id === p.id || r.player_in === p.web_name), away = moves.find(r => r.player_out_id === p.id || r.player_out === p.web_name);
+  const watched = (state.planWatchlist || loadPlanWatchlist()).includes(p.id), picked = state.compareSelection.includes(p.id);
+  const kv = (label, value) => `<div class="row"><div class="row-main row-t">${label}</div><div class="row-v">${value}</div></div>`;
   content.innerHTML = `
-    <div class="player-hero ph-rich">
-      <div class="ph-kit">${kitBadge(p, 64)}</div>
-      <div class="ph-id">
-        <div class="name">${escapeHtml(p.web_name)}</div>
-        <div class="sub">${escapeHtml(p.full_name || "")}</div>
-        <div class="ph-tags">
-          <span class="ph-tag">${escapeHtml(p.team_name || p.team || "")}</span>
-          <span class="ph-tag">${escapeHtml(p.position || "")}</span>
-          ${recStatus ? `<span class="ph-tag ph-tag-accent">${escapeHtml(recStatus)}</span>` : ""}
-        </div>
-      </div>
-      <div class="ph-price">${fmtMoney(p.price)}</div>
-    </div>
-    ${isFlagged(p) ? `<div class="flag-banner ${isSevereFlag(p) ? "severe" : ""}"><b>${escapeHtml(p.news || "Flagged by the club")}</b>${p.chance_of_playing_next_round != null ? ` &mdash; ${p.chance_of_playing_next_round}% chance of playing` : ""}</div>` : ""}
-    ${setPieceBadgeRow(p)}
-    <div class="hero-stats">
-      ${stat("Total pts", p.total_points ?? "&ndash;")}
-      ${stat("Form", p.form ?? "&ndash;")}
-      ${stat("xPts 5GW", m.x5 != null ? m.x5.toFixed(1) : "&ndash;")}
-      ${stat("Owned", p.selected_by_percent != null ? `${p.selected_by_percent}%` : "&ndash;")}
-    </div>
+    <header class="sheet-head player-head">${kit(p.team, 58)}<div><h2>${escapeHtml(p.web_name)}</h2>
+      <p class="small">${p.full_name && p.full_name !== p.web_name ? `${escapeHtml(p.full_name)}, ` : ""}${escapeHtml(p.team_name || p.team || "")} ${escapeHtml(p.position || "")}</p></div></header>
+    <p class="tags">${into ? `<a class="tag tag-in" href="${whyHref(into)}">${icon("arrow-up", 12)}Bring him in this week</a>` : ""}${away ? `<a class="tag tag-out" href="${whyHref(away)}">${icon("arrow-down", 12)}Sell him this week</a>` : ""}${inSquad ? `<span class="tag">In your squad</span>` : ""}${setPieceBadgeRow(p)}</p>
+    ${isFlagged(p) ? `<div class="note ${isSevereFlag(p) ? "note-out" : "note-hot"}" style="margin-bottom:14px;">${icon("alert", 18)}<span><b>${escapeHtml(p.news || "Flagged by the club")}</b>${p.chance_of_playing_next_round != null ? `<br>${p.chance_of_playing_next_round}% chance of playing next` : ""}</span></div>` : ""}
+    <div class="stats four" style="--n:4;">${stat("next 5 GWs", m.x5 != null ? m.x5.toFixed(1) : "&ndash;")}${stat("price", fmtMoney(p.price))}${stat("form", p.form ?? "&ndash;")}${stat("owned", p.selected_by_percent != null ? `${p.selected_by_percent}%` : "&ndash;")}</div>
     ${playerWhyLine(p, upcoming[0])}
-    <div class="ph-actions">
-      <button class="ph-btn ${inCompare ? "on" : ""}" aria-pressed="${inCompare}" onclick="toggleCompare(${p.id});openPlayerSheet(${p.id});">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v16M16 4v16M4 8h8M12 16h8"/></svg>
-        ${inCompare ? "Comparing" : "Compare"}
-      </button>
-      <button class="ph-btn ${watched ? "on" : ""}" aria-pressed="${watched}" onclick="togglePlanWatchlist(${p.id});openPlayerSheet(${p.id});">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="${watched ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>
-        ${watched ? "Watching" : "Watchlist"}
-      </button>
+    <div class="sheet-acts" style="margin-top:14px;">
+      <button class="btn ${picked ? "btn-you" : ""}" aria-pressed="${picked}" onclick="toggleCompare(${p.id});openPlayerSheet(${p.id});">${icon(picked ? "check" : "compare", 18)}${picked ? "Comparing" : "Compare"}</button>
+      <button class="btn ${watched ? "btn-you" : ""}" aria-pressed="${watched}" onclick="togglePlanWatchlist(${p.id}, true);openPlayerSheet(${p.id});">${icon("star", 18)}${watched ? "Watching" : "Watch"}</button>
     </div>
-    ${upcoming.length ? `
-      <div class="sheet-section-title"><span>Next fixtures</span></div>
-      <div class="fdr-strip">
-        ${upcoming.map(u => `<div class="fdr-item"><div class="fdr-opp">${escapeHtml(u.opp)} (${u.home ? "H" : "A"})</div><div class="fdr-num" style="${fdrStyle(u.difficulty)}">${u.difficulty ?? "-"}</div></div>`).join("")}
-      </div>` : ""}
-    ${xptsHorizonChart(p)}
+    ${xptsHorizonChart(p) || (upcoming.length ? `<h3 class="sheet-h">Next matches</h3><p class="player-fix">${fixtureChips(upcoming)}</p>` : "")}
     ${peerComparisonBlock(p)}
-    <div class="sheet-section-title"><span>Season so far</span></div>
-    <div class="stat-list">
-      <div class="sl-row"><div class="sl-label">Minutes played</div><div class="sl-value">${p.minutes ?? "&ndash;"}</div></div>
-      <div class="sl-row"><div class="sl-label">Goals / assists</div><div class="sl-value">${p.goals_scored ?? 0} / ${p.assists ?? 0}</div></div>
-      <div class="sl-row"><div class="sl-label">Clean sheets</div><div class="sl-value">${p.clean_sheets ?? 0}</div></div>
-      <div class="sl-row"><div class="sl-label">Bonus points</div><div class="sl-value">${p.bonus ?? 0}</div></div>
-      <div class="sl-row"><div class="sl-label">Points per game</div><div class="sl-value">${p.points_per_game ?? "&ndash;"}</div></div>
-      <div class="sl-row"><div class="sl-label">Points per £m</div><div class="sl-value">${m.value != null ? m.value.toFixed(1) : "&ndash;"}</div></div>
-      <div class="sl-row"><div class="sl-label">ICT index</div><div class="sl-value">${p.ict_index ?? "&ndash;"}</div></div>
-      <div class="sl-row"><div class="sl-label">Transfers in / out this GW</div><div class="sl-value">${fmtCompact(p.transfers_in_event || 0)} / ${fmtCompact(p.transfers_out_event || 0)}</div></div>
-      <div class="sl-row"><div class="sl-label">Yellow / red cards</div><div class="sl-value">${p.yellow_cards ?? 0} / ${p.red_cards ?? 0}</div></div>
+    <h3 class="sheet-h">Season so far</h3>
+    <div class="rows kv">
+      ${kv("Total points", p.total_points ?? "&ndash;")}
+      ${kv("Points per game", p.points_per_game ?? "&ndash;")}
+      ${kv("Points per £m", m.value != null ? m.value.toFixed(1) : "&ndash;")}
+      ${kv("Minutes", p.minutes != null ? p.minutes.toLocaleString() : "&ndash;")}
+      ${kv("Goals and assists", `${p.goals_scored ?? 0} and ${p.assists ?? 0}`)}
+      ${kv("Clean sheets", p.clean_sheets ?? 0)}
+      ${kv("Bonus points", p.bonus ?? 0)}
+      ${kv("ICT index", p.ict_index ?? "&ndash;")}
+      ${kv("Yellow and red cards", `${p.yellow_cards ?? 0} and ${p.red_cards ?? 0}`)}
+      ${kv("Bought and sold this gameweek", `${fmtCompact(p.transfers_in_event || 0)} and ${fmtCompact(p.transfers_out_event || 0)}`)}
     </div>
-    ${playerSheetLocalActions(p)}
-  `;
+    ${playerSheetLocalActions(p)}`;
   openSheet();
 }
 
-// Local squad actions (captain/vice/lock) only make sense for a player who's actually in the
-// viewed account's current squad -- shown only then, alongside a reset control and the same
-// "never submitted to FPL" disclaimer the Team screen carries.
+// Trying things out on your own pitch. Only for players in the squad on screen.
 function playerSheetLocalActions(p) {
-  const inSquad = state.team && state.team.squad.some(s => s.player_id === p.id);
-  if (!inSquad) return "";
-  const ls = loadLocalState(state.accountId);
-  const isCap = ls.captainId === p.id, isVice = ls.viceId === p.id, isLocked = (ls.lockedIds || []).includes(p.id);
+  if (!squadPlayerIds().has(p.id)) return "";
+  const ls = loadLocalState(state.accountId), cap = ls.captainId === p.id, vice = ls.viceId === p.id, locked = (ls.lockedIds || []).includes(p.id);
+  const btn = (on, label, act) => `<button class="btn ${on ? "btn-you" : ""}" aria-pressed="${on}" onclick="${act};openPlayerSheet(${p.id});">${on ? icon("check", 16) : ""}${label}</button>`;
   return `
-    <div class="section-title" style="color:var(--on-dark);"><span>Local squad actions</span></div>
-    <div style="margin-bottom:4px;">
-      <button class="local-btn ${isCap ? "active" : ""}" onclick="setLocalCaptain(${isCap ? "null" : p.id});openPlayerSheet(${p.id});">${isCap ? "Captain (local) ✓" : "Make captain (local)"}</button>
-      <button class="local-btn ${isVice ? "active" : ""}" onclick="setLocalVice(${isVice ? "null" : p.id});openPlayerSheet(${p.id});">${isVice ? "Vice-captain (local) ✓" : "Make vice-captain (local)"}</button>
-      <button class="local-btn ${isLocked ? "active" : ""}" onclick="toggleLock(${p.id});openPlayerSheet(${p.id});">${isLocked ? "Locked for optimiser ✓" : "Lock for optimiser (local)"}</button>
-    </div>
-    <p style="font-size:10.5px;color:var(--on-dark-dim);line-height:1.6;margin:6px 0 0;">
-      Local only &mdash; a planning workspace on this device. Nothing here is ever submitted to FPL.
-    </p>`;
+    <h3 class="sheet-h">Try on your pitch</h3>
+    <div class="sheet-acts three" style="margin-top:0;">${btn(cap, "Captain", `setLocalCaptain(${cap ? "null" : p.id})`)}${btn(vice, "Vice", `setLocalVice(${vice ? "null" : p.id})`)}${btn(locked, locked ? "Locked" : "Lock", `toggleLock(${p.id})`)}</div>
+    <p class="fine sheet-end">Shown on your Team tab on this device only. A locked player is kept out of transfer ideas. Nothing is sent to FPL.</p>`;
 }
 
 // ============================================================
