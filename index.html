@@ -235,6 +235,39 @@
   /* ==== PLAN ==== */
 
   /* ==== FIXTURES ==== */
+  .fx-h{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);} /* the switch above already says it, until both views show */
+  @media (max-width:1079.98px){ #fx[data-view="runs"]>.fx-matches,#fx[data-view="matches"]>:not(.fx-matches){display:none;} }
+  .tk-end{width:56px;flex-shrink:0;align-self:flex-start;font-size:var(--t-2);line-height:19px;font-weight:450;color:var(--ink-2);}
+  .tk-tools{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin:var(--s-3) 0 0;}
+  .tk{width:100%;border-collapse:collapse;table-layout:fixed;}
+  .tk th,.tk td{padding:1px;font-weight:600;text-align:center;vertical-align:middle;}
+  .tk thead th{position:sticky;top:0;z-index:2;height:32px;background:var(--page);font-size:var(--t-1);color:var(--ink-3);font-stretch:88%;} .tk abbr{text-decoration:none;}
+  .tk .tk-club{width:68px;text-align:left;font-size:var(--t-2);} .tk tbody .tk-club>span{display:flex;align-items:center;gap:3px;font-weight:700;font-stretch:80%;}
+  .tk-n{min-width:15px;font-stretch:88%;padding:0 3px;border-radius:4px;background:var(--you-soft);color:var(--you);font-size:var(--t-1);font-weight:750;line-height:16px;text-align:center;}
+  .tk .tk-avg{width:25px;text-align:right;font-size:var(--t-2);font-variant-numeric:tabular-nums;} .tk tbody .tk-avg{font-weight:750;}
+  .tk .fd{display:flex;justify-content:space-between;min-width:0;height:28px;padding:0 3px;gap:2px;font-weight:550;font-stretch:75%;} .tk .fd i{font-size:var(--t-2);font-weight:800;font-stretch:88%;opacity:1;}
+  .tk .fd0{justify-content:center;padding:0;}
+  .tk-double .fd:first-child{border-radius:5px 5px 0 0;} .tk-double .fd:last-child{margin-top:1px;border-radius:0 0 5px 5px;}
+  .tk .tk-who td{padding:0 1px 8px 23px;text-align:left;font-size:var(--t-2);font-weight:450;color:var(--ink-2);}
+  .tk-key{display:flex;align-items:center;gap:3px;margin:12px 0 6px;font-size:var(--t-1);color:var(--ink-2);} .tk-key span:first-child{margin-right:4px;} .tk-key span:last-child{margin-left:4px;} .tk-key .fd{min-width:24px;}
+  @media (max-width:349px){ .tk .kit{display:none;} .tk .tk-club{width:46px;} }
+  @media (min-width:380px){ .tk .fd{padding:0 5px;font-stretch:78%;} .tk .tk-avg{width:28px;} }
+  @media (min-width:700px){ .tk .fd{height:30px;padding:0 8px;font-size:var(--t-2);font-stretch:84%;} .tk .fd i{font-size:var(--t-3);} .tk .tk-club{width:80px;} .tk tbody .tk-club>span{gap:5px;font-stretch:92%;} .tk .tk-avg{width:38px;} }
+
+  .swing{display:flex;margin:14px 0 12px;} .swing>div{flex:1 1 0;display:flex;flex-direction:column;align-items:center;} .swing small{margin-top:5px;font-size:var(--t-1);font-stretch:86%;color:var(--ink-3);}
+  .swing span{display:flex;justify-content:center;width:100%;} .up-half{align-items:flex-end;border-bottom:1px solid var(--line-2);} .swing i{width:min(24px,72%);background:var(--line-2);} .swing i.in{background:var(--in-fill);} .swing i.out{background:var(--out-fill);}
+  .up-half i{border-radius:4px 4px 0 0;} .down-half i{border-radius:0 0 4px 4px;}
+
+  .gw-pick{display:flex;align-items:center;justify-content:space-between;} .gw-pick>button{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--sunk);} .gw-pick>button:disabled{opacity:.4;}
+  .gw-pick>div{position:relative;display:flex;align-items:center;} .gw-pick .i{color:var(--ink-2);} .gw-pick div .i{position:absolute;right:8px;pointer-events:none;}
+  .gw-pick select{appearance:none;-webkit-appearance:none;min-height:44px;padding:0 30px 0 12px;border:0;border-radius:var(--r-2);background:none;font-size:var(--t-4);font-weight:740;cursor:pointer;} .gw-pick option{background:var(--panel);color:var(--ink);font-weight:500;}
+  .fx-day{margin:var(--s-4) 0 6px;color:var(--ink-2);font-weight:650;} .fx-list{border-top:1px solid var(--line);}
+  .fx-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:2px 6px;align-items:center;min-height:52px;padding:8px 0;border-bottom:1px solid var(--line);}
+  .fx-club{display:flex;align-items:center;gap:6px;font-weight:650;font-size:var(--t-2);font-stretch:79%;line-height:1.15;} .fx-club.is-away{flex-direction:row-reverse;text-align:right;}
+  .fx-club .fd{flex-shrink:0;min-width:22px;padding:2px 0;}
+  .fx-mid{min-width:52px;text-align:center;font-size:var(--t-2);font-stretch:84%;font-variant-numeric:tabular-nums;color:var(--ink-2);white-space:nowrap;}
+  @media (min-width:380px){ .fx-club{font-stretch:88%;} } @media (min-width:700px){ .fx-club{font-size:var(--t-3);font-stretch:100%;gap:9px;} .fx-mid{min-width:76px;font-stretch:92%;} }
+  @media (min-width:1080px){ .fx-views{display:none;} #fx{grid-template-rows:auto 1fr;} .fx-runs{grid-row:1 / span 2;} #fx>.fx-squad{margin-top:var(--s-6);} .fx-h{position:static;width:auto;height:auto;clip-path:none;margin-bottom:var(--s-3);} }
 
   /* ==== LEAGUES ==== */
 
@@ -4552,48 +4585,37 @@ function planWhyThisPlanBlock(computed, rows) {
 // FIXTURES
 // ============================================================
 
-let fixturesGwIndex = null;
-
-function fdrChip(side) {
-  return `<div class="fdr-chip" style="${fdrStyle(side.difficulty)}">${side.short_name || "?"} &middot; FDR ${side.difficulty ?? "-"}</div>`;
+// Two questions, two views: who has an easy run (before a deadline) and what's the score (during a
+// gameweek). From 1080px both are on screen. Choices live in `state`, so a live update keeps them.
+const FIXTURE_VIEWS = { runs: "Club runs", matches: "Matches" };
+const fixturesView = () => FIXTURE_VIEWS[state.fixturesView] ? state.fixturesView : state.live ? "matches" : "runs";
+function setFixturesView(view, button) {
+  state.fixturesView = view;
+  document.getElementById("fx").dataset.view = view;
+  pressOne(button);
+}
+// Marks the chosen button of a group without redrawing it, so keyboard focus stays where it is.
+function pressOne(button) {
+  for (const b of button.parentElement.querySelectorAll("button")) { b.classList.toggle("on", b === button); b.setAttribute("aria-pressed", b === button); }
+}
+// Swaps a screen's contents and puts focus back on the control that had it (a live update can land mid-tab).
+function redraw(el, html) {
+  const id = el.contains(document.activeElement) && document.activeElement.id;
+  el.innerHTML = html;
+  const again = id && document.getElementById(id);
+  if (again) again.focus({ preventScroll: true });
 }
 
-function groupByDay(fixtures) {
-  const groups = {};
-  fixtures.forEach(f => {
-    const key = f.kickoff_time ? fmtTime(f.kickoff_time, { weekday: "long", day: "numeric", month: "short" }) : "Date TBC";
-    (groups[key] = groups[key] || []).push(f);
-  });
-  return groups;
+// The players you have at each club: Map of short name -> squad rows.
+function squadByClub() {
+  const map = new Map();
+  for (const p of (state.team && state.team.squad) || []) {
+    const club = (state.playersById[p.player_id] || p).team;
+    if (club) map.set(club, [...(map.get(club) || []), p]);
+  }
+  return map;
 }
-
-function renderFixturesGw() {
-  const el = document.getElementById("fixtures-list");
-  if (!el) return;
-  const gw = state.fixtures[fixturesGwIndex];
-  document.getElementById("fixtures-gw-label").textContent = `GW ${gw.gameweek}`;
-  document.getElementById("fixtures-prev").disabled = fixturesGwIndex === 0;
-  document.getElementById("fixtures-next").disabled = fixturesGwIndex === state.fixtures.length - 1;
-
-  const groups = groupByDay(gw.fixtures);
-  el.innerHTML = Object.entries(groups).map(([day, fixtures]) => `
-    <div class="day-label">${day}</div>
-    ${fixtures.map(f => `
-      <div class="fx-card">
-        <div class="fx-main">
-          <div class="fx-team"><div class="fx-abbr">${f.home.short_name || "?"}</div></div>
-          <div class="fx-mid"><div class="fx-time">${f.kickoff_time ? fmtTime(f.kickoff_time, { hour: "2-digit", minute: "2-digit" }) : "TBC"}</div><div class="fx-vs">vs</div></div>
-          <div class="fx-team"><div class="fx-abbr">${f.away.short_name || "?"}</div></div>
-        </div>
-        <div class="fdr-row">${fdrChip(f.home)}${fdrChip(f.away)}</div>
-      </div>`).join("")}
-  `).join("") || `<p class="empty-state">No fixtures scheduled.</p>`;
-}
-
-function shiftFixturesGw(delta) {
-  fixturesGwIndex = Math.max(0, Math.min(state.fixtures.length - 1, fixturesGwIndex + delta));
-  renderFixturesGw();
-}
+const playerLink = (p) => `<a href="#player-${p.player_id}">${escapeHtml(p.web_name)}</a>`;
 
 // ---- Fixture ticker: every club x the next N gameweeks, sortable by how easy the run is ----
 // A blank gameweek scores 5 (no fixture means no points, worse than any fixture); a double
@@ -4634,144 +4656,185 @@ function tickerStartGw() {
   return cur ? cur.gameweek + 1 : 1;
 }
 
-let tickerSort = "easiest";
 const TICKER_GWS = 6;
-function setTickerSort(mode) {
-  tickerSort = mode;
-  const el = document.getElementById("fdr-ticker");
-  if (el) el.outerHTML = fdrTickerBlock();
+const TICKER_SORTS = {
+  easiest: { label: "Easiest", by: (a, b) => a.score - b.score },
+  hardest: { label: "Hardest", by: (a, b) => b.score - a.score },
+  az: { label: "A&ndash;Z", by: () => 0 },
+};
+const byShort = (a, b) => a.short.localeCompare(b.short);
+function setTickerSort(mode, button) { state.tickerSort = mode; pressOne(button); drawTicker(); }
+function toggleTickerMine(button) {
+  state.tickerMine = !state.tickerMine;
+  button.classList.toggle("on", state.tickerMine); button.setAttribute("aria-pressed", state.tickerMine);
+  drawTicker();
+}
+function drawTicker() { document.getElementById("fdr-ticker").innerHTML = tickerTable(); }
+
+// The clubs at each end: three, or as many as can be named without splitting a tie.
+function runEnds(rows, hard) {
+  const list = rows.slice().sort((a, b) => (hard ? b.score - a.score : a.score - b.score) || byShort(a, b));
+  const n = [3, 2, 4, 1].find(k => k <= rows.length / 4 && Math.abs(list[k].score - list[k - 1].score) > 1e-9) || 0;
+  return list.slice(0, n);
+}
+function tickerEnds(rows, mine) {
+  const line = (label, clubs) => {
+    const yours = clubs.flatMap(c => mine.get(c.short) || []);
+    return clubs.length ? `<div class="row"><b class="tk-end">${label}</b><div class="row-main"><div class="row-t">${listOf(clubs.map(c => escapeHtml(c.name)))}</div>${yours.length ? `<div class="row-s">You have ${listOf(yours.map(playerLink))}</div>` : ""}</div></div>` : "";
+  };
+  const html = line("Easiest", runEnds(rows)) + line("Hardest", runEnds(rows, true));
+  return html && `<div class="rows">${html}</div>`;
+}
+
+function tickerTable() {
+  const sort = TICKER_SORTS[state.tickerSort] ? state.tickerSort : "easiest", mine = squadByClub(), only = state.tickerMine && mine.size;
+  const all = fdrTickerRows(state.fixtures, tickerStartGw(), TICKER_GWS), names = new Map(all.map(r => [r.short, r.name]));
+  const rows = all.filter(r => !only || mine.has(r.short)).sort((a, b) => TICKER_SORTS[sort].by(a, b) || byShort(a, b));
+  const gws = all[0].cells.map(c => c.gw);
+  // capitals at home, lower case away, like everywhere else in the app; in words for screen readers
+  const game = (gw, g) => {
+    const n = fdrLevel(g.difficulty), say = `${g.home ? "home to" : "away at"} ${escapeHtml(names.get(g.opp) || g.opp)}, difficulty ${n || "not rated"}`;
+    return `<span class="fd fd${n || 0}" title="GW${gw}: ${say}"><span class="sr-only">${say}</span><span aria-hidden="true">${escapeHtml(g.home ? g.opp : String(g.opp).toLowerCase())}</span><i aria-hidden="true">${n || "?"}</i></span>`;
+  };
+  return `
+    <table class="tk">
+      <caption class="sr-only">Difficulty of each club's matches, GW${gws[0]} to GW${gws[gws.length - 1]}, ${sort === "az" ? "in alphabetical order" : `${sort} run first`}</caption>
+      <thead><tr><th scope="col" class="tk-club">Club</th>${gws.map(g => `<th scope="col">GW${g}</th>`).join("")}<th scope="col" class="tk-avg"><abbr title="Average difficulty over these gameweeks. Lower is easier.">Avg</abbr></th></tr></thead>
+      <tbody>${rows.map(r => {
+        const yours = mine.get(r.short) || [];
+        return `<tr>
+          <th scope="row" class="tk-club" title="${escapeHtml(r.name)}"><span>${kit(r.short, 18)}<span class="sr-only">${escapeHtml(r.name)}</span><span aria-hidden="true">${escapeHtml(r.short)}</span>${yours.length ? `<b class="tk-n"><span class="sr-only">, you have </span>${yours.length}</b>` : ""}</span></th>
+          ${r.cells.map(c => `<td class="${c.games.length > 1 ? "tk-double" : ""}">${c.games.length ? c.games.map(g => game(c.gw, g)).join("") : `<span class="fd fd0">Blank</span>`}</td>`).join("")}
+          <td class="tk-avg">${r.score != null ? r.score.toFixed(1) : "&ndash;"}</td></tr>
+          ${only ? `<tr class="tk-who"><td colspan="${gws.length + 2}">${yours.map(playerLink).join(", ")}</td></tr>` : ""}`;
+      }).join("")}</tbody>
+    </table>`;
 }
 
 function fdrTickerBlock() {
-  const fromGw = tickerStartGw();
-  const rows = fdrTickerRows(state.fixtures, fromGw, TICKER_GWS);
-  if (!rows.length || !rows[0].cells.length) return "";
-  const mySquadClubs = new Set(((state.team && state.team.squad) || []).map(s => (state.playersById[s.player_id] || {}).team).filter(Boolean));
-  rows.sort(tickerSort === "az" ? (a, b) => a.short.localeCompare(b.short)
-    : tickerSort === "hardest" ? (a, b) => b.score - a.score : (a, b) => a.score - b.score);
-  const gws = rows[0].cells.map(c => c.gw);
-  const cell = (c) => {
-    if (!c.games.length) return `<td class="tk-cell tk-blank" title="Blank gameweek">&ndash;</td>`;
-    return `<td class="tk-cell"><div class="tk-stack${c.games.length > 1 ? " tk-double" : ""}">${c.games.map(g =>
-      `<span class="tk-game" style="${fdrStyle(g.difficulty)}" title="GW${c.gw}: ${escapeHtml(g.opp)} ${g.home ? "home" : "away"}, difficulty ${g.difficulty ?? "?"}">${escapeHtml(g.home ? g.opp : g.opp.toLowerCase())}</span>`).join("")}</div></td>`;
-  };
-  const sortBtn = (mode, label) => `<button class="seg-btn ${tickerSort === mode ? "active" : ""}" aria-pressed="${tickerSort === mode}" onclick="setTickerSort('${mode}')">${label}</button>`;
+  const rows = fdrTickerRows(state.fixtures, tickerStartGw(), TICKER_GWS);
+  if (!rows.length || !rows[0].cells.length) return `<p class="empty">No more gameweeks to come this season.</p>`;
+  const mine = squadByClub(), sort = TICKER_SORTS[state.tickerSort] ? state.tickerSort : "easiest";
+  const odd = rows.some(r => r.cells.some(c => c.games.length !== 1));
   return `
-    <div class="card fdr-ticker" id="fdr-ticker">
-      <div class="tk-head">
-        <div>
-          <div class="card-title" style="margin:0;">Fixture ticker &middot; GW${gws[0]}&ndash;${gws[gws.length - 1]}</div>
-          <div class="tk-sub">Home in capitals, away in lower case. Your squad's clubs are marked.</div>
-        </div>
-        <div class="seg" role="group" aria-label="Sort clubs">${sortBtn("easiest", "Easiest")}${sortBtn("hardest", "Hardest")}${sortBtn("az", "A&ndash;Z")}</div>
-      </div>
-      <div class="tk-scroll">
-        <table class="tk-table">
-          <thead><tr><th scope="col" class="tk-team-h">Club</th>${gws.map(g => `<th scope="col">GW${g}</th>`).join("")}<th scope="col" title="Average difficulty over the run (lower is easier)">Avg</th></tr></thead>
-          <tbody>${rows.map(r => `
-            <tr>
-              <th scope="row" class="tk-team"><span class="tk-dot" style="background:${clubColor(r.name)}"></span>${escapeHtml(r.short)}${mySquadClubs.has(r.short) ? `<span class="tk-mine" title="You own a player from this club">&bull;</span>` : ""}</th>
-              ${r.cells.map(cell).join("")}
-              <td class="tk-avg">${r.score != null ? r.score.toFixed(1) : "&ndash;"}</td>
-            </tr>`).join("")}
-          </tbody>
-        </table>
-      </div>
-      ${fdrLegend()}
-    </div>`;
+    ${tickerEnds(rows, mine)}
+    <div class="tk-tools">
+      <div class="opts" role="group" aria-label="Order of the clubs">${Object.entries(TICKER_SORTS).map(([k, s]) => `<button class="opt ${k === sort ? "on" : ""}" aria-pressed="${k === sort}" id="tk-${k}" onclick="setTickerSort('${k}', this)">${s.label}</button>`).join("")}</div>
+      ${mine.size ? `<button class="opt ${state.tickerMine ? "on" : ""}" aria-pressed="${!!state.tickerMine}" id="tk-mine" onclick="toggleTickerMine(this)">Your clubs</button>` : ""}
+    </div>
+    <div id="fdr-ticker">${tickerTable()}</div>
+    ${fdrLegend()}
+    <p class="fine">Capitals are home matches, lower case away.${mine.size ? ` A blue number is how many of your players are at that club.` : ""}${odd ? " In the average, a blank counts as 5, and a double takes one off for the extra match." : ""}</p>`;
 }
 
 function fdrLegend() {
-  return `<div class="fdr-legend" aria-label="Difficulty scale">
-    <span>Easier</span>${[1, 2, 3, 4, 5].map(n => `<span class="fdr-legend-sw" style="${fdrStyle(n)}">${n}</span>`).join("")}<span>Harder</span>
-  </div>`;
+  return `<div class="tk-key"><span>Easier</span>${[1, 2, 3, 4, 5].map(n => `<span class="fd fd${n}">${n}</span>`).join("")}<span>Harder</span></div>`;
 }
 
+// ---- How kind each gameweek is to the clubs in your squad: the engine's own goal projections, not
+// FPL's rating. Zero is an even match and minus is easier, so the columns are drawn upside down. The
+// unit means nothing outside the engine, so no number is printed.
 function swingRoadmapCard(account, maxAbs) {
-  const rows = account.weekly_swing.map(w => {
-    const v = w.avg_squad_swing;
-    const pct = v == null ? 0 : Math.min(48, Math.abs(v) / maxAbs * 48);
-    const side = v == null ? "" : (v < 0 ? `left:50%;width:${pct}%;` : `right:50%;width:${pct}%;`);
-    const color = v == null ? "transparent" : (v < 0 ? "oklch(0.56 0.15 150)" : "oklch(0.62 0.19 30)");
-    return `<div style="display:flex;align-items:center;gap:9px;margin-bottom:6px;">
-      <span style="width:32px;font-size:10px;font-weight:700;color:var(--ink-dim2);text-align:right;">GW${w.gameweek}</span>
-      <div style="flex:1;height:10px;background:var(--card-2);border-radius:5px;position:relative;">
-        <div style="position:absolute;left:50%;top:-3px;bottom:-3px;width:1.5px;background:var(--divider);"></div>
-        <div style="position:absolute;top:0;bottom:0;border-radius:5px;${side}background:${color};"></div>
-      </div></div>`;
-  }).join("");
-  const best = account.best_bench_boost_triple_captain_window;
-  const worst = account.toughest_window_wildcard_candidate;
-  const wc = worst && worst.real_wildcard_check;
-  const freeHit = account.free_hit_candidate_window;
-  const fhc = freeHit && freeHit.real_free_hit_check;
-  const roadmap = state.roadmap;
-  // "about six gameweeks" (~10 matches each) is the point real FPL strategy guidance treats
-  // fixture/form signals as having settled -- below that, disclose the thinner sample rather
-  // than presenting an early-season candidate window as equally solid as a later one.
-  const thinSample = roadmap && roadmap.n_matches_played_this_season != null && roadmap.n_matches_played_this_season < 60;
+  const roadmap = state.roadmap, weeks = account.weekly_swing, best = account.best_bench_boost_triple_captain_window, worst = account.toughest_window_wildcard_candidate, hit = account.free_hit_candidate_window;
+  const size = (v) => v == null ? 0 : Math.max(2, Math.round(Math.abs(v) / maxAbs * 52));
+  const up = Math.max(0, ...weeks.filter(w => w.avg_squad_swing <= 0).map(w => size(w.avg_squad_swing))), down = Math.max(0, ...weeks.filter(w => w.avg_squad_swing > 0).map(w => size(w.avg_squad_swing)));
+  const say = (v) => v == null ? "no data" : v < 0 ? "easier than even" : v > 0 ? "harder than even" : "even";
+  const mark = (w) => best && w.gameweek === best.gameweek ? "in" : worst && w.gameweek === worst.gameweek && w.avg_squad_swing > 0 ? "out" : "";
+  const check = (c) => `Worth ${c.gain.toFixed(1)} points if you play it now. The engine says ${c.recommended ? "play it" : "wait"}.`;
+  // Below about six gameweeks (60 matches) the ratings behind this are still settling, so say how few there are.
+  const thin = roadmap.n_matches_played_this_season != null && roadmap.n_matches_played_this_season < 60;
+  const row = (chip, title, sub) => `<div class="row">${icon(chip, 22)}<div class="row-main"><div class="row-t">${title}</div><div class="row-s">${sub}</div></div></div>`;
   return `
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;">
-        <span class="card-title" style="margin:0;">Fixture swing roadmap</span>
-        <span style="font-size:10px;color:var(--ink-dim2);font-weight:600;">GW${account.weekly_swing[0].gameweek}&ndash;${account.weekly_swing[account.weekly_swing.length - 1].gameweek}</span>
+    <section class="sec fx-squad">
+      ${secHead("Your squad's fixtures", { href: "#plan", label: "Chip plan" })}
+      <p class="small">How kind each gameweek is to the clubs you own. Up is easier than an even match, down is harder.</p>
+      ${thin ? `<div class="note note-hot" style="margin-top:10px;">${icon("info", 18)}<span>Only ${roadmap.n_matches_played_this_season} matches have been played this season. ${escapeHtml(roadmap.reliability_note || "")}</span></div>` : ""}
+      <div class="swing" role="img" aria-label="${weeks.map(w => `GW${w.gameweek} ${say(w.avg_squad_swing)}`).join(", ")}${best ? `. GW${best.gameweek} is the easiest` : ""}${worst ? ` and GW${worst.gameweek} the hardest` : ""}">
+        ${weeks.map(w => { const v = w.avg_squad_swing, h = size(v), bar = `<i class="${mark(w)}" style="height:${h}px"></i>`; return `<div><span class="up-half" style="height:${up}px">${v <= 0 ? bar : ""}</span><span class="down-half" style="height:${down}px">${v > 0 ? bar : ""}</span><small>GW${w.gameweek}</small></div>`; }).join("")}
       </div>
-      <div style="margin-bottom:6px;">${freshnessBadge(freshnessTsOf(roadmap), "model", "Model")}</div>
-      <div style="font-size:11px;color:var(--ink-dim);margin-bottom:${thinSample ? "6px" : "12px"};">Negative = easier run for this squad's clubs</div>
-      ${thinSample ? `<div style="font-size:10.5px;color:oklch(0.55 0.15 60);background:oklch(0.94 0.06 60);border-radius:8px;padding:6px 9px;margin-bottom:12px;">Only ${roadmap.n_matches_played_this_season} matches played so far this season &mdash; ${roadmap.reliability_note}</div>` : ""}
-      ${rows}
-      <div style="display:flex;gap:8px;margin-top:14px;">
-        <div style="flex:1;min-width:0;border-radius:13px;padding:10px 10px;background:linear-gradient(155deg,var(--green-soft),var(--green-soft-2));color:var(--on-light-ink);">
-          <div style="font-size:8.5px;font-weight:700;text-transform:uppercase;opacity:0.7;">Easiest run</div>
-          <div style="font-family:'Anton',sans-serif;font-size:14px;color:oklch(0.3 0.1 150);margin-top:2px;">${best ? `GW${best.gameweek}` : "&mdash;"}</div>
-          <div style="font-size:8.5px;color:oklch(0.3 0.1 150);opacity:0.75;margin-top:1px;">Bench Boost / Triple Captain</div>
-        </div>
-        <div style="flex:1;min-width:0;border-radius:13px;padding:10px 10px;background:linear-gradient(155deg,oklch(0.93 0.1 30),oklch(0.9 0.1 30));color:var(--on-light-ink);">
-          <div style="font-size:8.5px;font-weight:700;text-transform:uppercase;opacity:0.7;">Toughest run</div>
-          <div style="font-family:'Anton',sans-serif;font-size:14px;color:oklch(0.4 0.16 30);margin-top:2px;">${worst ? `GW${worst.gameweek}` : "&mdash;"}</div>
-          <div style="font-size:8.5px;color:oklch(0.4 0.16 30);opacity:0.85;margin-top:1px;">
-            ${wc ? `Wildcard ${wc.gain >= 0 ? "+" : ""}${wc.gain.toFixed(1)} EP &mdash; ${wc.recommended ? "recommended" : "below threshold"}` : (worst ? "Wildcard candidate" : "")}
-          </div>
-        </div>
-        <div style="flex:1;min-width:0;border-radius:13px;padding:10px 10px;background:linear-gradient(155deg,var(--blue-soft),var(--blue-soft-2));color:var(--on-light-ink);">
-          <div style="font-size:8.5px;font-weight:700;text-transform:uppercase;opacity:0.7;">Free Hit week</div>
-          <div style="font-family:'Anton',sans-serif;font-size:14px;color:oklch(0.32 0.1 250);margin-top:2px;">${freeHit ? `GW${freeHit.gameweek}` : "&mdash;"}</div>
-          <div style="font-size:8.5px;color:oklch(0.32 0.1 250);opacity:0.85;margin-top:1px;">
-            ${fhc ? `Free Hit ${fhc.gain >= 0 ? "+" : ""}${fhc.gain.toFixed(1)} EP &mdash; ${fhc.recommended ? "recommended" : "below threshold"}` : (freeHit ? "Toughest single week" : "")}
-          </div>
-        </div>
+      <div class="rows">
+        ${best ? row("bench_boost", `GW${best.gameweek} is the easiest`, "Suits a Bench Boost or Triple Captain") : ""}
+        ${worst ? row("wildcard", `GW${worst.gameweek} is the hardest`, worst.real_wildcard_check ? `Wildcard: ${check(worst.real_wildcard_check)}` : "A week to rebuild for, if you still have a Wildcard") : ""}
+        ${hit ? row("free_hit", `GW${hit.gameweek} is the week for a Free Hit`, hit.real_free_hit_check ? check(hit.real_free_hit_check) : "The hardest single week") : ""}
       </div>
-    </div>`;
+      <p class="fine" style="margin-top:8px;">This looks at fixtures alone. The chip plan weighs up your whole squad. ${freshnessBadge(freshnessTsOf(roadmap), "model", "Engine")}</p>
+    </section>`;
+}
+
+// ---- Matches, one gameweek at a time.
+const MATCH_MS = 2 * 60 * 60 * 1000;
+// The gameweek you picked, else the live one, else the first with a match still to finish.
+function matchesGw() {
+  const has = (gw) => state.fixtures.some(g => g.gameweek === gw);
+  if (state.fixturesGw != null && has(state.fixturesGw)) return state.fixturesGw;
+  if (state.live && has(state.live.gameweek)) return state.live.gameweek;
+  const on = state.fixtures.find(g => g.fixtures.some(f => f.kickoff_time && Date.parse(f.kickoff_time) + MATCH_MS > Date.now()));
+  return (on || state.fixtures[state.fixtures.length - 1]).gameweek;
+}
+function setFixturesGw(gw) { state.fixturesGw = Number(gw); drawMatches(); }
+function shiftFixturesGw(delta) {
+  const i = state.fixtures.findIndex(g => g.gameweek === matchesGw()) + delta;
+  if (state.fixtures[i]) setFixturesGw(state.fixtures[i].gameweek);
+}
+
+function groupByDay(fixtures) {
+  const groups = {}, later = "Date to be confirmed";
+  [...fixtures].sort((a, b) => !a.kickoff_time - !b.kickoff_time).forEach(f => {
+    const key = f.kickoff_time ? fmtTime(f.kickoff_time, { weekday: "long", day: "numeric", month: "long" }) : later;
+    (groups[key] = groups[key] || []).push(f);
+  });
+  return groups;
+}
+
+function matchRow(f) {
+  const side = (s, cls) => { const n = fdrLevel(s.difficulty);
+    return `<span class="fx-club ${cls}"><span class="fd fd${n || 0}"><span class="sr-only">difficulty </span>${n || "?"}</span>${kit(s.short_name || s.name, 22)}<span>${escapeHtml(s.name || s.short_name || "To be decided")}</span></span>`; };
+  return `<li class="fx-row">${side(f.home, "")}<span class="fx-mid">${f.kickoff_time ? fmtTime(f.kickoff_time, { hour: "2-digit", minute: "2-digit" }) : "TBC"}</span>${side(f.away, "is-away")}</li>`;
+}
+
+function matchList(gw) {
+  const week = state.fixtures.find(g => g.gameweek === gw), days = Object.entries(groupByDay(week.fixtures));
+  return days.map(([day, list]) => `<h3 class="fx-day">${day}</h3><ul class="fx-list">${list.map(matchRow).join("")}</ul>`).join("") || `<p class="empty">No matches in this gameweek.</p>`;
+}
+
+function drawMatches() {
+  const gw = matchesGw(), i = state.fixtures.findIndex(g => g.gameweek === gw);
+  document.getElementById("fixtures-gw").value = gw;
+  document.getElementById("fixtures-prev").disabled = i === 0;
+  document.getElementById("fixtures-next").disabled = i === state.fixtures.length - 1;
+  document.getElementById("fixtures-list").innerHTML = matchList(gw);
+}
+
+function matchesBlock() {
+  const next = tickerStartGw();
+  return `
+    <div class="gw-pick">
+      <button id="fixtures-prev" onclick="shiftFixturesGw(-1)" aria-label="Previous gameweek">${icon("left", 20)}</button>
+      <div><select id="fixtures-gw" aria-label="Gameweek" onchange="setFixturesGw(this.value)">${state.fixtures.map(g => `<option value="${g.gameweek}">Gameweek ${g.gameweek}${g.gameweek === next ? " (next)" : ""}</option>`).join("")}</select>${icon("down", 16)}</div>
+      <button id="fixtures-next" onclick="shiftFixturesGw(1)" aria-label="Next gameweek">${icon("right", 20)}</button>
+    </div>
+    <div id="fixtures-list"></div>`;
 }
 
 function renderFixtures() {
   const el = document.getElementById("fixtures-content");
-  if (fixturesGwIndex === null) {
-    const idx = state.fixtures.findIndex(gw => gw.is_current);
-    fixturesGwIndex = idx >= 0 ? idx : 0;
+  if (!state.fixtures || !state.fixtures.length) {
+    el.innerHTML = `<div class="screen-title"><h1 class="display">Fixtures</h1></div><p class="empty">The fixture list didn't load. <button class="link" onclick="location.reload()">Try again</button></p>`;
+    return;
   }
-  const account = state.roadmap && state.roadmap.accounts.find(a => a.entry_id === state.accountId);
-  let maxAbs = 0.05;
-  if (state.roadmap) {
-    const allSwings = state.roadmap.accounts.flatMap(a => a.weekly_swing.map(w => w.avg_squad_swing)).filter(v => v != null);
-    maxAbs = Math.max(0.05, ...allSwings.map(Math.abs));
-  }
-  el.innerHTML = `
-    <div class="section-title" style="margin-bottom:6px;"><span>Fixtures</span></div>
-    <div style="margin:0 0 12px;">${freshnessBadge(state.liveDataTs, "live", "Live data")}</div>
-    <div class="section">${fdrTickerBlock()}</div>
-    <div class="section-title" style="margin:18px 0 12px;">
-      <span>Matches</span>
-      <div class="gw-switch">
-        <button class="gw-btn" id="fixtures-prev" onclick="shiftFixturesGw(-1)" aria-label="Previous gameweek"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-        <span class="gw-label" id="fixtures-gw-label"></span>
-        <button class="gw-btn" id="fixtures-next" onclick="shiftFixturesGw(1)" aria-label="Next gameweek"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
-      </div>
-    </div>
-    <div id="fixtures-list"></div>
-    ${account ? `<div class="section" style="margin-top:6px;">${swingRoadmapCard(account, maxAbs)}</div>` : ""}
-  `;
-  renderFixturesGw();
+  const shown = document.getElementById("fx");
+  if (shown && window.scrollY > 100) state.fixturesView = shown.dataset.view; // part-way down: a match kicking off mustn't switch the view
+  const view = fixturesView(), accounts = (state.roadmap && state.roadmap.accounts) || [], account = accounts.find(a => a.entry_id === state.accountId);
+  const swings = accounts.flatMap(a => a.weekly_swing.map(w => w.avg_squad_swing)).filter(v => v != null); // one scale for every team
+  redraw(el, `
+    <div class="screen-title"><h1 class="display">Fixtures</h1></div>
+    <div class="seg views fx-views" role="group" aria-label="Fixtures view">${Object.entries(FIXTURE_VIEWS).map(([k, label]) => `<button class="${k === view ? "on" : ""}" aria-pressed="${k === view}" id="fx-${k}" onclick="setFixturesView('${k}', this)">${label}</button>`).join("")}</div>
+    <div class="two" id="fx" data-view="${view}">
+      <div class="fx-runs"><h2 class="fx-h">Club runs</h2>${fdrTickerBlock()}</div>
+      <div class="fx-matches"><h2 class="fx-h">Matches</h2>${matchesBlock()}</div>
+      ${account ? swingRoadmapCard(account, Math.max(0.05, ...swings.map(Math.abs))) : ""}
+    </div>`);
+  drawMatches();
 }
 
 // ============================================================
