@@ -1,7 +1,8 @@
 // App-shell service worker: caches the static PWA shell (HTML/CSS/JS/fonts/icons/manifest) for
 // installability and offline load, but never touches data/ -- the pages fetch that themselves with
 // cache: "no-store", and it must always hit the network for fresh gameweek data. Bumping CACHE_NAME
-// is the only thing needed to invalidate old shells on a deploy.
+// is the only thing needed to invalidate old shells on a deploy. index.html keeps its own offline
+// copy of the feeds in another cache, "fq-feeds", which updates here must leave alone.
 //
 // App gap 1: also handles real Web Push -- `push` renders the deadline/injury alert the
 // scheduled pipeline sent via scripts/push_notify.py; `notificationclick` opens the app.
@@ -51,7 +52,7 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys()
-      .then((names) => Promise.all(names.filter((n) => n !== CACHE_NAME).map((n) => caches.delete(n))))
+      .then((names) => Promise.all(names.filter((n) => n.startsWith("fq-shell-") && n !== CACHE_NAME).map((n) => caches.delete(n))))
       .then(() => self.clients.claim())
   );
 });
