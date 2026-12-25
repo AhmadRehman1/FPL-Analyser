@@ -275,6 +275,26 @@
   @media (min-width:1080px){ .fx-views{display:none;} #fx{grid-template-rows:auto 1fr;} .fx-runs{grid-row:1 / span 2;} #fx>.fx-squad{margin-top:var(--s-6);} .fx-h{position:static;width:auto;height:auto;clip-path:none;margin-bottom:var(--s-3);} }
 
   /* ==== LEAGUES ==== */
+  .lg-row{margin-inline:-10px;width:calc(100% + 20px);padding-inline:10px;} .lg-row.on{background:var(--sunk);border-radius:var(--r-2);border-color:transparent;} .lg-row .row-main>span{display:block;} .lg-row .row-s b{color:var(--ink);font-variant-numeric:tabular-nums;}
+  .lg-row .row-v{font-size:var(--t-5);font-weight:780;font-stretch:96%;line-height:1.15;letter-spacing:-.01em;}
+  .lg-detail{margin-top:var(--s-6);} .lg-detail>h2{scroll-margin:20px 0 260px;}
+  .lg-move{display:inline-flex;align-items:center;gap:1px;font-size:var(--t-1);font-weight:650;font-variant-numeric:tabular-nums;} .lg-move.up{color:var(--in);} .lg-move.down{color:var(--out);}
+  .lg-t{width:100%;margin-top:var(--s-2);border-collapse:collapse;font-variant-numeric:tabular-nums;}
+  .lg-t th,.lg-t td{padding:8px 0;border-bottom:1px solid var(--line);font-weight:450;text-align:right;vertical-align:top;line-height:1.25;} .lg-t thead th{padding:6px 0;font-size:var(--t-1);color:var(--ink-3);}
+  .lg-t tr>:first-child{width:38px;padding-right:8px;text-align:left;} .lg-t tr>:nth-child(2){text-align:left;} .lg-t tr>:nth-child(n+3){width:58px;} .lg-t .row-s{display:block;font-weight:450;}
+  .lg-t .lg-move{display:flex;margin-top:2px;} .lg-t .lg-p{font-weight:700;} .lg-t tr>:nth-child(4){color:var(--ink-3);} .lg-t .lg-next{font-weight:750;color:var(--ink);}
+  .lg-t .is-you td,.lg-t .is-you th{background:var(--you-soft);border-color:transparent;} .lg-t .is-you>:first-child{border-radius:var(--r-2) 0 0 var(--r-2);box-shadow:-10px 0 0 var(--you-soft);} .lg-t .is-you>:last-child{border-radius:0 var(--r-2) var(--r-2) 0;box-shadow:10px 0 0 var(--you-soft);} .lg-t .is-you>*{font-weight:750;}
+  .lg-t .lg-skip td{padding:2px 0;text-align:center;color:var(--ink-3);}
+  .spread{margin-top:14px;} .spread-t{position:relative;height:16px;border-radius:4px;background:var(--sunk);} .spread-t i,.spread-t b{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:var(--line-2);} .spread-t b{top:-4px;bottom:-4px;width:5px;margin-left:-2.5px;border-radius:2px;background:var(--you-fill);box-shadow:0 0 0 2px var(--page);}
+  .spread-x{position:relative;display:flex;justify-content:space-between;margin-top:5px;font-size:var(--t-1);color:var(--ink-3);font-variant-numeric:tabular-nums;}
+  .spread-x b{position:absolute;transform:translateX(-50%);color:var(--ink);white-space:nowrap;}
+  .lg-picks .hbars{gap:0;border-top:1px solid var(--line);} .lg-picks .hbar>*{display:flex;align-items:center;height:44px;border:0;border-bottom:1px solid var(--line);} .lg-picks .hbar-l{padding-right:12px;} .lg-picks .hbar-t i{height:14px;} .lg-picks .hbar-v{justify-content:flex-end;padding-left:12px;}
+  .hbar.yours i{background:var(--you-fill);}
+  .lg-live{display:flex;align-items:center;gap:7px;color:var(--board-ink);font-weight:700;} .lg-from{display:flex;align-items:center;gap:5px;margin-bottom:2px;font-weight:650;}
+  @media (min-width:1080px){
+    .lg{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 56px;align-items:start;}
+    .lg-list,.lg-other{grid-column:1;} .lg-detail{grid-column:2;grid-row:1 / span 2;margin-top:0;} .lg-elite{grid-column:2;}
+  }
 
   /* ==== PLAYER, PROFILE AND OTHER SHEETS ==== */
   .player-head{display:flex;align-items:center;gap:14px;margin-bottom:10px;} .player-head p{margin-top:3px;}
@@ -4895,122 +4915,163 @@ function renderFixtures() {
 // LEAGUES
 // ============================================================
 
-function ownershipBlock(ownership) {
-  if (!ownership || !ownership.n_entries_sampled) return "";
-  const maxOwners = Math.max(...ownership.most_owned.map(p => p.n_owners), 1);
-  return `
-    <div class="ownership-card">
-      <div class="ownership-title">Most owned in this league (${ownership.n_entries_sampled} managers)</div>
-      <div class="owned-list">
-        ${ownership.most_owned.slice(0, 6).map(p => `
-          <div class="owned-row" onclick="location.hash='player-${p.player_id}'">
-            <span>${p.web_name}</span>
-            <span class="bar-track"><span class="bar-fill" style="width:${(p.n_owners / maxOwners * 100).toFixed(0)}%"></span></span>
-            <span class="pct">${p.pct_of_league}%</span>
-          </div>`).join("")}
-      </div>
-      <div class="ownership-title">Captains this gameweek</div>
-      <div class="captain-list">
-        ${ownership.captains.map(c => `
-          <div class="captain-row"><span class="who">${escapeHtml(c.player_name)}</span><span class="pick">${escapeHtml(c.web_name) || "&mdash;"}</span></div>`).join("") || `<span style="font-size:12px;color:var(--ink-dim);">No picks recorded yet.</span>`}
-      </div>
-    </div>`;
+const ordinal = (n) => { const t = n % 100; return `${n.toLocaleString()}${t > 10 && t < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th"}`; };
+// Places gained or lost since the gameweek before. FPL gives a new joiner no old rank, which is no move, not a climb.
+function rankMove(r) {
+  const by = r.last_rank ? r.last_rank - r.rank : 0;
+  return by ? `<span class="lg-move ${by > 0 ? "up" : "down"}">${icon(by > 0 ? "arrow-up" : "arrow-down", 12, by > 0 ? "Up" : "Down")}${Math.abs(by).toLocaleString()}</span>` : "";
 }
 
-// ---- Roadmap Feature 9: elite-manager divergence, done transparently -- for each configured
-// elite manager's latest real transfer, the model's own recommendation for THAT manager's
-// squad vs what they actually did, plus a real, computed divergence reason. Deliberately never
-// framed as a recommendation ("what a top manager did" is not reasoning on its own -- see
-// elite_tracking.py's own module docstring) -- just the comparison and the reason, so the user
-// decides. Absent entirely when no elite managers are configured (data/elite_managers.json is
-// empty by default) or the tracker hasn't run yet -- never a fabricated "no elites tracked" row.
+// Who is next above you, who is next below, and by how many points. FPL sends the top 50 of a big league
+// and you may not be in it, so that gets the points at the foot of the table to compare with yours.
+function leagueGap(table) {
+  const rows = table.standings, i = rows.findIndex(r => r.is_you), you = rows[i], foot = rows[rows.length - 1];
+  if (!you) return foot ? `${ordinal(foot.rank)} has ${foot.total.toLocaleString()} points${state.profile && state.profile.total_points != null ? `, you have ${state.profile.total_points.toLocaleString()} this season` : ""}` : "";
+  const name = (r) => escapeHtml((r.player_name === you.player_name && r.entry_name) || r.player_name); // one person can enter two teams
+  const say = (r, word) => r.total === you.total ? `level with ${name(r)}` : `<b>${Math.abs(r.total - you.total).toLocaleString()}</b> ${word} ${name(r)}`;
+  return [rows[i - 1] && say(rows[i - 1], "behind"), rows[i + 1] && say(rows[i + 1], "ahead of")].filter(Boolean).join(", ").replace(/^level/, "Level") || "Nobody else has joined yet";
+}
+
+// One league is open at a time. A manager can be in several, some with 50 rows, and showing every table
+// at once made this screen 8,000px tall.
+function selectLeague(leagueId, button) {
+  state.selectedLeagueId = leagueId;
+  if (button) pressOne(button);
+  const detail = document.getElementById("league-detail");
+  redraw(detail, leagueDetail(state.leagues.tables.find(t => t.league_id === leagueId)));
+  detail.querySelector("h2").scrollIntoView({ block: "nearest", behavior: prefersReducedMotion() ? "auto" : "smooth" });
+}
+function toggleWholeLeague(leagueId) {
+  state.wholeLeague = state.wholeLeague === leagueId ? null : leagueId;
+  redraw(document.getElementById("league-detail"), leagueDetail(state.leagues.tables.find(t => t.league_id === leagueId)));
+}
+
+// Everyone's points on one line, you in ink: how tight the league is before you read a row of it.
+function leagueSpread(rows, you) {
+  const top = Math.max(...rows.map(r => r.total)), low = Math.min(...rows.map(r => r.total));
+  if (!you || rows.length < 4 || top === low) return "";
+  const share = (r) => 100 * (r.total - low) / (top - low), at = (r) => `left:${share(r).toFixed(1)}%`, clear = share(you) > 24 && share(you) < 68; // room for your label between the two ends
+  return `<div class="spread" role="img" aria-label="Points in this league run from ${low.toLocaleString()} to ${top.toLocaleString()}. You have ${you.total.toLocaleString()}.">
+    <div class="spread-t">${rows.filter(r => r !== you).map(r => `<i style="${at(r)}"></i>`).join("")}<b style="${at(you)}"></b></div>
+    <div class="spread-x"><span>${low.toLocaleString()}</span>${clear ? `<b style="${at(you)}">You, ${you.total.toLocaleString()}</b>` : ""}<span>${top.toLocaleString()} points</span></div></div>`;
+}
+
+const LEAGUE_SHORT = 12; // a longer table opens with the top three and the managers either side of you
+function standingsTable(table) {
+  const rows = table.standings, i = rows.findIndex(r => r.is_you), you = rows[i], long = rows.length > LEAGUE_SHORT, whole = !long || state.wholeLeague === table.league_id;
+  const keep = (k) => whole || (you ? k < 3 || Math.abs(k - i) <= 2 : k < 10);
+  const gap = (r) => !you || r.is_you ? "" : r.total === you.total ? "level" : signed(r.total - you.total, 0);
+  return `
+    <table class="lg-t">
+      <thead><tr><th scope="col"><span class="sr-only">Rank</span></th><th scope="col">Manager</th><th scope="col">Points</th>${you ? `<th scope="col">vs you</th>` : ""}</tr></thead>
+      <tbody>${rows.map((r, k) => !keep(k) ? (keep(k - 1) ? `<tr class="lg-skip" aria-hidden="true"><td colspan="${you ? 4 : 3}">&middot; &middot; &middot;</td></tr>` : "") : `
+        <tr class="${r.is_you ? "is-you" : ""}">
+          <td>${r.rank.toLocaleString()}${rankMove(r)}</td>
+          <th scope="row"><span class="row-t">${escapeHtml(r.player_name)}${r.is_you ? " (you)" : ""}</span><span class="row-s">${escapeHtml(r.entry_name || "")}</span></th>
+          <td class="lg-p">${r.total.toLocaleString()}</td>
+          ${you ? `<td class="${Math.abs(k - i) === 1 ? "lg-next" : ""}">${gap(r)}</td>` : ""}
+        </tr>`).join("")}</tbody>
+    </table>
+    ${long ? `<button class="btn btn-wide" id="lg-whole" style="margin-top:12px;" aria-expanded="${whole}" onclick="toggleWholeLeague(${table.league_id})">${whole ? "Show fewer" : `Show all ${rows.length}`}</button>` : ""}`;
+}
+
+function leagueDetail(table) {
+  const you = table.standings.find(r => r.is_you), tile = state.leagues.tiles.find(t => t.league_id === table.league_id), n = table.standings.length;
+  return `
+    <h2>${escapeHtml(table.name)}</h2>
+    ${!you && tile && tile.rank ? `<p class="small" style="margin-top:4px;">You are ${ordinal(tile.rank)}. This is the top ${n}: ${leagueGap(table)}.</p>` : ""}
+    ${leagueSpread(table.standings, you)}
+    ${n ? standingsTable(table) : `<p class="empty">Nobody has scored in this league yet.</p>`}
+    ${ownershipBlock(table.ownership, table.standings)}`;
+}
+
+// What the managers above picked. Counts starters only, and only the first 20 managers of a big league.
+function ownershipBlock(ownership, standings) {
+  if (!ownership || !ownership.n_entries_sampled) return "";
+  const n = ownership.n_entries_sampled, all = n >= standings.length, top = ownership.most_owned.slice(0, 6), mine = squadPlayerIds(), without = top.filter(p => !mine.has(p.player_id));
+  // Captains come in table order. One person can enter two teams, so a name that turns up twice is given by its team.
+  const caps = ownership.captains, inOrder = caps.length <= standings.length && caps.every((c, i) => c.player_name === standings[i].player_name);
+  const label = (c, i) => inOrder && caps.filter(x => x.player_name === c.player_name).length > 1 ? standings[i].entry_name || c.player_name : c.player_name;
+  const picks = new Map();
+  caps.forEach((c, i) => picks.set(c.web_name, [...(picks.get(c.web_name) || []), label(c, i)]));
+  const groups = [...picks].sort((a, b) => b[1].length - a[1].length);
+  // naming nineteen people who all chose the same captain says less than naming the one who didn't
+  const who = (list, i) => i || list.length <= 6 ? list.map(escapeHtml).join(", ") : groups.length > 1 ? "Everyone not named below" : "Every one of them";
+  return `
+    <section class="sec">
+      ${secHead("What they picked")}
+      ${top.length ? `<p class="small" style="margin-bottom:10px;">How many of ${all ? "these" : "the top"} ${n} managers started each player this gameweek.${mine.size ? without.length ? ` You don't have ${listOf(without.map(p => escapeHtml(p.web_name))).replace(/ and (?=[^,]*$)/, " or ")}.` : " You have all of them." : ""}</p>
+      <div class="lg-picks">${bars(top.map(p => ({ label: p.web_name, value: p.n_owners, href: `#player-${p.player_id}`, cls: mine.has(p.player_id) ? "yours" : "" })), 0)}</div>
+      ${mine.size > without.length && without.length < top.length ? `<p class="fine" style="margin-top:8px;">Blue bars are players you have.</p>` : ""}` : ""}
+      <div class="sub-head"><h3>Captains this gameweek</h3></div>
+      ${groups.length ? `<div class="rows">${groups.map(([name, list], i) => `<div class="row"><div class="row-main"><div class="row-t">${escapeHtml(name || "Unknown player")}</div><div class="row-s">${who(list, i)}</div></div><div class="row-v">${list.length}</div></div>`).join("")}</div>` : `<p class="small">No picks recorded yet.</p>`}
+    </section>`;
+}
+
+// ---- What managers on the maintainer's watch list did, next to what the engine would have done with
+// their squad, and why the two differ. Never a recommendation. The feed is always written, but the list
+// (data/elite_managers.json) is empty by default and nobody can fill it from the app, so then it stays hidden.
 function eliteDivergenceBlock() {
   const ed = state.eliteDivergence;
-  // track_elite.py always writes this feed now, with a status: "not_configured" (no maintainer
-  // has populated data/elite_managers.json -- the default) or "ok". Unlike the leaderboard,
-  // this is a maintainer-only feature an end user can't switch on, so "off" is correctly shown
-  // as nothing at all, not an "unavailable" note.
   if (!ed || ed.status === "not_configured" || !ed.managers || !ed.managers.length) return "";
   return `
-    <div class="section" style="margin-top:16px;">
-      <div class="section-title"><span>What the elites did &middot; GW${ed.gw}</span></div>
-      <div class="table-card" style="padding:12px 14px;">
-        ${ed.managers.map((m, i) => `
-          <div style="padding:${i === 0 ? "0 0 10px" : "10px 0"};${i > 0 ? "border-top:1px solid var(--divider);" : ""}">
-            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;gap:8px;">
-              <span style="font-size:12.5px;font-weight:700;">${escapeHtml(m.name)}</span>
-              ${m.diverged
-                ? `<span style="font-size:9.5px;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:0.04em;flex-shrink:0;">Diverged</span>`
-                : `<span style="font-size:9.5px;font-weight:700;color:var(--green-text);text-transform:uppercase;letter-spacing:0.04em;flex-shrink:0;">Matched model</span>`}
-            </div>
-            <div style="font-size:11px;color:var(--ink-dim);line-height:1.6;">
-              Actual: ${escapeHtml(m.actual_move)}<br>Model: ${escapeHtml(m.model_move)}
-              ${m.divergence_reason ? `<br><span style="color:var(--ink-dim2);">${escapeHtml(m.divergence_reason)}</span>` : ""}
-            </div>
-          </div>`).join("")}
-      </div>
-      <p style="font-size:10.5px;color:var(--on-dark-dim);margin:10px 2px 0;line-height:1.5;">
-        Shown for transparency, not as a recommendation &mdash; what a top manager did isn't reasoning on its own.
-      </p>
-    </div>`;
+    <section class="sec">
+      ${secHead(`What top managers did${ed.gw != null ? ` in GW${ed.gw}` : ""}`)}
+      <div class="rows">${ed.managers.map(m => `
+        <div class="row"><div class="row-main">
+          <div class="row-t">${escapeHtml(m.name)} <span class="tag">${m.diverged ? "Went another way" : "Same as the engine"}</span></div>
+          <div class="row-s">Did: ${arrows(m.actual_move)}<br>Engine: ${arrows(m.model_move)}${m.divergence_reason ? `<br>${escapeHtml(m.divergence_reason)}` : ""}</div>
+        </div></div>`).join("")}</div>
+      <p class="fine" style="margin-top:8px;">Shown so you can compare, not as advice. What a top manager did isn't a reason on its own.</p>
+    </section>`;
 }
 
-// One league's detailed table (standings + ownership) shown at a time, selected via the tiles
-// strip above it -- a manager can be in several leagues at once (one real account currently has
-// 4, one with 50 standings rows), and stacking every table inline made this screen run past
-// 8000px tall. The tiles strip itself still shows every league's rank at a glance; tapping one
-// just changes which table is expanded below it.
-function selectLeague(leagueId) {
-  state.selectedLeagueId = leagueId;
-  renderCurrentTab();
+// The live rank, while matches are on. FPL doesn't publish one, so it is always called an estimate.
+function liveRankBoard() {
+  const live = state.live, rk = live && live.rank_estimate;
+  if (!rk || !rk.sample_size || !rk.estimated_rank) return "";
+  const snaps = (state.liveRank && state.liveRank.gw === live.gameweek && state.liveRank.snapshots) || [], from = snaps.length > 1 ? snaps[0].overall_rank : null, text = rk.estimated_rank.toLocaleString("en-GB");
+  const word = from == null || from === rk.estimated_rank ? "" : rk.estimated_rank < from ? "up" : "down";
+  return `
+    <section class="board" style="margin-bottom:var(--s-4);" aria-label="Live rank, gameweek ${live.gameweek}">
+      <div class="board-top">
+        <div><div class="board-cap lg-live"><span class="live-dot"></span>Live rank, gameweek ${live.gameweek}</div>${led(text, { pitch: text.length > 7 ? 4 : 5, label: `About ${text}` })}</div>
+        <div class="board-r"><div class="board-cap">Points</div><div class="board-lead" style="margin-top:4px;">${live.live_total}</div></div>
+      </div>
+      <div class="board-sec">
+        ${word ? `<p class="board-say lg-from ${word === "up" ? "is-in" : "is-out"}">${icon(`arrow-${word}`, 14)}<span>${word === "up" ? "Up" : "Down"} from ${from.toLocaleString()} earlier in the gameweek</span></p>` : ""}
+        <p class="board-say">Ahead of ${rk.percentile}% of ${rk.sample_size} managers sampled near you. An estimate, not FPL's own rank.</p>
+      </div>
+    </section>`;
 }
 
 function renderLeagues() {
-  const el = document.getElementById("leagues-content");
-  if (!state.leagues || !state.leagues.tiles.length) {
-    // Elite-manager divergence is account-independent (a global, maintainer-configured list --
-    // see data/elite_managers.json), so it's still shown even when THIS account has no private
-    // leagues of its own to display -- an empty leagues tab isn't a reason to also hide it.
-    el.innerHTML = `<p class="empty-state">No league data available for this account.</p>${eliteDivergenceBlock()}`;
+  const el = document.getElementById("leagues-content"), feed = state.leagues, title = `<div class="screen-title"><h1 class="display">Leagues</h1></div>`;
+  if (!feed || !feed.tiles.length) {
+    // the live rank and the top managers don't depend on being in a league
+    redraw(el, `${title}${liveRankBoard()}<p class="empty">${feed ? "This team isn't in any leagues yet. Join one on FPL and it will show here after the next update." : `Your leagues didn't load. <button class="link" onclick="location.reload()">Try again</button>`}</p>${eliteDivergenceBlock()}`);
     return;
   }
-  const tables = state.leagues.tables;
-  // Falls back to the first table only when nothing valid is selected yet (first render, or an
-  // account switch where the old id belongs to neither this account's tiles NOR its tables) --
-  // NOT every time the selected tile happens to be one of the several system/global leagues
-  // (Overall, a club league) that only ever get a tile, never a detailed table. Checking against
-  // ALL tiles here (not just the subset with tables) is what lets tapping one of those still
-  // register as a real selection instead of silently snapping back to the first table with the
-  // tap's own tile never visibly going active.
-  const knownLeagueIds = new Set(state.leagues.tiles.map(t => t.league_id));
-  if (state.selectedLeagueId == null || !knownLeagueIds.has(state.selectedLeagueId)) {
-    state.selectedLeagueId = tables.length ? tables[0].league_id : state.leagues.tiles[0].league_id;
-  }
-  const table = tables.find(t => t.league_id === state.selectedLeagueId);
-  el.innerHTML = `
-    <div class="league-tiles">
-      ${state.leagues.tiles.map(t => `
-        <div class="l-tile ${t.league_id === state.selectedLeagueId ? "active" : ""}" onclick="selectLeague(${t.league_id})">
-          <div class="l-tile-name">${t.name}</div>
-          <div class="l-tile-foot"><div class="l-tile-rank">${fmtCompact(t.rank)}</div><div class="l-tile-of">${t.total_entries ? `of ${fmtCompact(t.total_entries)}` : ""}</div></div>
-        </div>`).join("")}
-    </div>
-    ${table ? `
-      <div class="section" style="margin-top:16px;">
-        <div class="section-title"><span>${table.name}</span></div>
-        <div class="table-card">
-          <div class="table-head"><div class="col-rk">Rk</div><div class="col-name">Manager</div><div class="col-pts">Pts</div></div>
-          ${table.standings.map(r => `
-            <div class="t-row ${r.is_you ? "you" : ""}">
-              <div class="t-rk" style="${r.is_you ? "color:var(--green-text);" : ""}">${r.rank}</div>
-              <div class="t-name-wrap"><div class="t-name">${escapeHtml(r.player_name)}${r.is_you ? " (you)" : ""}</div><div class="t-team">${escapeHtml(r.entry_name || "")}</div></div>
-              <div class="t-pts" style="${r.is_you ? "color:var(--green-text);" : ""}">${r.total}</div>
-            </div>`).join("")}
-        </div>
-        ${ownershipBlock(table.ownership)}
-      </div>` : `<p class="empty-state" style="margin-top:16px;">No detailed standings available for this league.</p>`}
-    ${eliteDivergenceBlock()}
-  `;
+  const tables = feed.tables, ids = new Set(tables.map(t => t.league_id));
+  if (!ids.has(state.selectedLeagueId)) state.selectedLeagueId = tables.length ? tables[0].league_id : null; // first visit, or another team's league
+  const open = tables.find(t => t.league_id === state.selectedLeagueId);
+  const ranks = feed.tiles.filter(t => !ids.has(t.league_id)).sort((a, b) => !!b.total_entries - !!a.total_entries); // Overall first: the only one FPL gives a size for
+  const row = (t) => {
+    const tile = feed.tiles.find(x => x.league_id === t.league_id) || {}, you = t.standings.find(r => r.is_you), rank = you ? you.rank : tile.rank, on = t === open;
+    return `<button class="row lg-row ${on ? "on" : ""}" id="lg-${t.league_id}" aria-pressed="${on}" aria-controls="league-detail" onclick="selectLeague(${t.league_id}, this)">
+      <span class="row-main"><span class="row-t">${escapeHtml(t.name)}</span><span class="row-s">${leagueGap(t)}</span></span>
+      <span class="row-v">${rank ? ordinal(rank) : "&ndash;"}${you && rankMove(you) ? `<small>${rankMove(you)}</small>` : you && t.standings.length < 50 ? `<small>of ${t.standings.length}</small>` : ""}</span></button>`;
+  };
+  redraw(el, `${title}
+    <div class="lg">
+      <div class="lg-list">${liveRankBoard()}
+        ${tables.length ? `<div class="rows" role="group" aria-label="Your leagues">${tables.map(row).join("")}</div><p class="fine" style="margin-top:8px;">${freshnessBadge(state.liveDataTs, "live", "Tables")}</p>` : `<p class="empty">This team isn't in any mini-leagues yet.</p>`}</div>
+      ${open ? `<div class="lg-detail" id="league-detail">${leagueDetail(open)}</div>` : ""}
+      ${ranks.length ? `<section class="sec lg-other">${secHead("Overall and other leagues")}
+        <div class="rows kv">${ranks.map(t => `<div class="row"><div class="row-main row-t">${escapeHtml(t.name)}</div><div class="row-v">${t.rank ? t.rank.toLocaleString() : "&ndash;"}${t.total_entries ? `<small>of ${t.total_entries.toLocaleString()}</small>` : ""}</div></div>`).join("")}</div>
+        <p class="fine" style="margin-top:8px;">Your rank only: there is no table for these.</p></section>` : ""}
+      <div class="lg-elite">${eliteDivergenceBlock()}</div>
+    </div>`);
 }
 
 // ============================================================
