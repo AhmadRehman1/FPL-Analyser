@@ -139,6 +139,12 @@ test("landing: a week without a move says hold", () => {
   assert.match(words(html), /Save the transfer\. .*Chip None Save them for now/);
 });
 
+test("landing: a Free Hit lists no moves, and is not a hold", () => {
+  const html = LP.boardHtml(planWith({ chip: "free_hit" }));
+  assert.doesNotMatch(html, /Hold|Save the transfer/);
+  assert.match(words(html), /A new team, for one week Haaland, Rogers, Saka Captain Haaland .*Chip Free Hit Play it this week/);
+});
+
 test("landing: the countdown", () => {
   const left = (iso) => LP.timeLeft(iso, Date.parse("2026-12-25T11:41:00Z"));
   assert.deepStrictEqual(left("2026-12-26T11:00:00Z"), { text: "23H 19M", said: "23 hours 19 minutes to the deadline" });

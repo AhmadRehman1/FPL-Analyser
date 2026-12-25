@@ -248,6 +248,9 @@ const signed = (n) => n === 0 ? "0" : (n < 0 ? "\u2212" : "+") + Math.abs(n);
 const plural = (n, one) => `${n} ${n === 1 ? one : one + "s"}`;
 const CHIPS = { wildcard: "Wildcard", free_hit: "Free Hit", bench_boost: "Bench Boost", triple_captain: "Triple Captain" };
 
+// These two change the whole squad, and the feed lists no single moves for a Free Hit. That isn't a hold.
+const REBUILD = { wildcard: "Rebuild the squad", free_hit: "A new team, for one week" };
+
 // ---- the board: this week's call for the engine's own team, drawn as the app draws yours -----
 // A Wildcard can list a player as sold and bought straight back, which is no change at all. Join the two
 // moves that player is in: A for B, then B for C, is A for C.
@@ -290,6 +293,7 @@ function boardHtml(plan) {
       ${moves.length ? `<div class="swaps-h" aria-hidden="true"><span class="is-out">${icon("arrow-down", 14)}Out</span><span class="is-in">${icon("arrow-up", 14)}In</span></div>
         ${shown.map(m => `<div class="swap">${who(m.out, "is-out", null, "out,")}${who(m.in, "is-in", one(m.in).club, "in")}</div>`).join("")}
         ${moves.length > shown.length ? `<p class="board-say board-more">and ${moves.length - shown.length} more changes</p>` : ""}`
+        : REBUILD[w.chip] ? `<div style="padding:2px 0;"><p class="board-lead">${REBUILD[w.chip]}</p><p class="board-say" style="margin-top:6px;">${squad.filter(p => p.in_xi).map(p => esc(p.player_name)).join(", ")}</p></div>`
         : `<div style="padding:4px 0 2px;">${led("HOLD", { pitch: 5, label: "Hold" })}<p class="board-say" style="margin-top:10px;">Save the transfer. No move available now is worth more than having an extra one later.</p></div>`}
       ${w.hit_cost ? `<p class="board-flag" style="margin-top:6px;">${icon("info", 16)}<span>Includes a \u2212${w.hit_cost} point hit.</span></p>` : ""}
     </div>
