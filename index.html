@@ -225,13 +225,30 @@
   .week-body>h3{font-size:var(--t-4);font-weight:740;} .week-body .pitch{margin-top:var(--s-4);} .week-body .links{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:4px;}
   .week-body .pl .fd{min-width:0;margin-top:1px;}
   /* the "in" arrow sits on the shirt here, so a new player's name isn't cut to make room for it */
-  .week-body .pl.new .pl-n::before{content:none;} .week-body .pl.new .pl-kit::after{content:"\2191";position:absolute;left:-9px;bottom:0;width:17px;border-radius:5px;background:var(--in-fill);color:var(--page);font-size:var(--t-1);font-weight:800;line-height:17px;text-align:center;}
+  .week-body .pl.new .pl-n::before{content:none;} .week-body .pl.new .pl-kit::after,.yours .pl.new .pl-kit::after{content:"\2191";position:absolute;left:-9px;bottom:0;width:17px;border-radius:5px;background:var(--in-fill);color:var(--page);font-size:var(--t-1);font-weight:800;line-height:17px;text-align:center;}
   @media (hover:hover){ .week-h:hover .week-pts,.week-h:hover .week-gw b{text-decoration:underline;text-underline-offset:.16em;} }
+  .yours .opt.on{background:var(--you-fill);color:#fff;} .hbar.you i{background:var(--you-fill);}
+  .draft-pick{display:flex;align-items:center;gap:12px;min-height:62px;padding:9px 14px;border-radius:var(--r-3);background:var(--you-soft);text-decoration:none;}
+  .drafts-top .note{margin-top:10px;} .note-act{display:block;min-height:32px;font-weight:700;text-decoration:underline;text-underline-offset:.18em;}
+  .gws{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:calc(100% / 6.35);margin:var(--s-3) 0;border-block:1px solid var(--line);}
+  .gws .strip-c{min-height:92px;} .gws .past,.gws .past b{color:var(--ink-3);} .gws .strip-c .down{margin-top:-4px;font-weight:700;} .gws .bad{color:var(--out);}
+  .gws .on{background:var(--you-soft);box-shadow:inset 0 3px 0 var(--you-fill);} .gws .on .strip-gw{color:var(--you);} .gws :focus-visible{outline-offset:-3px;}
+  .draft-h{display:flex;align-items:center;justify-content:space-between;gap:12px;} .draft-h h2{display:flex;align-items:center;gap:8px;} .draft-h .seg{flex:0 0 132px;} .drafts-main .stats{margin:10px 0 14px;} .drafts-main .note{margin-bottom:12px;}
+  .yours .pl .fd{min-width:0;margin-top:1px;} .yours .pl.new .pl-n{color:var(--you);} .yours .pl.new .pl-n::before{content:none;} .yours .pl.new .pl-kit::after{background:var(--you-fill);color:#fff;}
+  .plan-tools{position:sticky;bottom:calc(58px + env(safe-area-inset-bottom));z-index:20;display:grid;grid-template-columns:1.35fr 1.2fr .75fr;gap:8px;margin:var(--s-3) calc(var(--gutter) * -1) 0;padding:10px var(--gutter);border-top:1px solid var(--line);background:var(--page);}
+  .plan-tools .btn{padding:0 6px;font-size:var(--t-2);} @media (min-width:700px){ .plan-tools{bottom:0;margin-inline:0;padding-inline:0;} }
+  .plan-list .row{gap:10px;} .plan-list .row-v{min-width:32px;}
+  .find{gap:0;padding:0;} .find-go{flex:1;min-width:0;display:flex;align-items:center;gap:11px;padding:10px 0;} .find-go:disabled,.row:disabled{color:var(--ink-3);} .find .row-s{display:block;} .find-fix{display:flex;gap:4px;margin-top:5px;} .find .icon-btn{margin-right:-10px;color:var(--ink-3);} .find-star.on{color:var(--you);} .find-star.on .i{fill:currentColor;}
+  .yours .row-v .up{color:var(--in);} .yours .row-v .down{color:var(--out);} .pick-acts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;} .pick-acts .btn{padding:0 8px;font-size:var(--t-2);}
+  .chip-row .strip-a{background:var(--sunk);} .chip-row.on .strip-a{background:var(--hot-fill);} .chip-row.on>.i{color:var(--you);}
+  .draft-list{margin-top:14px;} .draft-list .row-s{display:block;} .draft-list .hbar{display:block;margin-top:6px;} .draft-list .hbar-t{display:block;height:8px;}
   .plan-spent{border-top:0;} .plan-spent .row{color:var(--ink-2);} .plan-spent .row-t{font-weight:550;}
   @media (min-width:1080px){
     /* the route on the left, the open week's line-up beside it */
     .plan-engine{position:relative;min-height:900px;} .plan-engine>*{max-width:440px;}
     .plan-engine .week-body{position:absolute;top:0;left:496px;right:0;padding:0;}
+    .drafts{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:0 56px;align-items:start;} .drafts-top{grid-column:1 / -1;} .gws{grid-auto-columns:calc(100% / 12.4);}
+    .drafts-side>.sec:first-child{margin-top:0;}
     .plan-engine .week-pts .i,.plan-engine .week.open .week-pts .i{transform:rotate(-90deg);} .plan-engine .week.open .week-pts .i{color:var(--ink);stroke-width:2.6;}
     .plan-engine .week.open .week-h{background:var(--sunk);box-shadow:-12px 0 0 var(--sunk),12px 0 0 var(--sunk);} .plan-engine .week.open .week-h::before{bottom:-1px;} .plan-engine .week.open .strip-a{box-shadow:0 0 0 3px var(--sunk);} .plan-engine .week.open .strip-a:not(.chip){background:var(--ink);color:var(--page);}
   }
@@ -3669,11 +3686,16 @@ function setPlanView(view) {
 
 function renderPlan() {
   const mine = state.planView === "drafts", asOf = freshnessTsOf(state.realSquad) || freshnessTsOf(state.forwardPlan);
-  const view = (key, label, on) => `<button class="${on ? "on" : ""}" aria-pressed="${on}" onclick="setPlanView('${key}')">${label}</button>`;
+  const strip = document.getElementById("plan-gws"), scrolled = strip && strip.scrollLeft, focused = document.activeElement && document.activeElement.id;
+  const view = (key, label, on) => `<button id="plan-view-${key}" class="${on ? "on" : ""}" aria-pressed="${on}" onclick="setPlanView('${key}')">${label}</button>`;
   document.getElementById("plan-content").innerHTML = `
     <div class="screen-title"><h1 class="display">Plan</h1>${!mine && asOf ? freshnessBadge(asOf, "model", "Plan") : ""}</div>
     <div class="seg plan-views" role="group" aria-label="Plan view">${view("engine", "The engine's plan", !mine)}${view("drafts", "My drafts", mine)}</div>
     ${mine ? planDraftsView() : planEngineView()}`;
+  wirePlanStrip(scrolled);
+  // everything was just redrawn, so give the keyboard back the control it was on
+  const again = focused && focused.startsWith("plan-") && document.getElementById(focused);
+  if (again) again.focus({ preventScroll: true });
 }
 
 // ---- The engine's plan ---------------------------------------------------------------------
@@ -3685,7 +3707,8 @@ function planEngineView() {
     ${weeks ? `<section class="sec">${forwardPlanSummary(plan)}
         ${attackPostureActive() ? `<div class="note" style="margin-bottom:14px;">${icon("info", 18)}<span>These weeks are the <b>Balanced</b> plan. The engine only plans this far ahead for Balanced.</span></div>` : ""}
         ${heldWildcardNote(plan)}
-        ${forwardPlanWeeks(key, plan, isWide() ? plan.weeks[0].gameweek : null)}</section>`
+        ${forwardPlanWeeks(key, plan, isWide() ? plan.weeks[0].gameweek : null)}
+        ${state.team ? `<button class="btn btn-you btn-wide" style="margin-top:14px;" onclick="planNewDraft('engine')">Try changes to this plan</button>` : ""}</section>`
       : `<section class="sec">${secHead("The next six gameweeks")}<p class="small">The engine hasn't published a plan for this team yet. New teams usually appear a couple of minutes after they are added; everyone else's updates through the day.</p></section>`}
     <div>${chipPlanCard()}${spentChips(activeRealSquad())}</div></div>`;
 }
@@ -3698,7 +3721,9 @@ function spentChips(rs) {
     <a class="row" href="#chip-${c.chip_type}">${icon(c.chip_type, 22)}<span class="row-main"><span class="row-t">${CHIP_LABELS[c.chip_type] || c.chip_type}</span><br><span class="row-s">${escapeHtml(c.detail_timing)}</span></span>${icon("right", 14)}</a>`).join("")}</div>` : "";
 }
 
-const PLAN_HORIZON_GAMEWEEKS = 5;
+// ---- My drafts: which draft is open -----------------------------------------------------------
+
+const PLAN_HORIZON_GAMEWEEKS = 5; // how far ahead suggestions and player lists look
 
 function planActiveIdKey() { return `fq_planner_active_draft_id_${state.accountId}`; }
 function planWatchlistKey() { return `fq_planner_watchlist_${state.accountId}`; }
@@ -3707,13 +3732,10 @@ function loadPlanWatchlist() {
   try { return JSON.parse(localStorage.getItem(planWatchlistKey())) || []; } catch { return []; }
 }
 function togglePlanWatchlist(playerId, quiet) {
-  const ids = new Set(state.planWatchlist || loadPlanWatchlist());
-  const removing = ids.has(playerId);
+  const ids = new Set(loadPlanWatchlist()), removing = ids.has(playerId);
   removing ? ids.delete(playerId) : ids.add(playerId);
-  state.planWatchlist = [...ids];
-  try { localStorage.setItem(planWatchlistKey(), JSON.stringify(state.planWatchlist)); } catch {}
-  if (document.getElementById("plan-sidebar-sheet-body")) renderPlanSidebarSheet();
-  if (state.lastTab === "plan") renderPlan();
+  try { localStorage.setItem(planWatchlistKey(), JSON.stringify([...ids])); } catch {}
+  if (document.getElementById("plan-find")) renderPlanFind();
   if (quiet) return;
   const name = (state.playersById[playerId] || {}).web_name || "Player";
   toast(removing ? `${name} removed from your watchlist` : `${name} added to your watchlist`, {
@@ -3722,15 +3744,11 @@ function togglePlanWatchlist(playerId, quiet) {
   });
 }
 
-// FPL's own chip codes (app_profile_<id>.json's chips[].chip_type, straight from bootstrap's
-// entry/history endpoint) don't match this planner's own chip-type strings -- see
-// app_export.CHIP_DISPLAY_NAMES for the canonical source of the left-hand codes.
+// FPL's own chip codes in app_profile_<id>.json, against the planner's names for them.
 const FPL_CHIP_CODE_TO_PLANNER_TYPE = { wildcard: "wildcard", freehit: "free_hit", "3xc": "triple_captain", bboost: "bench_boost" };
 
-/** Splits this account's REAL, already-used chips (app_profile_<id>.json's own chips[], not
- * guessed) into the two half-season sets a fresh draft needs to respect -- without this, a new
- * draft would silently let a manager "re-plan" a chip they already burned for real earlier this
- * season. Gracefully empty (no profile data yet) rather than blocking draft creation. */
+/** The chips this account has really played, split into the two half-season sets, so that a new draft can't
+ * plan one that is already gone. */
 function planChipHistoryFromProfile() {
   const chips = (state.profile && state.profile.chips) || [];
   const set1 = [], set2 = [];
@@ -3743,8 +3761,6 @@ function planChipHistoryFromProfile() {
   return { set1, set2 };
 }
 
-/** Builds a fresh draft from this account's real, live squad (data/dashboard/app_team_<id>.json)
- * -- the "existing squad" a real manager actually holds, not a from-scratch M5-style pick. */
 function planDraftFromLiveSquad() {
   const team = state.team;
   // FPL only publishes a squad once its deadline has passed, so the first week still open to change
@@ -3759,79 +3775,103 @@ function planDraftFromLiveSquad() {
   });
 }
 
+/** The engine's six weeks as a draft: its transfers, chips, line-ups and armbands, worked out from the squad it
+ * publishes for each week. A Free Hit's one-week team is left out, because a draft keeps a week's changes. */
+function planDraftFromEngine() {
+  const plan = forwardPlanForEntity(String(state.accountId));
+  if (!plan || !plan.weeks || !state.team) return null;
+  let d = { ...planDraftFromLiveSquad(), name: "My version of the plan" };
+  const pos = id => (state.playersById[id] || {}).position;
+  plan.weeks.filter(w => w.gameweek >= d.baseGameweek).forEach(w => {
+    const gw = w.gameweek;
+    if (w.chip && PlannerModel.canAssignChip(d, gw, w.chip).allowed) d = PlannerModel.setChip(d, gw, w.chip);
+    if (w.chip === "free_hit" || !w.squad) return;
+    const held = PlannerModel.computeStateAtGameweek(d, gw, state.playersById).squad.map(h => h.playerId), wanted = w.squad.map(p => p.player_id);
+    const coming = wanted.filter(id => !held.includes(id));
+    held.filter(id => !wanted.includes(id)).forEach(outId => {
+      const i = coming.findIndex(id => pos(id) === pos(outId));
+      if (i >= 0) d = PlannerModel.applyTransfer(d, gw, outId, coming.splice(i, 1)[0]);
+    });
+    d = PlannerModel.setXIStatus(d, gw, Object.fromEntries(w.squad.map(p => [p.player_id, p.in_xi])));
+    const captain = w.squad.find(p => p.is_captain), vice = w.squad.find(p => p.is_vice);
+    if (captain) d = PlannerModel.setCaptain(d, gw, captain.player_id);
+    if (vice) d = PlannerModel.setVice(d, gw, vice.player_id);
+  });
+  return d;
+}
+
+const planFirstGw = () => Math.min(PlannerModel.LAST_GAMEWEEK, tickerStartGw()); // the next deadline's gameweek
+const planMyDrafts = () => PlannerStorage.listDrafts(localStorage).filter(d => d.entryId === state.accountId);
+
+function planOpen(draft) {
+  state.planDraft = draft;
+  state.planViewGw = draft ? Math.max(draft.baseGameweek, planFirstGw()) : null;
+  state.planOutId = state.planInId = null;
+}
+
+// At the limit a draft still works, it just isn't kept; the view says so while planSaveError is set.
 function persistPlanDraft() {
   const result = PlannerStorage.saveDraft(localStorage, state.planDraft);
-  state.planSaveError = result.ok ? null : result.reason;
+  state.planSaveError = !result.ok;
   if (result.ok) { state.planDraft = result.draft; localStorage.setItem(planActiveIdKey(), state.planDraft.id); }
   return result;
 }
 
 function ensurePlanDraft() {
-  if (!state.planWatchlist) state.planWatchlist = loadPlanWatchlist();
-  if (state.planDraft) return;
-  const activeId = localStorage.getItem(planActiveIdKey());
-  let draft = activeId ? PlannerStorage.getDraft(localStorage, activeId) : null;
-  if (!draft) {
-    draft = PlannerStorage.listDrafts(localStorage).find(d => d.entryId === state.accountId) || null;
-  }
+  if (state.planDraft && state.planDraft.entryId === state.accountId) return;
+  const saved = planMyDrafts(), activeId = localStorage.getItem(planActiveIdKey());
+  let draft = saved.find(d => d.id === activeId) || saved[0] || null;
   // A saved plan nobody has edited, left over from an earlier gameweek, is just an old squad.
-  const untouched = draft && !Object.keys(draft.gwPlans || {}).length;
-  if (draft && untouched && state.team && draft.baseGameweek < tickerStartGw()) {
+  if (draft && state.team && !Object.keys(draft.gwPlans || {}).length && draft.baseGameweek < tickerStartGw()) {
     PlannerStorage.deleteDraft(localStorage, draft.id);
     draft = null;
   }
   if (!draft && state.team) draft = planDraftFromLiveSquad();
-  state.planDraft = draft;
-  state.planViewGw = draft ? draft.baseGameweek : null;
-  state.planTimelineFocusGw = state.planViewGw;
-  state.planTimelineAnimateNext = true;
-  state.planPendingTransfer = null;
-  state.planSelectedOutId = null;
+  planOpen(draft);
   if (draft) persistPlanDraft();
 }
 
 function planSwitchDraft(id) {
   const d = PlannerStorage.getDraft(localStorage, id);
   if (!d) return;
-  state.planDraft = d;
-  state.planViewGw = d.baseGameweek;
-  state.planTimelineFocusGw = d.baseGameweek;
-  state.planTimelineAnimateNext = true;
-  state.planPendingTransfer = null;
-  state.planSelectedOutId = null;
+  planOpen(d);
+  state.planView = "drafts";
+  state.planSaveError = false;
   localStorage.setItem(planActiveIdKey(), d.id);
   renderPlan();
-  announcePlanChange(`Switched to scenario ${d.name}.`);
+  leavePlanSheet();
 }
 
-/** Forks a new draft: `source==="live"` starts from the real live squad; `source==="current"`
- * starts from the currently-active draft's squad AT THE GAMEWEEK BEING VIEWED -- exactly what
- * lets a manager branch two strategies from the same decision point to compare them. */
+/** A new draft from your real squad ("live"), from the open draft as it stands in the week on screen ("current", to
+ * try two ways on from the same point), a copy of the open draft ("copy"), or the engine's plan ("engine"). */
 function planNewDraft(source) {
-  let fresh;
-  if (source === "live" && state.team) {
-    fresh = planDraftFromLiveSquad();
-  } else if (state.planDraft) {
-    const computed = planComputedState();
+  ensurePlanDraft();
+  const open = state.planDraft, gw = state.planViewGw;
+  let fresh = null;
+  if (source === "live" && state.team) fresh = planDraftFromLiveSquad();
+  else if (source === "engine") fresh = planDraftFromEngine();
+  else if (source === "copy" && open) fresh = PlannerModel.createDraft({ ...open, id: null, createdAt: null, name: `${open.name} copy` });
+  else if (source === "current" && open) {
+    const now = planComputedState();
     fresh = PlannerModel.createDraft({
-      name: state.planDraft.name + " (branch)", entryId: state.accountId, baseGameweek: state.planViewGw,
-      baseSquad: computed.squad, baseBank: computed.bank, baseFreeTransfers: computed.freeTransfersAvailable,
-      chipsUsedSet1: computed.chipsUsedSet1, chipsUsedSet2: computed.chipsUsedSet2,
+      name: `${open.name} from GW${gw}`, entryId: state.accountId, baseGameweek: gw, baseSquad: now.squad, baseBank: now.bank,
+      baseFreeTransfers: now.freeTransfersAvailable, chipsUsedSet1: now.chipsUsedSet1, chipsUsedSet2: now.chipsUsedSet2,
     });
-  } else return;
+  }
+  if (!fresh) return;
+  const mine = planMyDrafts(), same = source === "engine" && mine.find(d => JSON.stringify(d.gwPlans) === JSON.stringify(fresh.gwPlans));
+  if (same) { planSwitchDraft(same.id); return; }
+  for (let n = 2, base = fresh.name; mine.some(d => d.name === fresh.name); n++) fresh.name = `${base} ${n}`;
   const result = PlannerStorage.saveDraft(localStorage, fresh);
-  if (!result.ok) { state.planSaveError = result.reason; renderPlan(); return; }
+  if (!result.ok) { toast(PLAN_FULL, { type: "error" }); return; }
   planSwitchDraft(result.draft.id);
+  toast(`${result.draft.name} is ready`, { type: "success" });
 }
-
-function planDuplicateDraft() {
-  if (!state.planDraft) return;
-  const result = PlannerStorage.duplicateDraft(localStorage, state.planDraft.id);
-  if (!result.ok) { state.planSaveError = result.reason; renderPlan(); return; }
-  planSwitchDraft(result.draft.id);
-}
+const PLAN_FULL = "This device already keeps five drafts, across all your teams. Delete one first.";
 
 function planDeleteDraft(id) {
+  const gone = PlannerStorage.getDraft(localStorage, id);
+  if (!gone) return;
   PlannerStorage.deleteDraft(localStorage, id);
   if (state.planDraft && state.planDraft.id === id) {
     state.planDraft = null;
@@ -3839,6 +3879,8 @@ function planDeleteDraft(id) {
     ensurePlanDraft();
   }
   renderPlan();
+  if (document.getElementById("plan-drafts")) renderPlanCompareSheet();
+  toast(`${gone.name} deleted`, { action: { label: "Undo", onClick: () => { PlannerStorage.saveDraft(localStorage, gone); planSwitchDraft(gone.id); } } });
 }
 
 function planRenameDraft(name) {
@@ -3846,116 +3888,110 @@ function planRenameDraft(name) {
   state.planDraft = PlannerModel.renameDraft(state.planDraft, name.trim());
   persistPlanDraft();
   renderPlan();
+  if (document.getElementById("plan-drafts")) renderPlanCompareSheet();
 }
 
-function shiftPlanGw(delta) {
-  if (!state.planDraft) return;
-  const next = Math.max(state.planDraft.baseGameweek, Math.min(PlannerModel.LAST_GAMEWEEK, state.planViewGw + delta));
-  if (next === state.planViewGw) return;
-  state.planViewGw = next;
-  state.planTimelineFocusGw = next;
-  state.planTimelineAnimateNext = true;
-  state.planPendingTransfer = null;
-  state.planSelectedOutId = null;
-  renderPlan();
-  announcePlanChange(`Viewing gameweek ${next}.`);
-}
-
-function setPlanViewMode(mode) {
-  state.planViewMode = mode;
-  renderPlan();
-}
+// ---- Changing a draft --------------------------------------------------------------------------
 
 function planComputedState() {
   return PlannerModel.computeStateAtGameweek(state.planDraft, state.planViewGw, state.playersById);
 }
-
 function planHorizonGws(fromGw) {
   const gws = [];
   for (let gw = fromGw; gw < fromGw + PLAN_HORIZON_GAMEWEEKS && gw <= PlannerModel.LAST_GAMEWEEK; gw++) gws.push(gw);
   return gws;
 }
-
 function planProjByElement() {
   return PlannerSolver.projectionsByElementId(state.projections);
 }
+const planName = id => (state.playersById[id] || {}).web_name || "Unknown player";
 
-// ---- transfers -------------------------------------------------------------------------
-
-function planSelectOut(playerId) {
-  state.planSelectedOutId = state.planSelectedOutId === playerId ? null : playerId;
-  state.planPendingTransfer = null;
-  if (state.planSelectedOutId != null) { location.hash = "plan-sidebar"; }
-  else { renderPlan(); }
+// Every change goes through here: checked, saved, and undone from the toast. One that would break a squad rule
+// isn't made, and the toast says which.
+function planChange(next, done) {
+  const gw = state.planViewGw, before = state.planDraft;
+  const broken = d => {
+    const now = PlannerModel.computeStateAtGameweek(d, gw, state.playersById);
+    return PlannerRules.validateDraftSquad(now.squad, state.playersById, now.bank).warnings.map(w => w.message);
+  };
+  const had = broken(before), stop = broken(next).find(m => !had.includes(m));
+  if (stop) { toast(stop, { type: "error" }); return false; }
+  const put = d => { state.planDraft = d; persistPlanDraft(); renderPlan(); };
+  put(next);
+  hapticTick();
+  toast(done, { type: "success", action: { label: "Undo", onClick: () => put(before) } });
+  return true;
 }
 
-function planSelectIn(inId) {
-  if (state.planSelectedOutId == null) return;
-  state.planPendingTransfer = [{ outId: state.planSelectedOutId, inId }];
-  history.back(); // closes the sidebar sheet via the normal route()/closeSheet() path
+function planTransfer(pairs) {
+  const gw = state.planViewGw, next = pairs.reduce((d, p) => PlannerModel.applyTransfer(d, gw, p.outId, p.inId), state.planDraft);
+  const after = PlannerModel.computeStateAtGameweek(next, gw, state.playersById);
+  if (planChange(next, `${pairs.map(p => `${planName(p.outId)} \u2192 ${planName(p.inId)}`).join(", ")} in GW${gw}. £${Math.abs(after.bank).toFixed(1)}m left${after.transferCostThisGw ? `, \u2212${after.transferCostThisGw} hit` : ""}.`)) leavePlanSheet();
 }
-
-/** Stages a whole combo of transfer pairs (e.g. a 2-for-2 from the multi-transfer solver) as
- * the pending transfer in one go -- same preview/confirm/cancel flow as a single tap-selected
- * transfer, just with more than one {outId, inId} pair. */
-function planSelectMultiSuggestion(pairsArr) {
-  state.planSelectedOutId = null;
-  state.planPendingTransfer = pairsArr;
-  history.back();
-}
-
-/** Applies every pending transfer pair, in order, to a SCRATCH copy of the draft (never
- * mutates state.planDraft) so the UI can preview their COMBINED effect -- resulting squad,
- * bank, and Rules.validateDraftSquad() warnings -- before the manager confirms. This is the
- * "block confirming until resolved" mechanism: the Confirm button below stays disabled while
- * `validation.valid` is false. Works identically for a single tap-selected transfer (an
- * array of length 1) and a multi-transfer combo from the solver (length 2+). */
-function planPendingPreview() {
-  const t = state.planPendingTransfer;
-  if (!t || !t.length || !state.planDraft) return null;
-  let scratchDraft = state.planDraft;
-  t.forEach(pair => { scratchDraft = PlannerModel.applyTransfer(scratchDraft, state.planViewGw, pair.outId, pair.inId); });
-  const computed = PlannerModel.computeStateAtGameweek(scratchDraft, state.planViewGw, state.playersById);
-  const validation = PlannerRules.validateDraftSquad(computed.squad, state.playersById, computed.bank);
-  return { scratchDraft, computed, validation };
-}
-
-function planConfirmPendingTransfer() {
-  const preview = planPendingPreview();
-  if (!preview || !preview.validation.valid) return;
-  state.planDraft = preview.scratchDraft;
-  state.planPendingTransfer = null;
-  state.planSelectedOutId = null;
-  persistPlanDraft();
-  renderPlan();
-}
-
-function planCancelPendingTransfer() {
-  state.planPendingTransfer = null;
-  state.planSelectedOutId = null;
-  renderPlan();
-}
-
 function planUndoTransfer(index) {
-  state.planDraft = PlannerModel.undoTransfer(state.planDraft, state.planViewGw, index);
-  persistPlanDraft();
-  renderPlan();
+  const gw = state.planViewGw, plan = PlannerModel.planFor(state.planDraft, gw);
+  planChange(PlannerModel.undoTransfer(state.planDraft, gw, index), `${planName(plan.transfersOut[index])} stays in GW${gw}`);
 }
 
-// ---- drag-and-drop: an alternative to tap-to-select, for both rearranging the lineup (drag
-// one squad/bench card onto another within the pitch/list view to swap their starting-XI/bench
-// status) and picking a transfer replacement (drag a candidate row onto the drop zone in the
-// sidebar sheet). Native HTML5 DnD -- a desktop-mouse enhancement layered on top of the
-// tap-to-select flow, which stays the primary, always-working path (touch devices can't rely
-// on native HTML5 drag the way a mouse can, and every drag target here is also directly
-// tappable/clickable, so nothing is drag-only).
+// One player starts and the other sits; whoever comes on takes the armband with the place.
+function planSwap(aId, bId) {
+  const next = planSwapped(aId, bId);
+  if (!next) return;
+  if (planChange(next.draft, `${planName(next.on)} starts, ${planName(next.off)} is on the bench`)) leavePlanSheet();
+}
+function planSwapped(aId, bId) {
+  const gw = state.planViewGw, squad = planComputedState().squad, a = squad.find(h => h.playerId === aId), b = squad.find(h => h.playerId === bId);
+  if (!a || !b || a.inXI === b.inXI) return null;
+  const off = a.inXI ? a : b, on = a.inXI ? b : a;
+  let draft = PlannerModel.swapXIStatus(state.planDraft, gw, state.playersById, aId, bId);
+  if (off.isCaptain) draft = PlannerModel.setCaptain(draft, gw, on.playerId);
+  if (off.isVice) draft = PlannerModel.setVice(draft, gw, on.playerId);
+  return { draft, on: on.playerId, off: off.playerId };
+}
+// The players he could change places with and still leave a side FPL would accept.
+function planSwapOptions(id) {
+  const gw = state.planViewGw, squad = planComputedState().squad, me = squad.find(h => h.playerId === id), proj = planProjByElement();
+  if (!me) return [];
+  return squad.filter(h => h.inXI !== me.inXI).filter(h => {
+    const now = PlannerModel.computeStateAtGameweek(planSwapped(id, h.playerId).draft, gw, state.playersById);
+    return PlannerRules.validateFormation(PlannerRules.resolvePlayers(now.squad, state.playersById).resolved).valid;
+  }).map(h => ({ id: h.playerId, ep: PlannerSolver.horizonEp(proj, h.playerId, [gw]) })).sort((x, y) => me.inXI ? y.ep - x.ep : x.ep - y.ep);
+}
+
+function planArmband(id, vice) {
+  const gw = state.planViewGw, squad = planComputedState().squad, captain = squad.find(h => h.isCaptain), second = squad.find(h => h.isVice);
+  let d = vice ? PlannerModel.setVice(state.planDraft, gw, id) : PlannerModel.setCaptain(state.planDraft, gw, id);
+  // the two armbands swap rather than land on one player
+  if (!vice && second && second.playerId === id && captain) d = PlannerModel.setVice(d, gw, captain.playerId);
+  if (vice && captain && captain.playerId === id && second) d = PlannerModel.setCaptain(d, gw, second.playerId);
+  if (planChange(d, `${planName(id)} is ${vice ? "vice-captain" : "captain"} from GW${gw}`)) leavePlanSheet();
+}
+
+// A chip can only be in one week of its half of the season, so choosing it for this week takes it out of the other.
+const planChipWeek = (draft, chip, gw) => Object.keys(draft.gwPlans).map(Number).find(w => draft.gwPlans[w].chip === chip && PlannerModel.chipSetFor(w) === PlannerModel.chipSetFor(gw));
+function planToggleChip(chip) {
+  const gw = state.planViewGw, was = planChipWeek(state.planDraft, chip, gw);
+  let d = state.planDraft;
+  for (let w = was; w !== undefined; w = planChipWeek(d, chip, gw)) d = PlannerModel.setChip(d, w, null);
+  if (was !== gw) d = PlannerModel.setChip(d, gw, chip);
+  planChange(d, was === gw ? `${CHIP_LABELS[chip]} taken out of GW${gw}` : was ? `${CHIP_LABELS[chip]} moved from GW${was} to GW${gw}` : `${CHIP_LABELS[chip]} planned for GW${gw}`);
+  if (document.getElementById("plan-gw-body")) renderPlanTimelineCellSheet(gw);
+}
+
+// Back the way the close button goes. Opened cold, from a link, there is nothing behind it, so go to the tab.
+function leavePlanSheet() {
+  if (document.getElementById("sheet-overlay").hidden) return;
+  if (state.lastTab === "plan") history.back(); else location.replace("#plan");
+}
+
+// ---- drag and drop: with a mouse, drop one player on another to swap a starter for a substitute. Tapping a
+// player does the same and more, so nothing depends on it.
 let _planDragPlayerId = null;
 
 function planDragStart(event, playerId) {
   _planDragPlayerId = playerId;
   try { event.dataTransfer.setData("text/plain", String(playerId)); event.dataTransfer.effectAllowed = "move"; } catch (e) {}
 }
-
 function planDragOverZone(event) {
   event.preventDefault();
   event.currentTarget.classList.add("drag-over");
@@ -3963,790 +3999,415 @@ function planDragOverZone(event) {
 function planDragLeaveZone(event) {
   event.currentTarget.classList.remove("drag-over");
 }
-
-/** Reads the dragged player's id off the drop event -- dataTransfer first (the real,
- * spec-correct source), falling back to the module-level var set in planDragStart() for
- * environments where a same-page drag's dataTransfer.getData() isn't reliably readable on
- * drop (a documented cross-browser inconsistency, not a made-up concern). */
-function planDroppedPlayerId(event) {
+function planDropSwapXI(event, targetPlayerId) {
   event.preventDefault();
   event.currentTarget.classList.remove("drag-over");
-  let id = null;
-  try { const raw = event.dataTransfer.getData("text/plain"); if (raw) id = Number(raw); } catch (e) {}
-  if (id == null) id = _planDragPlayerId;
+  const dragged = _planDragPlayerId; // dataTransfer isn't readable on drop in every browser
   _planDragPlayerId = null;
-  return id;
+  if (dragged != null && dragged !== targetPlayerId) planSwap(dragged, targetPlayerId);
 }
 
-function planDropSwapXI(event, targetPlayerId) {
-  const draggedId = planDroppedPlayerId(event);
-  if (draggedId == null || draggedId === targetPlayerId) return;
-  try {
-    state.planDraft = PlannerModel.swapXIStatus(state.planDraft, state.planViewGw, state.playersById, draggedId, targetPlayerId);
-    persistPlanDraft();
-    renderPlan();
-  } catch (e) {
-    state.planSaveError = e.message;
-    renderPlan();
-  }
-}
+// ---- What a draft is worth ----------------------------------------------------------------------
 
-function planDropSelectIn(event) {
-  const droppedId = planDroppedPlayerId(event);
-  if (droppedId == null) return;
-  planSelectIn(droppedId);
-}
-
-// ---- chips ------------------------------------------------------------------------------
-
-function planToggleChip(chipType) {
-  if (!state.planDraft) return;
-  const computed = planComputedState();
-  try {
-    state.planDraft = PlannerModel.setChip(state.planDraft, state.planViewGw, computed.activeChip === chipType ? null : chipType);
-    persistPlanDraft();
-  } catch (e) {
-    state.planSaveError = e.message;
-  }
-  renderPlan();
-}
-
-// ---- sidebar sheet: search/filter + replacement picker + watchlist ----------------------
-
-function openPlanSidebarSheet() { renderPlanSidebarSheet(); openSheet(); }
-
-function planSidebarRowHtml(p, opts) {
-  const projByElement = opts.projByElement;
-  const ep = PlannerSolver.horizonEp(projByElement, p.id, opts.horizon).toFixed(1);
-  const hasEp = PlannerSolver.hasProjections(projByElement);
-  const watched = (state.planWatchlist || []).includes(p.id);
-  const upcoming = fixturesForClub(p.team, opts.fromGw, 1)[0];
-  return `
-    <div class="plan-list-row" ${opts.pickMode ? `onclick="planSelectIn(${p.id})" style="cursor:pointer;" draggable="true" ondragstart="planDragStart(event, ${p.id})"` : ""}>
-      <div class="p-avatar-sm" style="background:${clubColor(p.team_name)}">${jerseyIcon()}</div>
-      <div class="name-block">
-        <div class="nm">${escapeHtml(p.web_name)} <span style="font-weight:500;color:var(--ink-dim2);">${fmtMoney(p.price)}</span></div>
-        <div class="sub">${p.team_name || ""} &middot; ${p.selected_by_percent ?? "&mdash;"}% owned${upcoming ? ` &middot; ${upcoming.opp} (${upcoming.home ? "H" : "A"})` : ""}</div>
-      </div>
-      ${upcoming ? `<span class="fdr-num" style="${fdrStyle(upcoming.difficulty)};width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;flex-shrink:0;">${upcoming.difficulty ?? "-"}</span>` : ""}
-      <div class="ep-val">${hasEp ? ep : "&mdash;"}</div>
-      <button class="watch-star ${watched ? "on" : ""}" aria-label="${watched ? "Remove from" : "Add to"} watchlist" onclick="event.stopPropagation();togglePlanWatchlist(${p.id})">${watched ? "&#9733;" : "&#9734;"}</button>
-    </div>`;
-}
-
-function renderPlanSidebarSheet() {
-  const content = document.getElementById("sheet-content");
-  if (!content || !state.planDraft) return;
-  const f = state.planFilter || (state.planFilter = { query: "", position: "All", fixtureEase: false, watchlistOnly: false });
-  const computed = planComputedState();
-  const projByElement = planProjByElement();
-  const horizon = planHorizonGws(state.planViewGw);
-  const pickMode = state.planSelectedOutId != null;
-  const outPlayer = pickMode ? state.playersById[state.planSelectedOutId] : null;
-
-  let pool;
-  if (pickMode && outPlayer) {
-    const ownedIds = new Set(computed.squad.map(h => h.playerId));
-    pool = PlannerSolver.candidatesForSlot(outPlayer, state.players, { bank: computed.bank, ownedIds });
-  } else {
-    pool = (state.players || []).slice();
-  }
-  if (f.position !== "All") pool = pool.filter(p => p.position === f.position);
-  if (f.query) { const q = f.query.toLowerCase(); pool = pool.filter(p => p.web_name.toLowerCase().includes(q)); }
-  if (f.watchlistOnly) { const w = new Set(state.planWatchlist || []); pool = pool.filter(p => w.has(p.id)); }
-  if (f.fixtureEase) {
-    pool = PlannerFixtures.playersByFixtureEase(pool, { gameweeks: state.fixtures }, state.planViewGw, 3, 2.5).map(r => r.player);
-  }
-  pool = pool.slice().sort((a, b) => PlannerSolver.horizonEp(projByElement, b.id, horizon) - PlannerSolver.horizonEp(projByElement, a.id, horizon));
-  pool = pool.slice(0, 60);
-
-  content.innerHTML = `
-    <span id="plan-sidebar-sheet-body" hidden></span>
-    <div class="player-hero" style="padding-bottom:6px;">
-      <div class="name" style="font-size:16px;">${pickMode ? `Replace ${escapeHtml(outPlayer ? outPlayer.web_name : "")}` : "Search &amp; watchlist"}</div>
-      ${pickMode ? `<div class="sub">Spending power ${fmtMoney(computed.bank + (outPlayer ? outPlayer.price : 0))} &middot; same position only</div>` : ""}
-    </div>
-    ${pickMode ? `<div class="dnd-zone pick-target" ondragover="planDragOverZone(event)" ondragleave="planDragLeaveZone(event)" ondrop="planDropSelectIn(event)">Drag a player here (or tap one below) to confirm the replacement</div>` : ""}
-    <input class="search-input" id="plan-sidebar-search" type="search" placeholder="Search players&hellip;" value="${escapeHtml(f.query)}">
-    <div class="filter-row">
-      ${["All", "GKP", "DEF", "MID", "FWD"].map(pos => `<button class="filter-chip ${pos === f.position ? "active" : ""}" onclick="state.planFilter.position='${pos}';renderPlanSidebarSheet();">${pos}</button>`).join("")}
-    </div>
-    <div class="filter-row">
-      <button class="filter-chip ${f.fixtureEase ? "active" : ""}" onclick="state.planFilter.fixtureEase=!state.planFilter.fixtureEase;renderPlanSidebarSheet();">Easy fixtures (next 3 GW)</button>
-      <button class="filter-chip ${f.watchlistOnly ? "active" : ""}" onclick="state.planFilter.watchlistOnly=!state.planFilter.watchlistOnly;renderPlanSidebarSheet();">Watchlist only</button>
-    </div>
-    <p style="font-size:10px;color:var(--ink-dim2);margin:2px 0 8px;">xPts summed over the next ${horizon.length} planned gameweek${horizon.length === 1 ? "" : "s"} (GW${horizon[0] ?? state.planViewGw}${horizon.length > 1 ? `&ndash;${horizon[horizon.length - 1]}` : ""})${PlannerSolver.hasProjections(projByElement) ? "" : " &mdash; not published yet, showing &mdash;"}.</p>
-    <div>${pool.map(p => planSidebarRowHtml(p, { projByElement, horizon, fromGw: state.planViewGw, pickMode })).join("") || `<p class="empty-state">No players match.</p>`}</div>
-  `;
-  const search = document.getElementById("plan-sidebar-search");
-  if (search) search.oninput = (e) => { state.planFilter.query = e.target.value; renderPlanSidebarSheet(); };
-}
-
-// ---- solver: greedy transfer suggestions -------------------------------------------------
-
-function openPlanSuggestionsSheet() { renderPlanSuggestionsSheet(); openSheet(); }
-
-function planSelectSuggestion(outId, inId) {
-  planSelectMultiSuggestion([{ outId, inId }]);
-}
-
-/** window-global so the onclick markup below can pass a combo's pairs without re-deriving them
- * from a stringified attribute -- suggestions are re-generated fresh on every sheet render, so
- * indexing into the last-rendered array by position is safe and avoids escaping player-name
- * strings into inline JS. */
-let _planLastMultiSuggestions = [];
-
-function planSelectMultiSuggestionAt(index) {
-  const s = _planLastMultiSuggestions[index];
-  if (!s) return;
-  const pairsArr = s.outIds.map((outId, i) => ({ outId, inId: s.inIds[i] }));
-  planSelectMultiSuggestion(pairsArr);
-}
-
-function renderPlanSuggestionsSheet() {
-  const content = document.getElementById("sheet-content");
-  if (!content || !state.planDraft) return;
-  const computed = planComputedState();
-  const projByElement = planProjByElement();
-  if (!PlannerSolver.hasProjections(projByElement)) {
-    content.innerHTML = `
-      <div class="player-hero" style="padding-bottom:8px;"><div class="name" style="font-size:16px;">Suggested transfers</div></div>
-      <p class="empty-state">No projections published yet (data/dashboard/projections_latest.json) &mdash; check back after the next scheduled run.</p>`;
-    return;
-  }
-  const horizon = planHorizonGws(state.planViewGw);
-  const freeTransfersAvailable = computed.unlimitedTransfersThisGw ? 999 : computed.freeTransfersAvailable;
-  const suggestions = PlannerSolver.suggestTransfers(computed, state.playersById, state.players, projByElement, {
-    horizonGameweeks: horizon, freeTransfersAvailable, maxSuggestions: 8,
-  });
-  const multiSuggestions = PlannerSolver.suggestMultiTransfers(computed, state.playersById, state.players, projByElement, {
-    horizonGameweeks: horizon, freeTransfersAvailable, maxSuggestions: 6,
-  });
-  _planLastMultiSuggestions = multiSuggestions;
-  content.innerHTML = `
-    <div class="player-hero" style="padding-bottom:8px;">
-      <div class="name" style="font-size:16px;">Suggested transfers</div>
-      <div class="sub">Ranked by projected GW${horizon[0]}&ndash;${horizon[horizon.length - 1]} points minus any hit cost.</div>
-    </div>
-    <div class="section-title" style="color:var(--ink);margin-bottom:6px;"><span>Single transfer</span></div>
-    ${suggestions.length ? suggestions.map(s => `
-      <div class="rec" onclick="planSelectSuggestion(${s.outId}, ${s.inId})" style="cursor:pointer;">
-        <div class="move"><span class="out">${escapeHtml(s.outName)}</span>&rarr;<span class="in">${escapeHtml(s.inName)}</span></div>
-        <div class="net">${s.net >= 0 ? "+" : ""}${s.net.toFixed(1)}</div>
-      </div>`).join("") : `<p class="empty-state">No net-positive single transfer found for this squad right now.</p>`}
-    <div class="section-title" style="color:var(--ink);margin:14px 0 6px;"><span>Double transfer (2-for-2)</span></div>
-    <p style="font-size:10px;color:var(--ink-dim2);margin:0 0 4px;">Bounded combinatorial search &mdash; both legs of a combo evaluated together, not as two independent swaps.</p>
-    ${multiSuggestions.length ? multiSuggestions.map((s, i) => `
-      <div class="rec" onclick="planSelectMultiSuggestionAt(${i})" style="cursor:pointer;">
-        <div class="move"><span class="out">${s.outNames.map(escapeHtml).join(" + ")}</span>&rarr;<span class="in">${s.inNames.map(escapeHtml).join(" + ")}</span></div>
-        <div class="net">${s.net >= 0 ? "+" : ""}${s.net.toFixed(1)}</div>
-      </div>`).join("") : `<p class="empty-state">No net-positive 2-for-2 combo found for this squad right now.</p>`}
-  `;
-}
-
-// ---- compare drafts side by side ---------------------------------------------------------
-
-function openPlanCompareSheet() { renderPlanCompareSheet(); openSheet(); }
-
-function planFurthestGw(draft) {
-  const keys = Object.keys(draft.gwPlans).map(Number);
-  return keys.length ? Math.max(draft.baseGameweek, ...keys) : draft.baseGameweek;
-}
-
-function renderPlanCompareSheet() {
-  const content = document.getElementById("sheet-content");
-  if (!content) return;
-  const drafts = PlannerStorage.listDrafts(localStorage).filter(d => d.entryId === state.accountId);
-  const projByElement = planProjByElement();
-  const rows = drafts.map(d => {
-    const gw = planFurthestGw(d);
-    const computed = PlannerModel.computeStateAtGameweek(d, gw, state.playersById);
-    const projectedPoints = computed.squad.filter(h => h.inXI).reduce((sum, h) => sum + PlannerSolver.horizonEp(projByElement, h.playerId, [gw]), 0);
-    return {
-      draft: d, gameweek: gw, bank: computed.bank,
-      squadValue: PlannerModel.squadValue(computed.squad, state.playersById),
-      cumulativeCost: computed.cumulativeTransferCost, projectedPoints,
-    };
-  });
-  content.innerHTML = `
-    <div class="player-hero" style="padding-bottom:8px;"><div class="name" style="font-size:16px;">Compare drafts</div><div class="sub">Each compared at its own furthest-planned gameweek.</div></div>
-    ${rows.length ? `
-    <div style="overflow-x:auto;">
-    <table class="compare-table">
-      <thead><tr><th>Draft</th><th>GW</th><th>Proj. XI pts</th><th>Bank</th><th>Squad value</th><th>Hits cost</th></tr></thead>
-      <tbody>${rows.map(r => `<tr><td>${escapeHtml(r.draft.name)}${state.planDraft && r.draft.id === state.planDraft.id ? " &middot; active" : ""}</td><td>${r.gameweek}</td><td>${PlannerSolver.hasProjections(projByElement) ? r.projectedPoints.toFixed(1) : "&mdash;"}</td><td>${fmtMoney(r.bank)}</td><td>${fmtMoney(r.squadValue)}</td><td>${r.cumulativeCost ? "-" + r.cumulativeCost : "0"}</td></tr>`).join("")}</tbody>
-    </table>
-    </div>` : `<p class="empty-state">Save at least one more draft to compare.</p>`}
-  `;
-}
-
-// ---- main render --------------------------------------------------------------------------
-
-function planTeamInfoBlock(computed) {
-  const gw19 = PlannerModel.checkGw19Deadline(state.planViewGw, computed.chipsUsedSet1);
-  return `
-    <div class="stat-row">
-      <div class="stat-tile"><div class="k">Bank</div><div class="v">${fmtMoney(computed.bank)}</div></div>
-      <div class="stat-tile"><div class="k">Squad value</div><div class="v">${fmtMoney(PlannerModel.squadValue(computed.squad, state.playersById))}</div></div>
-      <div class="stat-tile"><div class="k">Spending power</div><div class="v">${fmtMoney(PlannerModel.spendingPower(computed.squad, computed.bank, state.playersById))}</div></div>
-    </div>
-    <div class="stat-row">
-      <div class="stat-tile"><div class="k">Free transfers</div><div class="v ${computed.unlimitedTransfersThisGw ? "g" : ""}">${computed.unlimitedTransfersThisGw ? "Unlimited" : computed.freeTransfersAvailable}</div></div>
-      <div class="stat-tile"><div class="k">This GW's hit</div><div class="v" style="${computed.transferCostThisGw ? "color:var(--red);" : ""}">${computed.transferCostThisGw ? "-" + computed.transferCostThisGw : "0"}</div></div>
-      <div class="stat-tile"><div class="k">Active chip</div><div class="v" style="font-size:12.5px;">${computed.activeChip ? CHIP_LABELS[computed.activeChip] : "None"}</div></div>
-    </div>
-    ${gw19.urgent ? `<div class="flag-banner"><b>Chip set 1 closes at the GW19 deadline</b> &mdash; ${gw19.unusedSet1Chips.map(c => CHIP_LABELS[c]).join(", ")} still unused, ${gw19.gameweeksUntilGw19 + 1} gameweek${gw19.gameweeksUntilGw19 === 0 ? "" : "s"} left to play ${gw19.unusedSet1Chips.length === 1 ? "it" : "them"}, this one included (GW19 is the last).</div>` : ""}
-    ${gw19.forfeitedNow ? `<div class="flag-banner severe"><b>First-half chip set is closed.</b> ${gw19.unusedSet1Chips.map(c => CHIP_LABELS[c]).join(", ")} went unused by GW19 and ${gw19.unusedSet1Chips.length === 1 ? "is" : "are"} gone for this half of the season.</div>` : ""}
-  `;
-}
-
-const CHIP_LABELS = { wildcard: "Wildcard", free_hit: "Free Hit", bench_boost: "Bench Boost", triple_captain: "Triple Captain" };
-const CHIP_ICONS = { wildcard: "&#127183;", free_hit: "&#9889;", bench_boost: "&#128282;", triple_captain: "&#127942;" };
-
-function planChipRowBlock(computed) {
-  return `<div class="chip-row">
-    ${PlannerModel.ALL_CHIP_TYPES.map(chip => {
-      const active = computed.activeChip === chip;
-      const check = PlannerModel.canAssignChip(state.planDraft, state.planViewGw, chip);
-      const disabled = !active && !check.allowed;
-      return `<button class="chip-btn ${active ? "active" : ""}" ${disabled ? "disabled" : ""} title="${disabled ? escapeHtml(check.reason) : ""}" onclick="planToggleChip('${chip}')">
-        <span class="chip-icon">${CHIP_ICONS[chip]}</span>${CHIP_LABELS[chip]}
-      </button>`;
-    }).join("")}
-  </div>`;
-}
-
-function planPendingBlock() {
-  const preview = planPendingPreview();
-  if (!preview) return "";
-  const pairsArr = state.planPendingTransfer;
-  const horizon = planHorizonGws(state.planViewGw);
-  const projByElement = planProjByElement();
-  let priceDelta = 0, epGain = 0;
-  const moveLines = pairsArr.map(pair => {
-    const outPlayer = state.playersById[pair.outId], inPlayer = state.playersById[pair.inId];
-    priceDelta += (inPlayer ? inPlayer.price : 0) - (outPlayer ? outPlayer.price : 0);
-    epGain += PlannerSolver.horizonEp(projByElement, pair.inId, horizon) - PlannerSolver.horizonEp(projByElement, pair.outId, horizon);
-    return `${escapeHtml(outPlayer ? outPlayer.web_name : "?")} &rarr; ${escapeHtml(inPlayer ? inPlayer.web_name : "?")}`;
-  });
-  return `
-    <div class="plan-pending">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
-        <span style="font-weight:700;font-size:13px;color:oklch(0.32 0.1 250);">${moveLines.join(" &middot; ")}</span>
-        <span style="font-size:11px;font-weight:700;color:oklch(0.38 0.05 250);">${PlannerSolver.hasProjections(projByElement) ? `${epGain >= 0 ? "+" : ""}${epGain.toFixed(1)} pts` : ""}</span>
-      </div>
-      <div style="font-size:11px;color:oklch(0.38 0.05 250);margin-bottom:10px;">Price change ${priceDelta.toFixed(1)}m &middot; resulting bank ${fmtMoney(preview.computed.bank)}${preview.computed.transferCostThisGw ? ` &middot; hit -${preview.computed.transferCostThisGw}` : ""}</div>
-      ${!preview.validation.valid ? preview.validation.warnings.map(w => `<div class="flag-banner severe" style="margin-bottom:8px;">${escapeHtml(w.message)}</div>`).join("") : ""}
-      <button class="local-btn ${preview.validation.valid ? "active" : ""}" ${preview.validation.valid ? "" : "disabled"} onclick="planConfirmPendingTransfer()">Confirm ${pairsArr.length > 1 ? "transfers" : "transfer"}</button>
-      <button class="local-btn" onclick="planCancelPendingTransfer()">Cancel</button>
-    </div>`;
-}
-
-function planTransferHistoryBlock() {
-  const plan = PlannerModel.planFor(state.planDraft, state.planViewGw);
-  if (!plan.transfersOut.length) return "";
-  return `
-    <div class="section-title" style="color:var(--on-dark);margin-top:4px;"><span>Transfers this GW</span></div>
-    <div class="stat-list">
-      ${plan.transfersOut.map((outId, i) => {
-        const outP = state.playersById[outId], inP = state.playersById[plan.transfersIn[i]];
-        return `<div class="sl-row"><div class="sl-label">${escapeHtml(outP ? outP.web_name : "?")} &rarr; ${escapeHtml(inP ? inP.web_name : "?")}</div><div class="sl-value"><button class="local-btn" style="margin:0;" onclick="planUndoTransfer(${i})">Undo</button></div></div>`;
-      }).join("")}
-    </div>`;
-}
-
-function planPlayerCardData(holding, projByElement, horizon) {
-  const p = state.playersById[holding.playerId];
-  if (!p) return null;
-  const upcoming = fixturesForClub(p.team, state.planViewGw, 1)[0];
-  const ep = PlannerSolver.horizonEp(projByElement, p.id, [state.planViewGw]);
-  return { p, holding, upcoming, ep };
-}
-
-function planPitchCardHtml(row) {
-  if (!row) return "";
-  const { p, holding, upcoming, ep } = row;
-  const selected = state.planSelectedOutId === p.id;
-  return `
-    <div class="pcard anim-in" style="${selected ? "outline:2.5px solid oklch(0.6 0.2 25);border-radius:14px;" : ""}" onclick="planSelectOut(${p.id})"
-      draggable="true" ondragstart="planDragStart(event, ${p.id})" ondragover="planDragOverZone(event)" ondragleave="planDragLeaveZone(event)" ondrop="planDropSwapXI(event, ${p.id})">
-      <div class="p-avatar-lg" style="background:${clubColor(p.team_name)}">${jerseyIcon()}</div>
-      ${holding.isCaptain ? `<div class="cap-badge">C</div>` : holding.isVice ? `<div class="cap-badge" style="background:oklch(0.85 0.01 90);color:#333;">V</div>` : ""}
-      <div class="p-tag">${escapeHtml(p.web_name)}</div>
-      <div class="p-pts-tag">${PlannerSolver.hasProjections(planProjByElement()) ? ep.toFixed(1) : "&mdash;"}${upcoming ? ` <span style="opacity:0.7;">${upcoming.opp}</span>` : ""}</div>
-    </div>`;
-}
-
-function planPitchHtml(computed) {
-  const projByElement = planProjByElement();
-  const byPos = (pos) => computed.squad.filter(h => h.inXI && state.playersById[h.playerId] && state.playersById[h.playerId].position === pos);
-  const bench = computed.squad.filter(h => !h.inXI);
-  const rowHtml = (pos) => `<div class="prow">${byPos(pos).map(h => planPitchCardHtml(planPlayerCardData(h, projByElement, null))).join("")}</div>`;
-  return `
-    <div class="pitch-wrap">
-      <div class="pitch-stripe"></div>
-      <div class="pitch-lines">
-        <div class="ln" style="left:8px;right:8px;top:8px;bottom:8px;"></div>
-        <div class="ln" style="left:8px;right:8px;top:50%;height:0;"></div>
-        <div class="circle" style="width:70px;height:70px;left:50%;top:50%;transform:translate(-50%,-50%);"></div>
-      </div>
-      <div class="pitch-rows">
-        ${rowHtml("GKP")}${rowHtml("DEF")}${rowHtml("MID")}${rowHtml("FWD")}
-      </div>
-    </div>
-    <div class="bench-section">
-      <div class="bench-label">Bench</div>
-      <div class="bench-row">
-        ${bench.map(h => {
-          const row = planPlayerCardData(h, projByElement, null);
-          if (!row) return "";
-          const selected = state.planSelectedOutId === row.p.id;
-          return `<div class="bcard" style="${selected ? "outline:2.5px solid oklch(0.6 0.2 25);border-radius:14px;" : ""}" onclick="planSelectOut(${row.p.id})"
-            draggable="true" ondragstart="planDragStart(event, ${row.p.id})" ondragover="planDragOverZone(event)" ondragleave="planDragLeaveZone(event)" ondrop="planDropSwapXI(event, ${row.p.id})">
-            <div class="b-avatar" style="background:${clubColor(row.p.team_name)}">${jerseyIcon()}</div>
-            <div class="b-name">${escapeHtml(row.p.web_name)}</div>
-            <div class="b-pts">${row.p.position} &middot; ${PlannerSolver.hasProjections(projByElement) ? row.ep.toFixed(1) : "&mdash;"}</div>
-          </div>`;
-        }).join("")}
-      </div>
-    </div>`;
-}
-
-function planListHtml(computed) {
-  const projByElement = planProjByElement();
-  const horizon = [state.planViewGw];
-  const rows = computed.squad.slice().sort((a, b) => (b.inXI - a.inXI));
-  return `<div class="stat-list">${rows.map(h => {
-    const row = planPlayerCardData(h, projByElement, horizon);
-    if (!row) return "";
-    const selected = state.planSelectedOutId === row.p.id;
-    return `<div class="plan-list-row ${selected ? "selected-out" : ""}" style="cursor:pointer;" onclick="planSelectOut(${row.p.id})"
-      draggable="true" ondragstart="planDragStart(event, ${row.p.id})" ondragover="planDragOverZone(event)" ondragleave="planDragLeaveZone(event)" ondrop="planDropSwapXI(event, ${row.p.id})">
-      <div class="p-avatar-sm" style="background:${clubColor(row.p.team_name)}">${jerseyIcon()}</div>
-      <div class="name-block">
-        <div class="nm">${escapeHtml(row.p.web_name)} ${h.isCaptain ? "(C)" : h.isVice ? "(V)" : ""} ${!h.inXI ? "&middot; bench" : ""}</div>
-        <div class="sub">${row.p.position} &middot; ${fmtMoney(row.p.price)}${row.upcoming ? ` &middot; ${row.upcoming.opp} (${row.upcoming.home ? "H" : "A"})` : ""}</div>
-      </div>
-      <div class="ep-val">${PlannerSolver.hasProjections(projByElement) ? row.ep.toFixed(1) : "&mdash;"}</div>
-    </div>`;
-  }).join("")}</div>`;
-}
-
-function planDraftPickerBlock() {
-  const drafts = PlannerStorage.listDrafts(localStorage).filter(d => d.entryId === state.accountId);
-  return `<div class="draft-pill-row">
-    ${drafts.map(d => `<button class="draft-pill ${state.planDraft && d.id === state.planDraft.id ? "active" : ""}" onclick="planSwitchDraft('${d.id}')">${escapeHtml(d.name)}</button>`).join("")}
-    <button class="draft-pill new-draft" onclick="planNewDraft('current')">+ Branch this plan</button>
-    ${state.team ? `<button class="draft-pill new-draft" onclick="planNewDraft('live')">+ From live squad</button>` : ""}
-  </div>`;
-}
-
-// ============================================================
-// PHASE 3: multi-GW timeline -- turns the draft's own real gwPlans/computeStateAtGameweek
-// output into one cell per gameweek (label, projected best-XI points, planned transfer/chip,
-// hit cost, risk/confidence). Every number below is read straight off PlannerModel/Solver --
-// nothing here invents a metric the planner engine doesn't already compute.
-// ============================================================
-
-// How many gameweeks the timeline shows at once -- a UI-only concern (view width), independent
-// of PLAN_HORIZON_GAMEWEEKS (which bounds the solver's own suggestion lookahead). Selectable so
-// a manager can zoom out to see a whole run-in, not fixed at whatever the solver happens to use.
-const PLAN_TIMELINE_HORIZONS = [3, 5, 8];
-
-function planTimelineHorizonLength() {
-  return state.planTimelineHorizon || 5;
-}
-function setPlanTimelineHorizon(n) {
-  state.planTimelineHorizon = n;
-  state.planTimelineFocusGw = state.planViewGw;
-  state.planTimelineAnimateNext = true;
-  renderPlan();
-  announcePlanChange(`Timeline horizon set to ${n} gameweeks.`);
-}
-
-/** One real, computed row per gameweek from the draft's own base up through baseGameweek +
- * (length-1) -- reuses PlannerModel.computeStateAtGameweek (the exact same function the rest of
- * the screen already calls) so the timeline can never drift from the draft/bank/chip state
- * shown elsewhere on this screen. */
+/** One row per gameweek of a draft, straight from PlannerModel: the squad that week, its moves and chip, any rule
+ * it breaks, and the points its own line-up is expected to score with the captain counted twice. */
 function planTimelineRows(draft, fromGw, length, projByElement) {
-  const rows = [];
-  for (let i = 0; i < length; i++) {
-    const gw = fromGw + i;
-    if (gw > PlannerModel.LAST_GAMEWEEK) break;
-    const computed = PlannerModel.computeStateAtGameweek(draft, gw, state.playersById);
-    const plan = PlannerModel.planFor(draft, gw);
-    const xi = computed.squad.filter(h => h.inXI);
-    const projectedPoints = xi.reduce((sum, h) => {
-      const ep = PlannerSolver.horizonEp(projByElement, h.playerId, [gw]);
-      const captainMult = h.isCaptain ? 2 : 1;
-      return sum + (ep || 0) * captainMult;
-    }, 0);
-    const bboost = computed.activeChip === "bench_boost";
-    const benchPoints = bboost ? computed.squad.filter(h => !h.inXI).reduce((sum, h) => sum + (PlannerSolver.horizonEp(projByElement, h.playerId, [gw]) || 0), 0) : 0;
-    const transferPairs = plan.transfersOut.map((outId, i2) => ({ outId, inId: plan.transfersIn[i2] }));
+  const rows = [], covered = plannerGameweeks();
+  for (let gw = fromGw; gw < fromGw + length && gw <= PlannerModel.LAST_GAMEWEEK; gw++) {
+    const computed = PlannerModel.computeStateAtGameweek(draft, gw, state.playersById), plan = PlannerModel.planFor(draft, gw);
     const validation = PlannerRules.validateDraftSquad(computed.squad, state.playersById, computed.bank);
+    const armband = computed.activeChip === "triple_captain" ? 3 : 2, benchCounts = computed.activeChip === "bench_boost";
     rows.push({
-      gw, computed, plan, transferPairs,
-      projectedPoints: projectedPoints + benchPoints,
-      hasProjections: PlannerSolver.hasProjections(projByElement),
-      transferCost: computed.transferCostThisGw,
-      chip: computed.activeChip,
-      isValid: validation.valid,
-      warnings: validation.warnings,
+      gw, computed,
+      transferPairs: plan.transfersOut.map((outId, i) => ({ outId, inId: plan.transfersIn[i] })),
+      projectedPoints: computed.squad.reduce((sum, h) => sum + (h.inXI || benchCounts ? PlannerSolver.horizonEp(projByElement, h.playerId, [gw]) * (h.isCaptain ? armband : 1) : 0), 0),
+      hasProjections: covered.includes(gw),
+      transferCost: computed.transferCostThisGw, chip: computed.activeChip,
+      isValid: validation.valid, warnings: validation.warnings,
     });
   }
   return rows;
 }
 
-/** Risk/confidence label for one timeline cell -- real, derived signals only: an invalid squad
- * (illegal XI/budget) is "Needs attention"; a paid hit is "Costed" (visible but not alarming,
- * since a hit can still be net-positive); everything else with published projections is
- * "On track"; no projections yet is explicitly "Unscored" rather than a fabricated status. */
-function planCellStatus(row) {
-  if (!row.isValid) return { label: "Needs attention", dot: "var(--red)" };
-  if (!row.hasProjections) return { label: "Unscored", dot: "var(--ink-dim2)" };
-  if (row.transferCost > 0) return { label: "Costed hit", dot: "var(--amber)" };
-  return { label: "On track", dot: "var(--green)" };
+const PLAN_TIMELINE_HORIZONS = [3, 5, 8];
+const planSpan = () => state.planTimelineHorizon || 5; // gameweeks a draft is added up over
+function setPlanTimelineHorizon(n) {
+  state.planTimelineHorizon = n;
+  renderPlan();
+  if (document.getElementById("plan-drafts")) renderPlanCompareSheet();
+}
+const spanPicker = () => `<div class="opts" role="group" aria-label="Add up over">${PLAN_TIMELINE_HORIZONS.map(n => `<button class="opt ${planSpan() === n ? "on" : ""}" id="plan-span-${n}" aria-pressed="${planSpan() === n}" onclick="setPlanTimelineHorizon(${n})">${n} weeks</button>`).join("")}</div>`;
+const spanName = () => `GW${planFirstGw()} to GW${Math.min(PlannerModel.LAST_GAMEWEEK, planFirstGw() + planSpan() - 1)}`;
+
+/** A draft over the next few gameweeks, every draft from the same week so they can be compared. Points are after hits. */
+function planTotal(draft) {
+  const rows = planTimelineRows(draft, planFirstGw(), planSpan(), planProjByElement()), sum = f => rows.reduce((t, r) => t + f(r), 0), hits = sum(r => r.transferCost);
+  return { hits, points: sum(r => r.projectedPoints) - hits, scored: rows.some(r => r.hasProjections), moves: sum(r => r.transferPairs.length), chips: rows.filter(r => r.chip), last: rows[rows.length - 1].computed };
+}
+// The engine's plan added up the same way: null when it doesn't reach that far.
+function planEngineTotal() {
+  const plan = forwardPlanForEntity(String(state.accountId)), weeks = ((plan && plan.weeks) || []).slice(0, planSpan()), copy = planDraftFromEngine(), proj = planProjByElement();
+  if (!copy || weeks.length < planSpan() || weeks[0].gameweek !== planFirstGw() || !PlannerSolver.hasProjections(proj)) return null;
+  const points = w => (w.squad || []).reduce((s, p) => s + (p.in_xi || w.chip === "bench_boost" ? PlannerSolver.horizonEp(proj, p.player_id, [w.gameweek]) * (p.is_captain ? (w.chip === "triple_captain" ? 3 : 2) : 1) : 0), 0);
+  return weeks.reduce((t, w) => t + points(w), 0) - planTotal(copy).hits;
+}
+const planSays = t => [t.moves && plural(t.moves, "transfer"), t.hits && `\u2212${t.hits} in hits`, ...t.chips.map(r => `${CHIP_LABELS[r.chip]} in GW${r.gw}`)].filter(Boolean).join(", ") || "No changes yet";
+
+function planCompareBars() {
+  const drafts = planMyDrafts(), open = state.planDraft, engine = planEngineTotal();
+  const rows = [open, ...drafts.filter(d => d.id !== open.id)].map(d => ({ label: d.name, value: planTotal(d).points, cls: d.id === open.id ? "you" : "" }));
+  if (engine != null) rows.push({ label: "The engine's plan", value: engine });
+  return rows.length > 1 && rows.some(r => r.value) ? bars(rows) : "";
 }
 
-function planTimelineCellTag(row) {
-  const bits = [];
-  if (row.transferPairs.length) {
-    bits.push(row.transferPairs.map(p => {
-      const out = state.playersById[p.outId], inP = state.playersById[p.inId];
-      return `${out ? out.web_name : "?"}&rarr;${inP ? inP.web_name : "?"}`;
-    }).join(", "));
-  }
-  if (row.chip) bits.push(CHIP_LABELS[row.chip]);
-  if (!bits.length) return "No changes planned";
-  return bits.join(" &middot; ");
-}
+// ---- My drafts: the screen ----------------------------------------------------------------------
 
-function planTimelineCellHtml(row, opts) {
-  const status = planCellStatus(row);
-  const isCurrent = row.gw === opts.baseGw;
-  const isFocused = row.gw === opts.focusGw;
-  const classes = ["tl-cell"];
-  if (opts.animate) classes.push("anim-in");
-  if (isCurrent) classes.push("is-current");
-  if (isFocused) classes.push("is-focused");
-  if (row.transferPairs.length) classes.push("has-transfer");
-  if (row.chip) classes.push("has-chip");
+function planDraftsView() {
+  if (state.isMock) return `<p class="empty">Drafts start from a real squad, so there are none with development data.</p>`;
+  ensurePlanDraft();
+  if (!state.planDraft) return `<p class="empty">A draft starts from your current squad, and it hasn't loaded for this team.<br><button class="btn" style="margin-top:14px;" onclick="location.reload()">${icon("refresh", 18)}Try again</button></p>`;
+  const draft = state.planDraft, gw = state.planViewGw, first = draft.baseGameweek, proj = planProjByElement(), total = planTotal(draft);
+  const rows = planTimelineRows(draft, first, PlannerModel.LAST_GAMEWEEK, proj), row = rows.find(r => r.gw === gw), now = row.computed, compared = planCompareBars();
+  const cutoff = ((state.fixtures || []).find(g => g.gameweek === gw) || {}).deadline_time, list = state.planViewMode === "list";
+  const mode = (key, label) => `<button id="plan-as-${key}" class="${list === (key === "list") ? "on" : ""}" aria-pressed="${list === (key === "list")}" onclick="setPlanViewMode('${key}')">${label}</button>`;
   return `
-    <button type="button" class="${classes.join(" ")}" id="tl-cell-${row.gw}" role="listitem"
-      aria-current="${isFocused ? "true" : "false"}"
-      aria-label="Gameweek ${row.gw}${isCurrent ? ", base gameweek" : ""}. ${row.hasProjections ? `Projected ${row.projectedPoints.toFixed(1)} points.` : "Not yet scored."} ${planTimelineCellTag(row).replace(/&rarr;/g, "to").replace(/&middot;/g, ",")}. Status: ${status.label}."
-      onclick="location.hash='plan-gw-${row.gw}'">
-      <span class="tl-cell-gw"><span class="tl-cell-state-dot" style="background:${status.dot};" aria-hidden="true"></span>GW ${row.gw}${isCurrent ? " &middot; now" : ""}</span>
-      <span class="tl-cell-pts">${row.hasProjections ? row.projectedPoints.toFixed(1) : "&mdash;"}<span class="unit">pts</span></span>
-      <span class="tl-cell-tag">${planTimelineCellTag(row)}</span>
-      ${row.transferCost ? `<span class="tl-cell-cost">&minus;${row.transferCost} hit</span>` : ""}
-    </button>`;
-}
-
-function planTimelineHtml(rows, baseGw, focusGw) {
-  // Motion: only fade/slide the cells in on a MEANINGFUL timeline change (horizon length or
-  // focused-gw change) -- state.planTimelineAnimateNext is set by setPlanTimelineHorizon()/
-  // shiftPlanGw()/jumpPlanViewToGw() (real navigation) and cleared right after being read here,
-  // so a re-render triggered by something else on this screen (confirming a transfer, toggling a
-  // chip, renaming a draft) leaves the timeline cells static rather than re-animating every one
-  // of them on every keystroke/click, per redesign_spec.md's Motion section. Always gated behind
-  // .motion-ready (prefers-reduced-motion already disables that class globally).
-  const shouldAnimate = !!state.planTimelineAnimateNext;
-  state.planTimelineAnimateNext = false;
-  return `
-    <div class="tl-legend">
-      <span class="tl-legend-item"><span class="tl-legend-dot" style="background:var(--green);"></span>On track</span>
-      <span class="tl-legend-item"><span class="tl-legend-dot" style="background:var(--amber);"></span>Costed hit</span>
-      <span class="tl-legend-item"><span class="tl-legend-dot" style="background:var(--red);"></span>Needs attention</span>
-      <span class="tl-legend-item"><span class="tl-legend-dot" style="background:var(--ink-dim2);"></span>Unscored</span>
-    </div>
-    <div class="timeline-wrap" id="plan-timeline-wrap">
-      <p class="sr-only">Horizontally scrollable gameweek timeline. Use Tab or swipe to move between gameweeks; activate a gameweek to see its detail.</p>
-      <div class="timeline-scroll" id="plan-timeline-scroll" role="list" aria-label="Planned gameweeks">
-        ${rows.map(r => planTimelineCellHtml(r, { baseGw, focusGw, animate: shouldAnimate })).join("")}
+    <div class="drafts yours">
+      <div class="drafts-top">
+        <a class="draft-pick" href="#plan-compare" aria-label="${escapeHtml(draft.name)}: ${planSays(total)}. Switch, compare or manage drafts">
+          <span class="row-main"><span class="row-t">${escapeHtml(draft.name)}</span><br><span class="row-s">${planSays(total)}</span></span>
+          ${total.scored ? `<span class="row-v">${total.points.toFixed(0)}<small>points, ${planSpan()} weeks</small></span>` : ""}${icon("down", 18)}
+        </a>
+        ${state.planSaveError ? `<div class="note note-out">${icon("alert", 18)}<span>This draft isn't being saved. ${PLAN_FULL}</span></div>` : ""}
+        ${first < planFirstGw() ? `<div class="note note-hot">${icon("clock", 18)}<span>This draft starts from your squad in GW${first}, so it may not match the team you have now. <button class="note-act" onclick="planNewDraft('live')">Start again from today's squad</button></span></div>` : ""}
+        <div class="scroll-x gws" id="plan-gws" role="tablist" aria-label="Gameweek">${rows.map(planWeekTab).join("")}</div>
+      </div>
+      <div class="drafts-main" role="tabpanel" aria-label="Gameweek ${gw}">
+        <div class="draft-h">
+          <div><h2>GW${gw}${now.activeChip ? ` <span class="tag tag-hot">${icon(now.activeChip, 14)}${CHIP_LABELS[now.activeChip]}</span>` : ""}</h2>
+            <p class="fine">${!cutoff ? "No deadline set yet" : new Date(cutoff) < new Date() ? "Deadline has passed" : `Deadline ${fmtTime(cutoff, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}`}</p></div>
+          <div class="seg" role="group" aria-label="Show as">${mode("pitch", "Pitch")}${mode("list", "List")}</div>
+        </div>
+        <div class="stats">
+          ${stat("in the bank", planMoney(now.bank), now.bank < -1e-6 ? "down" : "")}
+          ${stat(now.freeTransfersAvailable === 1 && !now.unlimitedTransfersThisGw ? "free transfer" : "free transfers", now.unlimitedTransfersThisGw ? "All" : now.freeTransfersAvailable)}
+          ${stat("points hit", now.transferCostThisGw ? `\u2212${now.transferCostThisGw}` : "0", now.transferCostThisGw ? "down" : "")}
+        </div>
+        ${row.isValid ? "" : `<div class="note note-out">${icon("alert", 18)}<span><b>This squad isn't allowed.</b> ${row.warnings.map(w => escapeHtml(w.message)).join(". ")}.</span></div>`}
+        ${now.activeChip === "free_hit" ? `<div class="note">${icon("info", 18)}<span>On FPL a Free Hit squad lasts one week. A draft can't do that yet: transfers you make here carry on into later weeks.</span></div>` : ""}
+        ${list ? planListHtml(now) : planPitchHtml(now)}
+        <p class="fine" style="margin-top:8px;">Tap a player to replace him, bench him or give him the armband. ${row.hasProjections ? `Numbers are expected points in GW${gw}.` : `There are no projections for GW${gw} yet.`}</p>
+        <div class="plan-tools">
+          <a class="btn btn-you" href="#plan-suggestions">Suggest a move</a><button class="btn" onclick="planPick()">Find a player</button><a class="btn" href="#plan-gw-${gw}">Chip</a>
+        </div>
+      </div>
+      <div class="drafts-side">
+        ${planMovesBlock(row)}
+        ${compared ? `<section class="sec"><div class="sec-head"><h2>How it compares</h2><a class="link" href="#plan-compare">Your drafts${icon("right", 14)}</a></div>
+          <p class="small" style="margin-bottom:12px;">Expected points from ${spanName()}, after any hits.</p>${compared}
+          <div style="margin-top:14px;">${spanPicker()}</div></section>` : ""}
+        <p class="fine" style="margin-top:var(--s-5);">Drafts are kept on this device and never submitted to FPL.</p>
       </div>
     </div>`;
 }
+const planMoney = v => `${v < -0.05 ? "\u2212" : ""}£${Math.abs(v).toFixed(1)}m`;
 
-function wireTimelineScrollFade() {
-  const wrap = document.getElementById("plan-timeline-wrap");
-  const scroller = document.getElementById("plan-timeline-scroll");
-  if (!wrap || !scroller) return;
-  const update = () => {
-    const atStart = scroller.scrollLeft <= 2;
-    const atEnd = scroller.scrollLeft + scroller.clientWidth >= scroller.scrollWidth - 2;
-    wrap.classList.toggle("at-start", atStart);
-    wrap.classList.toggle("at-end", atEnd);
+// A gameweek on the strip: its chip or moves, the points expected, and any hit. A squad that breaks a rule shows a warning.
+function planWeekTab(r) {
+  const on = r.gw === state.planViewGw, past = r.gw < planFirstGw(), pts = r.hasProjections ? r.projectedPoints.toFixed(0) : "\u2013";
+  const says = [r.chip && CHIP_LABELS[r.chip], r.transferPairs.length && plural(r.transferPairs.length, "transfer"), r.transferCost && `${r.transferCost} point hit`, !r.isValid && "breaks a squad rule", past && "already played"].filter(Boolean).join(", ") || "no changes";
+  return `<button class="strip-c ${on ? "on" : ""} ${past ? "past" : ""}" id="plan-tab-${r.gw}" role="tab" aria-selected="${on}" tabindex="${on ? 0 : -1}" onclick="setPlanGw(${r.gw})" aria-label="GW${r.gw}: ${says}${r.hasProjections ? `, ${pts} points expected` : ""}">
+      <span class="strip-gw">GW${r.gw}</span>
+      <span class="strip-a ${r.isValid ? (r.chip ? "chip" : "") : "bad"}">${!r.isValid ? icon("alert", 18) : r.chip ? icon(r.chip, 19) : r.transferPairs.length ? `${icon("transfers", 17)}${r.transferPairs.length}` : "&ndash;"}</span>
+      <b>${pts}</b>${r.transferCost ? `<span class="down">\u2212${r.transferCost}</span>` : ""}
+    </button>`;
+}
+function setPlanGw(gw) {
+  if (!state.planDraft) return;
+  state.planViewGw = Math.max(state.planDraft.baseGameweek, Math.min(PlannerModel.LAST_GAMEWEEK, gw));
+  renderPlan();
+}
+// The strip starts where it was left, moved only if the chosen week is out of sight. Arrow keys step through it.
+function wirePlanStrip(scrollLeft) {
+  const strip = document.getElementById("plan-gws");
+  if (!strip) return;
+  const on = strip.querySelector(".on"), width = on.offsetWidth;
+  strip.scrollLeft = scrollLeft || 0;
+  if (on.offsetLeft < strip.scrollLeft || on.offsetLeft + width > strip.scrollLeft + strip.clientWidth) strip.scrollLeft = on.offsetLeft - width;
+  strip.onkeydown = e => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (step) { e.preventDefault(); setPlanGw(state.planViewGw + step); document.querySelector("#plan-gws .on").focus({ preventScroll: true }); }
   };
-  scroller.addEventListener("scroll", update, { passive: true });
-  update();
-  // Left/Right arrow keys move focus between timeline cells (real <button>s, so Tab already
-  // reaches every cell -- this just makes arrow keys work the way a native tab-like widget's
-  // users expect once focus is already inside the strip, same idea as the tabbar's own
-  // role="tablist" semantics elsewhere in this file).
-  scroller.addEventListener("keydown", (e) => {
-    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-    const cells = Array.from(scroller.querySelectorAll(".tl-cell"));
-    const idx = cells.indexOf(document.activeElement);
-    if (idx === -1) return;
-    const next = cells[idx + (e.key === "ArrowRight" ? 1 : -1)];
-    if (next) { e.preventDefault(); next.focus(); next.scrollIntoView({ block: "nearest", inline: "nearest" }); }
-  });
+}
+function setPlanViewMode(mode) {
+  state.planViewMode = mode;
+  renderPlan();
 }
 
-/** Opens the existing shared sheet/dialog (#sheet-dialog) with one gameweek's own real detail --
- * same accessible-dialog pattern Phase 2 already built (Escape/focus-trap/return), reused here
- * for free because this sheet's first heading is a .player-hero .name, already in
- * sheetLabelFromContent()'s selector list. */
-function openPlanTimelineCell(gw) {
-  state.planTimelineFocusGw = gw;
-  renderPlanTimelineCellSheet(gw);
+// A tap picks a player and opens the sheet about him; no id opens the search instead.
+function planPick(id) {
+  state.planOutId = id || null;
+  state.planInId = null;
+  state.planFilter = null;
+  location.hash = "plan-sidebar";
+}
+function planPlayerCards(computed) {
+  const gw = computed.gameweek, proj = planProjByElement(), scored = plannerGameweeks().includes(gw), fresh = new Set(PlannerModel.planFor(state.planDraft, gw).transfersIn);
+  return computed.squad.map(h => {
+    const p = state.playersById[h.playerId] || { id: h.playerId, web_name: "Unknown player" };
+    return { id: p.id, xi: h.inXI, name: p.web_name, club: p.team, pos: p.position, price: p.price, arm: h.isCaptain ? "C" : h.isVice ? "V" : "", cls: fresh.has(p.id) ? "new" : "",
+      flag: gw === tickerStartGw() ? playerFlag(p.id) : null, value: scored ? PlannerSolver.horizonEp(proj, p.id, [gw]).toFixed(1) : "&ndash;", fix: p.team ? weekFixtures(p.team, gw) : "",
+      attrs: `onclick="planPick(${p.id})" draggable="true" ondragstart="planDragStart(event, ${p.id})" ondragover="planDragOverZone(event)" ondragleave="planDragLeaveZone(event)" ondrop="planDropSwapXI(event, ${p.id})"` };
+  });
+}
+function planPitchHtml(computed) {
+  const cards = planPlayerCards(computed), counts = computed.activeChip === "bench_boost";
+  return `${pitchHtml(cards.filter(c => c.xi))}${benchHtml(cards.filter(c => !c.xi), counts ? "Bench, which counts this week" : "Bench")}`;
+}
+function planListHtml(computed) {
+  const order = { GKP: 0, DEF: 1, MID: 2, FWD: 3 }, cards = planPlayerCards(computed).sort((a, b) => b.xi - a.xi || order[a.pos] - order[b.pos]);
+  return `<div class="rows plan-list">${cards.map(c => `
+    <button class="row" ${c.attrs}>${kit(c.club, 30)}<span class="row-main"><span class="row-t">${escapeHtml(c.name)}</span>${c.arm ? ` <span class="tag tag-hot">${c.arm === "C" ? "Captain" : "Vice"}</span>` : ""}${c.cls ? ` <span class="tag tag-you">New</span>` : ""}<br><span class="row-s">${c.pos || ""}, ${fmtMoney(c.price)}${c.xi ? "" : ", bench"}</span></span>${c.fix}<span class="row-v">${c.value}</span></button>`).join("")}</div>`;
+}
+
+function planMovesBlock(row) {
+  if (!row.transferPairs.length) return "";
+  const gw = row.gw, gws = planHorizonGws(gw), proj = planProjByElement(), draft = state.planDraft;
+  const had = new Set((gw > draft.baseGameweek ? PlannerModel.computeStateAtGameweek(draft, gw - 1, state.playersById).squad : draft.baseSquad).map(h => h.playerId));
+  const gain = m => PlannerSolver.horizonEp(proj, m.inId, gws) - PlannerSolver.horizonEp(proj, m.outId, gws);
+  return `
+    <section class="sec">
+      <div class="sec-head"><h2>Your moves in GW${gw}</h2></div>
+      <div class="rows">${row.transferPairs.map((m, i) => {
+        const gone = !had.has(m.outId) && !row.transferPairs.slice(0, i).some(x => x.inId === m.outId);
+        return `<div class="row"><div class="row-main">${swapLine(m.outId, m.inId)}<div class="row-s">${gone ? `<span class="down">${escapeHtml(planName(m.outId))} has already left by then.</span> Undo this one.` : row.hasProjections ? `${signed(gain(m))} points over the next ${gws.length} gameweeks` : "No projections yet"}</div></div><button class="btn btn-sm" onclick="planUndoTransfer(${i})" aria-label="Undo ${escapeHtml(planName(m.outId))} to ${escapeHtml(planName(m.inId))}">${icon("undo", 16)}Undo</button></div>`;
+      }).join("")}</div>
+    </section>`;
+}
+const swapLine = (outId, inId) => `<div class="week-swap"><span>${kit((state.playersById[outId] || {}).team, 19)}${escapeHtml(planName(outId))}</span><span>${icon("arrow-right", 13, "out, in:")}${kit((state.playersById[inId] || {}).team, 19)}${escapeHtml(planName(inId))}</span></div>`;
+
+// ---- Sheets over a draft ------------------------------------------------------------------------
+
+// Each can be opened from a link, before the tab has ever been drawn, so each makes sure there is a draft first.
+function planSheet(render) {
+  state.planView = "drafts";
+  ensurePlanDraft();
+  if (!state.planDraft) document.getElementById("sheet-content").innerHTML = `${sheetHead("My drafts")}<p class="empty">A draft starts from your current squad, and it hasn't loaded for this team.</p>`;
+  else render();
   openSheet();
 }
 
-function renderPlanTimelineCellSheet(gw) {
-  const content = document.getElementById("sheet-content");
-  if (!content || !state.planDraft) return;
-  const projByElement = planProjByElement();
-  const draft = state.planDraft;
-  const computed = PlannerModel.computeStateAtGameweek(draft, gw, state.playersById);
-  const plan = PlannerModel.planFor(draft, gw);
-  const rows = planTimelineRows(draft, gw, 1, projByElement);
-  const row = rows[0];
-  const status = row ? planCellStatus(row) : null;
-  const deadlineGw = state.fixtures && state.fixtures.find(f => f.gameweek === gw);
-  const countdown = deadlineGw ? PlannerFixtures.deadlineCountdown(deadlineGw.deadline_time, new Date()) : null;
-  const isBaseGw = gw === draft.baseGameweek;
+// #plan-sidebar is three steps of one job: find a player, see who could replace the one you tapped, or, having
+// found someone you want, choose who goes.
+function openPlanSidebarSheet() { planSheet(renderPlanSidebarSheet); }
 
-  const transferLines = plan.transfersOut.map((outId, i) => {
-    const outP = state.playersById[outId], inP = state.playersById[plan.transfersIn[i]];
-    return `<div class="sl-row"><div class="sl-label">${escapeHtml(outP ? outP.web_name : "?")} &rarr; ${escapeHtml(inP ? inP.web_name : "?")}</div></div>`;
-  }).join("");
-
-  content.innerHTML = `
-    <div class="player-hero" style="padding-bottom:6px;">
-      <div class="name" style="font-size:16px;">Gameweek ${gw}${isBaseGw ? " &middot; current" : ""}</div>
-      <div class="sub">${countdown ? (countdown.isPast ? "Deadline has passed" : `Deadline in ${countdown.days}d ${countdown.hours}h`) : "No deadline data for this gameweek."}</div>
-      ${status ? `<div class="badge" style="margin-top:8px;background:oklch(0.95 0.01 90);color:${status.dot};"><span style="width:7px;height:7px;border-radius:50%;background:${status.dot};display:inline-block;"></span>${status.label}</div>` : ""}
-    </div>
-    <div class="stat-row">
-      <div class="stat-tile"><div class="k">Projected XI pts</div><div class="v">${row && row.hasProjections ? row.projectedPoints.toFixed(1) : "&mdash;"}</div></div>
-      <div class="stat-tile"><div class="k">Bank</div><div class="v">${fmtMoney(computed.bank)}</div></div>
-      <div class="stat-tile"><div class="k">Hit cost</div><div class="v" style="${computed.transferCostThisGw ? "color:var(--red);" : ""}">${computed.transferCostThisGw ? "-" + computed.transferCostThisGw : "0"}</div></div>
-    </div>
-    ${!row || !row.isValid ? `<div class="flag-banner severe">${(row ? row.warnings : []).map(w => escapeHtml(w.message)).join("<br>") || "This gameweek's squad isn't legal yet."}</div>` : ""}
-    <div class="section-title" style="color:var(--ink);margin:12px 0 6px;"><span>Planned this GW</span></div>
-    ${transferLines || `<p class="empty-state">No transfer planned for GW ${gw}.</p>`}
-    ${computed.activeChip ? `<div class="badges" style="margin:8px 0 0;"><span class="badge badge-confidence-medium">${CHIP_ICONS[computed.activeChip]} ${CHIP_LABELS[computed.activeChip]} active</span></div>` : ""}
-    ${planTimelineCellWhyLine(gw, row)}
-    <p style="font-size:10.5px;color:var(--on-dark-dim);margin-top:12px;line-height:1.6;">This is a draft in your local planner &mdash; nothing here is submitted to FPL. Use the official FPL site to action any real transfer or chip.</p>
-    <div style="margin-top:10px;">
-      <button class="local-btn" onclick="jumpPlanViewToGw(${gw})">Review this gameweek on the pitch</button>
-    </div>`;
-}
-
-/** Real "why" line for one gameweek cell, built the same way playerWhyLine() synthesizes its
- * explanation elsewhere on this screen -- only from fields the planner/solver already computed
- * for this exact draft+gameweek (transfer EP gain, hit cost, chip, validation state). Never
- * fabricates a reason that isn't backed by one of those real values. */
-function planTimelineCellWhyLine(gw, row) {
-  if (!row) return "";
-  const bits = [];
-  const projByElement = planProjByElement();
-  if (row.transferPairs.length && row.hasProjections) {
-    const horizon = planHorizonGws(gw);
-    const gain = row.transferPairs.reduce((sum, p) => sum + (PlannerSolver.horizonEp(projByElement, p.inId, horizon) - PlannerSolver.horizonEp(projByElement, p.outId, horizon)), 0);
-    bits.push(`the planned transfer${row.transferPairs.length > 1 ? "s" : ""} project${row.transferPairs.length > 1 ? "" : "s"} ${gain >= 0 ? "+" : ""}${gain.toFixed(1)} pts over GW${horizon[0]}&ndash;${horizon[horizon.length - 1]}`);
-  }
-  if (row.transferCost) bits.push(`a -${row.transferCost} point hit is already included`);
-  if (row.chip) bits.push(`${CHIP_LABELS[row.chip]} is active this week`);
-  if (!row.isValid) bits.push("the resulting squad currently breaks a squad rule (see above)");
-  if (!bits.length) return "";
-  return `<p class="explain-line" style="font-size:11px;color:var(--ink-dim);line-height:1.6;margin:10px 0 0;">Why: ${bits.join("; ")}.</p>`;
-}
-
-function jumpPlanViewToGw(gw) {
-  if (!state.planDraft) return;
-  const clamped = Math.max(state.planDraft.baseGameweek, Math.min(PlannerModel.LAST_GAMEWEEK, gw));
-  state.planViewGw = clamped;
-  state.planTimelineFocusGw = clamped;
-  state.planTimelineAnimateNext = true;
-  state.planPendingTransfer = null;
-  state.planSelectedOutId = null;
-  history.back();
-}
-
-/** sr-only live-region announcement for scenario/horizon changes -- reuses the existing global
- * #score-announcer aria-live region rather than adding a second one, since only one status
- * announcement is ever relevant at a time. */
-function announcePlanChange(message) {
-  const el = document.getElementById("score-announcer");
-  if (el) el.textContent = message;
-}
-
-/** Holding this draft's squad against its best single transfer, both valued by
- * PlannerSolver.squadPoints() over the same horizon. Returns null (never a
- * fabricated comparison) when there's nothing to compare -- no projections yet, or the solver
- * has no net-positive suggestion for this squad right now. */
-function planBaselineVsRecommended(computed, projByElement, horizon) {
-  if (!PlannerSolver.hasProjections(projByElement)) return null;
-  const baselinePts = PlannerSolver.squadPoints(computed.squad.map(h => h.playerId), state.playersById, projByElement, horizon);
-  const freeTransfersAvailable = computed.unlimitedTransfersThisGw ? 999 : computed.freeTransfersAvailable;
-  const suggestions = PlannerSolver.suggestTransfers(computed, state.playersById, state.players, projByElement, {
-    horizonGameweeks: horizon, freeTransfersAvailable, maxSuggestions: 1,
-  });
-  if (!suggestions.length) return null;
-  const best = suggestions[0];
-  return {
-    baselinePts, recommendedPts: baselinePts + best.net, best,
-    horizon,
-  };
-}
-
-function planSummaryCard(computed, projByElement, rows) {
-  const horizon = planHorizonGws(state.planViewGw);
-  const totalProjected = rows.reduce((sum, r) => sum + (r.hasProjections ? r.projectedPoints : 0), 0);
-  const totalTransfers = rows.reduce((sum, r) => sum + r.transferPairs.length, 0);
-  const totalCost = rows.reduce((sum, r) => sum + r.transferCost, 0);
-  const chipsUsed = rows.filter(r => r.chip).map(r => `${CHIP_LABELS[r.chip]} (GW${r.gw})`);
-  const cmp = planBaselineVsRecommended(computed, projByElement, horizon);
-  return `
-    <div class="card">
-      <div class="card-title">Plan summary &middot; GW${rows[0] ? rows[0].gw : state.planViewGw}&ndash;${rows.length ? rows[rows.length - 1].gw : state.planViewGw}</div>
-      <div class="plan-summary-grid">
-        <div class="stat-tile"><div class="k">Projected pts (timeline)</div><div class="v">${PlannerSolver.hasProjections(projByElement) ? totalProjected.toFixed(1) : "&mdash;"}</div></div>
-        <div class="stat-tile"><div class="k">Transfers planned</div><div class="v">${totalTransfers}</div></div>
-        <div class="stat-tile"><div class="k">Chips used</div><div class="v" style="font-size:11.5px;">${chipsUsed.length ? chipsUsed.join(", ") : "None"}</div></div>
-        <div class="stat-tile"><div class="k">Hit cost total</div><div class="v" style="${totalCost ? "color:var(--red);" : ""}">${totalCost ? "-" + totalCost : "0"}</div></div>
-      </div>
-      ${cmp ? `
-        <div class="section-title" style="color:var(--ink);margin:4px 0 6px;"><span>Hold vs. the best single transfer</span></div>
-        <div class="plan-compare-row">
-          <div class="plan-compare-col">
-            <div class="pc-label">If you hold</div>
-            <div class="pc-value">${cmp.baselinePts.toFixed(1)}<span style="font-size:11px;font-weight:600;"> pts</span></div>
-            <div style="font-size:10px;color:var(--ink-dim2);margin-top:2px;">GW${cmp.horizon[0]}&ndash;${cmp.horizon[cmp.horizon.length - 1]}, no further transfers</div>
-          </div>
-          <div class="plan-compare-col is-recommended">
-            <div class="pc-label">Best single transfer</div>
-            <div class="pc-value">${cmp.recommendedPts.toFixed(1)}<span style="font-size:11px;font-weight:600;"> pts</span></div>
-            <div style="font-size:10px;margin-top:2px;">${escapeHtml(cmp.best.outName)} &rarr; ${escapeHtml(cmp.best.inName)} (${cmp.best.net >= 0 ? "+" : ""}${cmp.best.net.toFixed(1)})</div>
-          </div>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="local-btn" onclick="planSelectSuggestion(${cmp.best.outId}, ${cmp.best.inId})">Review this suggestion</button>
-          <button class="local-btn" onclick="explainTransfer(${JSON.stringify(cmp.best.inName).replace(/"/g, "&quot;")}, ${JSON.stringify(cmp.best.outName).replace(/"/g, "&quot;")})">Explain this</button>
-        </div>
-      ` : `<p style="font-size:11px;color:var(--ink-dim2);margin:4px 0 0;">${PlannerSolver.hasProjections(projByElement) ? "No net-positive single transfer found for this squad right now." : "Projections not published yet, so no comparison to show."}</p>`}
-      <p style="font-size:10.5px;color:var(--ink-dim2);margin:10px 0 0;line-height:1.5;">This compares your draft with one more transfer, playing the best XI and captain each week. For this week's full recommendation, with every transfer and chip planned together, see Home.</p>
-    </div>`;
-}
-
-function planDraftsView() {
-  const el = {};
-  if (state.isMock) { el.innerHTML = `<p class="empty-state">Transfer planner needs real account data &mdash; not available in development mode.</p>`; return el.innerHTML; }
-  ensurePlanDraft();
-  if (!state.planDraft) {
-    // Specific, helpful empty state (redesign_spec.md's Quality states section) rather than a
-    // generic "No data" -- state.team existing but no draft yet means ensurePlanDraft() couldn't
-    // build one (e.g. team not loaded yet); anything else (no team at all) still shows a clear
-    // path forward instead of a dead end.
-    el.innerHTML = state.team
-      ? `<div class="skel skel-block"></div><div class="skel skel-block"></div>`
-      : `<div class="card" style="text-align:center;padding:28px 18px;">
-          <div class="card-title" style="margin-bottom:6px;">No planner scenario saved yet</div>
-          <p class="empty-state" style="padding:0 0 14px;">Start from your current squad to see a multi-gameweek plan &mdash; projected points, transfers, and chip timing, all as drafts you can review before doing anything on the real FPL site.</p>
-          <button class="local-btn active" onclick="ensurePlanDraft();renderPlan();">Start from my current squad</button>
-        </div>`;
-    return el.innerHTML;
-  }
-
-  const computed = planComputedState();
-  const deadlineGw = state.fixtures && state.fixtures.find(g => g.gameweek === state.planViewGw);
-  const countdown = deadlineGw ? PlannerFixtures.deadlineCountdown(deadlineGw.deadline_time, new Date()) : null;
-  const validation = PlannerRules.validateDraftSquad(computed.squad, state.playersById, computed.bank);
-  const mode = state.planViewMode || "pitch";
-  const projByElement = planProjByElement();
-  const horizonLen = planTimelineHorizonLength();
-  const timelineRows = planTimelineRows(state.planDraft, state.planDraft.baseGameweek, horizonLen, projByElement);
-  const focusGw = state.planTimelineFocusGw || state.planViewGw;
-
+function renderPlanSidebarSheet() {
+  const el = document.getElementById("sheet-content"), f = state.planFilter || (state.planFilter = { query: "", position: "All", fixtureEase: false, watchlistOnly: false });
+  const out = state.playersById[state.planOutId], coming = state.playersById[state.planInId], now = planComputedState(), gws = planHorizonGws(state.planViewGw);
+  if (coming) { el.innerHTML = planWhoGoes(coming, now, gws); return; }
+  const on = (key, label) => `<button class="opt ${f[key] ? "on" : ""}" aria-pressed="${f[key]}" onclick="setPlanFilter('${key}', ${!f[key]})">${label}</button>`;
   el.innerHTML = `
-    <div class="section-title" style="margin-bottom:4px;"><span>Transfer planner</span><span class="link-sm" onclick="location.hash='plan-compare'">Compare drafts &rsaquo;</span></div>
-    <div style="margin:0 0 12px;">${freshnessBadge(freshnessTsOf(state.realSquad) || freshnessTsOf(state.forwardPlan), "model", "Plan")}</div>
-    ${planDraftPickerBlock()}
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
-      <input class="review-select" style="width:auto;flex:1;padding:9px 12px;font-size:12.5px;" value="${escapeHtml(state.planDraft.name)}" onchange="planRenameDraft(this.value)">
-      <button class="local-btn" style="margin:0;" onclick="planDuplicateDraft()">Duplicate</button>
-      <button class="local-btn" style="margin:0;" onclick="planDeleteDraft('${state.planDraft.id}')">Delete</button>
+    <div class="yours">
+    ${out ? sheetHead(escapeHtml(out.web_name), `${escapeHtml(out.team_name || out.team || "")} ${escapeHtml(out.position || "")}, ${fmtMoney(out.price)}. In your draft for GW${state.planViewGw}.`) : sheetHead("Find a player", `For GW${state.planViewGw} of ${escapeHtml(state.planDraft.name)}. Tap one to bring him in.`)}
+    ${out ? planPlayerActions(out, now) : ""}
+    ${out ? `<h3 class="sheet-h">Replace him <small>You can spend ${planMoney(now.bank + out.price)}</small></h3>` : ""}
+    <div class="field-icon">${icon("search", 20)}<input class="field" id="plan-sidebar-search" type="search" autocomplete="off" aria-label="Search by name" placeholder="${out ? `Search ${escapeHtml(out.position)} players` : "Search players"}" value="${escapeHtml(f.query)}"></div>
+    <div class="opts" style="margin-top:10px;">
+      ${out ? "" : ["All", ...PlannerRules.POSITIONS].map(pos => `<button class="opt ${pos === f.position ? "on" : ""}" aria-pressed="${pos === f.position}" onclick="setPlanFilter('position', '${pos}')">${pos}</button>`).join("")}
+      ${on("fixtureEase", "Easy next 3 games")}${on("watchlistOnly", "Watchlist")}
     </div>
-    ${state.planSaveError ? `<div class="flag-banner severe">${escapeHtml(state.planSaveError)}</div>` : ""}
-
-    <div class="section-title" style="color:var(--on-dark);margin-bottom:8px;"><span>Gameweek timeline</span></div>
-    <div class="plan-horizon-switch" role="group" aria-label="Timeline horizon">
-      ${PLAN_TIMELINE_HORIZONS.map(n => `<button class="${horizonLen === n ? "active" : ""}" aria-pressed="${horizonLen === n ? "true" : "false"}" onclick="setPlanTimelineHorizon(${n})">${n} GW</button>`).join("")}
-    </div>
-    ${timelineRows.length ? planTimelineHtml(timelineRows, state.planDraft.baseGameweek, focusGw) : `<p class="empty-state">No further gameweeks to plan.</p>`}
-    ${planSummaryCard(computed, projByElement, timelineRows)}
-    ${planWhyThisPlanBlock(computed, timelineRows)}
-
-    <div class="gw-switch" style="margin:0 auto 6px;width:fit-content;">
-      <button class="gw-btn" ${state.planViewGw <= state.planDraft.baseGameweek ? "disabled" : ""} onclick="shiftPlanGw(-1)" aria-label="Previous gameweek"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-      <span class="gw-label">GW ${state.planViewGw}</span>
-      <button class="gw-btn" ${state.planViewGw >= PlannerModel.LAST_GAMEWEEK ? "disabled" : ""} onclick="shiftPlanGw(1)" aria-label="Next gameweek"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
-    </div>
-    ${countdown ? `<p style="text-align:center;font-size:10.5px;color:var(--on-dark-dim);margin:0 0 14px;">${countdown.isPast ? "Deadline has passed" : `Deadline in ${countdown.days}d ${countdown.hours}h ${countdown.minutes}m`}</p>` : `<p style="text-align:center;font-size:10.5px;color:var(--on-dark-dim);margin:0 0 14px;">No deadline data for this gameweek.</p>`}
-    ${planTeamInfoBlock(computed)}
-    ${planChipRowBlock(computed)}
-    ${!validation.valid ? `<div class="flag-banner severe">${validation.warnings.map(w => escapeHtml(w.message)).join("<br>")}</div>` : ""}
-    ${planPendingBlock()}
-    ${planTransferHistoryBlock()}
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;">
-      <div class="view-toggle">
-        <button class="${mode === "pitch" ? "active" : ""}" onclick="setPlanViewMode('pitch')">Pitch</button>
-        <button class="${mode === "list" ? "active" : ""}" onclick="setPlanViewMode('list')">List</button>
-      </div>
-      <span style="display:flex;gap:8px;">
-        <button class="local-btn" style="margin:0;" onclick="location.hash='plan-sidebar'">Search players</button>
-        <button class="local-btn" style="margin:0;" onclick="location.hash='plan-suggestions'">Suggest transfer</button>
-      </span>
-    </div>
-    <p style="font-size:10px;color:var(--on-dark-dim);margin:8px 0 12px;">Tap a player to transfer them out, then pick a replacement &mdash; or drag one player onto another to swap them between the starting XI and bench.</p>
-    ${mode === "pitch" ? planPitchHtml(computed) : planListHtml(computed)}
-    <p style="font-size:10.5px;color:var(--on-dark-dim);line-height:1.6;margin-top:14px;">
-      Local workspace only &mdash; nothing here is ever submitted to FPL.
-    </p>
-  `;
-  return el.innerHTML;
+    <p class="fine" style="margin:10px 0;">${PlannerSolver.hasProjections(planProjByElement()) ? `Expected points over GW${gws[0]} to GW${gws[gws.length - 1]}${out ? `. ${escapeHtml(out.web_name)} has ${PlannerSolver.horizonEp(planProjByElement(), out.id, gws).toFixed(1)}` : ""}.` : "No projections have been published yet, so there are no expected points to show."}</p>
+    <div id="plan-find"></div>
+    <p class="fine sheet-end">Changes stay in this draft, on this device. Nothing is submitted to FPL.</p>
+    </div>`;
+  renderPlanFind();
+  document.getElementById("plan-sidebar-search").oninput = e => { f.query = e.target.value; renderPlanFind(); };
+}
+function setPlanFilter(key, value) {
+  state.planFilter[key] = value;
+  renderPlanSidebarSheet();
 }
 
-/** "Why this plan?" -- mirrors playerWhyLine()'s own approach of synthesizing an explanation
- * purely from real, already-computed fields (never inventing a number). Summarizes across the
- * whole visible timeline rather than one cell: how many transfers/hits/chips it contains and
- * whether the model currently sees a better single move available right now. */
-function planWhyThisPlanBlock(computed, rows) {
-  const bits = [];
-  const totalTransfers = rows.reduce((sum, r) => sum + r.transferPairs.length, 0);
-  const totalCost = rows.reduce((sum, r) => sum + r.transferCost, 0);
-  const chipRows = rows.filter(r => r.chip);
-  const invalidRows = rows.filter(r => !r.isValid);
-  if (totalTransfers === 0 && !chipRows.length) {
-    bits.push("this plan currently holds your squad with no transfers or chips across the visible timeline");
-  } else {
-    if (totalTransfers) bits.push(`${totalTransfers} transfer${totalTransfers === 1 ? "" : "s"} planned across GW${rows[0].gw}&ndash;${rows[rows.length - 1].gw}`);
-    if (totalCost) bits.push(`totalling a ${totalCost}-point hit cost`);
-    if (chipRows.length) bits.push(`${chipRows.map(r => `${CHIP_LABELS[r.chip]} in GW${r.gw}`).join(", ")} planned`);
-  }
-  if (invalidRows.length) bits.push(`${invalidRows.length} gameweek${invalidRows.length === 1 ? "" : "s"} in this window currently break${invalidRows.length === 1 ? "s" : ""} a squad rule and need attention before they're playable`);
-  const gw19 = PlannerModel.checkGw19Deadline(state.planViewGw, computed.chipsUsedSet1);
-  if (gw19.urgent) bits.push(`chip set 1 closes at the GW19 deadline with ${gw19.unusedSet1Chips.length} chip${gw19.unusedSet1Chips.length === 1 ? "" : "s"} still unused`);
+function renderPlanFind() {
+  const f = state.planFilter, gw = state.planViewGw, out = state.playersById[state.planOutId], now = planComputedState(), proj = planProjByElement(), gws = planHorizonGws(gw);
+  const owned = new Set(now.squad.map(h => h.playerId)), watched = new Set(loadPlanWatchlist()), q = f.query.trim().toLowerCase();
+  let pool = out ? PlannerSolver.candidatesForSlot(out, state.players, { bank: now.bank, ownedIds: owned }) : state.players.slice();
+  if (!out && f.position !== "All") pool = pool.filter(p => p.position === f.position);
+  if (q) pool = pool.filter(p => p.web_name.toLowerCase().includes(q) || (p.full_name || "").toLowerCase().includes(q));
+  if (f.watchlistOnly) pool = pool.filter(p => watched.has(p.id));
+  if (f.fixtureEase) pool = PlannerFixtures.playersByFixtureEase(pool, { gameweeks: state.fixtures }, gw, 3, 2.5).map(r => r.player);
+  const worth = p => PlannerSolver.horizonEp(proj, p.id, gws), has = PlannerSolver.hasProjections(proj), base = out ? worth(out) : 0;
+  const best = pool.map(p => ({ p, ep: worth(p) })).sort((a, b) => b.ep - a.ep), shown = best.slice(0, 60);
+  const row = ({ p, ep }) => {
+    const mine = !out && owned.has(p.id), stop = out ? planClubLimit(p, out, now) : "", star = watched.has(p.id);
+    return `
+      <div class="row find">
+        <button class="find-go" ${stop ? "disabled" : ""} onclick="${out ? `planTransfer([{ outId: ${out.id}, inId: ${p.id} }])` : mine ? `planPick(${p.id});renderPlanSidebarSheet()` : `planBringIn(${p.id})`}">
+          ${kit(p.team, 30)}
+          <span class="row-main"><span class="row-t">${escapeHtml(p.web_name)}</span>${mine ? ` <span class="tag tag-you">In your draft</span>` : ""}${isFlagged(p) ? ` <span class="tag ${isSevereFlag(p) ? "tag-out" : "tag-hot"}">${icon("alert", 12)}${INJURY_STATUS_LABEL[p.status]}</span>` : ""}
+            <span class="row-s">${stop || `${fmtMoney(p.price)}, ${p.selected_by_percent ?? "&ndash;"}% owned`}</span>
+            <span class="find-fix">${fixturesForClub(p.team, gw, 3).map(fixtureChip).join("")}</span></span>
+          <span class="row-v">${has ? ep.toFixed(1) : "&ndash;"}${has && out ? `<small class="${ep - base >= 0.05 ? "up" : ep - base <= -0.05 ? "down" : ""}">${signed(ep - base)}</small>` : ""}</span>
+        </button>
+        <button class="icon-btn find-star ${star ? "on" : ""}" aria-pressed="${star}" aria-label="${escapeHtml(p.web_name)} on your watchlist" onclick="togglePlanWatchlist(${p.id})">${icon("star", 20)}</button>
+      </div>`;
+  };
+  document.getElementById("plan-find").innerHTML = shown.length ? `<div class="rows">${shown.map(row).join("")}</div>${best.length > shown.length ? `<p class="fine" style="padding-top:8px;">The best ${shown.length} of ${best.length}. Search to find anyone else.</p>` : ""}`
+    : `<p class="empty">${f.watchlistOnly && !watched.size ? "Your watchlist is empty. Tap a star to add someone." : "Nobody matches."}</p>`;
+}
+// Why FPL would refuse this swap, or "". Price is already dealt with by the list it is used on.
+function planClubLimit(p, out, now) {
+  const same = now.squad.filter(h => h.playerId !== out.id && (state.playersById[h.playerId] || {}).team === p.team).length;
+  return same >= PlannerRules.MAX_PER_CLUB ? `You already have ${same} from ${escapeHtml(p.team_name || p.team)}` : "";
+}
+function planBringIn(id) {
+  state.planInId = id;
+  renderPlanSidebarSheet();
+  document.getElementById("sheet-dialog").scrollTop = 0;
+}
+
+// What else can happen to the player you tapped: the armband, or changing places with someone he may swap with.
+function planPlayerActions(p, now) {
+  const h = now.squad.find(x => x.playerId === p.id);
+  if (!h) return "";
+  const swaps = planSwapOptions(p.id), scored = plannerGameweeks().includes(now.gameweek);
   return `
-    <div class="plan-why">
-      <div class="card-title" style="margin-bottom:6px;">Why this plan?</div>
-      <p class="explain-line">${bits.join("; ")}.</p>
+    <div class="pick-acts">
+      ${h.inXI ? `<button class="btn" ${h.isCaptain ? "disabled" : ""} onclick="planArmband(${p.id})">${h.isCaptain ? "Is captain" : "Captain him"}</button><button class="btn" ${h.isVice ? "disabled" : ""} onclick="planArmband(${p.id}, true)">${h.isVice ? "Is vice" : "Vice-captain"}</button>` : ""}
+      <a class="btn" href="#player-${p.id}">His page</a>
+    </div>
+    ${swaps.length ? `<p class="label" style="margin-top:16px;">${h.inXI ? "Bench him for" : "Start him instead of"}</p>
+      <div class="opts">${swaps.map(s => `<button class="opt" onclick="planSwap(${p.id}, ${s.id})">${escapeHtml(planName(s.id))}${scored ? ` <span class="soft">${s.ep.toFixed(1)}</span>` : ""}</button>`).join("")}</div>` : ""}`;
+}
+
+function planWhoGoes(p, now, gws) {
+  const proj = planProjByElement(), worth = id => PlannerSolver.horizonEp(proj, id, gws), has = PlannerSolver.hasProjections(proj);
+  const rows = now.squad.map(h => ({ h, q: state.playersById[h.playerId] })).filter(x => x.q && x.q.position === p.position).sort((a, b) => worth(a.q.id) - worth(b.q.id));
+  return `
+    <div class="yours">
+    ${sheetHead(`Bring in ${escapeHtml(p.web_name)}`, `${escapeHtml(p.team_name || p.team || "")} ${escapeHtml(p.position || "")}, ${fmtMoney(p.price)}${has ? `, ${worth(p.id).toFixed(1)} expected points over GW${gws[0]} to GW${gws[gws.length - 1]}` : ""}. Who makes way?`)}
+    ${rows.every(x => p.price - now.bank - x.q.price > 1e-9) ? `<div class="note" style="margin-bottom:12px;">${icon("info", 18)}<span>Selling any one of these leaves you short. Free up some money with another move first, or look under two at once in <a href="#plan-suggestions">Suggest a move</a>.</span></div>` : ""}
+    <div class="rows">${rows.map(({ h, q }) => {
+      const short = p.price - now.bank - q.price, stop = short > 1e-9 ? `Leaves you £${short.toFixed(1)}m short` : planClubLimit(p, q, now);
+      return `<button class="row" ${stop ? "disabled" : ""} onclick="planTransfer([{ outId: ${q.id}, inId: ${p.id} }])">${kit(q.team, 30)}<span class="row-main"><span class="row-t">${escapeHtml(q.web_name)}</span><br><span class="row-s">${fmtMoney(q.price)}${h.inXI ? "" : ", bench"}${stop ? `. ${stop}` : ""}</span></span><span class="row-v">${has ? `${worth(q.id).toFixed(1)}<small class="${worth(p.id) >= worth(q.id) ? "up" : "down"}">${signed(worth(p.id) - worth(q.id))}</small>` : "&ndash;"}</span></button>`;
+    }).join("")}</div>
+    <div class="sheet-acts"><button class="btn" onclick="planBringIn(null)">${icon("arrow-left", 17)}Back to the list</button><a class="btn" href="#player-${p.id}">${escapeHtml(p.web_name)}'s page</a></div>
+    <p class="fine sheet-end">Changes stay in this draft, on this device. Nothing is submitted to FPL.</p>
     </div>`;
 }
+
+// ---- suggestions: the best one and two transfers for the squad in this draft. Two at once takes a moment on a
+// phone, so it is worked out after the sheet is up.
+function openPlanSuggestionsSheet() {
+  planSheet(renderPlanSuggestionsSheet);
+  if (document.getElementById("plan-pairs")) setTimeout(renderPlanPairs, 60);
+}
+
+function planSuggestOptions(now, max) {
+  return { horizonGameweeks: planHorizonGws(state.planViewGw), freeTransfersAvailable: now.unlimitedTransfersThisGw ? 999 : Math.max(0, now.freeTransfersAvailable - now.transfersMadeThisGw),
+    lockedIds: new Set(loadLocalState(state.accountId).lockedIds || []), maxSuggestions: max };
+}
+const planSuggestRow = (pairs, net, cost) => `
+  <div class="row find"><button class="find-go" onclick="planTransfer([${pairs.map(p => `{ outId: ${p.outId}, inId: ${p.inId} }`).join(", ")}])"><span class="row-main week-do">${pairs.map(p => swapLine(p.outId, p.inId)).join("")}</span><span class="row-v up">${signed(net)}${cost ? `<small>after a \u2212${cost} hit</small>` : ""}</span></button>
+    ${pairs.length === 1 ? `<a class="icon-btn" href="#why-swap-${pairs[0].outId}-${pairs[0].inId}" aria-label="More about ${escapeHtml(planName(pairs[0].outId))} to ${escapeHtml(planName(pairs[0].inId))}">${icon("info", 20)}</a>` : ""}</div>`;
+
+function renderPlanSuggestionsSheet() {
+  const el = document.getElementById("sheet-content"), gw = state.planViewGw, now = planComputedState(), proj = planProjByElement(), gws = planHorizonGws(gw);
+  if (!PlannerSolver.hasProjections(proj)) {
+    el.innerHTML = `${sheetHead("Suggest a move")}<p class="empty">Suggestions need projections, and none have been published yet. Check back after the next run.</p>`;
+    return;
+  }
+  const one = PlannerSolver.suggestTransfers(now, state.playersById, state.players, proj, planSuggestOptions(now, 8));
+  const hold = PlannerSolver.squadPoints(now.squad.map(h => h.playerId), state.playersById, proj, gws);
+  el.innerHTML = `
+    <div class="yours">
+    ${sheetHead("Suggest a move", `For GW${gw} of ${escapeHtml(state.planDraft.name)}, by the points it adds up to GW${gws[gws.length - 1]} after any hit. Tap one to make it.`)}
+    <h3 class="sheet-h">One transfer</h3>
+    ${one.length ? `${bars([{ label: "Hold", value: hold }, { label: `${one[0].outName} \u2192 ${one[0].inName}`, value: hold + one[0].net, cls: "you" }])}
+      <p class="fine" style="margin:8px 0 12px;">Playing the best eleven and captain each week.</p>
+      <div class="rows">${one.map(s => planSuggestRow([s], s.net, s.cost)).join("")}</div>` : `<p class="small">Holding is better than any single transfer here.</p>`}
+    <h3 class="sheet-h">Two at once</h3>
+    <div id="plan-pairs"><p class="small">Working out the pairs&hellip;</p></div>
+    <p class="fine sheet-end">A quick search for this draft: one or two moves, this week only. Players you have locked are left out. The engine's own plan weighs every transfer and chip together.</p>
+    </div>`;
+}
+function renderPlanPairs() {
+  const el = document.getElementById("plan-pairs");
+  if (!el) return;
+  const now = planComputedState(), two = PlannerSolver.suggestMultiTransfers(now, state.playersById, state.players, planProjByElement(), planSuggestOptions(now, 6));
+  el.innerHTML = two.length ? `<div class="rows">${two.map(s => planSuggestRow(s.outIds.map((outId, i) => ({ outId, inId: s.inIds[i] })), s.net, s.cost)).join("")}</div>` : `<p class="small">No pair of transfers adds points here.</p>`;
+}
+
+// ---- one gameweek of the draft: its chip, its money and its moves. #plan-gw-N also turns the tab to that week.
+function openPlanTimelineCell(gw) {
+  planSheet(() => {
+    if (Number.isFinite(gw)) setPlanGw(gw);
+    renderPlanTimelineCellSheet(state.planViewGw);
+  });
+}
+
+function renderPlanTimelineCellSheet(gw) {
+  const draft = state.planDraft, row = planTimelineRows(draft, gw, 1, planProjByElement())[0], now = row.computed, countdown = countdownText(((state.fixtures || []).find(g => g.gameweek === gw) || {}).deadline_time);
+  const warn = PlannerModel.checkGw19Deadline(gw, now.chipsUsedSet1), names = listOf(warn.unusedSet1Chips.map(c => CHIP_LABELS[c])), engine = new Map(((state.realSquad && state.realSquad.chip_plan) || []).map(c => [c.chip, c.gameweek]));
+  const chip = type => {
+    const on = now.activeChip === type, planned = planChipWeek(draft, type, gw), open = on || planned || PlannerModel.canAssignChip(draft, gw, type).allowed;
+    const says = on ? `Playing it in GW${gw}. Tap to take it out.` : planned ? `Planned for GW${planned}. Tap to move it here.` : !open ? `Already played${PlannerModel.chipSetFor(gw) === "set1" ? ", back from GW20" : ""}.` : engine.has(type) ? `Not planned here. The engine has it in GW${engine.get(type)}.` : "Not planned yet.";
+    return `<button class="row chip-row ${on ? "on" : ""}" aria-pressed="${on}" ${open ? "" : "disabled"} onclick="planToggleChip('${type}')"><span class="strip-a ${on ? "chip" : ""}">${icon(type, 20)}</span><span class="row-main"><span class="row-t">${CHIP_LABELS[type]}</span><br><span class="row-s">${says}</span></span>${on ? icon("check", 20) : ""}</button>`;
+  };
+  const line = (label, value) => `<div class="row"><span class="row-main row-t">${label}</span><span class="row-v">${value}</span></div>`;
+  document.getElementById("sheet-content").innerHTML = `
+    <div class="yours" id="plan-gw-body">
+    ${sheetHead(`Gameweek ${gw}`, `${escapeHtml(draft.name)}. ${countdown || "No deadline set yet"}.`)}
+    ${row.isValid ? "" : `<div class="note note-out">${icon("alert", 18)}<span><b>This squad isn't allowed.</b> ${row.warnings.map(w => escapeHtml(w.message)).join(". ")}.</span></div>`}
+    <h3 class="sheet-h">Chip</h3>
+    ${warn.urgent ? `<div class="note note-hot" style="margin-bottom:12px;">${icon("clock", 18)}<span><b>${names}</b> expire${warn.unusedSet1Chips.length === 1 ? "s" : ""} after GW19. ${warn.gameweeksUntilGw19 ? `${warn.gameweeksUntilGw19 + 1} gameweeks left, counting this one.` : "This is the last week."}</span></div>` : ""}
+    ${warn.forfeitedNow ? `<div class="note" style="margin-bottom:12px;">${icon("info", 18)}<span>${names} went unused by GW19 in this draft, so that set is gone. These are the second set.</span></div>` : ""}
+    <div class="rows">${PlannerModel.ALL_CHIP_TYPES.map(chip).join("")}</div>
+    ${planMovesBlock(row)}
+    <h3 class="sheet-h">Money</h3>
+    <div class="rows kv">
+      ${line("Bank", planMoney(now.bank))}
+      ${line("Squad value", fmtMoney(PlannerModel.squadValue(now.squad, state.playersById)))}
+      ${line("Squad and bank together", planMoney(PlannerModel.spendingPower(now.squad, now.bank, state.playersById)))}
+    </div>
+    <p class="fine sheet-end">This is a draft on this device. Nothing here is submitted to FPL: make any real transfer, or play any chip, on the official site.</p>
+    </div>`;
+}
+
+// ---- every draft side by side, and everything you can do with one ------------------------------------
+function openPlanCompareSheet() { planSheet(renderPlanCompareSheet); }
+
+function renderPlanCompareSheet() {
+  const drafts = planMyDrafts(), open = state.planDraft, list = drafts.some(d => d.id === open.id) ? drafts : [open, ...drafts], engine = planEngineTotal();
+  const totals = list.map(d => ({ d, t: planTotal(d) })).sort((a, b) => b.t.points - a.t.points), max = Math.max(1, engine || 0, ...totals.map(x => x.t.points));
+  const bar = (points, cls) => `<span class="hbar ${cls}"><span class="hbar-t"><i style="width:${(100 * Math.max(0, points) / max).toFixed(1)}%"></i></span></span>`;
+  document.getElementById("sheet-content").innerHTML = `
+    <div class="yours" id="plan-drafts">
+    ${sheetHead("Your drafts", `Expected points from ${spanName()}, after any hits.`)}
+    ${spanPicker()}
+    <div class="rows draft-list">${totals.map(({ d, t }) => `
+      <button class="row" aria-current="${d.id === open.id}" onclick="planSwitchDraft('${d.id}')">
+        <span class="row-main"><span class="row-t">${escapeHtml(d.name)}</span>${d.id === open.id ? ` <span class="tag tag-you">Open</span>` : ""}
+          <span class="row-s">${planSays(t)}. ${planMoney(t.last.bank)} in the bank, squad worth ${fmtMoney(PlannerModel.squadValue(t.last.squad, state.playersById))}</span>${t.scored ? bar(t.points, "you") : ""}</span>
+        <span class="row-v">${t.scored ? t.points.toFixed(1) : "&ndash;"}</span>
+      </button>`).join("")}
+      ${engine != null ? `<div class="row"><span class="row-main"><span class="row-t">The engine's plan</span><span class="row-s">Added up the same way, for comparison</span>${bar(engine, "")}</span><span class="row-v">${engine.toFixed(1)}</span></div>` : ""}
+    </div>
+    ${engine == null && planSpan() > 6 ? `<p class="fine" style="padding-top:8px;">The engine plans six gameweeks ahead, so it isn't in this one.</p>` : ""}
+    <h3 class="sheet-h">New draft</h3>
+    <div class="rows">
+      ${state.team ? `<button class="row" onclick="planNewDraft('live')">${icon("team", 21)}<span class="row-main"><span class="row-t">From your team now</span><br><span class="row-s">A clean start from your real squad</span></span>${icon("plus", 18)}</button>` : ""}
+      ${forwardPlanForEntity(String(state.accountId)) && state.team ? `<button class="row" onclick="planNewDraft('engine')">${icon("plan", 21)}<span class="row-main"><span class="row-t">From the engine's plan</span><br><span class="row-s">Its transfers, chips and line-ups, to change as you like</span></span>${icon("plus", 18)}</button>` : ""}
+      <button class="row" onclick="planNewDraft('current')">${icon("compare", 21)}<span class="row-main"><span class="row-t">From this draft in GW${state.planViewGw}</span><br><span class="row-s">Keeps what you have done so far and starts again from that week</span></span>${icon("plus", 18)}</button>
+    </div>
+    <h3 class="sheet-h">This draft</h3>
+    <label class="label" for="plan-draft-name">Name</label>
+    <input class="field" id="plan-draft-name" value="${escapeHtml(open.name)}" maxlength="40" autocomplete="off" onchange="planRenameDraft(this.value)">
+    <div class="sheet-acts" style="margin-top:12px;"><button class="btn" onclick="planNewDraft('copy')">${icon("copy", 18)}Duplicate</button><button class="btn" onclick="planDeleteDraft('${open.id}')">${icon("trash", 18)}Delete</button></div>
+    <p class="fine sheet-end">Up to five drafts are kept, on this device only. None of them is ever submitted to FPL.</p>
+    </div>`;
+}
+
+const CHIP_LABELS = { wildcard: "Wildcard", free_hit: "Free Hit", bench_boost: "Bench Boost", triple_captain: "Triple Captain" };
 
 // ============================================================
 // FIXTURES
