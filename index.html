@@ -161,7 +161,7 @@
   .strip-a{display:flex;align-items:center;justify-content:center;gap:2px;height:26px;min-width:26px;border-radius:7px;font-weight:700;color:var(--ink-2);}
   .strip-a.chip{background:var(--hot-fill);color:#201500;}
 
-  .board-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;} .board-acts .board-go{flex:1 1 150px;width:auto;margin:0;padding:0 12px;}
+  .board-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;} .board-acts .board-go{flex:1 1 150px;width:auto;margin:0;padding:0 8px;gap:6px;font-size:14.5px;}
   .board-go.second{background:var(--board-2);color:var(--board-ink);box-shadow:inset 0 0 0 1px var(--board-line);}
   .home-stand{margin-top:var(--s-3);}
   .live-games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;}
@@ -2282,8 +2282,8 @@ function movesThisWeekCard() {
   const capPlayer = cr && (state.playersById[cr.recommended_id] || state.playersById[playerIdByName(cr.recommended_name)]);
   const plan = planThisWeek(), vice = plan && plan.squad.find(p => p.is_vice);
   const risky = moves.map(r => [r.player_in, riskForPlayerName(r.player_in)]).filter(([, risk]) => risk);
-  const act = [moves.length || rebuild ? `<a class="board-go" href="${FPL_TRANSFERS_URL}" target="_blank" rel="noopener" onclick="openedFpl(${gw})">${rebuild ? `Play ${rebuild}` : moves.length > 1 ? "Make transfers" : "Make transfer"}${icon("out", 17)}</a>` : "",
-    `<a class="board-go ${moves.length || rebuild ? "second" : ""}" href="${FPL_MY_TEAM_URL}" target="_blank" rel="noopener" onclick="openedFpl(${gw})">${cr && !cr.matches_current ? (chip && !rebuild ? "Set captain and chip" : "Set captain") : chip && !rebuild ? `Play ${CHIP_LABELS[chip.chip_type]}` : "Check your team"}${icon("out", 17)}</a>`];
+  const act = [moves.length || rebuild ? `<a class="board-go" href="${FPL_TRANSFERS_URL}" target="_blank" rel="noopener" onclick="openedFpl(${gw})">${rebuild ? `Play ${rebuild}` : moves.length > 1 ? "Make transfers" : "Make transfer"}${icon("out", 15)}</a>` : "",
+    `<a class="board-go ${moves.length || rebuild ? "second" : ""}" href="${FPL_MY_TEAM_URL}" target="_blank" rel="noopener" onclick="openedFpl(${gw})">${cr && !cr.matches_current ? (chip && !rebuild ? "Captain and chip" : "Set captain") : chip && !rebuild ? `Play ${CHIP_LABELS[chip.chip_type]}` : "Check your team"}${icon("out", 15)}</a>`];
   return `
     <div class="board ${state.boardShown ? "" : "goes-up"}">
       ${boardTop(gw)}
@@ -2298,7 +2298,7 @@ function movesThisWeekCard() {
       <div class="board-sec board-duo">
         ${cap ? `<a class="board-pick" href="#why-captain"><span class="board-cap">Captain</span>${who(capPlayer && capPlayer.team, cr.recommended_name)}<p class="board-say">${cr.matches_current ? "Already your captain" : cap.sub}${vice ? `<br>Vice: ${escapeHtml(vice.player_name)}` : ""}</p></a>` : ""}
         ${ch ? `<a class="board-pick" href="#chip-${chip ? chip.chip_type : next ? next.chip : "wildcard"}"><span class="board-cap">Chip</span>
-          <span class="who">${icon(chip ? chip.chip_type : "close", 26)}<span class="who-n" ${chip ? `style="color:var(--led-hot);"` : ""}>${chip ? CHIP_LABELS[chip.chip_type] : "None"}</span></span>
+          <span class="who">${icon(chip ? chip.chip_type : "close", 26)}<span class="who-n ${chip ? nameFit(CHIP_LABELS[chip.chip_type]) : ""}" ${chip ? `style="color:var(--led-hot);"` : ""}>${chip ? CHIP_LABELS[chip.chip_type] : "None"}</span></span>
           <p class="board-say">${chip ? "Play it this week" : next ? `${CHIP_LABELS[next.chip]} is planned for GW${next.gameweek}` : "Save them for now"}</p></a>` : ""}
       </div>
       <div class="board-acts">${act.join("")}</div>
