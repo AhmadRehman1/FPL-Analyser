@@ -1,12 +1,9 @@
 /* planner/solver.js
  *
- * Transfer suggestion engine -- v1 is deliberately a greedy single-transfer search (per the
- * task's own staged scope: "start simple... later become a more exhaustive combinatorial
- * search"), not a full multi-transfer optimizer. Mirrors the shape of the existing backend's
- * search_single_transfer() (src/fpl_quant/transfer_planner.py): for each owned, unlocked
- * player, find the best same-position replacement the manager can actually afford, ranked by
- * (summed EP gain over the horizon) minus (transfer-hit cost), using real per-player xPts from
- * data/dashboard/projections_latest.json when it's available.
+ * Quick what-if suggestions for the Plan tab: the best one- and two-transfer moves for whatever
+ * squad is on screen, valued by the points that squad would actually score. The week's real
+ * recommendation comes from the engine (real_squad_<id>.json); this answers "what if I had
+ * different players?" without a server.
  *
  * Pure and DOM-free: takes plain data in, returns plain data out, so it's testable without a
  * browser and swappable later for a wider search without touching any UI code.
@@ -48,6 +45,32 @@
     return gameweeks.reduce(function (sum, gw) { return sum + (byGw[gw] || 0); }, 0);
   }
 
+  var XI_MIN = { GKP: 1, DEF: 3, MID: 2, FWD: 1 };
+  var XI_MAX = { GKP: 1, DEF: 5, MID: 5, FWD: 3 };
+  var XI_SIZE = 11;
+  var BENCH_RATE = 0.1; // how often a substitute's points end up counting
+
+  /** Points these players would score over `gameweeks`: the best legal XI each week, the captain
+   * twice, and the bench at the rate it gets used. This is what a transfer changes. Comparing two
+   * players' own totals instead makes a dead bench spot look like the best thing to fix. */
+  function squadPoints(playerIds, playersById, projByElement, gameweeks) {
+    return gameweeks.reduce(function (total, gw) {
+      var ranked = playerIds.map(function (id) {
+        var p = playersById[id];
+        return { pos: p ? p.position : null, ep: (projByElement[id] && projByElement[id][gw]) || 0, picked: false };
+      }).filter(function (r) { return r.pos; }).sort(function (a, b) { return b.ep - a.ep; });
+      var count = { GKP: 0, DEF: 0, MID: 0, FWD: 0 }, size = 0, points = 0, best = 0;
+      function pick(r) {
+        r.picked = true; count[r.pos]++; size++; points += r.ep;
+        if (r.ep > best) best = r.ep;
+      }
+      ranked.forEach(function (r) { if (count[r.pos] < XI_MIN[r.pos]) pick(r); });
+      ranked.forEach(function (r) { if (!r.picked && size < XI_SIZE && count[r.pos] < XI_MAX[r.pos]) pick(r); });
+      ranked.forEach(function (r) { if (!r.picked) points += BENCH_RATE * r.ep; });
+      return total + points + best;
+    }, 0);
+  }
+
   /** Whether real projection data actually covers this player pool at all -- lets the UI show
    * "no projections published yet" instead of a silently-zero suggestion list. */
   function hasProjections(projByElement) {
@@ -72,75 +95,69 @@
     });
   }
 
-  /** The greedy single-transfer suggester: for each owned, non-locked player, find their single
-   * best replacement, then rank those suggestions across the whole squad. `state` is a
-   * computeStateAtGameweek()-shaped object ({ squad, bank }); `opts.horizonGameweeks` is the
-   * list of future gameweeks to sum EP over (e.g. the next 5); `opts.lockedIds`/`ignoredIds`
-   * are Sets; `opts.freeTransfersAvailable` decides whether the top suggestion is actually free
-   * or a -4 hit. Returns suggestions sorted best-first, capped at `opts.maxSuggestions` (default
-   * 10). Each suggestion never includes a hit unless the net EP gain (before the hit) still
-   * beats zero, matching the same "isn't the hit itself the point" discipline the backend's own
-   * search applies. */
+  /** The best single replacement for each owned, unlocked player, ranked by how many more points
+   * the squad would score over `opts.horizonGameweeks` (see squadPoints()), minus any hit. `state`
+   * is a computeStateAtGameweek()-shaped object ({ squad, bank }); `opts.lockedIds`/`ignoredIds`
+   * are Sets; `opts.freeTransfersAvailable` decides whether the move is free or a -4 hit. Moves
+   * that don't come out ahead are dropped. At most `opts.maxSuggestions` (default 10). */
   function suggestTransfers(state, playersById, candidates, projByElement, opts) {
     opts = opts || {};
-    var horizonGameweeks = opts.horizonGameweeks || [];
+    var gameweeks = opts.horizonGameweeks || [];
     var lockedIds = opts.lockedIds || new Set();
     var ignoredIds = opts.ignoredIds || new Set();
-    var freeTransfersAvailable = opts.freeTransfersAvailable != null ? opts.freeTransfersAvailable : 0;
-    var maxSuggestions = opts.maxSuggestions || 10;
-    var hitCost = freeTransfersAvailable >= 1 ? 0 : POINTS_PER_HIT;
-
-    var ownedIds = new Set(state.squad.map(function (h) { return h.playerId; }));
+    var maxClubCount = opts.maxClubCount || DEFAULT_MAX_CLUB_COUNT;
+    var hitCost = (opts.freeTransfersAvailable || 0) >= 1 ? 0 : POINTS_PER_HIT;
+    var owned = state.squad.map(function (h) { return h.playerId; });
+    var ownedIds = new Set(owned);
+    var clubs = clubCounts(owned, playersById);
+    var before = squadPoints(owned, playersById, projByElement, gameweeks);
     var suggestions = [];
 
-    state.squad.forEach(function (holding) {
-      if (lockedIds.has(holding.playerId)) return;
-      var outPlayer = playersById[holding.playerId];
-      if (!outPlayer) return;
-      var outEp = horizonEp(projByElement, outPlayer.id, horizonGameweeks);
-      var pool = candidatesForSlot(outPlayer, candidates, { ownedIds: ownedIds, ignoredIds: ignoredIds, bank: state.bank });
-
+    owned.forEach(function (outId) {
+      var outPlayer = playersById[outId];
+      if (!outPlayer || lockedIds.has(outId)) return;
+      var rest = owned.filter(function (id) { return id !== outId; });
       var best = null;
-      pool.forEach(function (inPlayer) {
-        var inEp = horizonEp(projByElement, inPlayer.id, horizonGameweeks);
-        var gain = inEp - outEp;
-        var net = gain - hitCost;
-        if (!best || net > best.net) {
+      candidatesForSlot(outPlayer, candidates, { ownedIds: ownedIds, ignoredIds: ignoredIds, bank: state.bank })
+        .filter(function (p) { return p.team === outPlayer.team || (clubs[p.team] || 0) < maxClubCount; })
+        .map(function (p) { return { player: p, ep: horizonEp(projByElement, p.id, gameweeks) }; })
+        .sort(function (a, b) { return b.ep - a.ep; })
+        .slice(0, SINGLE_SHORTLIST)
+        .forEach(function (c) {
+          var gain = squadPoints(rest.concat(c.player.id), playersById, projByElement, gameweeks) - before;
+          if (best && gain <= best.gain) return;
           best = {
-            outId: outPlayer.id, outName: outPlayer.web_name,
-            inId: inPlayer.id, inName: inPlayer.web_name,
-            gain: gain, cost: hitCost, net: net,
-            priceDelta: inPlayer.price - outPlayer.price,
+            outId: outPlayer.id, outName: outPlayer.web_name, inId: c.player.id, inName: c.player.web_name,
+            gain: gain, cost: hitCost, net: gain - hitCost, priceDelta: c.player.price - outPlayer.price,
           };
-        }
-      });
+        });
       if (best && best.net > 0) suggestions.push(best);
     });
 
     suggestions.sort(function (a, b) { return b.net - a.net; });
-    return suggestions.slice(0, maxSuggestions);
+    return suggestions.slice(0, opts.maxSuggestions || 10);
+  }
+
+  function clubCounts(playerIds, playersById) {
+    var counts = {};
+    playerIds.forEach(function (id) {
+      var p = playersById[id];
+      if (p) counts[p.team] = (counts[p.team] || 0) + 1;
+    });
+    return counts;
   }
 
   // ==========================================================================================
-  // Bounded 2-for-2 combinatorial multi-transfer search -- mirrors
-  // src/fpl_quant/transfer_planner.py's own evaluate_multi_transfers() design (same bound,
-  // same reasoning for it) rather than inventing a separate approach for the frontend. Full
-  // combinatorial explosion at 15 held players x a ~600-player pool is C(15,2)*C(600,2) ~=
-  // 18.9 million outgoing/incoming pairings before even checking position/budget/club-cap
-  // feasibility -- real, but far too slow to run synchronously on a click. Bounding the
-  // INCOMING side to the top candidatePoolLimitPerPosition players per position by horizon EP
-  // (a genuinely low-EP candidate essentially never appears in an EP-maximizing combo) reduces
-  // this to a tractable few hundred thousand combinations. The one real gap this bound
-  // accepts, same as the Python version: a specifically cheap, low-EP player that's the only
-  // way to afford another leg of the same combo within budget can be pruned away by a pure
-  // EP-ranked top-K. Stopped at 2-for-2 for the same reason the backend stops there: C(15,3)*
-  // C(4K,3) runs into the billions even after pruning, and real FPL play essentially never
-  // makes 3+ simultaneous incremental transfers outside a Wildcard/Free Hit (a full-squad
-  // rebuild, not an incremental combo -- out of this module's scope).
+  // Two transfers at once. Every pair of sales against every pair of buys is far too many to try on
+  // a phone, so the buys are limited to the best few per position, all combinations are ranked by a
+  // quick estimate, and the best of those are valued exactly with squadPoints(). Three or more at
+  // once is the engine's job (src/fpl_quant/engine/planner.py), not this screen's.
   // ==========================================================================================
 
   var DEFAULT_CANDIDATE_POOL_LIMIT_PER_POSITION = 20;
   var DEFAULT_MAX_CLUB_COUNT = 3;
+  var SINGLE_SHORTLIST = 12; // replacements valued in full for each player sold
+  var PAIR_SHORTLIST = 300;  // two-for-two combinations valued in full
 
   /** Top-K candidates PER POSITION by horizon EP, among players not owned/locked/ignored --
    * the incoming side of a multi-transfer combo search. Exposed on its own (not just inlined
@@ -174,102 +191,75 @@
     return out;
   }
 
-  /** The 2-for-2 search itself: sell any 2 currently-held, unlocked players; buy any 2 real,
-   * unignored candidates whose combined POSITION MULTISET exactly matches the two sold (squad
-   * position quotas are fixed, so a legal swap's incoming positions must balance the outgoing
-   * ones as a set, not player-for-player by a specific pairing) -- ranked by combined net value
-   * over the horizon, exactly like suggestTransfers() but for the combination as a whole, not
-   * two independent single transfers. `state`/`playersById`/`candidates`/`projByElement` and
-   * `opts.horizonGameweeks`/`lockedIds`/`ignoredIds`/`freeTransfersAvailable` match
-   * suggestTransfers()'s own signature; `opts.maxClubCount` defaults to the real FPL cap (3),
-   * `opts.candidatePoolLimitPerPosition` to 20, `opts.maxSuggestions` to 10. */
+  /** Sell any 2 held, unlocked players and buy any 2 unignored ones in the same positions, ranked
+   * by how many more points the squad would score over the horizon minus any hit. Arguments match
+   * suggestTransfers(); `opts.candidatePoolLimitPerPosition` defaults to 20. */
   function suggestMultiTransfers(state, playersById, candidates, projByElement, opts) {
     opts = opts || {};
-    var horizonGameweeks = opts.horizonGameweeks || [];
+    var gameweeks = opts.horizonGameweeks || [];
     var lockedIds = opts.lockedIds || new Set();
     var ignoredIds = opts.ignoredIds || new Set();
-    var freeTransfersAvailable = opts.freeTransfersAvailable != null ? opts.freeTransfersAvailable : 0;
     var maxClubCount = opts.maxClubCount || DEFAULT_MAX_CLUB_COUNT;
-    var maxSuggestions = opts.maxSuggestions || 10;
     var bank = state.bank || 0;
+    var cost = Math.max(0, 2 - (opts.freeTransfersAvailable || 0)) * POINTS_PER_HIT;
 
-    // Exactly 2 transfers are made in any combo this function considers; a hit is only
-    // charged for transfers beyond whatever's currently free, same max(0, n - free) rule
-    // suggestTransfers() applies at n=1, generalized here at n=2.
-    var hits = Math.max(0, 2 - freeTransfersAvailable);
-    var transferCost = hits * POINTS_PER_HIT;
+    var owned = state.squad.map(function (h) { return h.playerId; });
+    var clubs = clubCounts(owned, playersById);
+    function value(ids) { return squadPoints(ids, playersById, projByElement, gameweeks); }
+    var before = value(owned);
 
-    var ownedIds = new Set(state.squad.map(function (h) { return h.playerId; }));
-    var heldClubCounts = {};
-    state.squad.forEach(function (h) {
-      var p = playersById[h.playerId];
-      if (p) heldClubCounts[p.team] = (heldClubCounts[p.team] || 0) + 1;
-    });
-
-    var sellable = state.squad
-      .filter(function (h) { return !lockedIds.has(h.playerId); })
-      .map(function (h) { return playersById[h.playerId]; })
-      .filter(Boolean)
-      .map(function (p) { return { player: p, ep: horizonEp(projByElement, p.id, horizonGameweeks) }; });
-
-    var incoming = boundedIncomingPool(candidates, projByElement, horizonGameweeks, {
-      excludeIds: new Set([...ownedIds, ...ignoredIds]),
-      candidatePoolLimitPerPosition: opts.candidatePoolLimitPerPosition,
+    // each player's worth to THIS squad: what selling him loses, what adding him would bring
+    var sellable = owned.filter(function (id) { return playersById[id] && !lockedIds.has(id); }).map(function (id) {
+      return { player: playersById[id], worth: before - value(owned.filter(function (x) { return x !== id; })) };
     });
     var incomingByPosition = {};
-    incoming.forEach(function (c) { (incomingByPosition[c.player.position] = incomingByPosition[c.player.position] || []).push(c); });
-
-    var results = [];
-    pairs(sellable).forEach(function (outPair) {
-      var outA = outPair[0], outB = outPair[1];
-      var combinedPriceOut = outA.player.price + outB.player.price;
-      var combinedEpOut = outA.ep + outB.ep;
-      var posSorted = [outA.player.position, outB.player.position].sort();
-
-      var inPairs;
-      if (posSorted[0] === posSorted[1]) {
-        inPairs = pairs(incomingByPosition[posSorted[0]] || []);
-      } else {
-        inPairs = [];
-        (incomingByPosition[posSorted[0]] || []).forEach(function (x) {
-          (incomingByPosition[posSorted[1]] || []).forEach(function (y) { inPairs.push([x, y]); });
-        });
-      }
-
-      inPairs.forEach(function (inPair) {
-        var inX = inPair[0], inY = inPair[1];
-        var combinedPriceIn = inX.player.price + inY.player.price;
-        if (combinedPriceIn > combinedPriceOut + bank + 1e-9) return;
-
-        var deltas = {};
-        [outA.player, outB.player].forEach(function (p) { deltas[p.team] = (deltas[p.team] || 0) - 1; });
-        [inX.player, inY.player].forEach(function (p) { deltas[p.team] = (deltas[p.team] || 0) + 1; });
-        var breaksClubCap = Object.keys(deltas).some(function (club) {
-          return (heldClubCounts[club] || 0) + deltas[club] > maxClubCount;
-        });
-        if (breaksClubCap) return;
-
-        var combinedEpIn = inX.ep + inY.ep;
-        var gain = combinedEpIn - combinedEpOut;
-        var net = gain - transferCost;
-        if (net <= 0) return;
-        results.push({
-          outIds: [outA.player.id, outB.player.id], outNames: [outA.player.web_name, outB.player.web_name],
-          inIds: [inX.player.id, inY.player.id], inNames: [inX.player.web_name, inY.player.web_name],
-          combinedPriceOut: combinedPriceOut, combinedPriceIn: combinedPriceIn,
-          gain: gain, cost: transferCost, net: net,
-        });
-      });
+    boundedIncomingPool(candidates, projByElement, gameweeks, {
+      excludeIds: new Set([...owned, ...ignoredIds]), candidatePoolLimitPerPosition: opts.candidatePoolLimitPerPosition,
+    }).forEach(function (c) {
+      c.worth = value(owned.concat(c.player.id)) - before;
+      (incomingByPosition[c.player.position] = incomingByPosition[c.player.position] || []).push(c);
     });
 
+    var combos = [];
+    pairs(sellable).forEach(function (sold) {
+      var a = sold[0], b = sold[1], posA = a.player.position, posB = b.player.position;
+      var poolA = incomingByPosition[posA] || [], poolB = incomingByPosition[posB] || [], bought = [];
+      if (posA === posB) bought = pairs(poolA);
+      else poolA.forEach(function (x) { poolB.forEach(function (y) { bought.push([x, y]); }); });
+      var money = a.player.price + b.player.price + bank;
+      bought.forEach(function (pair) {
+        var x = pair[0], y = pair[1];
+        if (x.player.price + y.player.price > money + 1e-9) return;
+        var change = {};
+        [[a, -1], [b, -1], [x, 1], [y, 1]].forEach(function (m) { change[m[0].player.team] = (change[m[0].player.team] || 0) + m[1]; });
+        if (Object.keys(change).some(function (club) { return change[club] > 0 && (clubs[club] || 0) + change[club] > maxClubCount; })) return;
+        combos.push({ a: a, b: b, x: x, y: y, estimate: x.worth + y.worth - a.worth - b.worth });
+      });
+    });
+    combos.sort(function (p, q) { return q.estimate - p.estimate; });
+
+    var results = [];
+    combos.slice(0, PAIR_SHORTLIST).forEach(function (c) {
+      var sold = [c.a.player, c.b.player], bought = [c.x.player, c.y.player];
+      var after = owned.filter(function (id) { return id !== sold[0].id && id !== sold[1].id; }).concat(bought[0].id, bought[1].id);
+      var gain = value(after) - before;
+      if (gain - cost <= 0) return;
+      results.push({
+        outIds: sold.map(function (p) { return p.id; }), outNames: sold.map(function (p) { return p.web_name; }),
+        inIds: bought.map(function (p) { return p.id; }), inNames: bought.map(function (p) { return p.web_name; }),
+        combinedPriceOut: sold[0].price + sold[1].price, combinedPriceIn: bought[0].price + bought[1].price,
+        gain: gain, cost: cost, net: gain - cost,
+      });
+    });
     results.sort(function (a, b) { return b.net - a.net; });
-    return results.slice(0, maxSuggestions);
+    return results.slice(0, opts.maxSuggestions || 10);
   }
 
   return {
     POINTS_PER_HIT: POINTS_PER_HIT,
     projectionsByElementId: projectionsByElementId,
     horizonEp: horizonEp,
+    squadPoints: squadPoints,
     hasProjections: hasProjections,
     candidatesForSlot: candidatesForSlot,
     suggestTransfers: suggestTransfers,

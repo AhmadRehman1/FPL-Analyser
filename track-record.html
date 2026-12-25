@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FPL Quant — Model Track Record</title>
-<meta name="description" content="An honest, dated audit trail of FPL Quant's model recommendations: every gameweek snapshot, the week-over-week diff, and the data provenance behind each run.">
+<meta name="description" content="How FPL Quant's engine has done: its own live team, six replayed seasons against real managers, and what following its advice would have scored.">
 
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
@@ -118,6 +118,15 @@
   .pkg .n{color:var(--ink-dim);}
   .pkg .ver{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;}
 
+  /* Tables */
+  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums;}
+  th{font-size:10.5px;font-weight:600;color:var(--ink-dim);text-transform:uppercase;letter-spacing:0.05em;text-align:right;padding:6px 0 8px 12px;white-space:nowrap;}
+  td{text-align:right;padding:10px 0 10px 12px;border-top:1px solid var(--divider);white-space:nowrap;}
+  th:first-child,td:first-child{text-align:left;padding-left:0;}
+  td.big{font-family:"Anton",sans-serif;font-size:18px;}
+  .up{color:var(--green);} .down{color:var(--red);} .soft{color:var(--ink-dim);}
+
   .footer{color:var(--on-dark-dim);font-size:12.5px;line-height:1.6;margin-top:26px;padding-top:18px;border-top:1px solid oklch(0.5 0.03 150 / 0.3);}
   .footer a{color:var(--on-dark);}
   .err{background:var(--red);color:oklch(0.98 0.005 90);border-radius:14px;padding:14px 16px;font-size:13px;line-height:1.5;}
@@ -130,7 +139,7 @@
   <header class="hero">
     <div class="eyebrow">FPL Quant · Transparency</div>
     <h1>Model Track Record</h1>
-    <p>An honest, dated audit trail of what the model recommended each gameweek — plus the provenance of the data behind every run. No invented accuracy figures: realized-vs-projected metrics appear here once the walk-forward backtest is run and scored.</p>
+    <p>What the engine decided before each deadline, and how it turned out: its own live team, past seasons replayed against real managers, and what its advice would have scored.</p>
     <a class="back" href="index.html">&larr; Back to the app</a>
     <a class="back" href="landing.html" style="margin-left:8px;">What is FPL Quant?</a>
     <div class="status-row" id="status-row"></div>
@@ -139,8 +148,7 @@
   <div id="content"></div>
 
   <footer class="footer">
-    Every row above is a real, time-stamped artifact the pipeline already produced — not a
-    retrofitted claim. Analytics: off by default. If ever enabled, it will be a self-hosted,
+    Live decisions are committed to the public repository before each deadline. Analytics: off by default. If ever enabled, it will be a self-hosted,
     cookie-less, privacy-first service (no personal data, no cross-site tracking).
   </footer>
 </div>
@@ -180,204 +188,121 @@ function fmtTime(iso) {
 }
 function esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
 
-function renderStatus(row, generatedAt) {
-  const steps = row?.backtest?.n_gameweek_steps;
-  const backtested = row?.backtest?.parameters_backtested;
-  const total = row?.backtest?.parameters_total;
-  const notYet = steps === null || steps === undefined;
-  row.innerHTML = "";
-  const pill = notYet
-    ? `<span class="pill"><span class="dot"></span>Backtest: not yet run</span>`
-    : `<span class="pill live"><span class="dot"></span>Backtested · ${steps} GW steps</span>`;
-  const stamp = `<span class="pill" style="background:oklch(0.2 0.05 152 / 0.6);color:var(--on-dark-dim);">Last run: ${fmtTime(generatedAt)}</span>`;
-  row.innerHTML = pill + stamp;
+const signed = n => n == null ? "—" : (n >= 0 ? "+" : "") + n;
+const tone = n => n > 0 ? "up" : n < 0 ? "down" : "soft";
+const kpi = (value, label, cls = "") => `<div class="kpi"><div class="v ${cls}">${value}</div><div class="l">${label}</div></div>`;
+
+function renderStatus(row, data) {
+  const model = (data && data.model) || {};
+  row.innerHTML = data
+    ? `<span class="pill live"><span class="dot"></span>Trained on ${(model.seasons || []).length} seasons</span>
+       <span class="pill" style="background:oklch(0.2 0.05 152 / 0.6);color:var(--on-dark-dim);">Updated ${fmtTime(data.generated_at)}</span>` : "";
 }
 
-function render(data) {
-  const el = document.getElementById("content");
-  const tr = data || {};
-  const log = tr.transparency_log || {};
-  const bt = log.backtest || {};
-  const snaps = log.snapshots || [];
-  const diff = log.latest_diff;
-  const prov = log.provenance || {};
-  const pda = tr.planner_decision_accuracy || { ready: false, n_realized: 0, min_gameweeks: 8 };
+// Where a season total would have finished, from real managers' totals at known ranks.
+function finish(points, real) {
+  if (points >= real.top_100k) return "top 100k";
+  if (points >= real.top_500k) return "top 500k";
+  if (points >= real.top_1m) return "top 1m";
+  return points >= real.median ? "top half" : "bottom half";
+}
 
-  const steps = bt.n_gameweek_steps;
-  const notYet = steps === null || steps === undefined;
-  const paramsBacktested = bt.parameters_backtested ?? 0;
-  const paramsTotal = bt.parameters_total ?? 0;
-  const hl = bt.headline;
-
-  const metricsHtml = (bt.metrics || []).map(m =>
-    `<div class="pkg"><span class="n">${esc(m.metric_name)}</span><span class="ver">${m.mean_value != null ? m.mean_value : "—"} (n=${m.n_observations ?? 0})</span></div>`).join("");
-
-  const fmtSigned = n => n == null ? "—" : (n >= 0 ? "+" : "") + Number(n).toFixed(2);
-  // 2026-09 relabel: this KPI is NOT FPL's official average_entry_score -- it's a synthetic,
-  // ownership-weighted proxy (backtest._avg_manager_benchmark_points(), explicitly documented
-  // there as "not FPL's own real published average entry score"). It used to read as if it
-  // were the real average (same phrase the live model-team section below correctly uses for
-  // its own, genuinely-real average_entry_score comparison) -- named unambiguously here so the
-  // two are never confused. This section also measures a fresh full-budget re-solve each
-  // gameweek, not a legal stateful season (no bank/transfers/hits carry between steps) -- see
-  // "vs the average manager" further down for the real, stateful, live-season comparison.
-  const headlineSection = hl ? `
-    <section class="card" style="border:1px solid var(--good,#2ecc71);">
-      <h2>Does a fresh model squad beat a synthetic crowd benchmark?</h2>
-      <p class="sub">An oracle/upper-bound diagnostic, not a legal season: over ${hl.n_scored_gameweeks} scored gameweek-steps across ${esc((bt.seasons_covered || []).join(" & ") || "prior seasons")}, a from-scratch full-budget model squad's realised FPL points minus a <strong>synthetic, ownership-weighted crowd proxy</strong> that week (not FPL's official average score). No bank, transfers, or hits carry between steps here. Everything below is a component check, never rolled into this.</p>
+function renderBacktest(bt) {
+  const all = Object.entries((bt && bt.seasons) || {}).reverse();
+  const done = all.filter(([, s]) => s.real && s.real.median), live = all.find(([, s]) => s.in_progress);
+  if (!done.length) return "";
+  const mean = Math.round(done.reduce((t, [, s]) => t + s.points - s.real.median, 0) / done.length);
+  return `
+    <section class="card">
+      <h2>Past seasons, replayed</h2>
+      <p class="sub">One continuous squad from a £100m start, played by the same code that makes the live decisions: real prices, free transfers, hits, chips and auto-subs. Each season uses a model trained only on earlier ones.</p>
       <div class="kpis">
-        <div class="kpi"><div class="v" style="color:${hl.beats_avg_manager_by_points_per_gw >= 0 ? "var(--good,#2ecc71)" : "var(--bad,#e74c3c)"};">${fmtSigned(hl.beats_avg_manager_by_points_per_gw)}</div><div class="l">Points per GW vs the synthetic crowd benchmark</div></div>
-        <div class="kpi"><div class="v">${hl.model_squad_points_per_gw != null ? Number(hl.model_squad_points_per_gw).toFixed(1) : "—"}</div><div class="l">Fresh model squad pts/GW</div></div>
-        <div class="kpi"><div class="v">${hl.avg_manager_points_per_gw != null ? Number(hl.avg_manager_points_per_gw).toFixed(1) : "—"}</div><div class="l">Synthetic crowd benchmark pts/GW</div></div>
+        ${kpi(signed(mean), "Points a season vs the median manager", tone(mean))}
+        ${kpi(`${done.filter(([, s]) => s.points > s.real.median).length} of ${done.length}`, "Seasons above the median")}
+        ${kpi(done.filter(([, s]) => s.points >= s.real.top_1m).length, "Seasons in the top 1m")}
       </div>
-      ${hl.real_benchmark ? `<p class="sub">Against FPL's official average score, on the ${hl.real_benchmark.n_scored_gameweeks} scored gameweeks that publish one (2025-26 on): <strong style="color:${hl.real_benchmark.beats_avg_manager_by_points_per_gw >= 0 ? "var(--good,#2ecc71)" : "var(--bad,#e74c3c)"};">${fmtSigned(hl.real_benchmark.beats_avg_manager_by_points_per_gw)}</strong> pts/GW (average ${hl.real_benchmark.avg_manager_points_per_gw != null ? Number(hl.real_benchmark.avg_manager_points_per_gw).toFixed(1) : "—"}). The model side is still a fresh, hit-free squad each week, so treat it as an upper bound.</p>` : ""}
-      ${hl.minutes_brier != null ? `<p class="empty-note">Minutes-model calibration: Brier ${Number(hl.minutes_brier).toFixed(3)}, log score ${hl.minutes_log_score != null ? Number(hl.minutes_log_score).toFixed(3) : "—"} (lower is better).</p>` : ""}
-    </section>` : "";
+      <div class="scroll" style="margin-top:14px;"><table>
+        <thead><tr><th>Season</th><th>Engine</th><th>Median</th><th>Top 1m</th><th>Top 100k</th><th>Finish</th></tr></thead>
+        <tbody>${done.map(([name, s]) => `<tr><td>${esc(name)}</td><td class="big">${s.points}</td><td>${s.real.median}</td><td>${s.real.top_1m}</td><td>${s.real.top_100k}</td><td class="${tone(s.points - s.real.median)}">${finish(s.points, s.real)}</td></tr>`).join("")}</tbody>
+      </table></div>
+      ${live ? `<p class="empty-note">This season, replayed the same way over GW1–${live[1].gameweeks}: ${live[1].points} points against the average manager's ${live[1].real.average}.</p>` : ""}
+      <p class="empty-note">A backtest is evidence, not a promise. Luck alone moves a season by about 100 points either way, the fixture list used is the final one, and rank lines are estimated from a random sample of 900 real managers.</p>
+    </section>`;
+}
 
-  el.innerHTML = `
-    <div class="banner">
-      <div class="ico">&#9432;</div>
-      <div class="txt"><strong>${notYet ? "No realized-accuracy backtest yet." : `Walk-forward backtest: ${steps} gameweek steps, re-run nightly.`}</strong>
-      ${notYet
-        ? "This page shows the model's real, dated recommendation history and data provenance instead — the honest substitute for an accuracy figure until the walk-forward backtest is run and scored. Nothing here is retrofitted."
-        : "The headline below is a fresh model squad's realised-points margin over a synthetic crowd benchmark across those steps — see “The model's own team” further down for the real, stateful season compared against FPL's official average score."}</div>
-    </div>
-
-    ${headlineSection}
-
-    <div class="kpis">
-      <div class="kpi"><div class="v">${snaps.length}</div><div class="l">Gameweek snapshots</div></div>
-      <div class="kpi"><div class="v">${paramsBacktested}/${paramsTotal}</div><div class="l">Params backtested</div></div>
-      <div class="kpi"><div class="v">${steps ?? "—"}</div><div class="l">Backtest GW steps</div></div>
-    </div>
-
-    ${bt.metrics && bt.metrics.length ? `
+function renderReliability(rows) {
+  if (!rows || !rows.length) return "";
+  return `
     <section class="card">
-      <h2>Component scores</h2>
-      <p class="sub">Real per-metric averages recorded by the M7 walk-forward — kept as separate scores, never collapsed into a single "accuracy %".</p>
-      <div class="pkg-grid">${metricsHtml}</div>
-    </section>` : ""}
+      <h2>When it says 5 points, do they score 5?</h2>
+      <p class="sub">Every player-gameweek of 2021–26, projected by a model that had not seen that season.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Projected range</th><th>Players</th><th>Projected</th><th>Scored</th></tr></thead>
+        <tbody>${rows.map(r => `<tr><td>${r.to > 20 ? `${r.from}+` : `${r.from} to ${r.to}`}</td><td class="soft">${r.players.toLocaleString()}</td><td>${r.projected.toFixed(2)}</td><td><strong>${r.scored.toFixed(2)}</strong></td></tr>`).join("")}</tbody>
+      </table></div>
+    </section>`;
+}
 
+function renderAdvice(now, before) {
+  const n = (now && now.n_realized) || 0;
+  return `
     <section class="card">
-      <h2>Recommendation timeline</h2>
-      <p class="sub">Every real, dated per-gameweek snapshot the model has produced — what it projected, who it captained, and the squad it picked. Newest first.</p>
-      <div class="timeline">${snaps.length ? snaps.map(s => `
+      <h2>If you had followed it</h2>
+      <p class="sub">The line-up recommended to each tracked account, logged before the deadline and scored against what the manager really got, hits included.</p>
+      ${n ? `<div class="kpis">
+        ${kpi(signed(now.mean_point_delta_if_followed), "Points a gameweek if followed", tone(now.mean_point_delta_if_followed))}
+        ${kpi(`${now.n_recommendation_would_have_scored_more}–${now.n_actual_scored_more}–${now.n_tied}`, "Engine better, manager better, tied")}
+        ${kpi(signed(now.total_point_delta_if_followed), "Points in total", tone(now.total_point_delta_if_followed))}
+      </div>
+      <div class="timeline">${[...now.by_gameweek].reverse().map(g => `
         <div class="snap">
-          <div class="gw">GW${s.gameweek}<small>${esc(s.season)}</small></div>
-          <div class="meta">
-            Captain: <strong>${esc(s.captain_name ?? "—")}</strong><br>
-            <span class="cap">${s.in_xi_count ?? 0} in XI · ${s.squad_size ?? 0} in squad</span>
-          </div>
-          <div class="ep">${s.total_projected_ep != null ? Number(s.total_projected_ep).toFixed(1) : "—"}<small>proj. EP</small></div>
-        </div>`).join("") : `<p class="empty-note">No snapshots committed yet — the first scheduled run will appear here.</p>`}</div>
-    </section>
-
-    <section class="card">
-      <h2>Latest week-over-week diff</h2>
-      <p class="sub">What changed between this gameweek's recommendation and the previous one.</p>
-      ${diff && diff.has_previous ? `
-        <div class="diff-tags">
-          ${(diff.squad_changes?.in || []).map(n => `<span class="tag in">+ ${esc(n)}</span>`).join("")}
-          ${(diff.squad_changes?.out || []).map(n => `<span class="tag out">&minus; ${esc(n)}</span>`).join("")}
-          ${diff.captain_changed ? `<span class="tag cap">Captain: ${esc(diff.previous_captain)} &rarr; ${esc(diff.current_captain)}</span>` : `<span class="tag" style="background:var(--card-2);color:var(--ink-dim);">Captain unchanged</span>`}
-          ${diff.total_projected_ep_delta != null ? `<span class="tag" style="background:var(--card-2);color:var(--ink-dim);">EP delta ${diff.total_projected_ep_delta >= 0 ? "+" : ""}${diff.total_projected_ep_delta.toFixed(1)}</span>` : ""}
-        </div>` : `<p class="empty-note">No previous gameweek to diff against yet — the first real report of a season has nothing prior.</p>`}
-    </section>
-
-    <section class="card">
-      <h2>Planner decision accuracy</h2>
-      <p class="sub">Real, realized outcomes for the two live tracked accounts: what they actually scored each gameweek vs. what they would have scored had they followed the model's logged recommendation instead. Wildcard/free hit gameweeks are excluded (the replacement squad isn't logged, so it can't be honestly reconstructed) — never counted as a loss or a win.</p>
-      ${(pda.n_realized ?? 0) > 0 ? `
-      ${!pda.ready ? `<div class="banner" style="background:var(--card-2);"><div class="ico">&#9888;</div><div class="txt"><strong>Preliminary — ${pda.n_realized} of ${pda.min_gameweeks ?? 8} gameweeks.</strong> Shown in the open from the first realized gameweek, but too small a sample to draw a conclusion from yet.</div></div>` : ""}
-      <div class="kpis">
-        <div class="kpi"><div class="v">${pda.mean_point_delta_if_followed >= 0 ? "+" : ""}${pda.mean_point_delta_if_followed}</div><div class="l">Mean pts/GW if followed</div></div>
-        <div class="kpi"><div class="v">${pda.n_recommendation_would_have_scored_more}&ndash;${pda.n_actual_scored_more}&ndash;${pda.n_tied}</div><div class="l">Model W&ndash;L&ndash;T</div></div>
-        <div class="kpi"><div class="v">${pda.total_point_delta_if_followed >= 0 ? "+" : ""}${pda.total_point_delta_if_followed}</div><div class="l">Total pts vs following</div></div>
-      </div>
-      ${(pda.by_gameweek || []).length ? `<div class="timeline">${pda.by_gameweek.map(g => `
-        <div class="snap">
-          <div class="gw">GW${g.gameweek}<small>${g.entry_id ?? ""}</small></div>
-          <div class="meta">rec: <strong>${esc(g.recommended_action ?? "—")}</strong><br><span class="cap">actual ${g.actual} · if followed ${g.if_followed}</span></div>
-          <div class="ep" style="color:${g.delta > 0 ? "var(--good,#2ecc71)" : g.delta < 0 ? "var(--bad,#e74c3c)" : "var(--ink-dim)"}">${g.delta >= 0 ? "+" : ""}${g.delta}<small>delta</small></div>
-        </div>`).join("")}</div>` : ""}
-      ${pda.n_uncounterfactualable_weeks ? `<p class="empty-note">${pda.n_uncounterfactualable_weeks} realized gameweek(s) excluded — the model recommended a wildcard/free hit those weeks, and the replacement squad wasn't logged, so there's no honest counterfactual to score.</p>` : ""}
-      ` : `<p class="empty-note">No realized decisions to score yet (${pda.n_realized ?? 0}/${pda.min_gameweeks ?? 8} gameweeks)${pda.n_uncounterfactualable_weeks ? `, plus ${pda.n_uncounterfactualable_weeks} wildcard/free-hit week(s) that can't be counterfactual-scored` : ""}. This section fills in gameweek by gameweek as results come in — nothing is retrofitted.</p>`}
-    </section>
-
-    <section class="card">
-      <h2>Data provenance</h2>
-      <p class="sub">Exactly what the model ran on, when — so every recommendation above is independently reproducible from committed inputs.</p>
-      <div class="kv">
-        <span class="k">Data as of</span><span class="v">${esc(prov.data_asof ?? "—")}</span>
-        <span class="k">Repo commit</span><span class="v mono-sm">${esc((prov.fpl_analyser_commit_sha ?? "—").slice(0,12))}</span>
-        <span class="k">Evidence workbook</span><span class="v mono-sm">${prov.evidence_workbook ? esc((prov.evidence_workbook.sha256 ?? "").slice(0,12)) + " · " + (prov.evidence_workbook.size_bytes ?? 0) + " bytes" : "—"}</span>
-        <span class="k">Recorded</span><span class="v">${esc(prov.recorded_at ?? "—")}</span>
-      </div>
-      ${prov.installed_packages ? `
-      <div style="margin-top:14px;font-size:11px;font-weight:600;color:var(--ink-dim);text-transform:uppercase;letter-spacing:0.05em;">Installed packages</div>
-      <div class="pkg-grid">${Object.entries(prov.installed_packages).map(([n,v]) => `<div class="pkg"><span class="n">${esc(n)}</span><span class="ver">${esc(v)}</span></div>`).join("")}</div>` : ""}
-    </section>
-  `;
+          <div class="gw">GW${g.gameweek}<small>${esc(g.entry_id)}</small></div>
+          <div class="meta">${esc(String(g.recommended_action).replace(/_/g, " "))}<br><span class="cap">manager ${g.actual} · if followed ${g.if_followed}</span></div>
+          <div class="ep ${tone(g.delta)}">${signed(g.delta)}</div>
+        </div>`).join("")}</div>
+      ${now.ready ? "" : `<p class="empty-note">Too few gameweeks to draw a conclusion from yet.</p>`}` : `<p class="empty-note">Logging started with the current engine. The first results land when that gameweek finishes.</p>`}
+      ${before && before.n_realized ? `<p class="empty-note">The original model, retired in December 2026: ${signed(before.total_point_delta_if_followed)} points over ${before.n_realized} logged decisions.</p>` : ""}
+    </section>`;
 }
 
 function renderModelTeam(mt) {
   if (!mt || !mt.ready) return "";
-  const sign = n => (n == null ? "—" : (n >= 0 ? "+" : "") + n);
-  const rows = (mt.weeks || []).filter(w => w.realized_points != null).map(w => `
+  const v2 = (mt.by_engine || {})["engine-v2"], v1 = (mt.by_engine || {})["engine-v1"];
+  const line = e => `${signed(e.vs_field)} over ${e.gameweeks} gameweek${e.gameweeks === 1 ? "" : "s"}`;
+  const rows = [...(mt.weeks || [])].reverse().map(w => `
     <div class="snap">
-      <div class="gw">GW${w.gameweek}<small>${w.simulated ? "sim" : "live"}</small></div>
-      <div class="meta">${esc(w.action)}${w.action_detail ? " — " + esc(w.action_detail) : ""}<br>
-        <span class="cap">${w.realized_points} pts · field avg ${w.field_average ?? "—"}</span></div>
-      <div class="ep" style="color:${w.delta_vs_field > 0 ? "var(--good,#2ecc71)" : w.delta_vs_field < 0 ? "var(--bad,#e74c3c)" : "var(--ink-dim)"}">${sign(w.delta_vs_field)}<small>vs field</small></div>
+      <div class="gw">GW${w.gameweek}<small>${w.realized_points == null ? "next" : w.provisional ? "live" : w.simulated ? "sim" : ""}</small></div>
+      <div class="meta">${esc(String(w.action).replace(/_/g, " "))}${w.action_detail && w.action !== w.action_detail.toLowerCase().replace(/ /g, "_") ? `: ${esc(w.action_detail)}` : ""}<br>
+        <span class="cap">${w.realized_points == null ? `${w.projected_points ?? "—"} projected` : `${w.realized_points} pts · average ${w.field_average ?? "—"}`}</span></div>
+      <div class="ep ${tone(w.delta_vs_field)}">${w.delta_vs_field == null ? "" : `${signed(w.delta_vs_field)}<small>vs avg</small>`}</div>
     </div>`).join("");
   return `
-    <section class="card" style="border:1px solid var(--accent,#4a9eff);">
+    <section class="card">
       <h2>The model's own team</h2>
-      <p class="sub">Not advice on someone else's squad — the model's <em>own</em> team: its from-scratch GW1 XI, then its real weekly transfer/captain/chip call, applied and scored against FPL's official real average entry score (not the synthetic crowd benchmark above). ${esc(mt.disclaimer || "")}</p>
+      <p class="sub">${esc(mt.disclaimer || "")}</p>
       <div class="kpis">
-        <div class="kpi"><div class="v">${mt.total_realized_points}</div><div class="l">Total points · GW${mt.current_gameweek}</div></div>
-        <div class="kpi"><div class="v">${sign(mt.total_vs_field)}</div><div class="l">vs FPL's official average manager</div></div>
-        <div class="kpi"><div class="v">${mt.n_gameweeks_scored}<small style="font-size:11px;"> (${mt.n_gameweeks_simulated} sim)</small></div><div class="l">Gameweeks scored</div></div>
+        ${kpi(mt.total_realized_points, `Points after GW${mt.current_gameweek}`)}
+        ${kpi(signed(mt.total_vs_field), "vs the average manager", tone(mt.total_vs_field))}
+        ${kpi(v2 ? signed(v2.vs_field_per_gw) : "—", "A gameweek, current engine", v2 ? tone(v2.vs_field_per_gw) : "")}
       </div>
-      ${mt.chips_used && mt.chips_used.length ? `<p class="empty-note">Chips played: ${mt.chips_used.map(esc).join(", ")}.</p>` : ""}
-      ${rows ? `<div class="timeline">${rows}</div>` : `<p class="empty-note">First gameweek not scored yet.</p>`}
-    </section>`;
-}
-
-function renderMlShadow(ml) {
-  if (!ml || ml.status !== "ok" || !(ml.players || []).length) return "";
-  const topN = (arr, n) => (arr || []).slice(0, n);
-  const line = r => `<div class="snap">
-      <div class="gw">${esc(r.name)}</div>
-      <div class="meta">quant <strong>${r.ep_quant?.toFixed(2)}</strong> &rarr; ML <strong>${r.ep_ml?.toFixed(2)}</strong></div>
-      <div class="ep" style="color:${r.ml_residual > 0 ? "var(--good,#2ecc71)" : "var(--bad,#e74c3c)"}">${r.ml_residual >= 0 ? "+" : ""}${r.ml_residual?.toFixed(2)}<small>ML delta</small></div>
-    </div>`;
-  return `
-    <section class="card" style="border:1px dashed var(--ink-dim,#888);">
-      <h2>ML shadow view <span style="font-size:12px;font-weight:500;color:var(--ink-dim);">GW${ml.target_gameweek}</span></h2>
-      <p class="sub">${esc(ml.disclaimer || "")} Huber δ=4 residual model, retrained nightly on the walk-forward history (${(ml.train_seasons || []).join(" & ")}, ${ml.n_train_rows ?? "—"} rows). <b>Not a recommendation</b> — a research model's second opinion on the same gameweek.</p>
-      ${topN(ml.ml_boosts, 4).length ? `<div style="font-size:12px;font-weight:600;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;">ML is higher than quant on</div><div class="timeline">${topN(ml.ml_boosts, 4).map(line).join("")}</div>` : ""}
-      ${topN(ml.ml_fades, 4).length ? `<div style="font-size:12px;font-weight:600;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.05em;margin:12px 0 6px;">ML is lower than quant on</div><div class="timeline">${topN(ml.ml_fades, 4).map(line).join("")}</div>` : ""}
+      <p class="empty-note">${v2 ? `Current engine: ${line(v2)}. ` : "The current engine's first gameweek hasn't been scored yet. "}${v1 ? `Original model: ${line(v1)}.` : ""}${mt.chips_used && mt.chips_used.length ? ` Chips played: ${mt.chips_used.map(c => esc(c.replace(/_/g, " "))).join(", ")}.` : ""}</p>
+      <div class="timeline">${rows}</div>
     </section>`;
 }
 
 async function load() {
-  renderStatus(document.getElementById("status-row"), null);
   const el = document.getElementById("content");
   el.innerHTML = `<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>`;
-  const modelTeam = await fetchJSON("data/dashboard/app_model_team.json").catch(() => null);
-  const mlShadow = await fetchJSON("data/dashboard/ml_shadow.json").catch(() => null);
-  try {
-    const data = await fetchJSON("data/dashboard/app_track_record.json");
-    renderStatus(document.getElementById("status-row"), data.generated_at);
-    render(data);
-    const mlHtml = renderMlShadow(mlShadow);
-    if (mlHtml) el.insertAdjacentHTML("beforeend", mlHtml);
-    const mtHtml = renderModelTeam(modelTeam);
-    if (mtHtml) el.insertAdjacentHTML("afterbegin", mtHtml);
-  } catch (err) {
-    el.innerHTML = `<div class="err">Couldn't load the track record. This file is written by the scheduled report run — if the app has never run a report yet, it won't exist. <br><br>${esc(err.message)}</div>`;
+  const [team, data] = await Promise.all([
+    fetchJSON("data/dashboard/app_model_team.json").catch(() => null),
+    fetchJSON("data/dashboard/app_track_record.json").catch(() => null),
+  ]);
+  if (!team && !data) {
+    el.innerHTML = `<div class="err">Couldn't load the track record. Check your connection and try again.</div>`;
+    return;
   }
+  renderStatus(document.getElementById("status-row"), data && data.model ? data : null);
+  el.innerHTML = renderModelTeam(team) + (data ? renderBacktest(data.backtest) + renderAdvice(data.planner_decision_accuracy, data.original_model_decision_accuracy) + renderReliability(data.outcome) : "");
 }
 load();
 </script>

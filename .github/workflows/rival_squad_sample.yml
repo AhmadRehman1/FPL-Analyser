@@ -21,8 +21,8 @@ name: Rival squad sampling (Priority 10 Phase A)
 # scheduled_pipeline.yml already uses for cross-workflow handoff.
 
 on:
-  schedule:
-    - cron: "0 8 * * *"    # 08:00 UTC daily -- after scheduled_pipeline.yml's 06:00 run has had time to finish (~20-25 min) and land a fresh DB
+  # Off the schedule since Dec 2026: engine.yml writes these feeds now (docs/ENGINE.md). This job
+  # belongs to the original model, kept for reference. Running it by hand overwrites live feeds.
   workflow_dispatch:
     inputs:
       n_entries:

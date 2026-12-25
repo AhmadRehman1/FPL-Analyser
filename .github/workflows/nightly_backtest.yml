@@ -27,8 +27,8 @@ name: Nightly walk-forward backtest (track record)
 # sub-object in place).
 
 on:
-  schedule:
-    - cron: "0 2 * * *"    # 02:00 UTC daily -- off-peak, clear of the 06:00/18:00 pipeline and Sunday's weekly jobs
+  # Off the schedule since Dec 2026: engine.yml writes these feeds now (docs/ENGINE.md). This job
+  # belongs to the original model, kept for reference. Running it by hand overwrites live feeds.
   workflow_dispatch: {}
 
 permissions:

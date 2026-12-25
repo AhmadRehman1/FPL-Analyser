@@ -68,20 +68,16 @@ test("activeRealSquad() returns the attack plan when active, else the balanced p
   assert.strictEqual(H.api.activeRealSquad().tag, "attack");
 });
 
-test("ML shadow lane: activePosture / activeRealSquad select real_squad_<id>_ml when published", () => {
+test("a posture saved by an older version of the app falls back to balanced", () => {
   H.state.realSquad = { tag: "balanced" };
-  H.state.realSquadMl = { tag: "ml" };
   H.api.setRiskPosture("ml");
-  assert.strictEqual(H.api.activePosture(), "ml");
-  assert.strictEqual(H.api.activeRealSquad().tag, "ml");
-  assert.strictEqual(H.api.attackPostureActive(), false, "ml is not attack");
-  delete H.state.realSquadMl;
-  assert.strictEqual(H.api.activePosture(), "balanced", "falls back when the ml plan isn't loaded");
+  assert.strictEqual(H.api.riskPosture(), "balanced");
+  assert.strictEqual(H.api.activeRealSquad().tag, "balanced");
 });
 
-test("riskPostureCard renders all three segments; a variant is disabled until published", () => {
+test("riskPostureCard renders both segments; the variant is disabled until published", () => {
   const card = H.api.riskPostureCard();
-  assert.ok(card.includes(">Balanced<") && card.includes(">Attack rank<") && card.includes(">ML shadow<"));
+  assert.ok(card.includes(">Balanced<") && card.includes(">Attack rank<") && !card.includes("ML shadow"));
   assert.ok(/Attack rank<\/button>/.test(card));
   assert.ok(card.includes("disabled"), "Attack disabled with no variant loaded");
 
@@ -93,9 +89,7 @@ test("riskPostureCard renders all three segments; a variant is disabled until pu
   };
   H.api.setRiskPosture("attack");
   const card2 = H.api.riskPostureCard();
-  // the Attack button is now enabled (ML shadow, still unpublished, stays disabled)
   assert.ok(!/setRiskPosture\('attack'\)" disabled/.test(card2), "Attack enabled once the variant is loaded");
-  assert.ok(/setRiskPosture\('ml'\)" disabled/.test(card2), "ML shadow still disabled");
   assert.ok(card2.includes("Salah") && card2.includes("Haaland"), "shows attack captain vs balanced captain");
   assert.ok(card2.includes("Wildcard"));
 });

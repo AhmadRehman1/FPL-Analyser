@@ -14,8 +14,8 @@ name: Forward plan to GW18 (model team + both real squads)
 # not the network-blocked dev sandbox.
 
 on:
-  schedule:
-    - cron: "0 4 * * *"   # daily 04:00 UTC, after nightly_backtest (02:00)
+  # Off the schedule since Dec 2026: engine.yml writes these feeds now (docs/ENGINE.md). This job
+  # belongs to the original model, kept for reference. Running it by hand overwrites live feeds.
   workflow_dispatch:
     inputs:
       end_gameweek:

@@ -222,7 +222,7 @@
 
   /* ---- Per-feed freshness badge (PR #137 Tier-A / Tier-B split follow-up) ----
      The app refreshes on two cadences now: live_data.yml rewrites app_*.json every ~2h
-     (Tier A "live"), scheduled_pipeline.yml rewrites the model feeds roughly twice a day
+     (Tier A "live"), engine.yml rewrites the model feeds every ~2h through the day
      (Tier B "model"). A single global "Last run" line can't distinguish a stale price feed
      from a stale recommendation, so each data section carries its own "updated Nm ago" chip.
      A status dot carries the state (neutral fresh / amber past the tier threshold / red past
@@ -1733,22 +1733,19 @@ function decisionLogControl(kind, gw, recSummary) {
 }
 
 // ============================================================
-// Risk posture (app gap 6 / docs/BUSINESS_PLAN.md) -- a per-team choice between the model's
-// default calibration ("Balanced") and a pre-validated, more aggressive parameter set
-// ("Attack rank": lower squad-concentration penalty + higher captaincy-variance tolerance).
-// Persisted per account. The pipeline produces a separate real_squad_<id>_attack.json for the
-// attack posture; activeRealSquad() picks which plan the rec-showing surfaces read.
+// Risk posture -- a per-team choice between playing for the most expected points ("Balanced")
+// and leaning towards players with a bigger ceiling ("Attack rank", for climbing a mini-league).
+// Persisted per account. The engine publishes a separate real_squad_<id>_attack.json;
+// activeRealSquad() picks which plan the recommendation surfaces read.
 // ============================================================
 
 const RISK_POSTURE_KEY = "fq_risk_posture";
 const RISK_POSTURES = {
-  balanced: { label: "Balanced", blurb: "The model's default calibration." },
-  attack: { label: "Attack rank", blurb: "Lets the squad concentrate more (lower diversification penalty) and tolerates a higher-variance captain — more upside, more downside." },
-  ml: { label: "ML shadow", blurb: "Same risk stance as Balanced, but the multi-gameweek points horizon is the Huber δ=4 machine-learning model's ep_ml instead of the quant ep_total. A research shadow — shown for comparison, not the model's official call." },
+  balanced: { label: "Balanced", blurb: "Plays for the most expected points." },
+  attack: { label: "Attack rank", blurb: "Leans towards players with a bigger ceiling, for climbing a mini-league. Costs a little on average." },
 };
 const POSTURE_VARIANT = {
   attack: "realSquadAttack",
-  ml: "realSquadMl",
 };
 
 function riskPosture() {
@@ -1780,9 +1777,7 @@ function activeRealSquad() {
   return p === "balanced" ? state.realSquad : state[POSTURE_VARIANT[p]];
 }
 
-// The Plan-tab control. A 2-position segmented toggle (a "Protect rank" third position is
-// gated on a backtested higher-lambda version -- see src/fpl_quant/risk_posture.py). Shows
-// what the setting actually changes, and -- when Attack is on -- the attack plan's own captain
+// The Plan-tab control. A 2-position segmented toggle. Shows what the setting actually changes, and -- when Attack is on -- the attack plan's own captain
 // + chip call inline, so the effect is visible right here, not just implied.
 function riskPostureCard() {
   const cur = riskPosture();
@@ -1795,10 +1790,10 @@ function riskPostureCard() {
   const varRs = cur !== "balanced" ? state[POSTURE_VARIANT[cur]] : null;
   return `
     <div class="card" style="margin-bottom:14px;">
-      <div class="card-title" style="margin-bottom:2px;">Points model &amp; risk &middot; this team</div>
+      <div class="card-title" style="margin-bottom:2px;">Risk &middot; this team</div>
       <p style="font-size:10.5px;color:var(--ink-dim2);margin:0 0 10px;">Applies to the captain pick, transfer plan, chip-squad previews and from-scratch builds shown across the app for this account.</p>
-      <div class="risk-seg" role="group" aria-label="Points model and risk posture">
-        ${seg("balanced", "Balanced")}${seg("attack", "Attack rank")}${seg("ml", "ML shadow")}
+      <div class="risk-seg" role="group" aria-label="Risk posture">
+        ${seg("balanced", "Balanced")}${seg("attack", "Attack rank")}
       </div>
       <p class="explain-line" style="margin:10px 0 0;">${RISK_POSTURES[cur].blurb}</p>
       ${cur !== "balanced" && !varRs ? `<p class="explain-line" style="margin:6px 0 0;color:var(--amber);">The ${RISK_POSTURES[cur].label} plan hasn't been published yet — showing Balanced until the next scheduled run.</p>` : ""}
@@ -2265,8 +2260,8 @@ function fmtMoney(v) { return v == null ? "&mdash;" : `£${v.toFixed(1)}m`; }
 
 // ---- Per-feed freshness (PR #137 Tier-A / Tier-B split follow-up) -----------------------------
 // Two refresh cadences now feed the app: live_data.yml rewrites app_*.json every ~2h (Tier A),
-// scheduled_pipeline.yml rewrites the model feeds (real_squad_* / projections_latest /
-// chip_timing_roadmap / forward_plan_latest) roughly twice a day (Tier B). freshnessBadge() is
+// engine.yml rewrites the model feeds (real_squad_* / projections_latest /
+// chip_timing_roadmap / forward_plan_latest) every ~2h through the day (Tier B). freshnessBadge() is
 // the one reusable "updated Nm ago" chip; each data section renders its own against its tier's
 // threshold instead of the app showing a single global "Last run" line that can't tell a stale
 // price feed from a stale recommendation. Every dashboard/forward_plan JSON already carries
@@ -2437,7 +2432,7 @@ async function loadShared() {
     document.getElementById("updated-at").textContent = "Development data — not a real run";
     return;
   }
-  const [playersPayload, fixturesPayload, roadmap, trackRecord, priceWatch, projections, leaderboard, eliteDivergence, modelTeam, chipTiming, forwardPlan] = await Promise.all([
+  const [playersPayload, fixturesPayload, roadmap, trackRecord, priceWatch, projections, leaderboard, eliteDivergence, modelTeam, forwardPlan] = await Promise.all([
     fetchJSON("data/dashboard/app_players.json"),
     fetchJSON("data/dashboard/app_fixtures.json"),
     fetchJSON("data/dashboard/chip_timing_roadmap.json").catch(() => null),
@@ -2451,17 +2446,9 @@ async function loadShared() {
     fetchJSON("data/dashboard/projections_latest.json").catch(() => null),
     fetchJSON("data/dashboard/leaderboard_latest.json").catch(() => null),
     fetchJSON("data/dashboard/elite_divergence_latest.json").catch(() => null),
-    // The model-managed team's live scoreboard (scripts/run_model_team.py). .catch(() => null):
-    // absent until the first pipeline run since this shipped has seeded it.
+    // The model's own team: its ledger, scored against the average manager (engine/ledger.py).
     fetchJSON("data/dashboard/app_model_team.json").catch(() => null),
-    // Two-team chip-timing sweep (chip_timing_analysis.yml -- a real forced-Wildcard sweep
-    // over GW4-19, ~36 MIQP walks, run periodically not daily). Lives under data/chip_timing/
-    // not data/dashboard/. .catch(() => null): the sweep may not have run recently.
-    fetchJSON("data/chip_timing/chip_timing_latest.json").catch(() => null),
-    // Forward plan to GW18 (forward_plan.yml, daily) -- one model_choice planner walk per
-    // tracked squad, reshaped into the model's whole forward thinking (per-week team,
-    // transfers, captain, chips, and the Wildcard squad). Merged file, keyed by entity
-    // ("model_team" / "<entry_id>"). .catch(() => null): absent until the first run lands.
+    // Each squad's plan for the coming gameweeks, keyed by "model_team" or "<entry_id>".
     fetchJSON("data/forward_plan/forward_plan_latest.json").catch(() => null),
   ]);
   state.players = playersPayload.players;
@@ -2474,7 +2461,6 @@ async function loadShared() {
   state.leaderboard = leaderboard;
   state.eliteDivergence = eliteDivergence;
   state.modelTeam = modelTeam;
-  state.chipTiming = chipTiming;
   state.forwardPlan = forwardPlan;
   // Tier A ("live") freshness: app_players/app_fixtures are written together by live_data.yml's
   // single export step, so app_players' generated_at is the age of the whole live feed. The
@@ -2490,7 +2476,7 @@ async function loadAccount(id) {
     document.getElementById("avatar-btn").textContent = "DEV";
     return;
   }
-  const [team, profile, leagues, realSquad, squadGrade, decision, scenarios, realSquadAttack, realSquadMl] = await Promise.all([
+  const [team, profile, leagues, realSquad, squadGrade, decision, scenarios, realSquadAttack] = await Promise.all([
     fetchJSON(`data/dashboard/app_team_${id}.json`).catch(() => null),
     fetchJSON(`data/dashboard/app_profile_${id}.json`).catch(() => null),
     fetchJSON(`data/dashboard/app_leagues_${id}.json`).catch(() => null),
@@ -2505,13 +2491,10 @@ async function loadAccount(id) {
     // scheduled pipeline's opt-in variant step has run at least once. .catch(() => null) so a
     // missing file just means the toggle offers Balanced only.
     fetchJSON(`data/dashboard/real_squad_${id}_attack.json`).catch(() => null),
-    // D-full: the ML-shadow lane -- same plan structure, but the EP horizon is the Huber δ=4
-    // residual model's ep_ml. Optional, same treatment as the attack variant.
-    fetchJSON(`data/dashboard/real_squad_${id}_ml.json`).catch(() => null),
   ]);
   state.team = team; state.profile = profile; state.leagues = leagues; state.realSquad = realSquad;
   state.squadGrade = squadGrade; state.decision = decision; state.scenarios = scenarios;
-  state.realSquadAttack = realSquadAttack; state.realSquadMl = realSquadMl;
+  state.realSquadAttack = realSquadAttack;
   document.getElementById("avatar-btn").textContent = initials(profile ? profile.manager_name : team ? team.team_name : "");
 
   // Roadmap Feature 6: live_rank_<id>_<gw>.json is gameweek-scoped, not dated -- the PWA
@@ -2771,16 +2754,12 @@ function chipRowBlock(chips) {
 }
 
 function chipTimingLine(chip) {
-  // The forward-horizon chip-timing sweep's verdict for this chip (run_transfer_planner_for_
-  // real_squad.reconcile_chips_with_timing_sweep). The per-week chip_evaluations.recommended
-  // flag alone said "play everything, every week"; this is the "which single week is actually
-  // best over the first half" answer.
+  // When this chip is best played, from the plan's own week-by-week values.
   const t = chip && chip.timing;
-  if (!t || !t.available) return "";
-  if (t.is_best_week_now) return `<b style="color:var(--good);">The sweep rates this the best week to play it.</b>`;
+  if (!t || !t.available) return chip && chip.detail_timing ? escapeHtml(chip.detail_timing) : "";
+  if (t.is_best_week_now) return `<b style="color:var(--good);">This is the week to play it.</b>`;
   if (chip.detail_timing) return escapeHtml(chip.detail_timing);
-  if (t.best_gameweek) return `The sweep's best week for this chip is <b style="color:var(--ink);">GW${t.best_gameweek}</b>.`;
-  if (t.note) return escapeHtml(t.note);
+  if (t.best_gameweek) return `Its best week in view is <b style="color:var(--ink);">GW${t.best_gameweek}</b>.`;
   return "";
 }
 
@@ -2834,9 +2813,9 @@ function openTransferReviewSheet(rec) {
   const squad = (state.team && state.team.squad) || [];
   let outId = null, inId = null;
   if (rec) {
-    const outMatch = squad.find(s => s.web_name === rec.player_out);
+    const outMatch = squad.find(s => s.player_id === rec.player_out_id || s.web_name === rec.player_out);
     outId = outMatch ? outMatch.player_id : null;
-    inId = playerIdByName(rec.player_in);
+    inId = rec.player_in_id ?? playerIdByName(rec.player_in);
   }
   reviewSelection = { outId, inId, rec: rec || null, inQuery: "" };
   document.getElementById("sheet-content").innerHTML = `<div id="review-body"></div>`;
@@ -3294,8 +3273,8 @@ function explainTransfer(inName, outName) {
   const tb = ex && (ex.transfer_breakdowns || []).find(t =>
     t.player_in && t.player_out && t.player_in.name === inName && t.player_out.name === outName);
   const d = state.decision;
-  const swap = d && d.swaps && d.swaps[0];
-  const reason = swap && (!swap.in_name || swap.in_name === inName) ? swap.reason : null;
+  const swap = d && d.swaps && d.swaps.find(x => !x.in_name || x.in_name === inName);
+  const reason = swap ? swap.reason : null;
   let body = "";
   if (reason) body += `<p class="explain-line" style="margin:0 0 14px;">${escapeHtml(reason)}</p>`;
   if (tb) {
@@ -3324,8 +3303,19 @@ function explainCaptain(cr) {
 // each pointing at the real official FPL screen where it's actually made. This app never
 // submits anything on the manager's behalf (no stored FPL login) -- it only tells you what
 // the model thinks and gets you one tap from acting on it yourself.
-function transferDirective(hold, topRec) {
+function transferDirective(hold, topRec, planned) {
   if (!hold) return null;
+  const moves = (planned || []).filter(r => r.in_plan);
+  if (moves.length > 1 && hold.recommended_action !== "hold") {
+    const cost = moves.reduce((sum, r) => sum + r.cost, 0), net = moves.reduce((sum, r) => sum + r.net, 0);
+    return {
+      title: `Make ${moves.length} transfers`,
+      sub: `${moves.map(r => `${escapeHtml(r.player_out)} &rarr; ${escapeHtml(r.player_in)}`).join("<br>")}`,
+      cta: "Make transfers", confidence: estimateConfidence(net, 8, 3), risk: null,
+      explainHtml: `<div class="explain-line">Made together they are worth <b>+${net.toFixed(1)}</b> points over the plan${cost ? `, after a <b>-${cost}</b> hit` : ", with no hit"}. Some moves are there to free up money for the others.</div>`,
+      reviewRec: moves[0], logKind: "transfer", logRec: moves.map(r => `${r.player_out} → ${r.player_in}`).join(", "),
+    };
+  }
   const gap = Math.abs(hold.hold_value - hold.transfer_now_value);
   if (hold.recommended_action === "hold") {
     return {
@@ -3371,7 +3361,7 @@ function captainDirective(cr) {
     cta: "Set captain", confidence: estimateConfidence(cr.potential_gain, 1.0, 0.3), risk: riskForPlayerName(cr.recommended_name),
     explainHtml: `<div class="explain-line">${cr.recommended_name}'s expected points (${cr.recommended_expected_points}) edge out ${cr.current_name || "your current captain"}${cr.current_expected_points != null ? ` (${cr.current_expected_points})` : ""} by ${cr.potential_gain.toFixed(2)} &mdash; captained, that difference is doubled.</div>`,
     explain,
-    playerId: playerIdByName(cr.recommended_name),
+    playerId: cr.recommended_id ?? playerIdByName(cr.recommended_name),
     logKind: "captain", logRec: `Switch (C) to ${cr.recommended_name}`,
   };
 }
@@ -3439,9 +3429,9 @@ function movesThisWeekCard() {
   if (!rs) return "";
   const _ap = activePosture();
   const postureBanner = _ap !== "balanced"
-    ? `<div class="flag-banner" style="margin-bottom:10px;">Showing the <b>${RISK_POSTURES[_ap].label}</b> ${_ap === "ml" ? "shadow " : ""}plan for this team &mdash; change it in the Plan tab.</div>`
+    ? `<div class="flag-banner" style="margin-bottom:10px;">Showing the <b>${RISK_POSTURES[_ap].label}</b> plan for this team &mdash; change it in the Plan tab.</div>`
     : "";
-  const transferDir = transferDirective(rs.hold_vs_transfer_now, rs.transfer_recommendations && rs.transfer_recommendations[0]);
+  const transferDir = transferDirective(rs.hold_vs_transfer_now, rs.transfer_recommendations && rs.transfer_recommendations[0], rs.transfer_recommendations);
   const recommendedChip = rs.chip_evaluations && rs.chip_evaluations.find(c => c.recommended);
   const supersedingChipLabel = recommendedChip && TRANSFER_SUPERSEDING_CHIPS[recommendedChip.chip_type];
   if (transferDir && supersedingChipLabel) {
@@ -3531,10 +3521,10 @@ function explainMoveCard() {
           <span class="action" style="color:oklch(0.32 0.1 250);">${escapeHtml(d.action_display || d.action)}</span>
           <span class="nums" style="color:oklch(0.38 0.05 250);">${d.ep_lift >= 0 ? "+" : ""}${d.ep_lift.toFixed(2)}&nbsp;EP</span>
         </div>
-        ${primary ? `<p style="font-size:12px;color:var(--ink-dim);line-height:1.6;margin:0 0 12px;">
-          Why: <b style="color:var(--ink);">${escapeHtml(primary.out_name)}</b> &rarr; <b style="color:var(--ink);">${escapeHtml(primary.in_name)}</b>
-          (${escapeHtml(primary.reason)}), projected ${primary.delta_ep >= 0 ? "gain" : "change"} ${primary.delta_ep >= 0 ? "+" : ""}${primary.delta_ep.toFixed(2)} EP.
-        </p>` : `<p style="font-size:12px;color:var(--ink-dim);line-height:1.6;margin:0 0 12px;">No move clears the model's own threshold this week.</p>`}
+        ${primary ? d.swaps.map(x => `<p style="font-size:12px;color:var(--ink-dim);line-height:1.6;margin:0 0 10px;">
+          <b style="color:var(--ink);">${escapeHtml(x.out_name)}</b> &rarr; <b style="color:var(--ink);">${escapeHtml(x.in_name)}</b>:
+          ${escapeHtml(x.reason)}.
+        </p>`).join("") : `<p style="font-size:12px;color:var(--ink-dim);line-height:1.6;margin:0 0 12px;">No transfer beats saving it this week.</p>`}
         ${d.price_hint && d.price_hint.direction === "rise" ? `
         <div class="flag-banner" style="margin-bottom:12px;">
           <b>Price-timing hint</b> (informational only, never part of the ranking above): make this transfer tonight &mdash;
@@ -3543,9 +3533,6 @@ function explainMoveCard() {
         </div>` : ""}
         <div class="stat-list" style="margin-bottom:12px;">
           ${ciLow != null ? `<div class="sl-row"><div class="sl-label">Downside (5th&ndash;95th pct)</div><div class="sl-value">[${ciLow.toFixed(1)}, ${ciHigh.toFixed(1)}]</div></div>` : ""}
-          <div class="sl-row"><div class="sl-label">Track record</div><div class="sl-value" style="font-size:11.5px;">${d.track_record.optimal_in_n_of_71 == null
-            ? `insufficient history (n=${d.track_record.sample_size})`
-            : `optimal ${d.track_record.optimal_in_n_of_71}/${d.track_record.sample_size} times`}</div></div>
         </div>
         <div style="font-size:10.5px;font-weight:700;color:var(--ink-dim2);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">What would change my mind</div>
         ${d.sensitivity && d.sensitivity.length ? d.sensitivity.map(s => `
@@ -3557,106 +3544,39 @@ function explainMoveCard() {
     </div>`;
 }
 
-// ---- Chip timing: the full forced-Wildcard sweep (chip_timing_analysis.yml), which does a
-// real MIQP season walk per candidate Wildcard gameweek -- a proper "when to play it" answer,
-// unlike movesThisWeekCard()'s chip directive which only ever says "this week" because a
-// grade-D squad's Wildcard always clears its threshold. Absent (no card) until the sweep has
-// run; reads data/chip_timing/chip_timing_latest.json (state.chipTiming).
-function chipTimingReportForAccount() {
-  const ct = state.chipTiming;
-  const team = ct && ct.teams && ct.teams.find(t => t.entry_id === state.accountId);
-  return team && team.report ? team.report : null;
-}
-
-function chipTimingCard() {
-  const r = chipTimingReportForAccount();
-  if (!r || !r.comparison) return "";
-  const c = r.comparison;
-  const swept = (c.swept_table || []).slice().sort((a, b) => b.delta_vs_hold - a.delta_vs_hold)[0];
-  const bestGw = c.swept_best_gameweek ?? (swept && swept.gameweek);
-  if (bestGw == null) return "";
-  const bestDelta = swept ? swept.delta_vs_hold : null;
-  const fh = (r.free_hit_scan || []).slice().sort((a, b) => b.free_hit_gain - a.free_hit_gain)[0];
-  const nextGw = (state.realSquad && state.realSquad.plan_for_gameweek) ?? state.team.gameweek;
-  const holdNow = bestGw > nextGw;
-  // Full sweep window is a fixed GW4-19 (16 candidate weeks -- see run_chip_timing_arm.py's own
-  // doc, "A GW4-19 sweep is 16 forced walks + hold + model_choice per team = 36 arms"), run a
-  // few arms at a time over many scheduled workflow runs, not all at once. partialWindow alone
-  // ("does the swept range touch both GW4 and GW19 yet") doesn't capture HOW early the sweep
-  // still is: 2 of 16 weeks evaluated and 15 of 16 evaluated are both "partial," but only one of
-  // those is thin enough that "GWx leads" is barely more than "GWx beat the one other week
-  // tried so far" -- a real UX bug this fixes: the verdict pill/copy below used to look exactly
-  // as confident either way. sweepEarly gates that: under half the window swept means the
-  // headline gets demoted from a confident recommendation to an honest "so far" readout.
-  const FULL_SWEEP_WEEKS = 16;
-  const sweptCount = c.sweep_gameweeks ? c.sweep_gameweeks.length : 0;
-  const sweepEarly = sweptCount > 0 && sweptCount < FULL_SWEEP_WEEKS / 2;
-  const partialWindow = c.sweep_gameweeks && (Math.min(...c.sweep_gameweeks) > 4 || Math.max(...c.sweep_gameweeks) < 19);
+// ---- Chip plan: when to play each chip this account still holds, from the same plan the "Your
+// moves" card reads. Every visible gameweek is valued; weeks beyond the plan count as the chance
+// of a better one turning up, which falls to nothing as the chip nears its expiry.
+function chipPlanCard() {
+  const rs = activeRealSquad();
+  const chips = ((rs && rs.chip_evaluations) || []).filter(c => c.timing && c.timing.available);
+  if (!chips.length) return "";
+  const detail = c => (rs.explain && rs.explain.chips && rs.explain.chips[c.chip_type] && rs.explain.chips[c.chip_type].detail) || {};
+  const planned = new Map((rs.chip_plan || []).map(p => [p.chip, p.gameweek]));
+  const deadline = rs.explain && rs.explain.gw19_deadline;
+  const rows = chips.map(c => {
+    const gw = planned.get(c.chip_type), expires = detail(c).expires_after_gameweek;
+    const verdict = c.recommended ? `<b style="color:var(--good);">Play it now</b>` : gw ? `<b style="color:var(--ink);">GW${gw}</b>` : `<span style="color:var(--ink-dim);">Hold</span>`;
+    return `
+      <button class="sl-row" style="width:100%;background:none;border:none;text-align:left;font:inherit;cursor:pointer;" onclick="location.hash='chip-${c.chip_type}'">
+        <span class="sl-label">${CHIP_LABELS[c.chip_type] || c.chip_type}<br><span style="font-size:10.5px;color:var(--ink-dim2);">worth ${c.score.toFixed(1)} now${expires ? ` &middot; expires after GW${expires}` : ""}</span></span>
+        <span class="sl-value">${verdict}</span>
+      </button>`;
+  }).join("");
   return `
     <div class="section">
       <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;">
-          <span class="card-title" style="margin:0;">Chip timing</span>
-          <span style="font-size:10px;color:var(--ink-dim2);font-weight:600;">full-season sweep${c.eval_end_gameweek ? ` &middot; scored to GW${c.eval_end_gameweek}` : ""}</span>
-        </div>
-        <div class="verdict" style="background:${sweepEarly ? "linear-gradient(155deg,oklch(0.95 0.03 60),oklch(0.92 0.04 60))" : "linear-gradient(155deg,oklch(0.93 0.1 30),oklch(0.9 0.1 30))"};margin-bottom:10px;">
-          <span class="action" style="color:${sweepEarly ? "oklch(0.45 0.08 60)" : "oklch(0.38 0.15 30)"};">Wildcard &middot; GW${bestGw}${sweepEarly ? ` <span style="font-weight:500;">(so far)</span>` : ""}</span>
-          ${bestDelta != null ? `<span class="nums" style="color:${sweepEarly ? "oklch(0.5 0.06 60)" : "oklch(0.42 0.1 30)"};">+${bestDelta.toFixed(0)}&nbsp;pts vs holding</span>` : ""}
-        </div>
-        <p style="font-size:12px;color:var(--ink-dim);line-height:1.6;margin:0 0 10px;">
-          ${sweepEarly
-            ? `Only <b style="color:var(--ink);">${sweptCount} of ${FULL_SWEEP_WEEKS}</b> candidate weeks have been swept so far &mdash; GW${bestGw} leads by +${bestDelta != null ? bestDelta.toFixed(0) : "?"} pts vs holding among those, but it's too early to call this the best week yet. The true best week could easily sit among the ${FULL_SWEEP_WEEKS - sweptCount} not evaluated yet.`
-            : holdNow
-              ? `<b style="color:var(--ink);">Hold your Wildcard</b> &mdash; the full-horizon sweep projects GW${bestGw} as the best week to rebuild, worth about +${bestDelta != null ? bestDelta.toFixed(0) : "?"} points over holding through GW${c.eval_end_gameweek}. The weekly card says "play it now" only because it can see just 5 gameweeks ahead${c.greedy_gameweek != null ? ` (it picks GW${c.greedy_gameweek})` : ""}.`
-              : `The sweep's best Wildcard week is <b style="color:var(--ink);">GW${bestGw}</b> &mdash; that's now or imminent, so playing it is live.`}
-        </p>
-        ${fh ? `<div class="stat-list" style="margin-bottom:10px;">
-          <div class="sl-row"><div class="sl-label">Best Free Hit week</div><div class="sl-value">GW${fh.gameweek} <span style="color:var(--ink-dim2);font-weight:500;">(+${fh.free_hit_gain.toFixed(1)})</span></div></div>
-          ${r.bench_boost_window && r.bench_boost_window.length ? `<div class="sl-row"><div class="sl-label">Bench Boost window</div><div class="sl-value">GW${r.bench_boost_window[0].gameweek ?? r.bench_boost_window[0]}</div></div>` : ""}
-          <div class="sl-row"><div class="sl-label">Wildcard stable across param sets</div><div class="sl-value">${r.sensitivity && r.sensitivity.wildcard_stable ? "yes" : "no"}</div></div>
-        </div>` : ""}
-        ${partialWindow && !sweepEarly ? `<p style="font-size:10.5px;color:oklch(0.5 0.15 60);background:oklch(0.95 0.05 60);border-radius:8px;padding:6px 9px;margin:0 0 8px;">Sweep so far covers GW${Math.min(...c.sweep_gameweeks)}&ndash;${Math.max(...c.sweep_gameweeks)} only &mdash; the best week could sit outside it until the full GW4&ndash;19 run lands.</p>` : ""}
-        <button class="local-btn" onclick="openChipTimingSheet()">See the full sweep</button>
-        ${provenanceLine({ data_asof: (r.generated_at || "").slice(0, 10), model_version: r.active_param_bundle })}
+        <div class="card-title" style="margin-bottom:8px;">Chip plan</div>
+        ${deadline && deadline.urgent ? `<div class="flag-banner" style="margin-bottom:10px;"><b>${deadline.unused_set1_chips.map(n => CHIP_LABELS[n] || n).join(" and ")}</b> expire${deadline.unused_set1_chips.length > 1 ? "" : "s"} after GW19. ${deadline.gameweeks_until_gw19 > 0 ? `${deadline.gameweeks_until_gw19 + 1} gameweeks left to use ${deadline.unused_set1_chips.length > 1 ? "them" : "it"}.` : "This is the last week."}</div>` : ""}
+        <div class="stat-list">${rows}</div>
       </div>
     </div>`;
 }
 
-function openChipTimingSheet() {
-  const r = chipTimingReportForAccount();
-  if (!r) return;
-  const c = r.comparison || {};
-  const wcRows = (c.swept_table || []).map(row => `
-    <div class="sl-row"><div class="sl-label">GW${row.gameweek}${row.gameweek === c.swept_best_gameweek ? " &middot; best" : ""}</div>
-      <div class="sl-value">${row.total_projected_points.toFixed(0)} pts <span style="color:var(--ink-dim2);font-weight:500;">(+${row.delta_vs_hold.toFixed(1)})</span></div></div>`).join("");
-  const traj = (c.trajectory || []).map(t => `
-    <div class="sl-row"><div class="sl-label">GW${t.gameweek}</div><div class="sl-value">${t.wildcard_gain >= 0 ? "+" : ""}${t.wildcard_gain.toFixed(1)} EP now</div></div>`).join("");
-  const fhRows = (r.free_hit_scan || []).map(f => `
-    <div class="sl-row"><div class="sl-label">GW${f.gameweek}</div><div class="sl-value">+${f.free_hit_gain.toFixed(1)}${f.recommended ? "" : " (below threshold)"}</div></div>`).join("");
-  const flags = (r.data_flags || []).map(f => `<li style="margin-bottom:4px;">${escapeHtml(f)}</li>`).join("");
-  document.getElementById("sheet-content").innerHTML = `
-    <div class="player-hero" style="padding-bottom:10px;">
-      <div class="name" style="font-size:19px;">Chip timing &middot; ${escapeHtml(r.entry_label || "")}</div>
-      <div class="sub" style="max-width:290px;text-align:center;">A real season walk (MIQP each gameweek) run once per candidate Wildcard week, scored on projected points + an 80% band.</div>
-    </div>
-    <div class="section-title" style="color:var(--on-dark);"><span>Forced-Wildcard sweep</span></div>
-    <div class="stat-list" style="margin-bottom:12px;">${wcRows || `<div class="sl-row"><div class="sl-label">No sweep rows yet.</div></div>`}</div>
-    ${c.greedy_gameweek != null ? `<p style="font-size:11px;color:var(--on-dark-dim);margin:-6px 0 14px;line-height:1.6;">The weekly planner's own (5-gameweek-visible) pick is GW${c.greedy_gameweek}. The sweep prefers GW${c.swept_best_gameweek} once the whole horizon is visible.</p>` : ""}
-    <div class="section-title" style="color:var(--on-dark);"><span>Wildcard gain if played that week</span></div>
-    <div class="stat-list" style="margin-bottom:12px;">${traj || "&mdash;"}</div>
-    <div class="section-title" style="color:var(--on-dark);"><span>Free Hit scan</span></div>
-    <div class="stat-list" style="margin-bottom:12px;">${fhRows || "&mdash;"}</div>
-    ${flags ? `<div class="section-title" style="color:var(--on-dark);"><span>Data caveats</span></div><ul style="font-size:11px;color:var(--on-dark-dim);line-height:1.5;margin:0 0 12px;padding-left:18px;">${flags}</ul>` : ""}
-    <p style="font-size:10.5px;color:var(--on-dark-dim);line-height:1.6;">${escapeHtml((r.sensitivity && r.sensitivity.note) || "")} Projected points, not realised. This app never plays a chip for you.</p>`;
-  openSheet();
-}
-
 // ============================================================
-// FORWARD PLAN -- the model's whole forward thinking for one squad, from the next unplayed
-// gameweek through GW18: per-week action / transfer / captain / projected points, and the
-// Wildcard squad it's building toward. Data: data/forward_plan/forward_plan_latest.json
-// (forward_plan.yml, daily), one model_choice planner walk per tracked squad, keyed by
-// entity ("model_team" or "<entry_id>"). See src/fpl_quant/forward_plan.py.
+// FORWARD PLAN -- this week's decision for one squad, rolled forward on today's projections:
+// per-week moves, captain, chip and projected points. Data: forward_plan_latest.json, keyed by
+// entity ("model_team" or "<entry_id>"). See feeds.Writer.forward() in the engine.
 // ============================================================
 
 function forwardPlanForEntity(entityKey) {
@@ -3737,7 +3657,7 @@ function openForwardPlanSheet(entityKey) {
   content.innerHTML = `
     <div class="player-hero" style="padding-bottom:10px;">
       <div class="name" style="font-size:19px;">${escapeHtml(plan.label || "The model's plan")}</div>
-      <div class="sub" style="max-width:300px;text-align:center;">Every decision the model would make from GW${plan.start_gameweek} to GW${plan.end_gameweek}, one real planner solve per gameweek. Projected points, not a live instruction.</div>
+      <div class="sub" style="max-width:300px;text-align:center;">What the model would do from GW${plan.start_gameweek} to GW${plan.end_gameweek} on today's projections. Only this week is a recommendation; the rest shows where it is heading.</div>
     </div>
     <div class="stat-grid4" style="grid-template-columns:repeat(2,1fr);">
       <div class="g-tile"><div class="g-label">Projected pts</div><div class="g-value">${plan.total_projected_points.toFixed(0)}</div></div>
@@ -3754,7 +3674,7 @@ function openForwardPlanSheet(entityKey) {
     <div class="section-title" style="color:var(--on-dark);margin-top:10px;"><span>Week by week</span></div>
     <div style="margin-bottom:12px;">${plan.weeks.map(forwardPlanWeekRow).join("")}</div>
     <p style="font-size:10.5px;color:var(--on-dark-dim);line-height:1.6;">
-      Early-season caveat: with few gameweeks played, every future gameweek's model is fit on the same data, so far-out weeks differ mainly by fixtures and expected minutes, not form. The plan sharpens each week. Nothing here is submitted to FPL.
+      The plan is rebuilt several times a day as injuries, prices and odds move, so later weeks will change. Nothing here is submitted to FPL.
     </p>`;
   openSheet();
 }
@@ -3885,7 +3805,7 @@ function renderHome() {
     </div>
 
     ${explainMoveCard()}
-    ${chipTimingCard()}
+    ${chipPlanCard()}
     ${forwardPlanCard(String(state.accountId))}
 
     <div class="stat-row">
@@ -3942,9 +3862,9 @@ function renderHome() {
     </div>` : ""}
 
     <div class="foot-note" style="font-size:11.5px;line-height:1.65;color:oklch(0.94 0.02 150);margin-top:8px;padding:14px 16px;border-radius:13px;background:oklch(0.22 0.04 152/0.55);border:1px solid oklch(0.98 0.005 90/0.16);">
-      <b style="color:oklch(1 0 0);">Real, but not tuned yet:</b> transfer/captain/chip directives come from the project's
-      v1 quant model (un-recalibrated, not yet backtested against real results). Everything else on this screen
-      (points, rank, squad, news, league standings) is fetched live from the official FPL API.
+      <b style="color:oklch(1 0 0);">How good are these calls?</b> Replayed over six past seasons, the engine behind them
+      beat the median manager every time. It still has bad weeks, so treat it as a strong second opinion.
+      <a href="track-record.html" style="color:inherit;">See the full record &rsaquo;</a>
     </div>
   `;
   wireLiveScoreAnimation();
@@ -4238,7 +4158,7 @@ function openInjuryWatchSheet(filterKey) {
 }
 
 // ---- Roadmap Feature 2: "Rate my team" -- the manager's real squad graded against the
-// mathematically-optimal squad squad_optimizer's own MIQP solve finds, at the same fixed
+// best squad the same money could buy, both scored by their best XI and captain each week, at the same fixed
 // budget (see squad_grade.py's own disclosed simplification note). Absent entirely (no card,
 // not a fabricated "N/A" grade) when squad_grade_<id>_latest.json hasn't been generated yet
 // for this account -- graceful per-panel degradation, same convention as every other optional
@@ -4692,12 +4612,8 @@ function priceWatchBlock(opts) {
     </div>`;
 }
 
-// ---- Roadmap Feature 1: captaincy ranking with confidence bands, model-wide (not restricted
-// to the manager's own squad -- see projections.py's own module docstring on why the
-// confidence band is M4's per-player Cornish-Fisher quantile, not a live Monte Carlo draw:
-// MC only ever simulates one already-chosen squad's 15 players, not the whole player pool a
-// ranking like this needs). Captaincy doubles the score, so a near-tie on EP is broken by the
-// higher CEILING (ci_high) -- see vice_captain_reason for why the #2 lost, when present.
+// ---- Captaincy ranking across every player, not just this manager's squad. The band is where
+// players projected at that level have actually scored, 5th to 95th percentile.
 function captainRankingBlock() {
   const proj = state.projections;
   if (!proj || !proj.captain_ranking || !proj.captain_ranking.length) return "";
@@ -5024,10 +4940,13 @@ function planChipHistoryFromProfile() {
  * -- the "existing squad" a real manager actually holds, not a from-scratch M5-style pick. */
 function planDraftFromLiveSquad() {
   const team = state.team;
+  // FPL only publishes a squad once its deadline has passed, so the first week still open to change
+  // is the next one -- which is also what its free-transfer count is for.
+  const firstOpenGw = Math.max(team.gameweek, tickerStartGw());
   const baseSquad = team.squad.map(p => ({ playerId: p.player_id, inXI: p.in_xi, isCaptain: p.is_captain, isVice: p.is_vice_captain }));
   const chipHistory = planChipHistoryFromProfile();
   return PlannerModel.createDraft({
-    name: "My squad plan", entryId: state.accountId, baseGameweek: team.gameweek,
+    name: "My squad plan", entryId: state.accountId, baseGameweek: firstOpenGw,
     baseSquad, baseBank: team.bank || 0, baseFreeTransfers: team.free_transfers != null ? team.free_transfers : 1,
     chipsUsedSet1: chipHistory.set1, chipsUsedSet2: chipHistory.set2,
   });
@@ -5047,6 +4966,12 @@ function ensurePlanDraft() {
   let draft = activeId ? PlannerStorage.getDraft(localStorage, activeId) : null;
   if (!draft) {
     draft = PlannerStorage.listDrafts(localStorage).find(d => d.entryId === state.accountId) || null;
+  }
+  // A saved plan nobody has edited, left over from an earlier gameweek, is just an old squad.
+  const untouched = draft && !Object.keys(draft.gwPlans || {}).length;
+  if (draft && untouched && state.team && draft.baseGameweek < tickerStartGw()) {
+    PlannerStorage.deleteDraft(localStorage, draft.id);
+    draft = null;
   }
   if (!draft && state.team) draft = planDraftFromLiveSquad();
   state.planDraft = draft;
@@ -5853,16 +5778,13 @@ function announcePlanChange(message) {
   if (el) el.textContent = message;
 }
 
-/** Real baseline-vs-recommended comparison: "baseline" = this draft with no further transfers
- * from the currently-viewed gameweek onward (i.e. hold), "recommended" = the solver's own #1
- * ranked single-transfer suggestion applied, both projected over the same horizon with the same
- * PlannerSolver.horizonEp() math the rest of the screen already uses. Returns null (never a
+/** Holding this draft's squad against its best single transfer, both valued by
+ * PlannerSolver.squadPoints() over the same horizon. Returns null (never a
  * fabricated comparison) when there's nothing to compare -- no projections yet, or the solver
  * has no net-positive suggestion for this squad right now. */
 function planBaselineVsRecommended(computed, projByElement, horizon) {
   if (!PlannerSolver.hasProjections(projByElement)) return null;
-  const baselineXi = computed.squad.filter(h => h.inXI);
-  const baselinePts = baselineXi.reduce((sum, h) => sum + PlannerSolver.horizonEp(projByElement, h.playerId, horizon) * (h.isCaptain ? 2 : 1), 0);
+  const baselinePts = PlannerSolver.squadPoints(computed.squad.map(h => h.playerId), state.playersById, projByElement, horizon);
   const freeTransfersAvailable = computed.unlimitedTransfersThisGw ? 999 : computed.freeTransfersAvailable;
   const suggestions = PlannerSolver.suggestTransfers(computed, state.playersById, state.players, projByElement, {
     horizonGameweeks: horizon, freeTransfersAvailable, maxSuggestions: 1,
@@ -5892,7 +5814,7 @@ function planSummaryCard(computed, projByElement, rows) {
         <div class="stat-tile"><div class="k">Hit cost total</div><div class="v" style="${totalCost ? "color:var(--red);" : ""}">${totalCost ? "-" + totalCost : "0"}</div></div>
       </div>
       ${cmp ? `
-        <div class="section-title" style="color:var(--ink);margin:4px 0 6px;"><span>This GW: hold vs. model's top suggestion</span></div>
+        <div class="section-title" style="color:var(--ink);margin:4px 0 6px;"><span>Hold vs. the best single transfer</span></div>
         <div class="plan-compare-row">
           <div class="plan-compare-col">
             <div class="pc-label">If you hold</div>
@@ -5900,7 +5822,7 @@ function planSummaryCard(computed, projByElement, rows) {
             <div style="font-size:10px;color:var(--ink-dim2);margin-top:2px;">GW${cmp.horizon[0]}&ndash;${cmp.horizon[cmp.horizon.length - 1]}, no further transfers</div>
           </div>
           <div class="plan-compare-col is-recommended">
-            <div class="pc-label">Model suggests</div>
+            <div class="pc-label">Best single transfer</div>
             <div class="pc-value">${cmp.recommendedPts.toFixed(1)}<span style="font-size:11px;font-weight:600;"> pts</span></div>
             <div style="font-size:10px;margin-top:2px;">${escapeHtml(cmp.best.outName)} &rarr; ${escapeHtml(cmp.best.inName)} (${cmp.best.net >= 0 ? "+" : ""}${cmp.best.net.toFixed(1)})</div>
           </div>
@@ -5910,7 +5832,7 @@ function planSummaryCard(computed, projByElement, rows) {
           <button class="local-btn" onclick="explainTransfer(${JSON.stringify(cmp.best.inName).replace(/"/g, "&quot;")}, ${JSON.stringify(cmp.best.outName).replace(/"/g, "&quot;")})">Explain this</button>
         </div>
       ` : `<p style="font-size:11px;color:var(--ink-dim2);margin:4px 0 0;">${PlannerSolver.hasProjections(projByElement) ? "No net-positive single transfer found for this squad right now." : "Projections not published yet, so no comparison to show."}</p>`}
-      <p style="font-size:10.5px;color:var(--ink-dim2);margin:10px 0 0;line-height:1.5;">Key assumptions: projected points use published per-gameweek xPts for each starting XI slot (captain doubled), a hit costs 4pts per transfer beyond your free transfers, and bench points only count while Bench Boost is active.</p>
+      <p style="font-size:10.5px;color:var(--ink-dim2);margin:10px 0 0;line-height:1.5;">This compares your draft with one more transfer, playing the best XI and captain each week. For this week's full recommendation, with every transfer and chip planned together, see Home.</p>
     </div>`;
 }
 
@@ -6780,20 +6702,10 @@ function playerSheetLocalActions(p) {
 // PROFILE SHEET
 // ============================================================
 
-// ---- Roadmap Feature 7: the model's real backtested edge (or lack of it) over three
-// baselines a manager could follow with none of this project's machinery -- see
-// backtest.beats_baseline()'s own docstring on why this reports a baseline win exactly as
-// visibly as a model win ("a leaderboard that only shows wins is not a leaderboard").
-// Reads leaderboard_latest.json, written by scripts/export_leaderboard.py from a real
-// backtest.run_season_simulation() + backtest.beats_baseline() pair (Phase B2 hardening) --
-// each baseline row's own n_gameweeks can differ from the model's (a baseline skips a
-// gameweek it can't legally fill a squad for), so model_beats_baseline_by is the real,
-// already-computed comparison over just the gameweeks that baseline actually has data for,
-// not a naive total-points subtraction across mismatched windows.
-// Gap 2 (docs/BUSINESS_PLAN.md 2.4): never silently omit this section -- a reader should be
-// able to tell "the model-vs-baselines proof isn't built" apart from "it failed to load / hasn't
-// run this cycle". leaderboard_latest.json is written by the weekly weekly_backtest.yml job;
-// early in a season it legitimately carries {"status": "insufficient_data"}.
+// ---- This season, replayed: the engine from a fresh £100m squad in GW1 against the average manager
+// and the original model's live team. Reads leaderboard_latest.json (scripts/engine_backtest.py,
+// weekly). A loss is shown as plainly as a win. The section is never silently omitted: a reader
+// should be able to tell "not published yet" from "failed to load".
 function leaderboardUnavailable(note) {
   return `
     <div class="section-title" style="color:var(--on-dark);"><span>Model vs baselines</span></div>
@@ -6802,7 +6714,7 @@ function leaderboardUnavailable(note) {
 
 function leaderboardBlock() {
   const lb = state.leaderboard;
-  if (!lb) return leaderboardUnavailable("Hasn't been published yet &mdash; the model-vs-baselines season simulation runs in the weekly deep-backtest job. Check back after Sunday's run.");
+  if (!lb) return leaderboardUnavailable("Hasn't been published yet &mdash; this season is replayed weekly. Check back after Sunday's run.");
   if (lb.status === "insufficient_data") {
     return leaderboardUnavailable(`Not enough completed gameweeks this season yet for a season-long simulation (GW${lb.start_gameweek ?? 2}&ndash;${lb.end_gameweek ?? "?"}, needs ${lb.min_gameweeks ?? 3}). Fills in as the season progresses.`);
   }
@@ -6848,6 +6760,7 @@ function modelTeamBlock() {
       <div class="sl-row"><div class="sl-label">Total points &middot; GW${mt.current_gameweek}</div><div class="sl-value">${mt.total_realized_points}</div></div>
       <div class="sl-row"><div class="sl-label">vs the average manager</div><div class="sl-value" style="color:${vsField > 0 ? "var(--pos-text)" : vsField < 0 ? "var(--neg-text)" : "inherit"};">${sign(vsField)}</div></div>
       <div class="sl-row"><div class="sl-label">Gameweeks scored</div><div class="sl-value">${mt.n_gameweeks_scored} <span style="color:var(--ink-dim2);font-weight:500;">(${mt.n_gameweeks_simulated} simulated)</span></div></div>
+      ${Object.entries(mt.by_engine || {}).map(([k, e]) => `<div class="sl-row"><div class="sl-label">${k === "engine-v2" ? "Current engine" : "Original model"} <span style="color:var(--ink-dim2);">(${e.gameweeks} GW)</span></div><div class="sl-value" style="color:${e.vs_field > 0 ? "var(--pos-text)" : e.vs_field < 0 ? "var(--neg-text)" : "inherit"};">${sign(e.vs_field)}</div></div>`).join("")}
       ${mt.chips_used && mt.chips_used.length ? `<div class="sl-row"><div class="sl-label">Chips played</div><div class="sl-value">${mt.chips_used.join(", ")}</div></div>` : ""}
       ${mt.next_decision ? `<div class="sl-row"><div class="sl-label">Next call &middot; GW${mt.next_decision.gameweek}</div><div class="sl-value" style="font-size:11px;">${escapeHtml(mt.next_decision.action === "hold" ? "hold" : (mt.next_decision.detail || mt.next_decision.action))}</div></div>` : ""}
     </div>
@@ -6860,48 +6773,27 @@ function modelTeamBlock() {
       <button class="local-btn" style="margin-bottom:10px;" onclick="location.hash='forward-plan-model_team'">See the model's full plan to GW${plan.end_gameweek}</button>
     ` : ""}
     <p style="font-size:11px;line-height:1.6;color:var(--on-dark-dim);margin:0 0 16px;">
-      The model builds its own squad and makes its own weekly calls &mdash; no human in the loop. GW1&ndash;2 backfilled by simulation with a per-gameweek data cutoff; live and committed pre-deadline since. <a href="track-record.html" style="color:var(--on-dark);">Full record &rsaquo;</a>
+      Every call is committed before its deadline, with no human in the loop, and scored by FPL's own rules. The current engine took this squad over mid-season, so its record is shown separately. <a href="track-record.html" style="color:var(--on-dark);">Full record &rsaquo;</a>
     </p>`;
 }
 
 function trackRecordBlock() {
-  const tr = state.trackRecord;
-  if (!tr) return modelTeamBlock() || "";
-  // Priority 8d: the per-gameweek snapshot timeline + provenance from the public transparency
-  // log (built by reporting.build_transparency_log() and shipped alongside the backtest
-  // summary in the same app_track_record.json). Shown inline here, and linked out to the
-  // standalone public track-record.html page for a shareable, full audit-trail view.
-  const log = tr.transparency_log || {};
-  const snaps = log.snapshots || [];
-  const prov = log.provenance || {};
-  const snapRows = snaps.slice(0, 3).map(s => `
-    <div class="sl-row"><div class="sl-label">GW${s.gameweek} &middot; ${s.season}</div><div class="sl-value">${s.captain_name || "&mdash;"} &middot; ${s.total_projected_ep != null ? Number(s.total_projected_ep).toFixed(1) + " EP" : "&mdash;"}</div></div>`).join("");
-  const mtHtml = modelTeamBlock();
-  if (tr.backtest_run_id == null) {
-    return mtHtml + `
-      <div class="section-title" style="color:var(--on-dark);"><span>Model track record</span></div>
-      <p class="empty-state" style="margin-bottom:12px;">No walk-forward backtest has been run yet &mdash; here's the dated recommendation history and data provenance instead.</p>
-      ${snaps.length ? `<div class="stat-list" style="margin-bottom:12px;">${snapRows}</div>` : ""}
-      ${prov.data_asof ? `<div class="stat-list" style="margin-bottom:12px;"><div class="sl-row"><div class="sl-label">Data as of</div><div class="sl-value">${prov.data_asof}</div></div></div>` : ""}
-      <a class="profile-menu-link" href="track-record.html" style="background:var(--green-soft);color:oklch(0.3 0.13 150);">View full public track record &rsaquo;</a>`;
-  }
-  const metricRows = tr.metrics.map(m => `
-    <div class="sl-row"><div class="sl-label">${m.metric_name.replace(/_/g, " ")}</div><div class="sl-value">${m.mean_value} <span style="color:var(--ink-dim2);font-weight:500;">(${m.n_observations} obs)</span></div></div>`).join("");
-  return mtHtml + `
-    <div class="section-title" style="color:var(--on-dark);"><span>Model track record</span></div>
-    <div class="stat-list" style="margin-bottom:16px;">
-      <div class="sl-row"><div class="sl-label">Backtested gameweeks</div><div class="sl-value">${tr.n_gameweek_steps} across ${tr.seasons_covered.join(", ")}</div></div>
-      ${metricRows}
-      <div class="sl-row"><div class="sl-label">Parameters backtested</div><div class="sl-value">${tr.parameters_backtested} / ${tr.parameters_total}</div></div>
-      <div class="sl-row"><div class="sl-label">Still literature defaults</div><div class="sl-value">${tr.parameters_still_invented}</div></div>
+  const tr = state.trackRecord, team = modelTeamBlock();
+  const link = `<a class="profile-menu-link" href="track-record.html" style="background:var(--green-soft);color:oklch(0.3 0.13 150);">View full public track record &rsaquo;</a>`;
+  const seasons = Object.entries((tr && tr.backtest && tr.backtest.seasons) || {}).filter(([, s]) => s.real && s.real.median).reverse();
+  if (!seasons.length) return team + link;
+  const pda = tr.planner_decision_accuracy || {};
+  return team + `
+    <div class="section-title" style="color:var(--on-dark);"><span>Backtest vs real managers</span></div>
+    <div class="stat-list" style="margin-bottom:10px;">
+      ${seasons.map(([name, s]) => `<div class="sl-row"><div class="sl-label">${escapeHtml(name)} <span style="color:var(--ink-dim2);">(median manager ${s.real.median})</span></div>
+        <div class="sl-value">${s.points} <span style="color:${s.points >= s.real.median ? "var(--pos-text)" : "var(--neg-text)"};font-weight:600;">${s.points >= s.real.median ? "+" : ""}${s.points - s.real.median}</span></div></div>`).join("")}
+      ${pda.n_realized ? `<div class="sl-row"><div class="sl-label">If you'd followed it <span style="color:var(--ink-dim2);">(${pda.n_realized} logged)</span></div><div class="sl-value">${pda.total_point_delta_if_followed >= 0 ? "+" : ""}${pda.total_point_delta_if_followed} pts</div></div>` : ""}
     </div>
-    ${snaps.length ? `<div class="stat-list" style="margin-bottom:12px;">${snapRows}</div>` : ""}
-    <a class="profile-menu-link" href="track-record.html" style="background:var(--green-soft);color:oklch(0.3 0.13 150);">View full public track record &rsaquo;</a>
-    <p style="font-size:11px;line-height:1.6;color:var(--on-dark-dim);margin:-6px 0 16px;">
-      Real numbers from the model's own walk-forward backtest, not a marketing accuracy score &mdash;
-      the parameter count is deliberately honest about what's still a literature default vs. what's
-      actually been recalibrated against real outcomes.
-    </p>`;
+    <p style="font-size:11px;line-height:1.6;color:var(--on-dark-dim);margin:-2px 0 16px;">
+      One continuous squad per season, played by the same code that writes your plan, on a model trained only on earlier seasons.
+      A backtest is evidence, not a promise: luck alone moves a season by about 100 points either way.
+    </p>${link}`;
 }
 
 // ============================================================

@@ -1,0 +1,41 @@
+name: Engine backtest
+
+# Weekly: replays the season so far, for the app's "Model vs baselines" card.
+# On demand: replays past seasons too (about two minutes each) after a change to the engine.
+
+on:
+  schedule:
+    - cron: "40 4 * * 0"
+  workflow_dispatch:
+    inputs:
+      seasons:
+        description: "Past seasons to replay, e.g. '2023-24 2024-25', or 'all'"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: engine-backtest
+  cancel-in-progress: false
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.lock
+      - run: pip install -r requirements.lock
+      - name: Replay
+        env:
+          SEASONS: ${{ inputs.seasons }}
+        run: PYTHONPATH=src python scripts/engine_backtest.py --live --seasons "$SEASONS"
+      - name: Commit the results
+        run: |
+          bash scripts/ci_commit_generated.sh --branch "${GITHUB_REF_NAME}" "chore: engine backtest [skip ci]" \
+            data/engine/backtest.json data/dashboard/leaderboard_latest.json

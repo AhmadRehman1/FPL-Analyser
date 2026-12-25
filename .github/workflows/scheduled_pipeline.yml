@@ -18,9 +18,8 @@ name: Scheduled FPL pipeline (Priority 8a/8b)
 # originally built in, which blocks understat.com and similar third-party hosts by policy) --
 # that's specifically why the scheduling lives here, not as a Claude Code Remote Routine.
 on:
-  schedule:
-    - cron: "0 6 * * *"    # 06:00 UTC daily
-    - cron: "0 18 * * *"   # 18:00 UTC daily
+  # Off the schedule since Dec 2026: engine.yml writes these feeds now (docs/ENGINE.md). This job
+  # belongs to the original model, kept for reference. Running it by hand overwrites live feeds.
   workflow_dispatch:
     inputs:
       real_squad_entry_id:

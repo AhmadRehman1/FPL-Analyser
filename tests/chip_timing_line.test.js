@@ -1,6 +1,5 @@
-// chipTimingLine() — the sweep-verdict line inside the chip detail sheet. A DOM-free renderer
-// that turns a chip_evaluations[].timing block (written by
-// run_transfer_planner_for_real_squad.reconcile_chips_with_timing_sweep) into one sentence.
+// chipTimingLine(): when a chip is best played, as one sentence in the chip detail sheet. Reads a
+// chip_evaluations[] entry of real_squad_<id>.json (engine feeds.Writer._chip()).
 
 const { test } = require("node:test");
 const assert = require("node:assert");
@@ -24,13 +23,13 @@ test("no timing block -> empty string", () => {
 
 test("best week is now -> a clear go signal", () => {
   const out = chipTimingLine({ chip_type: "wildcard", timing: { available: true, is_best_week_now: true } });
-  assert.match(out, /best week to play it/);
+  assert.match(out, /the week to play it/);
 });
 
 test("not the best week -> surfaces the hold detail", () => {
   const out = chipTimingLine({
     chip_type: "wildcard",
-    detail_timing: "Hold -- the chip-timing sweep's best wildcard week is GW12 (+18 projected pts vs playing now).",
+    detail_timing: "Hold: planned for GW12. It has to be used by GW19.",
     timing: { available: true, is_best_week_now: false, best_gameweek: 12 },
   });
   assert.match(out, /GW12/);
@@ -42,10 +41,7 @@ test("falls back to best_gameweek when there is no detail string", () => {
   assert.match(out, /GW30/);
 });
 
-test("empty-window note is shown when there is no best week at all", () => {
-  const out = chipTimingLine({
-    chip_type: "bench_boost",
-    timing: { available: true, is_best_week_now: false, note: "no positive bench-boost week in the sweep horizon" },
-  });
-  assert.match(out, /no positive bench-boost week/);
+test("a chip already used says when, and when the next one arrives", () => {
+  const out = chipTimingLine({ chip_type: "wildcard", detail_timing: "Played in GW4, back from GW20.", timing: { available: false } });
+  assert.match(out, /Played in GW4, back from GW20/);
 });

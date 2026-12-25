@@ -101,7 +101,7 @@ test("openForwardPlanSheet renders the wildcard squad, the chip week, and every 
   assert.ok(s.includes("<!--squad:wildcard:15-->"), "wildcard pitch rendered via chipPreviewSquadBlock");
   assert.ok(s.includes("GW3") && s.includes("GW4") && s.includes("GW10"));
   assert.ok(s.includes("P3 → P9"), "transfer summary shown");
-  assert.ok(s.includes("Early-season caveat"));
+  assert.ok(s.includes("Only this week is a recommendation"));
 });
 
 test("openForwardPlanSheet shows a held-Wildcard note when the model never plays it in-window", () => {

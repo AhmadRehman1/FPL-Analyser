@@ -2,9 +2,8 @@ name: Refresh FPL historical data
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "17 6 * * 1"
-
+  # Off the schedule since Dec 2026: engine.yml writes these feeds now (docs/ENGINE.md). This job
+  # belongs to the original model, kept for reference. Running it by hand overwrites live feeds.
 permissions:
   contents: read
 
