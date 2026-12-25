@@ -30,9 +30,10 @@
   --hot:#7d4b00; --hot-fill:#ffb820; --hot-soft:#ffe9bd;
   --you:#1a49c4; --you-fill:#2f66f0; --you-soft:#dde7ff;
   --turf:#dfe9e1; --turf-2:#d6e2d9; --chalk:#ffffff; --kit-line:rgb(17 20 19 / .38);
-  /* fixture difficulty: easier to harder through a neutral 3 */
-  --fd-1:#17925a; --fd-2:#8fd0ab; --fd-3:#d9dcda; --fd-4:#f0a08f; --fd-5:#bb2f22;
-  --fd-1-ink:#fff; --fd-2-ink:#0c2a1b; --fd-3-ink:#1d2321; --fd-4-ink:#3a0f09; --fd-5-ink:#fff;
+  /* fixture difficulty: easier to harder through a neutral 3. The steps differ in lightness as well as
+     hue, so all five stay apart with any kind of colour blindness. */
+  --fd-1:#0f7a47; --fd-2:#93d3ae; --fd-3:#dcdfdd; --fd-4:#d9796b; --fd-5:#8f1b14;
+  --fd-1-ink:#fff; --fd-2-ink:#0c2a1b; --fd-3-ink:#1d2321; --fd-4-ink:#2a0905; --fd-5-ink:#fff;
 
   --board:#0b0d0d; --board-2:#181c1b; --board-line:#2d3432; --board-edge:transparent;
   --board-ink:#fbfdfc; --board-ink-2:#aab4b0;
@@ -56,8 +57,8 @@
   --hot:#ffc650; --hot-fill:#ffb820; --hot-soft:#3f3013;
   --you:#9dbaff; --you-fill:#4a7bf5; --you-soft:#202c4b;
   --turf:#1b2a22; --turf-2:#1f3027; --chalk:#3c4f45; --kit-line:rgb(255 255 255 / .42);
-  --fd-1:#1f9f64; --fd-2:#2c6b4b; --fd-3:#3a413f; --fd-4:#8c4338; --fd-5:#d2493a;
-  --fd-1-ink:#04170d; --fd-2-ink:#e6fff1; --fd-3-ink:#eef2f0; --fd-4-ink:#ffeae6; --fd-5-ink:#fff;
+  --fd-1:#a1ecbb; --fd-2:#2f6749; --fd-3:#3a413f; --fd-4:#cc6d5f; --fd-5:#ff9a8b;
+  --fd-1-ink:#04170d; --fd-2-ink:#e6fff1; --fd-3-ink:#eef2f0; --fd-4-ink:#1f0603; --fd-5-ink:#2a0905;
   --board:#000; --board-2:#141817; --board-edge:#3a4340; --led-off:#181c1b;
   --shadow:0 1px 2px rgb(0 0 0 / .4),0 16px 40px rgb(0 0 0 / .55);
 }

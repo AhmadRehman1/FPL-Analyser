@@ -1119,6 +1119,7 @@ function isLiveFresh(payload) {
 }
 
 async function pollLiveData() {
+  const before = JSON.stringify(state.live);
   const raw = state.isMock ? buildMockDashboard().live : await fetchLiveData(state.accountId);
   const fresh = isLiveFresh(raw);
   if (fresh) {
@@ -1135,7 +1136,8 @@ async function pollLiveData() {
     state.lastLiveTotal = null;
     state.lastLiveKey = null;
   }
-  if (state.lastTab === "home" || state.lastTab === "team") renderCurrentTab();
+  // Only when something changed: a re-render drops keyboard focus and the reader's place.
+  if (JSON.stringify(state.live) !== (before || "null") && ["home", "team", "fixtures", "leagues"].includes(state.lastTab)) renderCurrentTab();
 }
 
 // ---- Local browser notifications: fired while the app is open or backgrounded. No push server --
@@ -1756,7 +1758,8 @@ function renderReviewInResults() {
 function renderTransferReviewBody() {
   const body = document.getElementById("review-body");
   if (!body) return;
-  const squad = (state.team && state.team.squad) || [], rec = reviewSelection.rec;
+  const squad = (state.team && state.team.squad) || [], sel = reviewSelection;
+  const rec = sel.rec || ((activeRealSquad() || {}).transfer_recommendations || []).find(r => r.player_out_id === sel.outId && r.player_in_id === sel.inId);
   const out = reviewSelection.outId != null ? state.playersById[reviewSelection.outId] : null;
   const inn = reviewSelection.inId != null ? state.playersById[reviewSelection.inId] : null;
   const m = playerMetricsMap(), a = out && (m.get(out.id) || {}).x5, b = inn && (m.get(inn.id) || {}).x5;
@@ -2380,10 +2383,10 @@ function bars(rows, digits = 1) {
   return `<div class="hbars">${rows.map(r => `<${r.href ? `a href="${r.href}"` : "div"} class="hbar ${r.cls ? "pick " + r.cls : ""}"><span class="hbar-l">${escapeHtml(r.label)}</span><span class="hbar-t"><i style="width:${(100 * Math.max(0, r.value) / max).toFixed(1)}%"></i></span><span class="hbar-v">${r.value.toFixed(digits)}</span></${r.href ? "a" : "div"}>`).join("")}</div>`;
 }
 // Columns for a handful of gameweeks. cells: [{ label, value, cls }]
-function columns(cells, unit) {
+function columns(cells, unit, digits = 1) {
   const max = Math.max(...cells.map(c => c.value), 0.1);
-  return `<div class="cols-wrap" role="img" aria-label="${escapeHtml(cells.map(c => `${c.label}: ${c.value.toFixed(1)}`).join(", "))}${unit ? " " + unit : ""}">
-    <div class="cols">${cells.map(c => `<div class="colm ${c.cls ? "pick " + c.cls : ""}"><b>${c.value.toFixed(1)}</b><i style="height:${Math.max(2, 56 * Math.max(0, c.value) / max).toFixed(0)}px"></i></div>`).join("")}</div>
+  return `<div class="cols-wrap" role="img" aria-label="${escapeHtml(cells.map(c => `${c.label}: ${c.value.toFixed(digits)}`).join(", "))}${unit ? " " + unit : ""}">
+    <div class="cols">${cells.map(c => `<div class="colm ${c.cls ? "pick " + c.cls : ""}"><b>${c.value.toFixed(digits)}</b><i style="height:${Math.max(2, 56 * Math.max(0, c.value) / max).toFixed(0)}px"></i></div>`).join("")}</div>
     <div class="cols-x">${cells.map(c => `<span>${c.label}</span>`).join("")}</div></div>`;
 }
 const chipWeeks = (detail, pick) => Object.entries((detail && detail.value_by_gameweek) || {}).map(([gw, value]) => ({ label: `GW${gw}`, value, cls: Number(gw) === pick ? "hot" : "" }));
@@ -5046,15 +5049,15 @@ function percentileRank(value, values) {
   return Math.round(((below + equal / 2) / values.length) * 100);
 }
 
-// Same-position comparison pools, built once per data load. Only players who have actually
-// played count, so a 0-minute third-choice keeper doesn't flatter everyone above him.
+// Same-position comparison. Only players who have actually played count, so a third-choice keeper with
+// no minutes doesn't flatter everyone above him.
 const PEER_METRICS = [
+  { key: "x5", label: "Expected points, next 5", get: (p, m) => m.x5, fmt: (v) => v.toFixed(1) },
   { key: "form", label: "Form", get: (p) => p.form, fmt: (v) => v.toFixed(1) },
   { key: "ppg", label: "Points per game", get: (p) => p.points_per_game, fmt: (v) => v.toFixed(1) },
   { key: "value", label: "Points per £m", get: (p, m) => m.value, fmt: (v) => v.toFixed(1) },
-  { key: "x5", label: "xPts, next 5 GWs", get: (p, m) => m.x5, fmt: (v) => v.toFixed(1) },
   { key: "ict", label: "ICT index", get: (p) => p.ict_index, fmt: (v) => v.toFixed(1) },
-  { key: "minutes", label: "Minutes", get: (p) => p.minutes, fmt: (v) => String(Math.round(v)) },
+  { key: "minutes", label: "Minutes", get: (p) => p.minutes, fmt: (v) => Math.round(v).toLocaleString() },
 ];
 let _peerPoolCache = null;
 function peerPools() {
@@ -5137,7 +5140,7 @@ function openPlayerSheet(id) {
     ${isFlagged(p) ? `<div class="note ${isSevereFlag(p) ? "note-out" : "note-hot"}" style="margin-bottom:14px;">${icon("alert", 18)}<span><b>${escapeHtml(p.news || "Flagged by the club")}</b>${p.chance_of_playing_next_round != null ? `<br>${p.chance_of_playing_next_round}% chance of playing next` : ""}</span></div>` : ""}
     <div class="stats four" style="--n:4;">${stat("next 5 GWs", m.x5 != null ? m.x5.toFixed(1) : "&ndash;")}${stat("price", fmtMoney(p.price))}${stat("form", p.form ?? "&ndash;")}${stat("owned", p.selected_by_percent != null ? `${p.selected_by_percent}%` : "&ndash;")}</div>
     ${playerWhyLine(p, upcoming[0])}
-    <div class="sheet-acts" style="margin-top:14px;">
+    <div class="sheet-acts three" style="margin-top:14px;">
       <button class="btn ${picked ? "btn-you" : ""}" aria-pressed="${picked}" onclick="toggleCompare(${p.id});openPlayerSheet(${p.id});">${icon(picked ? "check" : "compare", 18)}${picked ? "Comparing" : "Compare"}</button>
       <button class="btn ${watched ? "btn-you" : ""}" aria-pressed="${watched}" onclick="togglePlanWatchlist(${p.id}, true);openPlayerSheet(${p.id});">${icon("star", 18)}${watched ? "Watching" : "Watch"}</button>
     </div>
@@ -5175,98 +5178,55 @@ function playerSheetLocalActions(p) {
 // PROFILE SHEET
 // ============================================================
 
-// ---- This season, replayed: the engine from a fresh £100m squad in GW1 against the average manager
-// and the original model's live team. Reads leaderboard_latest.json (scripts/engine_backtest.py,
-// weekly). A loss is shown as plainly as a win. The section is never silently omitted: a reader
-// should be able to tell "not published yet" from "failed to load".
+// ---- This season replayed from a fresh squad in GW1, against simple baselines (leaderboard_latest.json,
+// weekly). A loss is shown as plainly as a win, and a missing feed says so.
 function leaderboardUnavailable(note) {
-  return `
-    <div class="section-title" style="color:var(--on-dark);"><span>Model vs baselines</span></div>
-    <p class="empty-state" style="margin-bottom:16px;">${note}</p>`;
+  return `<h3 class="sheet-h">Against simple strategies</h3><p class="small">${note}</p>`;
 }
 
 function leaderboardBlock() {
   const lb = state.leaderboard;
-  if (!lb) return leaderboardUnavailable("Hasn't been published yet &mdash; this season is replayed weekly. Check back after Sunday's run.");
-  if (lb.status === "insufficient_data") {
-    return leaderboardUnavailable(`Not enough completed gameweeks this season yet for a season-long simulation (GW${lb.start_gameweek ?? 2}&ndash;${lb.end_gameweek ?? "?"}, needs ${lb.min_gameweeks ?? 3}). Fills in as the season progresses.`);
-  }
-  if (!lb.rows || !lb.rows.length) return leaderboardUnavailable("Couldn't load the model-vs-baselines comparison this time. It refreshes weekly.");
-  const modelRow = lb.rows.find(r => !r.is_baseline);
-  const baselineRows = lb.rows.filter(r => r.is_baseline);
-  if (!modelRow) return leaderboardUnavailable("Couldn't load the model-vs-baselines comparison this time. It refreshes weekly.");
+  if (!lb) return leaderboardUnavailable("Not published yet. This season is replayed every week, on Sunday.");
+  if (lb.status === "insufficient_data") return leaderboardUnavailable(`Not enough finished gameweeks yet (GW${lb.start_gameweek ?? 2} to GW${lb.end_gameweek ?? "?"}, it needs ${lb.min_gameweeks ?? 3}).`);
+  const model = (lb.rows || []).find(r => !r.is_baseline), others = (lb.rows || []).filter(r => r.is_baseline);
+  if (!model) return leaderboardUnavailable("Couldn't load the comparison this time. It refreshes weekly.");
+  const rows = [model, ...others].sort((a, b) => b.total_points - a.total_points);
   return `
-    <div class="section-title" style="color:var(--on-dark);"><span>Model vs baselines</span></div>
-    <div class="stat-list" style="margin-bottom:10px;">
-      <div class="sl-row"><div class="sl-label" style="font-weight:700;color:var(--ink);">${escapeHtml(modelRow.name)}</div>
-        <div class="sl-value">${modelRow.total_points.toFixed(1)} pts <span style="color:var(--ink-dim2);font-weight:500;">over ${modelRow.n_gameweeks} GW</span></div></div>
-      ${baselineRows.map(r => {
-        const beats = r.model_beats_baseline_by > 0;
-        const tie = r.model_beats_baseline_by === 0;
-        return `<div class="sl-row"><div class="sl-label">${escapeHtml(r.name)}${r.n_gameweeks_skipped ? ` <span style="color:var(--ink-dim2);">(${r.n_gameweeks_skipped} skipped)</span>` : ""}</div>
-          <div class="sl-value" style="color:${tie ? "var(--ink-dim)" : beats ? "var(--pos-text)" : "var(--neg-text)"};font-size:12px;">
-            ${r.total_points.toFixed(1)} pts ${tie ? "&mdash;" : beats ? "&#10003;" : "&#10007;"} <span style="font-weight:500;">(${beats ? "+" : ""}${r.model_beats_baseline_by.toFixed(1)})</span>
-          </div></div>`;
-      }).join("")}
-    </div>
-    <p style="font-size:11px;line-height:1.6;color:var(--on-dark-dim);margin:-6px 0 16px;">
-      ${escapeHtml(lb.season || "")} GW${lb.start_gameweek ?? "?"}&ndash;${lb.end_gameweek ?? "?"}, a real season-long simulation (one evolving squad, not a fresh pick every week).
-      ${lb.honest_losses && lb.honest_losses.length
-        ? `Honest disclosure: the model did NOT beat ${lb.honest_losses.map(escapeHtml).join(", ")} over this window.`
-        : "The model beat every baseline over this window."}
-    </p>`;
+    <h3 class="sheet-h">Against simple strategies<small>${escapeHtml(lb.season || "")}, GW${lb.start_gameweek ?? "?"} to GW${lb.end_gameweek ?? "?"}</small></h3>
+    <div class="rows kv">${rows.map(r => `<div class="row"><div class="row-main row-t" ${r === model ? `style="font-weight:700;color:var(--ink);"` : ""}>${escapeHtml(r.name)}${r.n_gameweeks_skipped ? `, ${r.n_gameweeks_skipped} skipped` : ""}</div><div class="row-v">${r.total_points.toFixed(0)}<small>${r === model ? `over ${plural(r.n_gameweeks, "gameweek")}` : r.model_beats_baseline_by === 0 ? "level with the model" : `model ${Math.abs(r.model_beats_baseline_by).toFixed(0)} ${r.model_beats_baseline_by > 0 ? "ahead" : "behind"}`}</small></div></div>`).join("")}</div>
+    <p class="small" style="margin-top:8px;">One evolving squad for the whole run, not a fresh pick each week. ${lb.honest_losses && lb.honest_losses.length ? `The model did <b>not</b> beat ${listOf(lb.honest_losses.map(escapeHtml))} over this stretch.` : "The model beat every one of them over this stretch."}</p>`;
 }
 
 function modelTeamBlock() {
   const mt = state.modelTeam;
   if (!mt || !mt.ready) return "";
-  const sign = n => (n == null ? "—" : (n >= 0 ? "+" : "") + n);
-  const vsField = mt.total_vs_field;
-  const squadRows = (mt.current_squad || []).map(p => ({
-    player_name: p.name, club: null, in_xi: p.in_xi, is_captain: p.is_captain, is_vice: false,
-  }));
-  const plan = forwardPlanForEntity("model_team");
-  const planMoves = plan && plan.weeks ? plan.weeks.filter(w => w.action !== "hold").length : 0;
+  const sign = n => n == null ? "&ndash;" : signed(n, 0), plan = forwardPlanForEntity("model_team");
+  const squad = (mt.current_squad || []).map(p => ({ player_name: p.name, club: null, in_xi: p.in_xi, is_captain: p.is_captain, is_vice: false }));
+  const kv = (label, value, cls) => `<div class="row"><div class="row-main row-t">${label}</div><div class="row-v ${cls || ""}">${value}</div></div>`, tone = n => n > 0 ? "up" : n < 0 ? "down" : "";
   return `
-    <div class="section-title" style="color:var(--on-dark);"><span>The model's own team</span></div>
-    <div class="stat-list" style="margin-bottom:8px;">
-      <div class="sl-row"><div class="sl-label">Total points &middot; GW${mt.current_gameweek}</div><div class="sl-value">${mt.total_realized_points}</div></div>
-      <div class="sl-row"><div class="sl-label">vs the average manager</div><div class="sl-value" style="color:${vsField > 0 ? "var(--pos-text)" : vsField < 0 ? "var(--neg-text)" : "inherit"};">${sign(vsField)}</div></div>
-      <div class="sl-row"><div class="sl-label">Gameweeks scored</div><div class="sl-value">${mt.n_gameweeks_scored} <span style="color:var(--ink-dim2);font-weight:500;">(${mt.n_gameweeks_simulated} simulated)</span></div></div>
-      ${Object.entries(mt.by_engine || {}).map(([k, e]) => `<div class="sl-row"><div class="sl-label">${k === "engine-v2" ? "Current engine" : "Original model"} <span style="color:var(--ink-dim2);">(${e.gameweeks} GW)</span></div><div class="sl-value" style="color:${e.vs_field > 0 ? "var(--pos-text)" : e.vs_field < 0 ? "var(--neg-text)" : "inherit"};">${sign(e.vs_field)}</div></div>`).join("")}
-      ${mt.chips_used && mt.chips_used.length ? `<div class="sl-row"><div class="sl-label">Chips played</div><div class="sl-value">${mt.chips_used.join(", ")}</div></div>` : ""}
-      ${mt.next_decision ? `<div class="sl-row"><div class="sl-label">Next call &middot; GW${mt.next_decision.gameweek}</div><div class="sl-value" style="font-size:11px;">${escapeHtml(mt.next_decision.action === "hold" ? "hold" : (mt.next_decision.detail || mt.next_decision.action))}</div></div>` : ""}
+    <h3 class="sheet-h">The model's own team</h3>
+    <p class="small" style="margin-bottom:10px;">It plays FPL itself. Every call is published before the deadline with no human in the loop, then scored by FPL's rules.</p>
+    <div class="stats" style="margin-bottom:12px;">${stat(`points after GW${mt.current_gameweek}`, mt.total_realized_points)}${stat("against the average", sign(mt.total_vs_field), tone(mt.total_vs_field))}${stat("gameweeks scored", mt.n_gameweeks_scored)}</div>
+    <div class="rows kv">
+      ${Object.entries(mt.by_engine || {}).map(([k, e]) => kv(`${k === "engine-v2" ? "Current engine" : "Original model"}, ${plural(e.gameweeks, "gameweek")}`, sign(e.vs_field), tone(e.vs_field))).join("")}
+      ${mt.n_gameweeks_simulated ? kv("Simulated rather than played live", mt.n_gameweeks_simulated) : ""}
+      ${mt.chips_used && mt.chips_used.length ? kv("Chips played", listOf(mt.chips_used.map(c => CHIP_LABELS[c] || humanizeKey(c)))) : ""}
+      ${mt.next_decision ? kv(`Next call, GW${mt.next_decision.gameweek}`, escapeHtml(mt.next_decision.action === "hold" ? "Hold" : mt.next_decision.detail || humanizeKey(mt.next_decision.action))) : ""}
     </div>
-    ${squadRows.length ? chipPreviewSquadBlock("model-team", squadRows) : ""}
-    ${plan && plan.weeks && plan.weeks.length ? `
-      <div class="stat-list" style="margin:4px 0 8px;">
-        <div class="sl-row"><div class="sl-label">Plan to GW${plan.end_gameweek}</div><div class="sl-value">${planMoves} move${planMoves === 1 ? "" : "s"} &middot; ${plan.total_projected_points.toFixed(0)} proj pts</div></div>
-        ${forwardPlanChipLine(plan) ? `<div class="sl-row"><div class="sl-label">Chips</div><div class="sl-value" style="font-size:11px;">${forwardPlanChipLine(plan)}</div></div>` : ""}
-      </div>
-      <button class="local-btn" style="margin-bottom:10px;" onclick="location.hash='forward-plan-model_team'">See the model's full plan to GW${plan.end_gameweek}</button>
-    ` : ""}
-    <p style="font-size:11px;line-height:1.6;color:var(--on-dark-dim);margin:0 0 16px;">
-      Every call is committed before its deadline, with no human in the loop, and scored by FPL's own rules. The current engine took this squad over mid-season, so its record is shown separately. <a href="track-record.html" style="color:var(--on-dark);">Full record &rsaquo;</a>
-    </p>`;
+    ${squad.length ? fold("model-squad", "<span>Its squad</span>", chipPreviewSquadBlock("model-team", squad)) : ""}
+    ${plan && plan.weeks && plan.weeks.length ? `<a class="btn btn-wide" style="margin-top:8px;" href="#forward-plan-model_team">Its plan to GW${plan.end_gameweek}</a>` : ""}`;
 }
 
 function trackRecordBlock() {
-  const tr = state.trackRecord, team = modelTeamBlock();
-  const link = `<a class="profile-menu-link" href="track-record.html" style="background:var(--green-soft);color:oklch(0.3 0.13 150);">View full public track record &rsaquo;</a>`;
+  const tr = state.trackRecord, pda = (tr && tr.planner_decision_accuracy) || {};
   const seasons = Object.entries((tr && tr.backtest && tr.backtest.seasons) || {}).filter(([, s]) => s.real && s.real.median).reverse();
-  if (!seasons.length) return team + link;
-  const pda = tr.planner_decision_accuracy || {};
-  return team + `
-    <div class="section-title" style="color:var(--on-dark);"><span>Backtest vs real managers</span></div>
-    <div class="stat-list" style="margin-bottom:10px;">
-      ${seasons.map(([name, s]) => `<div class="sl-row"><div class="sl-label">${escapeHtml(name)} <span style="color:var(--ink-dim2);">(median manager ${s.real.median})</span></div>
-        <div class="sl-value">${s.points} <span style="color:${s.points >= s.real.median ? "var(--pos-text)" : "var(--neg-text)"};font-weight:600;">${s.points >= s.real.median ? "+" : ""}${s.points - s.real.median}</span></div></div>`).join("")}
-      ${pda.n_realized ? `<div class="sl-row"><div class="sl-label">If you'd followed it <span style="color:var(--ink-dim2);">(${pda.n_realized} logged)</span></div><div class="sl-value">${pda.total_point_delta_if_followed >= 0 ? "+" : ""}${pda.total_point_delta_if_followed} pts</div></div>` : ""}
-    </div>
-    <p style="font-size:11px;line-height:1.6;color:var(--on-dark-dim);margin:-2px 0 16px;">
-      One continuous squad per season, played by the same code that writes your plan, on a model trained only on earlier seasons.
-      A backtest is evidence, not a promise: luck alone moves a season by about 100 points either way.
-    </p>${link}`;
+  return `
+    ${seasons.length ? `
+    <h3 class="sheet-h">Past seasons, replayed</h3>
+    <div class="rows kv">${seasons.map(([name, s]) => `<div class="row"><div class="row-main row-t">${escapeHtml(name)}</div><div class="row-v">${s.points}<small>median ${s.real.median}, <span class="${s.points >= s.real.median ? "up" : "down"}">${signed(s.points - s.real.median, 0)}</span></small></div></div>`).join("")}
+      ${pda.n_realized ? `<div class="row"><div class="row-main row-t">If you had followed it, ${plural(pda.n_realized, "logged week")}</div><div class="row-v">${signed(pda.total_point_delta_if_followed, 0)}</div></div>` : ""}</div>
+    <p class="small" style="margin-top:8px;">One squad per season, played by the same code that writes your plan, on a model trained only on earlier seasons. A backtest is evidence, not a promise: luck alone moves a season by about 100 points either way.</p>` : ""}
+    <a class="btn btn-wide" style="margin-top:12px;" href="track-record.html">Full track record${icon("right", 14)}</a>`;
 }
 
 // ============================================================
@@ -5281,60 +5241,43 @@ function addTeamIssueUrl(entryId, label) {
 }
 
 function openAddTeamSheet() {
-  const content = document.getElementById("sheet-content");
-  content.innerHTML = `
-    <div class="player-hero" style="padding-bottom:6px;">
-      <div class="name" style="font-size:19px;">Add your team</div>
-      <div class="sub" style="max-width:280px;text-align:center;line-height:1.5;">
-        Enter your FPL team ID to get your own real transfer plan and dashboard. This opens a
-        GitHub issue that a workflow processes automatically for any GitHub account &mdash;
-        usually ready in 1&ndash;2 minutes, no approval needed. (Capped at a few requests per
-        account per day, just to keep this free for everyone.)
-      </div>
-    </div>
-    <div class="stat-list" style="margin-bottom:14px;padding:16px;">
-      <label style="display:block;font-size:11px;font-weight:700;color:var(--ink-dim);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">FPL team ID</label>
-      <input class="search-input" id="add-team-id" type="number" inputmode="numeric" placeholder="e.g. 1305242" style="margin-bottom:14px;">
-      <div style="font-size:10.5px;color:var(--ink-dim2);margin:-10px 0 14px;">From your team's URL: fantasy.premierleague.com/entry/<b>&lt;id&gt;</b>/...</div>
-      <label style="display:block;font-size:11px;font-weight:700;color:var(--ink-dim);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">Nickname (optional)</label>
-      <input class="search-input" id="add-team-label" type="text" placeholder="e.g. My Team" maxlength="40">
-    </div>
-    <button class="profile-menu-link" style="background:var(--green);color:white;border:none;font-size:13.5px;" id="add-team-submit">Continue on GitHub &rsaquo;</button>
-    <div id="add-team-status" style="font-size:11.5px;color:var(--on-dark-dim);text-align:center;margin-top:12px;line-height:1.6;"></div>
-  `;
-  document.getElementById("add-team-submit").onclick = () => {
-    const idInput = document.getElementById("add-team-id");
-    const labelInput = document.getElementById("add-team-label");
-    const entryId = parseInt(idInput.value, 10);
-    const status = document.getElementById("add-team-status");
+  document.getElementById("sheet-content").innerHTML = `
+    ${sheetHead("Add your team", "Get the same weekly call for your own squad.")}
+    <form id="add-team-form" novalidate>
+      <label class="label" for="add-team-id">FPL team ID</label>
+      <input class="field" id="add-team-id" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="1305242" aria-describedby="add-team-hint add-team-status">
+      <p class="fine" id="add-team-hint" style="margin:6px 0 16px;">On the FPL site, open Points. It is the number in the address: fantasy.premierleague.com/entry/<b>1305242</b>/event/1</p>
+      <label class="label" for="add-team-label">Name to show here (optional)</label>
+      <input class="field" id="add-team-label" type="text" placeholder="My team" maxlength="40" autocomplete="off">
+      <button class="btn btn-main btn-wide" style="margin-top:20px;" type="submit">Continue on GitHub${icon("out", 17)}</button>
+      <p class="small" id="add-team-status" role="status" style="margin-top:12px;"></p>
+    </form>
+    <h3 class="sheet-h">What happens next</h3>
+    <p class="small">This opens a ready-made GitHub issue; submit it from any GitHub account. It is handled automatically, usually in a minute or two, and nobody has to approve it. Then pick your team from the menu at the top. There is a limit of a few requests a day per account, to keep this free.</p>
+    <p class="fine sheet-end">Only your public team is read. FPL Quant never asks for your FPL password.</p>`;
+  document.getElementById("add-team-form").onsubmit = (e) => {
+    e.preventDefault();
+    const idInput = document.getElementById("add-team-id"), status = document.getElementById("add-team-status"), entryId = parseInt(idInput.value, 10);
     if (!entryId || entryId <= 0) {
-      status.textContent = "Enter a valid numeric team ID first.";
-      status.style.color = "var(--red)";
+      status.innerHTML = `<span class="down">Enter your team ID first. It is a number, like 1305242.</span>`;
+      idInput.setAttribute("aria-invalid", "true");
+      idInput.focus();
       return;
     }
-    const label = (labelInput.value.trim() || `Manager ${entryId}`).slice(0, 40);
+    const label = (document.getElementById("add-team-label").value.trim() || `Manager ${entryId}`).slice(0, 40);
     window.open(addTeamIssueUrl(entryId, label), "_blank", "noopener");
     saveCustomAccount({ id: entryId, label });
     populateAccountSwitcher();
-    status.style.color = "var(--on-dark-dim)";
-    status.textContent = `Opened a GitHub issue for "${label}". Once it's processed, come back and pick it from the account switcher at the top.`;
+    status.textContent = `GitHub is open with the request for "${label}". Submit it, wait a minute or two, then pick your team from the menu at the top.`;
   };
   openSheet();
 }
 
 function devToggleBlock() {
   return `
-    <div class="section-title" style="color:var(--on-dark);margin-top:6px;"><span>Developer settings</span></div>
-    <div class="stat-list" style="margin-bottom:10px;padding:14px 16px;">
-      <p style="font-size:11.5px;color:var(--ink-dim);line-height:1.6;margin:0 0 10px;">
-        Development data swaps every screen for a small, clearly-labeled fictional dataset (matching this
-        app's own design reference) so the interface can be reviewed without a live FPL account or network
-        access. It never mixes with real data.
-      </p>
-      <button class="local-btn ${state.isMock ? "active" : ""}" onclick="setDevMode(${state.isMock ? "false" : "true"})">
-        ${state.isMock ? "Turn off development data" : "Turn on development data"}
-      </button>
-    </div>`;
+    <h3 class="sheet-h">For developers</h3>
+    <p class="small" style="margin-bottom:10px;">Development data fills every screen with a small made-up dataset, so the app can be checked without a live account or a network. It never mixes with real data.</p>
+    <button class="btn ${state.isMock ? "btn-you" : ""}" onclick="setDevMode(${!state.isMock})">Turn ${state.isMock ? "off" : "on"} development data</button>`;
 }
 
 // ============================================================
@@ -5369,24 +5312,13 @@ async function shareFplQuant() {
   }
 }
 
+// The install button only appears when the browser has offered an install; otherwise, how to do it by hand.
 function shareInstallBlock() {
-  // deferredInstallPrompt is the same one promptInstall() below uses; it's set by
-  // beforeinstallprompt, so the install button only renders when an install is actually
-  // available (never a dead button).
-  const canInstall = !!deferredInstallPrompt;
-  const isStandalone = window.matchMedia && window.matchMedia("(display-mode: standalone)").matches;
+  const standalone = window.matchMedia && window.matchMedia("(display-mode: standalone)").matches;
   return `
-    <div class="section-title" style="color:var(--on-dark);margin-top:6px;"><span>Share &amp; install</span></div>
-    <div class="stat-list" style="margin-bottom:10px;padding:14px 16px;">
-      <button class="local-btn" onclick="shareFplQuant()">Share FPL Quant</button>
-      ${isStandalone ? `` : `
-        <button class="local-btn" id="install-btn" onclick="promptInstall()" ${canInstall ? "" : "hidden"}>
-          Install app
-        </button>
-        ${canInstall ? `` : `<p style="font-size:11.5px;color:var(--ink-dim);line-height:1.55;margin:8px 0 0;">
-          Use your browser menu → Share → Add to Home Screen to install FPL Quant as an app.
-        </p>`}`}
-    </div>`;
+    <h3 class="sheet-h">Share and install</h3>
+    <div class="sheet-acts" style="margin-top:0;"><button class="btn" onclick="shareFplQuant()">${icon("share", 18)}Share the app</button>${deferredInstallPrompt && !standalone ? `<button class="btn" onclick="promptInstall()">${icon("install", 18)}Install it</button>` : ""}</div>
+    ${deferredInstallPrompt || standalone ? "" : `<p class="fine" style="margin-top:8px;">To install it as an app, open your browser's menu or share sheet and choose Add to Home Screen.</p>`}`;
 }
 
 // ============================================================
@@ -5402,108 +5334,50 @@ function hasSeenOnboarding() { return localStorage.getItem(ONBOARDING_KEY) === "
 function markOnboardingSeen() { try { localStorage.setItem(ONBOARDING_KEY, "1"); } catch {} }
 
 const ONBOARDING_TIPS = [
-  { icon: "swipe", title: "Swipe between tabs", body: "Drag left or right on any screen, or use the tab bar below -- both take you the same way through Home/Team/Transfers/Fixtures/Leagues." },
-  { icon: "refresh", title: "Pull down to refresh", body: "From the very top of any screen, pull down to fetch the latest data on demand instead of waiting for the next automatic check." },
-  { icon: "pin", title: "Plan without commitment", body: "Open any player and set a local captain, vice-captain, or lock for the optimiser -- a private planning sandbox that's never submitted to FPL." },
-  { icon: "calendar", title: "See your team in future gameweeks", body: "The Planner (from Home's next-up card) shows your XI at any upcoming gameweek, including a hypothetical transfer." },
+  { icon: "transfers", title: "Home is this week's call", body: "Who goes out, who comes in, who is captain and whether to play a chip, with the time left. Tap any line to see why." },
+  { icon: "plan", title: "Plan looks six weeks ahead", body: "What the engine expects to do next, when to play each chip, and a place to draft your own moves." },
+  { icon: "team", title: "Try things on your own pitch", body: "Open a player to set a captain or vice, or to lock him out of transfer ideas. It stays on this device." },
+  { icon: "swipe", title: "Swipe, or pull to refresh", body: "Swipe left or right to change screen. Pull down from the top to fetch the latest data." },
 ];
-const ONBOARDING_ICONS = {
-  swipe: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-4 5 4 5M16 7l4 5-4 5"/></svg>`,
-  refresh: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0114-5.3M20 12a8 8 0 01-14 5.3"/><path d="M18 4v4h-4M6 20v-4h4"/></svg>`,
-  pin: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 20 12 16.5 6.5 20 8 13.5 3 9l6.5-.5z"/></svg>`,
-  calendar: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>`,
-};
-
 function openOnboardingSheet() {
   markOnboardingSeen();
-  const content = document.getElementById("sheet-content");
-  content.innerHTML = `
-    <div class="player-hero" style="padding-bottom:10px;">
-      <div class="name" style="font-size:19px;">A few things worth knowing</div>
-      <div class="sub" style="max-width:280px;text-align:center;line-height:1.5;">Everything else in the app explains itself as you go -- this is just what's easy to miss.</div>
-    </div>
-    <div class="tip-list">
-      ${ONBOARDING_TIPS.map(t => `<div class="tip-row"><div class="tip-ico">${ONBOARDING_ICONS[t.icon] || ""}</div><div><b>${t.title}</b><span>${t.body}</span></div></div>`).join("")}
-    </div>
-    <button class="local-btn active" style="width:100%;text-align:center;" onclick="history.back()">Got it</button>
-  `;
+  document.getElementById("sheet-content").innerHTML = `
+    ${sheetHead("Your FPL call, every week", "FPL Quant reads a squad, tells you what to do before the deadline, and shows its reasons.")}
+    <div class="rows">${ONBOARDING_TIPS.map(t => `<div class="row" style="align-items:flex-start;padding:14px 0;">${icon(t.icon, 23)}<div class="row-main"><div class="row-t">${t.title}</div><div class="row-s">${t.body}</div></div></div>`).join("")}</div>
+    <p class="small" style="margin-top:14px;">It only advises. You make every change yourself, on FPL.</p>
+    <div class="sheet-acts" style="margin-top:16px;"><button class="btn btn-main" onclick="history.back()">See this week's call</button><button class="btn" onclick="location.replace('#add-team')">Add my team</button></div>`;
   openSheet();
 }
 
-// ---- New feature: season points/rank trend. state.profile.recent_history is real per-
-// gameweek history (app_export.build_profile(), sourced from the account's own real
-// entry/<id>/history/ data) that already flowed all the way to the frontend -- computed every
-// scheduled run, fetched by loadAccount() -- but was never rendered anywhere until now. Same
-// bar-strip visual convention as rankTrajectoryBlock() (Feature 6's live-match rank movement),
-// over the recent season instead of one match day. Absent entirely (no card) with fewer than
-// 2 real gameweeks of history, same graceful degradation as every other optional panel.
+// Points in each recent gameweek, and where that left the overall rank.
 function seasonTrendBlock() {
-  const hist = state.profile && state.profile.recent_history;
-  if (!hist || hist.length < 2) return "";
-  const pts = hist.map(r => r.points).filter(p => p != null);
-  if (pts.length < 2) return "";
-  const maxP = Math.max(...pts), minP = Math.min(...pts), span = Math.max(1, maxP - minP);
-  const first = hist[0], last = hist[hist.length - 1];
-  const rankKnown = last.overall_rank != null && first.overall_rank != null;
-  const rankImproved = rankKnown && last.overall_rank < first.overall_rank;
-  const rankWorsened = rankKnown && last.overall_rank > first.overall_rank;
+  const hist = ((state.profile && state.profile.recent_history) || []).filter(r => r.points != null);
+  if (hist.length < 2) return "";
+  const first = hist[0], last = hist[hist.length - 1], known = last.overall_rank != null && first.overall_rank != null;
+  const word = !known || last.overall_rank === first.overall_rank ? "" : last.overall_rank < first.overall_rank ? "up" : "down";
   return `
-    <div class="section-title" style="color:var(--on-dark);"><span>Season trend &middot; last ${hist.length} GWs</span></div>
-    <div class="card" style="margin-bottom:16px;">
-      <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:12px;">
-        <span style="font-family:'Anton',sans-serif;font-size:22px;color:var(--ink);">GW${last.gameweek}: ${last.points ?? "&mdash;"} pts</span>
-        ${rankKnown ? `<span style="font-size:11px;color:${rankImproved ? "var(--pos-text)" : rankWorsened ? "var(--neg-text)" : "var(--ink-dim)"};">rank ${last.overall_rank.toLocaleString()}${rankImproved ? " &darr; improved" : rankWorsened ? " &uarr; slipped" : " unchanged"} vs GW${first.gameweek}</span>` : ""}
-      </div>
-      <div style="display:flex;align-items:flex-end;gap:5px;height:34px;">
-        ${hist.map(r => {
-          const p = r.points ?? minP;
-          const h = 6 + ((p - minP) / span) * 28;
-          return `<div style="flex:1;background:var(--green);border-radius:3px;height:${h.toFixed(0)}px;" title="GW${r.gameweek}: ${r.points ?? "&mdash;"} pts${r.overall_rank != null ? `, rank ${r.overall_rank.toLocaleString()}` : ""}"></div>`;
-        }).join("")}
-      </div>
-      <div style="display:flex;justify-content:space-between;margin-top:6px;">
-        <span style="font-size:9.5px;color:var(--ink-dim2);">GW${first.gameweek}</span>
-        <span style="font-size:9.5px;color:var(--ink-dim2);">GW${last.gameweek}</span>
-      </div>
-    </div>`;
+    <h3 class="sheet-h">Last ${hist.length} gameweeks</h3>
+    ${columns(hist.map(r => ({ label: `GW${r.gameweek}`, value: r.points, cls: r === last ? "pick" : "" })), "points", 0)}
+    ${known ? `<p class="small" style="margin-top:8px;">Overall rank ${last.overall_rank.toLocaleString()}, ${word ? `<span class="${word}">${word}</span> from` : "the same as"} ${first.overall_rank.toLocaleString()} after GW${first.gameweek}.</p>` : ""}`;
 }
 
-// app gap 4: the in-app self-audit view over the LOCAL decision log (see loadDecisionLog()).
-// Distinct from trackRecordBlock()'s model track record above it -- this is the user's own
-// "am I actually following the calls" record, on this device only.
+// Your own record against the engine's calls, kept on this device. Separate from the engine's track record.
 function decisionLogBlock() {
-  const log = loadDecisionLog(state.accountId);
-  const gws = Object.keys(log).map(Number).filter(n => !Number.isNaN(n)).sort((a, b) => a - b);
-  const KINDS = ["transfer", "captain", "chip"];
-  const entries = [];
+  const log = loadDecisionLog(state.accountId), KINDS = ["transfer", "captain", "chip"];
+  const gws = Object.keys(log).map(Number).filter(n => !Number.isNaN(n)).sort((a, b) => a - b), entries = [];
   for (const gw of gws) for (const kind of KINDS) if (log[gw][kind]) entries.push({ gw, kind, ...log[gw][kind] });
   if (!entries.length) {
-    return `
-      <div class="section-title" style="color:var(--on-dark);"><span>Your decisions</span></div>
-      <p class="empty-state" style="margin-bottom:16px;">Nothing logged yet. On the Home or Transfers tab, expand a recommendation and tap <b>Followed / Did my own thing / Skipped</b> &mdash; then this tracks, week by week, whether you're actually following the model or quietly overriding it. Stored on this device only, never sent anywhere.</p>`;
+    return `<h3 class="sheet-h">Your decisions</h3><p class="small">Nothing logged yet. After a deadline, open <b>Log what you did</b> under the board on Home. Over the weeks this shows how often you follow the call and how often you go your own way. It stays on this device.</p>`;
   }
-  const n = c => entries.filter(e => e.choice === c).length;
-  const followed = n("followed"), modified = n("modified"), skipped = n("skipped");
-  const followRate = Math.round((followed / entries.length) * 100);
-  const capOverrides = entries.filter(e => e.kind === "captain" && e.choice === "modified").length;
-  const perGw = gws.map(gw => {
-    const parts = KINDS.filter(k => log[gw][k]).map(k => `${k}: ${DECISION_CHOICE_LABELS[log[gw][k].choice].toLowerCase()}`);
-    return `<div class="sl-row"><div class="sl-label">GW${gw}</div><div class="sl-value" style="font-size:10.5px;text-align:right;max-width:62%;">${escapeHtml(parts.join(" · "))}</div></div>`;
-  }).join("");
+  const n = c => entries.filter(e => e.choice === c).length, followed = n("followed"), rate = Math.round((followed / entries.length) * 100);
+  const own = entries.filter(e => e.kind === "captain" && e.choice === "modified").length;
+  const tile = (label, value) => `<div class="stat"><div class="stat-v">${value}</div><div class="stat-l">${label}</div></div>`;
   return `
-    <div class="section-title" style="color:var(--on-dark);"><span>Your decisions</span></div>
-    <div class="stat-grid4" style="grid-template-columns:repeat(3,1fr);margin-bottom:10px;">
-      <div class="g-tile"><div class="g-label">Followed</div><div class="g-value">${followed}</div></div>
-      <div class="g-tile"><div class="g-label">Own call</div><div class="g-value">${modified}</div></div>
-      <div class="g-tile"><div class="g-label">Skipped</div><div class="g-value">${skipped}</div></div>
-    </div>
-    <p class="explain-line" style="margin:0 0 12px;">You've gone with the model on <b>${followRate}%</b> of the ${entries.length} call${entries.length === 1 ? "" : "s"} you've logged${capOverrides ? `, and taken your own captain ${capOverrides} time${capOverrides === 1 ? "" : "s"}` : ""}.</p>
-    <div class="stat-list" style="margin-bottom:12px;">${perGw}</div>
-    <div style="display:flex;gap:8px;">
-      <button class="local-btn" onclick="copyDecisionLog()">Copy log</button>
-      <button class="local-btn" onclick="clearDecisionLog()">Clear</button>
-    </div>
-    <p style="font-size:10px;color:var(--on-dark-dim);line-height:1.6;margin:8px 0 16px;">Logged only on this device &mdash; never transmitted. This is your own adherence record, separate from the model's Track Record above.</p>`;
+    <h3 class="sheet-h">Your decisions</h3>
+    <div class="stats">${tile("followed", followed)}${tile("own call", n("modified"))}${tile("skipped", n("skipped"))}</div>
+    <p class="small" style="margin:10px 0;">You went with the engine on <b>${rate}%</b> of the ${entries.length} call${entries.length === 1 ? "" : "s"} you logged${own ? `, and picked your own captain ${own} time${own === 1 ? "" : "s"}` : ""}.</p>
+    <div class="rows kv">${gws.slice().reverse().map(gw => `<div class="row"><div class="row-main row-t">GW${gw}</div><div class="row-v" style="font-weight:500;">${escapeHtml(KINDS.filter(k => log[gw][k]).map(k => `${k}: ${DECISION_CHOICE_LABELS[log[gw][k].choice].toLowerCase()}`).join(", "))}</div></div>`).join("")}</div>
+    <div class="sheet-acts" style="margin-top:12px;"><button class="btn" onclick="copyDecisionLog()">Copy</button><button class="btn" onclick="clearDecisionLog()">Clear</button></div>`;
 }
 
 function copyDecisionLog() {
@@ -5520,66 +5394,52 @@ function clearDecisionLog() {
 }
 
 function currentTheme() {
-  return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+  let saved = null;
+  try { saved = localStorage.getItem("fq_theme"); } catch {}
+  return saved === "light" || saved === "dark" ? saved : "auto";
 }
 function setTheme(theme) {
-  const light = theme === "light";
-  if (light) document.documentElement.setAttribute("data-theme", "light");
-  else document.documentElement.removeAttribute("data-theme");
-  try { localStorage.setItem("fq_theme", light ? "light" : "dark"); } catch {}
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", light ? "#2b5230" : "#0f2a1d");
-  document.querySelectorAll(".appearance-seg .seg-btn").forEach(b => {
-    const on = b.dataset.theme === (light ? "light" : "dark");
-    b.classList.toggle("active", on);
+  try { theme === "auto" ? localStorage.removeItem("fq_theme") : localStorage.setItem("fq_theme", theme); } catch {}
+  fqApplyTheme(theme);
+  document.querySelectorAll("#appearance button").forEach(b => {
+    const on = b.dataset.v === theme;
+    b.classList.toggle("on", on);
     b.setAttribute("aria-pressed", String(on));
   });
 }
 function appearanceBlock() {
-  const t = currentTheme();
-  const btn = (key, label) => `<button class="seg-btn ${t === key ? "active" : ""}" data-theme="${key}" aria-pressed="${t === key}" onclick="setTheme('${key}')">${label}</button>`;
-  return `
-    <div class="appearance-row">
-      <span>Appearance</span>
-      <div class="seg appearance-seg" role="group" aria-label="Appearance">${btn("dark", "Dark")}${btn("light", "Light")}</div>
-    </div>`;
+  const now = currentTheme();
+  return `<h3 class="sheet-h">Appearance</h3>
+    <div class="seg" id="appearance" role="group" aria-label="Appearance">${[["auto", "Match device"], ["light", "Light"], ["dark", "Dark"]].map(([v, label]) => `<button class="${now === v ? "on" : ""}" data-v="${v}" aria-pressed="${now === v}" onclick="setTheme('${v}')">${label}</button>`).join("")}</div>`;
 }
 
+// Three views, so settings aren't at the bottom of the model's whole history.
+const PROFILE_VIEWS = { you: "You", model: "The model", app: "App" };
+function setProfileView(view) { state.profileView = view; openProfileSheet(); }
 function openProfileSheet() {
-  const content = document.getElementById("sheet-content");
-  const profile = state.profile;
-  if (!profile) { content.innerHTML = `<p class="empty-state">No profile data available for this account.</p><a class="profile-menu-link" href="#welcome">Show tips again &rsaquo;</a>` + appearanceBlock() + devToggleBlock(); }
-  else {
-    content.innerHTML = `
-      <div class="player-hero">
-        <div class="p-avatar-xl" style="background:linear-gradient(135deg,oklch(0.7 0.14 80),oklch(0.55 0.16 60));">${initials(profile.manager_name)}</div>
-        <div class="name">${profile.team_name || ""}</div>
-        <div class="sub">${profile.manager_name || ""}</div>
-      </div>
-      <div class="stat-grid4" style="grid-template-columns:repeat(3,1fr);">
-        <div class="g-tile"><div class="g-label">Total Points</div><div class="g-value">${profile.total_points ?? "&mdash;"}</div></div>
-        <div class="g-tile"><div class="g-label">Best GW</div><div class="g-value">${profile.best_gameweek ? profile.best_gameweek.points : "&mdash;"}</div></div>
-        <div class="g-tile"><div class="g-label">Best Rank</div><div class="g-value">${profile.best_overall_rank ? profile.best_overall_rank.toLocaleString() : "&mdash;"}</div></div>
-      </div>
-      <div class="section-title" style="color:var(--on-dark);"><span>Chips</span></div>
-      <div class="chips" style="margin-bottom:16px;">
-        ${profile.chips.map(c => `
-          <div class="chip-tile ${!c.used ? "top" : ""}">
-            <div class="k">${c.display_name}</div>
-            <div class="v" style="font-size:11px;">${c.used ? `Used GW${c.used_gameweek}` : "Available"}</div>
-          </div>`).join("")}
-      </div>
+  const p = state.profile, view = PROFILE_VIEWS[state.profileView] ? state.profileView : "you";
+  const views = {
+    you: () => p ? `
+      <div class="stats">${stat("total points", p.total_points ?? "&ndash;")}${stat(p.best_gameweek ? `best week, GW${p.best_gameweek.gameweek}` : "best week", p.best_gameweek ? p.best_gameweek.points : "&ndash;")}${stat("best rank", p.best_overall_rank ? fmtCompact(p.best_overall_rank) : "&ndash;")}</div>
       ${seasonTrendBlock()}
-      ${trackRecordBlock()}
+      <h3 class="sheet-h">Chips</h3>
+      <div class="rows">${(p.chips || []).map(c => { const type = FPL_CHIP_CODE_TO_PLANNER_TYPE[c.chip_type]; return `<${type ? `a href="#chip-${type}"` : "div"} class="row">${icon(type || "info", 21)}<span class="row-main row-t">${escapeHtml(c.display_name)}</span><span class="row-v">${c.used ? `<span class="soft" style="font-weight:500;">Played in GW${c.used_gameweek}</span>` : "Available"}</span></${type ? "a" : "div"}>`; }).join("")}</div>
       ${decisionLogBlock()}
-      ${leaderboardBlock()}
-      <a class="profile-menu-link" href="https://fantasy.premierleague.com/entry/${profile.entry_id}/history" target="_blank" rel="noopener">View on official FPL site &rsaquo;</a>
-      ${shareInstallBlock()}
-      ${appearanceBlock()}
-      <a class="profile-menu-link" href="#welcome">Show tips again &rsaquo;</a>
-      ${devToggleBlock()}
-    `;
-  }
+      <a class="btn btn-wide" style="margin-top:var(--s-5);" href="https://fantasy.premierleague.com/entry/${p.entry_id}/history" target="_blank" rel="noopener">Season history on FPL${icon("out", 17)}</a>`
+      : `<p class="empty">No profile for this team yet.</p>${decisionLogBlock()}`,
+    model: () => `${trackRecordBlock()}${modelTeamBlock()}${leaderboardBlock()}`,
+    app: () => `${appearanceBlock()}
+      <div class="rows" style="margin-top:var(--s-5);">
+        <a class="row" href="#add-team">${icon("plus", 21)}<span class="row-main row-t">Add your team</span>${icon("right", 14)}</a>
+        <a class="row" href="#welcome">${icon("info", 21)}<span class="row-main row-t">How the app works</span>${icon("right", 14)}</a>
+        <a class="row" href="landing.html">${icon("transfers", 21)}<span class="row-main row-t">About FPL Quant</span>${icon("right", 14)}</a>
+      </div>
+      ${shareInstallBlock()}${devToggleBlock()}`,
+  };
+  document.getElementById("sheet-content").innerHTML = `
+    ${sheetHead(p ? escapeHtml(p.team_name || "Profile") : "Profile", p ? escapeHtml(p.manager_name || "") : "")}
+    <div class="seg" role="group" aria-label="Profile view" style="margin-bottom:var(--s-4);">${Object.entries(PROFILE_VIEWS).map(([k, label]) => `<button class="${k === view ? "on" : ""}" aria-pressed="${k === view}" onclick="setProfileView('${k}')">${label}</button>`).join("")}</div>
+    ${views[view]()}`;
   openSheet();
 }
 
