@@ -58,6 +58,7 @@ def one_season(job: tuple[str, int, bool]) -> tuple[str, dict]:
     average = None
     if live:
         current = history.fetch_current()
+        current.players = current.players[current.players.gw.isin(current.finished_gws)]     # whole gameweeks only
         players, _, matches = model.with_current(hist, current)
         hist = history.History(players, matches, hist.flags)
         average = {e: v["average_entry_score"] for e, v in current.events.items() if v["finished"]}

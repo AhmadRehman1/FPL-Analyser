@@ -91,7 +91,12 @@ class _Rows:
     """Sparse constraint rows, added in blocks."""
 
     def __init__(self) -> None:
-        self.r, self.c, self.v, self.lo, self.hi, self.n = [], [], [], [], [], 0
+        self.r: list[np.ndarray] = []
+        self.c: list[np.ndarray] = []
+        self.v: list[np.ndarray] = []
+        self.lo: list[np.ndarray] = []
+        self.hi: list[np.ndarray] = []
+        self.n = 0
 
     def add(self, count: int, terms, low, high) -> None:
         for row, col, val in terms:
@@ -119,7 +124,7 @@ def solve(p: Problem, cfg: Settings = Settings(), *, chips: dict[int, str] | Non
     n, weeks = p.ep.shape
     i, zero = np.arange(n), np.zeros(n, int)
     fresh = p.owned is None
-    owned = np.zeros(n) if fresh else p.owned.astype(float)
+    owned = np.zeros(n) if p.owned is None else p.owned.astype(float)
     fetch = p.price if p.sell is None else np.where(owned > 0, p.sell, p.price)
     club, club_row = np.unique(p.team, return_inverse=True)
     exact = cfg.exact_weeks if exact_weeks is None else exact_weeks

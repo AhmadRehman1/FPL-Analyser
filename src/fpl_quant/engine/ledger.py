@@ -88,12 +88,8 @@ def decide_next(state: dict, writer: Writer) -> tuple[dict, manager.Decision]:
     week, gw = writer.week, writer.week.gw
     state["ledger"] = [r for r in state["ledger"] if r["gameweek"] < gw]
     last = _rows(state)[-1]
-    for missed in range(last["gameweek"] + 1, gw):      # no run before a deadline: the team stood still
-        squad = squad_after(state, week)
-        squad.ft = rules.next_free_transfers(week.season, squad.ft, 0)
-        state["ledger"].append({**last, "gameweek": missed, "action": "hold", "action_detail": "no run before this deadline",
-                                "transfers": [], "hit_cost": 0.0, "projected_points": None, "realized_points": None,
-                                "realized_final": False, "engine": ENGINE, "state": _dump(squad)})
+    for missed in range(last["gameweek"] + 1, gw):
+        state["ledger"].append(_stood_still(state, writer, missed))
     squad = squad_after(state, week)
     board = writer.board.with_missing({e: (p, 3, "?") for e, p in squad.paid.items()})
     d = manager.decide(board, squad, writer.cfg)
@@ -119,6 +115,33 @@ def decide_next(state: dict, writer: Writer) -> tuple[dict, manager.Decision]:
             key = "chips_used_set1" if g <= rules.HALF else "chips_used_set2"
             state[key] = sorted({*state.get(key, []), rules.CHIP_NAMES[c]})
     return row, d
+
+
+def _stood_still(state: dict, writer: Writer, gw: int) -> dict:
+    """The row for a deadline no run reached: last week's team again, as FPL itself would play it."""
+    last, squad, uid = _rows(state)[-1], squad_after(state, writer.week), writer.uid
+    ids = {u: e for e, u in uid.items()}
+    # what the last row carried forward, which after a one-week chip isn't what it fielded
+    xi = [ids[u] for u in last.get("carryforward_xi_uids") or last["xi_uids"] if ids.get(u) in squad.paid]
+    captain = ids.get(last.get("carryforward_captain_uid") or last["captain_uid"])
+    vice = ids.get(last.get("carryforward_vice_captain_uid") or last.get("vice_captain_uid") or "")
+    if len(xi) == 11 and captain in xi:
+        if vice not in xi or vice == captain:       # the original model's first rows had none
+            vice = max((e for e in xi if e != captain), key=writer.points)
+    else:
+        board = writer.board.with_missing({e: (p, 3, "?") for e, p in squad.paid.items()})
+        rows, first, second, _ = planner.lineup(board.ep[:, 0], board.posn, board.rows(list(squad.paid)))
+        xi, captain, vice = [int(board.ids[r]) for r in rows], int(board.ids[first]), int(board.ids[second])
+    bench = sorted((e for e in squad.paid if e not in xi), key=lambda e: (writer.info.posn[e] != 0, -writer.points(e)))
+    squad.ft = rules.next_free_transfers(writer.week.season, squad.ft, 0)
+    return {
+        "gameweek": gw, "entry_label": LABEL, "engine": ENGINE, "simulated": True, "action": "hold",
+        "action_detail": "no run before this deadline, so the team stood still", "projected_points": None, "hit_cost": 0.0, "transfers": [],
+        "squad_uids": [uid[e] for e in squad.paid], "squad_ids": list(squad.paid), "xi_uids": [uid[e] for e in xi], "xi_ids": xi, "bench_ids": bench,
+        "captain_uid": uid[captain], "captain_id": captain, "vice_captain_uid": uid[vice], "vice_id": vice,
+        "carryforward_squad_uids": [uid[e] for e in squad.paid], "realized_points": None, "realized_final": False,
+        "scoring_version": SCORING_VERSION, "state": _dump(squad),
+    }
 
 
 def _dump(s: Squad) -> dict:
@@ -153,10 +176,12 @@ def summary(state: dict, writer: Writer) -> dict:
     events, rows = week.current.events, _rows(state)
     average = {g: e["average_entry_score"] for g, e in events.items() if e["finished"]}
     named = {u: writer.name[e] for e, u in writer.uid.items()}      # the original model logged internal ids
-    weeks, total, field, by_engine = [], 0.0, 0.0, {}
+    weeks: list[dict] = []
+    by_engine: dict[str, dict] = {}
+    total = field = 0.0
     for r in rows:
         gw, points, hit = r["gameweek"], r.get("realized_points"), float(r.get("hit_cost") or 0)
-        net = None if points is None else points - hit
+        net = 0.0 if points is None else points - hit
         final = points is not None and gw in average
         if final:
             total, field = total + net, field + average[gw]

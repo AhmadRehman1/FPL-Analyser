@@ -34,7 +34,7 @@ PARAMS = {
 }
 _COUNT = {"objective": "poisson", "poisson_max_delta_step": 0.7}
 # name -> (rows it learns from, boosting rounds, objective)
-RECIPE = {
+RECIPE: dict[str, tuple[str, int, dict]] = {
     "play": ("all", 150, {"objective": "binary"}),
     "sixty": ("all", 150, {"objective": "binary"}),
     "points": ("played", 150, {"objective": "l2"}),
@@ -179,9 +179,8 @@ def train_from_history(hist: history.History, current: history.Current | None = 
 
 
 def with_current(hist: history.History, current: history.Current) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
-    """History with this season's finished gameweeks appended."""
-    done = current.players[current.players.gw.isin(current.finished_gws)]
-    players = pd.concat([hist.players, done], ignore_index=True)
+    """History with this season's matches so far appended."""
+    players = pd.concat([hist.players, current.players], ignore_index=True)
     matches = pd.concat([m for m in (hist.matches, current.matches) if len(m)], ignore_index=True)
     fx = current.fixtures.drop(columns=["finished"])
     return players, pd.concat([hist.fixtures, fx], ignore_index=True), matches

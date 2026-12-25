@@ -40,7 +40,8 @@ def app_season(season: str) -> str:
 
 
 def player_uid(full_name: str) -> str:
-    plain = unicodedata.normalize("NFKD", full_name).encode("ascii", "ignore").decode().lower()
+    """The app's stable name-based id, spelled exactly as the original model spelled it."""
+    plain = "".join(c for c in unicodedata.normalize("NFKD", full_name.casefold()) if not unicodedata.combining(c))
     return "player_" + re.sub(r"[^a-z0-9]+", "_", plain).strip("_")
 
 
@@ -158,8 +159,8 @@ class Writer:
             "risk_posture": POSTURES[posture],
             "manager_state": {
                 "free_transfers_available": squad.ft, "bank": squad.bank, "chips_played": sorted(used, key=lambda u: u["gameweek"]),
-                "chips_used_set1": [u["chip"] for u in used if u["gameweek"] <= rules.HALF],
-                "chips_used_set2": [u["chip"] for u in used if u["gameweek"] > rules.HALF],
+                "chips_used_set1": [rules.CHIP_NAMES[c] for c, gws in squad.chips_played.items() for g in gws if g <= rules.HALF],
+                "chips_used_set2": [rules.CHIP_NAMES[c] for c, gws in squad.chips_played.items() for g in gws if g > rules.HALF],
             },
             "transfer_recommendations": recs,
             "hold_vs_transfer_now": {"recommended_action": "transfer_now" if moves.buy else "hold",
@@ -222,7 +223,7 @@ class Writer:
             return out | {"timing": {"available": False}, "played_gameweek": used or None, "detail_timing": note, "_detail": {"note": note}}
         by_week = {self.week.gw + t: round(x, 2) for t, x in enumerate(v["by_week"])}
         planned = next((g for g, c in d.chip_plan.items() if c == chip), None)
-        best = planned or max(by_week, key=by_week.get)
+        best = planned or max(by_week, key=lambda g: by_week[g])
         if d.chip == chip:
             note = f"Best played now: worth about {v['now']:.1f} points this week."
         elif planned:
@@ -326,8 +327,8 @@ class Writer:
         fresh = planner.Problem(ep[:, :weeks], self.board.price, posn, self.board.team, budget=desk.budget)
         k = planner.shortlist(fresh, ep[:, :weeks].sum(axis=1))
         ideal = planner.solve(fresh.subset(k), replace(QUICK, decay=1.0, ft_value=0.0, bench=(0.02, 0.05, 0.02, 0.01)))
-        optimal, own = scored(k[ideal.squad]), scored(mine)
-        optimal = max(optimal, own)
+        own = scored(mine)
+        optimal = own if ideal is None else max(scored(k[ideal.squad]), own)
         gap = (optimal - own) / weeks
         letter = "A" if gap <= 4 else "B" if gap <= 7 else "C" if gap <= 11 else "D"
         return {

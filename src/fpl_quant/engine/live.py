@@ -165,7 +165,8 @@ def fetch_entry(entry_id: int, week: Week) -> Entry:
     picks = history.get(f"{api}/event/{source}/picks/").json()
     owned = [p["element"] for p in picks["picks"]]
     bank = picks["entry_history"]["bank"] / 10
-    opening = week.current.players.sort_values("gw").drop_duplicates("element").set_index("element").price
+    since_joining = week.current.players[week.current.players.gw >= (about.get("started_event") or 1)]
+    opening = since_joining.sort_values("gw").drop_duplicates("element").set_index("element").price
     paid = {}
     for e in owned:
         # transfers made while a Free Hit was active were undone, so they set no price

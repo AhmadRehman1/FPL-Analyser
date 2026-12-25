@@ -171,7 +171,7 @@ def get(url: str, *, retries: int = 4, timeout: int = 30) -> requests.Response:
 class Current:
     season: str
     bootstrap: dict
-    players: pd.DataFrame    # finished and in-progress matches, COLUMNS
+    players: pd.DataFrame    # every match played so far, COLUMNS
     fixtures: pd.DataFrame   # the whole season's fixture list, with odds where published
     matches: pd.DataFrame
 
@@ -227,7 +227,7 @@ def build_current(bootstrap: dict, fixtures: list[dict], rows: list[dict], match
     teams = {t["id"]: TEAM_ALIASES.get(t["name"], t["name"]) for t in bootstrap["teams"]}
     fx = pd.DataFrame([{
         "season": season, "gw": f["event"], "fixture": f["id"], "home": teams[f["team_h"]], "away": teams[f["team_a"]],
-        "kickoff": f["kickoff_time"], "finished": f["finished"],
+        "kickoff": f["kickoff_time"], "finished": bool(f["finished"] or f["finished_provisional"]),
     } for f in fixtures if f["event"] is not None])
     fx["kickoff"] = pd.to_datetime(fx.kickoff, utc=True).dt.tz_localize(None)
     who = {e["id"]: e for e in bootstrap["elements"]}
@@ -243,7 +243,12 @@ def build_current(bootstrap: dict, fixtures: list[dict], rows: list[dict], match
         df["team"] = np.where(df.was_home, df.fixture.map(side.home), df.fixture.map(side.away))
         df["opp"] = np.where(df.was_home, df.fixture.map(side.away), df.fixture.map(side.home))
         df["kickoff"], df["price"] = df.kickoff_time, df.value / 10
-        players = tidy(add_crowd(df, df.selected, df.transfers_in, df.transfers_out))
+        df = add_crowd(df, df.selected, df.transfers_in, df.transfers_out)
+        # a gameweek can still be going when the next deadline arrives: keep the matches that are over
+        players = tidy(df[df.fixture.isin(fx[fx.finished].fixture)])
+    unpriced = set(fx.home) - set(matches.home) - set(matches.away)
+    if len(matches) and unpriced:
+        print(f"::warning::engine: no odds found for {sorted(unpriced)}; if they have played, add their name to odds.FD_NAMES")
     return Current(season, bootstrap, players, add_odds(fx, matches), matches)
 
 

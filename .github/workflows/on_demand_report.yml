@@ -101,7 +101,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
-          python-version: "3.11"
+          python-version: "3.12"
 
       # Parses + hard-sanitizes entry_id/label from the untrusted issue body BEFORE anything
       # else touches them. ISSUE_BODY only ever reaches Python via an env var (never spliced

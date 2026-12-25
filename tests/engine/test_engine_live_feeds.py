@@ -81,6 +81,24 @@ def test_a_player_is_worth_nothing_until_his_return_date(week):
     assert (out[out.element == 2].ep == 0).all()
 
 
+def test_player_ids_are_spelled_as_the_original_model_spelled_them():
+    names = {"Pascal Groß": "player_pascal_gross", "Đorđe Petrović": "player_or_e_petrovic", "Jørgen Strand Larsen": "player_j_rgen_strand_larsen",
+             "Bruno Borges Fernandes": "player_bruno_borges_fernandes", "Dara O'Shea": "player_dara_o_shea"}
+    assert {n: feeds.player_uid(n) for n in names} == names
+
+
+def test_matches_already_over_count_before_the_gameweek_is():
+    """With three days between gameweeks, waiting for FPL to close one would plan the next without it."""
+    boot = {"events": [{"id": 1, "deadline_time": "2026-08-21T17:30:00Z", "finished": False}], "teams": [{"id": 1, "name": "Arsenal"}, {"id": 2, "name": "Hull City"}],
+            "elements": [{"id": 7, "code": 70, "element_type": 3}, {"id": 8, "code": 80, "element_type": 4}]}
+    fixture = lambda i, done: {"event": 1, "id": i, "team_h": 1, "team_a": 2, "kickoff_time": "2026-08-22T14:00:00Z", "finished": False, "finished_provisional": done}  # noqa: E731
+    row = lambda e, f: {"element": e, "fixture": f, "round": 1, "was_home": e == 7, "kickoff_time": "2026-08-22T14:00:00Z", "minutes": 90, "total_points": 5,  # noqa: E731
+                        "value": 65, "selected": 10, "transfers_in": 0, "transfers_out": 0}
+    cur = history.build_current(boot, [fixture(1, True), fixture(2, False)], [row(7, 1), row(8, 2)], pd.DataFrame(columns=["season", "home", "away", "lh", "la"]))
+    assert cur.season == "2026-27" and cur.players.element.tolist() == [7]
+    assert (cur.players.team.iloc[0], cur.players.opp.iloc[0], cur.players.price.iloc[0]) == ("Arsenal", "Hull", 6.5)
+
+
 def test_flags():
     assert [history.flag_value(*x) for x in (("a", None), ("i", 0), ("s", None), ("d", 75), ("d", None))] == [0, -100, -100, -25, -50]
 
@@ -245,12 +263,15 @@ def test_the_coming_row_is_rewritten_until_its_deadline_and_older_rows_are_not(w
     no_nans(row)
 
 
-def test_a_missed_week_is_recorded_as_a_hold(writer):
+def test_a_missed_deadline_is_recorded_as_the_same_team_again_and_scored(writer, current):
     state = original_state(writer)
     state["ledger"].pop()
     ledger.decide_next(state, writer)
     assert [r["gameweek"] for r in state["ledger"]] == [1, 2, 3, 4, 5, 6]
-    assert state["ledger"][4]["action"] == "hold" and state["ledger"][4]["state"]["ft"] == 3
+    before, missed = state["ledger"][3], state["ledger"][4]
+    assert missed["action"] == "hold" and missed["simulated"] and missed["state"]["ft"] == 3
+    assert missed["xi_uids"] == before["xi_uids"] and len(missed["xi_ids"]) == 11 and len(missed["bench_ids"]) == 4
+    assert ledger.settle(state, current) == 1 and missed["realized_points"] > 0 and missed["realized_final"]
 
 
 def test_settling_scores_by_the_official_rules_and_the_summary_splits_the_engines(writer, league, current):
@@ -298,7 +319,8 @@ def test_advice_is_logged_before_and_scored_after(tmp_path, monkeypatch, writer,
 def test_reliability_table_says_what_it_projects():
     """The committed calibration: at every level, players scored what they were projected to."""
     for row in manager.calibration()["reliability"]:
-        assert row["scored"] == pytest.approx(row["projected"], abs=0.2), row
+        noise = 5 / row["players"] ** 0.5            # a player's score varies by about 5 points around his projection
+        assert row["scored"] == pytest.approx(row["projected"], abs=0.1 + 2 * noise), row
     seen = manager.calibration()["outcome"]
     for q in ("p05", "p25", "p75", "p95"):
         assert (np.diff(seen[q]) >= 0).all()
