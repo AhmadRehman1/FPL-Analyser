@@ -32,7 +32,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/ui.css">
+<link rel="stylesheet" href="assets/ui.css?v=bd0bd458">
 <!-- Analytics: self-hosted, cookie-less, off. Nothing loads until both constants are filled in, which
      needs an explicit privacy decision first. Same block in landing.html and track-record.html. -->
 <script>
@@ -452,7 +452,7 @@
   </div>
 </div>
 
-<script src="assets/ui.js"></script>
+<script src="assets/ui.js?v=fbb964d4"></script>
 <script src="planner/rules.js"></script>
 <script src="planner/model.js"></script>
 <script src="planner/fixtures.js"></script>
@@ -2160,7 +2160,7 @@ function transferDirective(hold, topRec, planned) {
       title: `Make ${moves.length} transfers`,
       sub: `${moves.map(r => `${escapeHtml(r.player_out)} &rarr; ${escapeHtml(r.player_in)}`).join("<br>")}`,
       confidence: estimateConfidence(net, 8, 3), risk: null,
-      explainHtml: `Made together they are worth <b>+${net.toFixed(1)}</b> points over the plan${cost ? `, after a <b>-${cost}</b> hit` : ", with no hit"}. Some moves are there to free up money for the others.`,
+      explainHtml: `Made together they are worth <b>+${net.toFixed(1)}</b> points over the plan${cost ? `, after a <b>-${cost}</b> hit` : ", with no hit"}.`,
       logKind: "transfer", logRec: moves.map(r => `${r.player_out} → ${r.player_in}`).join(", "),
     };
   }
@@ -2746,7 +2746,7 @@ function wireLiveScore() {
 const liveNow = () => state.live && state.team && state.live.gameweek === state.team.gameweek ? state.live : null;
 function pointsNow(p) {
   const live = liveNow(), row = live && (live.players || []).find(x => x.player_id === p.player_id), times = p.multiplier || 1;
-  return row ? { points: row.live_points * times, bonus: (row.provisional_bonus || 0) * times } : { points: p.event_points * times, bonus: 0 };
+  return row && row.live_points != null ? { points: row.live_points * times, bonus: (row.provisional_bonus || 0) * times } : { points: p.event_points * times, bonus: 0 };
 }
 const teamPointsNow = () => { const live = liveNow(); return live ? live.live_total : state.team.gameweek_points; };
 
@@ -3459,7 +3459,7 @@ function transferWeekView() {
           <div class="board-cap" style="padding-bottom:10px;">Gameweek ${gw}</div>
           <div class="board-sec">${rebuild ? `<a class="board-pick" href="#chip-${chip.chip_type}"><span class="board-lead">Play ${rebuild} instead</span><p class="board-say" style="margin-top:5px;">It replaces the whole transfer decision this week. See the squad it would pick.</p></a>`
             : moves.length ? swapRows(moves) : `<p class="board-lead">Hold your transfer</p><p class="board-say" style="margin-top:5px;">No move available now is worth more than having an extra one later.</p>`}</div>
-          ${moves.length && !rebuild ? `<div class="board-sec"><p class="board-say">Worth <b style="color:var(--board-ink);">${signed(net)}</b> points over the plan${cost ? `, after a \u2212${cost} hit` : ", with no hit"}. ${moves.length > 1 ? "Make them together: some free up money for the others." : ""}</p>
+          ${moves.length && !rebuild ? `<div class="board-sec"><p class="board-say">Worth <b style="color:var(--board-ink);">${signed(net)}</b> points over the plan${cost ? `, after a \u2212${cost} hit` : ", with no hit"}.${moves.length > 1 ? " Make them together." : ""}</p>
             <div class="board-acts"><a class="board-go" href="${FPL_TRANSFERS_URL}" target="_blank" rel="noopener" onclick="openedFpl(${gw})">${moves.length > 1 ? "Make transfers" : "Make transfer"} on FPL${icon("out", 17)}</a></div></div>` : ""}
         </div>
         <div class="after-board">${freshnessBadge(freshnessTsOf(rs), "model", "Plan")}${t ? confidenceBadge(t.confidence) : ""}</div>
@@ -5407,9 +5407,6 @@ async function refetchAllData() {
     _refetchInFlight = false;
   }
 }
-
-// TEMPORARY while the Plan, Fixtures and Leagues screens are being rebuilt: names their old markup still calls.
-const clubColor = () => "var(--sunk)", jerseyIcon = () => "", fdrStyle = () => "";
 
 async function init() {
   document.getElementById("install-btn").innerHTML = icon("install", 22);

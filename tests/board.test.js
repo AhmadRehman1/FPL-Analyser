@@ -88,4 +88,5 @@ test("pointsNow: the live feed for the same gameweek, else the squad feed; the a
   assert.deepStrictEqual(harness({ team }).pointsNow(cap), { points: 4, bonus: 0 });
   assert.deepStrictEqual(harness({ team, live }).pointsNow(cap), { points: 26, bonus: 6 });
   assert.deepStrictEqual(harness({ team, live: { ...live, gameweek: 18 } }).pointsNow(cap), { points: 4, bonus: 0 }, "another gameweek's live feed is ignored");
+  assert.deepStrictEqual(harness({ team, live: { gameweek: 17, players: [{ player_id: 411 }] } }).pointsNow(cap), { points: 4, bonus: 0 }, "a live row without points falls back");
 });
