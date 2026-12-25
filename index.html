@@ -235,11 +235,11 @@
   /* ==== PLAN ==== */
 
   /* ==== FIXTURES ==== */
-  .p-link{padding:12px 3px;margin:0 -3px;} /* a 44px target without moving the line it sits in */
+  .p-link{padding:15px 3px;margin:0 -3px;} /* a 44px target without moving the line it sits in */
   .fx-h{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);} /* the switch above already says it, until both views show */
   @media (max-width:1079.98px){ #fx[data-view="runs"]>.fx-matches,#fx[data-view="matches"]>:not(.fx-matches){display:none;} }
   .tk-ends .row{align-items:baseline;min-height:0;} .tk-ends .row>span{width:56px;flex-shrink:0;font-size:var(--t-2);color:var(--ink-2);}
-  .tk-tools{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin:var(--s-3) 0 0;}
+  .tk-tools{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin:var(--s-3) 0 0;} .tk-tools .opt{min-height:44px;}
   .tk{width:100%;border-collapse:collapse;table-layout:fixed;}
   .tk th,.tk td{padding:1px;font-weight:600;text-align:center;vertical-align:middle;}
   .tk thead th{position:sticky;top:0;z-index:2;height:32px;background:var(--page);font-size:var(--t-1);color:var(--ink-3);font-stretch:88%;} .tk abbr{text-decoration:none;}
@@ -4749,7 +4749,7 @@ function fdrTickerBlock() {
     </div>
     <div id="fdr-ticker">${tickerTable()}</div>
     ${fdrLegend()}
-    <p class="fine">Capitals are home matches, lower case away.${mine.size ? ` A blue number is how many of your players are at that club.` : ""}${odd ? " In the average, a blank counts as 5, and a double takes one off for the extra match." : ""}</p>`;
+    <p class="fine">Difficulty is FPL's own rating. Capitals are home matches, lower case away. Avg is the whole run: lower is easier.${mine.size ? ` A blue number is how many of your players are at that club.` : ""}${odd ? " In the average, a blank counts as 5, and a double takes one off for the extra match." : ""}</p>`;
 }
 
 function fdrLegend() {
@@ -4772,7 +4772,7 @@ function swingRoadmapCard(account, maxAbs) {
   return `
     <section class="sec fx-squad">
       ${secHead("Your squad's fixtures", { href: "#plan", label: "Chip plan" })}
-      <p class="small">How kind each gameweek is to the clubs you own. Up is easier than an even match, down is harder.</p>
+      <p class="small">How kind each gameweek is to the clubs you own, by the engine's own projections. Up is easier than an even match, down is harder.</p>
       ${thin ? `<div class="note note-hot" style="margin-top:10px;">${icon("info", 18)}<span>Only ${roadmap.n_matches_played_this_season} matches have been played this season. ${escapeHtml(roadmap.reliability_note || "")}</span></div>` : ""}
       <div class="swing" role="img" aria-label="${weeks.map(w => `GW${w.gameweek} ${say(w.avg_squad_swing)}`).join(", ")}${best ? `. GW${best.gameweek} is the easiest` : ""}${worst ? ` and GW${worst.gameweek} the hardest` : ""}">
         ${weeks.map(w => { const v = w.avg_squad_swing, h = size(v), bar = `<i class="${mark(w)}" style="height:${h}px"></i>`; return `<div><span class="up-half" style="height:${up}px">${v <= 0 ? bar : ""}</span><span class="down-half" style="height:${down}px">${v > 0 ? bar : ""}</span><small>GW${w.gameweek}</small></div>`; }).join("")}
@@ -4915,7 +4915,10 @@ function renderFixtures() {
 // LEAGUES
 // ============================================================
 
-const ordinal = (n) => { const t = n % 100; return `${n.toLocaleString()}${t > 10 && t < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th"}`; };
+function ordinal(n) {
+  const t = n % 100;
+  return `${n.toLocaleString()}${t > 10 && t < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th"}`;
+}
 // Places gained or lost since the gameweek before. FPL gives a new joiner no old rank, which is no move, not a climb.
 function rankMove(r) {
   const by = r.last_rank ? r.last_rank - r.rank : 0;
