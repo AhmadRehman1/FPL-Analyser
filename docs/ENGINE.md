@@ -38,21 +38,21 @@ A published return date ("Expected back 30 Dec") rules a player out until then.
 
 | Season | Engine | Median manager | Top 1m | Top 100k | Finish |
 |---|---|---|---|---|---|
-| 2020-21 | 2276 | 1843 | 2187 | 2392 | top 500k |
-| 2021-22 | 2397 | 1821 | 2233 | 2505 | top 500k |
-| 2022-23 | 2430 | 1961 | 2355 | 2527 | top 500k |
-| 2023-24 | 2491 | 1945 | 2304 | 2486 | top 100k |
+| 2020-21 | 2213 | 1843 | 2187 | 2392 | top 1m |
+| 2021-22 | 2426 | 1821 | 2233 | 2505 | top 500k |
+| 2022-23 | 2488 | 1961 | 2355 | 2527 | top 500k |
+| 2023-24 | 2474 | 1945 | 2304 | 2486 | top 500k |
 | 2024-25 | 2360 | 1976 | 2348 | 2512 | top 1m |
-| 2025-26 | 2274 | 1867 | 2191 | 2326 | top 500k |
-| **Average** | **2371** | **1902** | | | |
+| 2025-26 | 2209 | 1867 | 2191 | 2326 | top 1m |
+| **Average** | **2362** | **1902** | | | |
 
-Replaying 2026-27 the same way gives 983 points after GW16, against 858 for the average manager.
+Replaying 2026-27 the same way gives 987 points after GW16, against 858 for the average manager.
 
-The projections are also honest about size. Players projected to score 5 to 6 points averaged 5.4, and scored 5.4. `data/engine/calibration.json` has the full table.
+The projections are also honest about size. The 1,146 times a player was projected 5 to 6 points, the average projection was 5.4 and the average score 5.4. `data/engine/calibration.json` has the full table.
 
 ### What to keep in mind
 
-- **Luck is large.** The same engine with tiny changes can score 100 points more or less in a season. By its own projections it expected 2335 a season, so about 36 of the 2371 was good fortune. Judge it on the average, not on one season.
+- **Luck is large.** The same engine with tiny changes can score 100 points more or less in a season. By its own projections it expected 2333 a season, so about 29 of the 2362 was good fortune. Judge it on the average, not on one season.
 - **It is a backtest, and a slightly flattering one.** No model saw the season it was projecting, but the planner's settings and chip rules were chosen with these seasons in view. Nearby settings all scored about the same.
 - **The fixture list is the final one.** A few late postponements are therefore seen early, mostly in 2020-22.
 - **Injury flags only exist from 2024-25.** Older seasons are played without them, which works against the engine.
@@ -81,7 +81,7 @@ PYTHONPATH=src python scripts/engine_backtest.py --seasons all --live
 
 The first run fits the model (about two minutes) and keeps it in `.engine/`. It is refitted once it has missed two finished gameweeks.
 
-`.github/workflows/engine.yml` runs it every two hours through the day and commits the app's feeds. `engine_backtest.yml` replays the current season on Sundays.
+`.github/workflows/engine.yml` runs it several times a day and commits the app's feeds. GitHub starts scheduled runs hours late, so a run that lands in the last six hours before a deadline stays on and plans again every hour, the last time 40 minutes before it. `engine_backtest.yml` replays the current season every Sunday and after any change to the engine.
 
 | File | What it is |
 |---|---|

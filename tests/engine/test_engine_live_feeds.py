@@ -99,6 +99,21 @@ def test_matches_already_over_count_before_the_gameweek_is():
     assert (cur.players.team.iloc[0], cur.players.opp.iloc[0], cur.players.price.iloc[0]) == ("Arsenal", "Hull", 6.5)
 
 
+@pytest.mark.parametrize("hours, waits", [
+    (30, []), (6.5, []),                    # too far off: a later run will see to it
+    (6, [20, 60, 60, 60, 60, 60]),          # hourly, the last one 40 minutes before
+    (2, [20, 60]), (1.75, [65]), (1, [20]), (0.5, []),
+])
+def test_a_run_close_to_a_deadline_stays_until_40_minutes_before_it(hours, waits):
+    now = pd.Timestamp("2026-12-26T11:00Z") - pd.Timedelta(hours=hours)
+    deadlines, seen = [pd.Timestamp("2026-12-19T11:00Z"), pd.Timestamp("2026-12-26T11:00Z"), pd.Timestamp("2026-12-30T18:00Z")], []
+    while wait := live.minutes_to_next_run(now, deadlines):
+        seen.append(wait)
+        now += pd.Timedelta(minutes=wait)
+    assert seen == waits
+    assert sum(seen) <= 330                 # GitHub ends a job after six hours
+
+
 def test_flags():
     assert [history.flag_value(*x) for x in (("a", None), ("i", 0), ("s", None), ("d", 75), ("d", None))] == [0, -100, -100, -25, -50]
 

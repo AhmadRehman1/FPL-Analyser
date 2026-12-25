@@ -17,6 +17,8 @@ import sys
 import time
 from pathlib import Path
 
+import pandas as pd
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
@@ -76,7 +78,12 @@ def main() -> None:
     ap.add_argument("--retrain", action="store_true", help="refit the model even if the saved one is recent")
     ap.add_argument("--only-entries", action="store_true", help="leave the shared feeds and the model team alone")
     ap.add_argument("--out", type=Path, default=REPO_ROOT / "data")
+    ap.add_argument("--minutes-to-next", action="store_true", help="only print how long a scheduled run should wait before another (0 = stop)")
     a = ap.parse_args()
+    if a.minutes_to_next:
+        events = history.get(f"{history.API}/bootstrap-static/").json()["events"]
+        print(live.minutes_to_next_run(pd.Timestamp.now(tz="UTC"), [pd.Timestamp(e["deadline_time"]) for e in events]))
+        return
     started = time.time()
     current = history.fetch_current()
     print(history.dump_current(current), flush=True)

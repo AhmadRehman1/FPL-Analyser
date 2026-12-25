@@ -4,9 +4,9 @@
 // always hit the network for fresh gameweek data. Bumping CACHE_NAME is the only thing needed to
 // invalidate old shells on a deploy.
 //
-// App gap 1: also handles real Web Push -- `push` renders the deadline/injury alert the
-// scheduled pipeline sent via scripts/push_notify.py; `notificationclick` opens the app.
-const CACHE_NAME = "fq-shell-v10";
+// App gap 1: also handles real Web Push -- `push` renders the deadline/injury alert that
+// live_data.yml sent via scripts/push_notify.py; `notificationclick` opens the app.
+const CACHE_NAME = "fq-shell-v11";
 const SHELL_URLS = [
   "./",
   "./index.html",

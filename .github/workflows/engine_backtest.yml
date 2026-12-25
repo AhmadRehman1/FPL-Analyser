@@ -1,11 +1,17 @@
 name: Engine backtest
 
-# Weekly: replays the season so far, for the app's "Model vs baselines" card.
+# Weekly, and after any change to the engine: replays the season so far, for the app's "Model vs
+# baselines" card.
 # On demand: replays past seasons too (about two minutes each) after a change to the engine.
 
 on:
   schedule:
     - cron: "40 4 * * 0"
+  push:
+    branches: [master]
+    paths:
+      - "src/fpl_quant/engine/**"
+      - "scripts/engine_backtest.py"
   workflow_dispatch:
     inputs:
       seasons:

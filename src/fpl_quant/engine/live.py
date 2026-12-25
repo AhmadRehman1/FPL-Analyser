@@ -16,6 +16,19 @@ MAX_MODEL_AGE_GWS = 2
 _RETURN = re.compile(r"(?:Expected back|Suspended until) (\d{1,2} [A-Z][a-z]{2})")
 
 
+def minutes_to_next_run(now: pd.Timestamp, deadlines: list[pd.Timestamp]) -> int:
+    """How long a scheduled run should wait before planning again; 0 = don't wait.
+
+    Nothing starts reliably on time on GitHub, so a run that finds itself close to a deadline stays
+    on: hourly, the last one 40 minutes before it. A job can only live for six hours in all.
+    """
+    left = min((int((d - now).total_seconds() // 60) for d in deadlines if d > now), default=0) - 40
+    if not 0 < left <= 330:
+        return 0
+    first = left % 60
+    return left if left < 80 else first + 60 if first < 20 else first
+
+
 @dataclass
 class Week:
     """Everything a decision for the coming deadline needs."""

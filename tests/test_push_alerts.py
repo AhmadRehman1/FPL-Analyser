@@ -102,6 +102,15 @@ def test_pending_transfer_only_alerts_inside_the_lead_window():
     assert "Kinsky → Leno" in near[0]["body"]
 
 
+def test_pending_transfer_lists_every_move_in_the_plan_and_nothing_else():
+    move = lambda o, i, net, planned: {"player_out": o, "player_in": i, "net": net, "in_plan": planned}  # noqa: E731
+    rs = {"hold_vs_transfer_now": {"recommended_action": "transfer_now"},
+          "transfer_recommendations": [move("Davis", "De Cuyper", 2.7, True), move("Palmer", "Ødegaard", 0.1, True), move("Justin", "Ajer", 1.1, False)]}
+    alert, = pa.compute_alerts(real_squad=rs, team=_team(), players_by_id=_players(), price_watch={},
+                               next_deadline_utc=NOW + timedelta(hours=2), now_utc=NOW, lead_hours=3)
+    assert alert["body"].startswith("Davis → De Cuyper, Palmer → Ødegaard (+2.8). Make them")
+
+
 def test_pending_transfer_ignores_no_action_available():
     rs = {"hold_vs_transfer_now": {"recommended_action": "no_action_available"}, "transfer_recommendations": []}
     alerts = pa.compute_alerts(real_squad=rs, team=_team(), players_by_id=_players(), price_watch={},
