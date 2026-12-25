@@ -189,11 +189,11 @@
   .pl-kit{position:relative;}
   .pl-arm{position:absolute;top:-4px;right:-9px;display:flex;align-items:center;justify-content:center;min-width:19px;height:19px;border-radius:5px;background:var(--hot-fill);color:#201500;font-size:var(--t-1);font-weight:800;line-height:1;box-shadow:0 0 0 1.5px var(--turf);}
   .pl-arm.vice{background:var(--panel);color:var(--ink);}
-  .pl-flag{position:absolute;top:-4px;left:-12px;display:flex;align-items:center;gap:1px;height:18px;padding:0 4px;border-radius:5px;background:var(--out-fill);color:#fff;font-size:var(--t-1);font-weight:700;line-height:1;} .pl-flag.doubt{background:var(--hot-fill);color:#201500;}
+  .pl-flag{position:absolute;top:-4px;left:-12px;display:flex;align-items:center;gap:1px;height:18px;padding:0 4px;border-radius:5px;background:var(--out);color:var(--page);font-size:var(--t-1);font-weight:700;line-height:1;} .pl-flag.doubt{background:var(--hot-fill);color:#201500;}
   .pl-n{max-width:100%;padding:0 3px;font-size:var(--t-2);font-weight:680;font-stretch:84%;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
   .pl-v{font-size:var(--t-2);font-weight:750;line-height:1.2;font-variant-numeric:tabular-nums;} .pl-v small{font-size:var(--t-1);font-weight:500;color:var(--ink-2);}
   .pl-n.long{font-stretch:75%;letter-spacing:-.012em;padding:0;}
-  .pl.new .pl-n{color:var(--in);} .pl.new .pl-kit::after{content:"\2191";position:absolute;top:-4px;left:-10px;width:18px;height:18px;border-radius:5px;background:var(--in-fill);color:#fff;font-size:var(--t-1);font-weight:800;line-height:18px;text-align:center;}
+  .pl.new .pl-n{color:var(--in);} .pl.new .pl-kit::after{content:"\2191";position:absolute;top:-4px;left:-10px;width:18px;height:18px;border-radius:5px;background:var(--in);color:var(--page);font-size:var(--t-1);font-weight:800;line-height:18px;text-align:center;}
   :root[data-theme="light"] .pitch .fd3{background:var(--panel);}
   .pl.sel{background:var(--you-soft);box-shadow:0 0 0 2px var(--you-fill);} .pl.drag-over{box-shadow:0 0 0 2px var(--you-fill);}
   .bench{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:8px;padding:12px 4px 10px;border-radius:var(--r-3);background:var(--sunk);}
@@ -409,7 +409,7 @@ function secHead(title, link) {
 }
 // Every sheet starts with this; openSheet() reads the h2 as the dialog's name.
 function sheetHead(title, sub) {
-  return `<header class="sheet-head"><h2>${title}</h2>${sub ? `<p class="small">${sub}</p>` : ""}</header>`;
+  return `<div class="sheet-head"><h2>${title}</h2>${sub ? `<p class="small">${sub}</p>` : ""}</div>`;
 }
 function stat(label, value, cls) {
   return `<div class="stat"><div class="stat-v ${cls || ""}">${value}</div><div class="stat-l">${label}</div></div>`;
@@ -5133,8 +5133,8 @@ function openPlayerSheet(id) {
   const watched = (state.planWatchlist || loadPlanWatchlist()).includes(p.id), picked = state.compareSelection.includes(p.id);
   const kv = (label, value) => `<div class="row"><div class="row-main row-t">${label}</div><div class="row-v">${value}</div></div>`;
   content.innerHTML = `
-    <header class="sheet-head player-head">${kit(p.team, 58)}<div><h2>${escapeHtml(p.web_name)}</h2>
-      <p class="small">${p.full_name && p.full_name !== p.web_name ? `${escapeHtml(p.full_name)}, ` : ""}${escapeHtml(p.team_name || p.team || "")} ${escapeHtml(p.position || "")}</p></div></header>
+    <div class="sheet-head player-head">${kit(p.team, 58)}<div><h2>${escapeHtml(p.web_name)}</h2>
+      <p class="small">${p.full_name && p.full_name !== p.web_name ? `${escapeHtml(p.full_name)}, ` : ""}${escapeHtml(p.team_name || p.team || "")} ${escapeHtml(p.position || "")}</p></div></div>
     <p class="tags">${into ? `<a class="tag tag-in" href="${whyHref(into)}">${icon("arrow-up", 12)}Bring him in this week</a>` : ""}${away ? `<a class="tag tag-out" href="${whyHref(away)}">${icon("arrow-down", 12)}Sell him this week</a>` : ""}${inSquad ? `<span class="tag">In your squad</span>` : ""}${setPieceBadgeRow(p)}</p>
     ${isFlagged(p) ? `<div class="note ${isSevereFlag(p) ? "note-out" : "note-hot"}" style="margin-bottom:14px;">${icon("alert", 18)}<span><b>${escapeHtml(p.news || "Flagged by the club")}</b>${p.chance_of_playing_next_round != null ? `<br>${p.chance_of_playing_next_round}% chance of playing next` : ""}</span></div>` : ""}
     <div class="stats four" style="--n:4;">${stat("next 5 GWs", m.x5 != null ? m.x5.toFixed(1) : "&ndash;")}${stat("price", fmtMoney(p.price))}${stat("form", p.form ?? "&ndash;")}${stat("owned", p.selected_by_percent != null ? `${p.selected_by_percent}%` : "&ndash;")}</div>
