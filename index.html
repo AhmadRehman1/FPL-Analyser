@@ -235,9 +235,10 @@
   /* ==== PLAN ==== */
 
   /* ==== FIXTURES ==== */
+  .p-link{padding:12px 3px;margin:0 -3px;} /* a 44px target without moving the line it sits in */
   .fx-h{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);} /* the switch above already says it, until both views show */
   @media (max-width:1079.98px){ #fx[data-view="runs"]>.fx-matches,#fx[data-view="matches"]>:not(.fx-matches){display:none;} }
-  .tk-end{width:56px;flex-shrink:0;align-self:flex-start;font-size:var(--t-2);line-height:19px;font-weight:450;color:var(--ink-2);}
+  .tk-ends .row{align-items:baseline;min-height:0;} .tk-ends .row>span{width:56px;flex-shrink:0;font-size:var(--t-2);color:var(--ink-2);}
   .tk-tools{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin:var(--s-3) 0 0;}
   .tk{width:100%;border-collapse:collapse;table-layout:fixed;}
   .tk th,.tk td{padding:1px;font-weight:600;text-align:center;vertical-align:middle;}
@@ -260,12 +261,16 @@
 
   .gw-pick{display:flex;align-items:center;justify-content:space-between;} .gw-pick>button{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--sunk);} .gw-pick>button:disabled{opacity:.4;}
   .gw-pick>div{position:relative;display:flex;align-items:center;} .gw-pick .i{color:var(--ink-2);} .gw-pick div .i{position:absolute;right:8px;pointer-events:none;}
-  .gw-pick select{appearance:none;-webkit-appearance:none;min-height:44px;padding:0 30px 0 12px;border:0;border-radius:var(--r-2);background:none;font-size:var(--t-4);font-weight:740;cursor:pointer;} .gw-pick option{background:var(--panel);color:var(--ink);font-weight:500;}
+  .gw-pick select{appearance:none;-webkit-appearance:none;min-height:44px;padding:0 30px 0 12px;border:0;field-sizing:content;text-align-last:center;border-radius:var(--r-2);background:none;font-size:var(--t-4);font-weight:740;cursor:pointer;} .gw-pick option{background:var(--panel);color:var(--ink);font-weight:500;}
   .fx-day{margin:var(--s-4) 0 6px;color:var(--ink-2);font-weight:650;} .fx-list{border-top:1px solid var(--line);}
   .fx-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:2px 6px;align-items:center;min-height:52px;padding:8px 0;border-bottom:1px solid var(--line);}
-  .fx-club{display:flex;align-items:center;gap:6px;font-weight:650;font-size:var(--t-2);font-stretch:79%;line-height:1.15;} .fx-club.is-away{flex-direction:row-reverse;text-align:right;}
+  .fx-club{display:flex;align-items:center;justify-content:flex-end;gap:6px;font-weight:650;font-size:var(--t-2);font-stretch:79%;line-height:1.15;} .fx-club.is-home{flex-direction:row-reverse;} .fx-club:not(.is-home){text-align:right;}
   .fx-club .fd{flex-shrink:0;min-width:22px;padding:2px 0;}
   .fx-mid{min-width:52px;text-align:center;font-size:var(--t-2);font-stretch:84%;font-variant-numeric:tabular-nums;color:var(--ink-2);white-space:nowrap;}
+  .fx-mid b{display:block;font-size:var(--t-5);font-weight:800;font-stretch:100%;line-height:1.1;color:var(--ink);} .fx-mid small{font-size:var(--t-1);} .fx-dot{display:inline-block;width:7px;height:7px;margin-right:4px;border-radius:50%;background:var(--out-fill);}
+  .fx-more{grid-column:1 / -1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:2px 28px 2px;font-size:var(--t-2);line-height:1.4;color:var(--ink-2);} .fx-more>:last-child{text-align:right;}
+  .fx-mine{color:var(--you);} .fx-mine a{text-decoration-color:color-mix(in oklab,var(--you) 40%,transparent);} .fx-mine b{font-variant-numeric:tabular-nums;}
+  .fx-lead{margin-top:10px;font-size:var(--t-2);color:var(--ink-2);text-align:center;} .fx-lead b{color:var(--ink);} .fx-lead+.fine{text-align:center;}
   @media (min-width:380px){ .fx-club{font-stretch:88%;} } @media (min-width:700px){ .fx-club{font-size:var(--t-3);font-stretch:100%;gap:9px;} .fx-mid{min-width:76px;font-stretch:92%;} }
   @media (min-width:1080px){ .fx-views{display:none;} #fx{grid-template-rows:auto 1fr;} .fx-runs{grid-row:1 / span 2;} #fx>.fx-squad{margin-top:var(--s-6);} .fx-h{position:static;width:auto;height:auto;clip-path:none;margin-bottom:var(--s-3);} }
 
@@ -4615,7 +4620,7 @@ function squadByClub() {
   }
   return map;
 }
-const playerLink = (p) => `<a href="#player-${p.player_id}">${escapeHtml(p.web_name)}</a>`;
+const playerLink = (p) => `<a class="p-link" href="#player-${p.player_id}">${escapeHtml(p.web_name)}</a>`;
 
 // ---- Fixture ticker: every club x the next N gameweeks, sortable by how easy the run is ----
 // A blank gameweek scores 5 (no fixture means no points, worse than any fixture); a double
@@ -4674,16 +4679,16 @@ function drawTicker() { document.getElementById("fdr-ticker").innerHTML = ticker
 // The clubs at each end: three, or as many as can be named without splitting a tie.
 function runEnds(rows, hard) {
   const list = rows.slice().sort((a, b) => (hard ? b.score - a.score : a.score - b.score) || byShort(a, b));
-  const n = [3, 2, 4, 1].find(k => k <= rows.length / 4 && Math.abs(list[k].score - list[k - 1].score) > 1e-9) || 0;
+  const n = [3, 2, 4, 1, 5, 6, 7].find(k => k * 2 < rows.length && Math.abs(list[k].score - list[k - 1].score) > 1e-9) || 0;
   return list.slice(0, n);
 }
 function tickerEnds(rows, mine) {
   const line = (label, clubs) => {
     const yours = clubs.flatMap(c => mine.get(c.short) || []);
-    return clubs.length ? `<div class="row"><b class="tk-end">${label}</b><div class="row-main"><div class="row-t">${listOf(clubs.map(c => escapeHtml(c.name)))}</div>${yours.length ? `<div class="row-s">You have ${listOf(yours.map(playerLink))}</div>` : ""}</div></div>` : "";
+    return clubs.length ? `<div class="row"><span>${label}</span><div class="row-main"><div class="row-t">${listOf(clubs.map(c => escapeHtml(c.name)))}</div>${yours.length ? `<div class="row-s">You have ${listOf(yours.map(playerLink))}</div>` : ""}</div></div>` : "";
   };
   const html = line("Easiest", runEnds(rows)) + line("Hardest", runEnds(rows, true));
-  return html && `<div class="rows">${html}</div>`;
+  return html && `<div class="rows tk-ends">${html}</div>`;
 }
 
 function tickerTable() {
@@ -4779,22 +4784,71 @@ function shiftFixturesGw(delta) {
 
 function groupByDay(fixtures) {
   const groups = {}, later = "Date to be confirmed";
-  [...fixtures].sort((a, b) => !a.kickoff_time - !b.kickoff_time).forEach(f => {
+  [...fixtures].sort((a, b) => (a.kickoff_time || "~").localeCompare(b.kickoff_time || "~")).forEach(f => {
     const key = f.kickoff_time ? fmtTime(f.kickoff_time, { weekday: "long", day: "numeric", month: "long" }) : later;
     (groups[key] = groups[key] || []).push(f);
   });
   return groups;
 }
 
-function matchRow(f) {
-  const side = (s, cls) => { const n = fdrLevel(s.difficulty);
-    return `<span class="fx-club ${cls}"><span class="fd fd${n || 0}"><span class="sr-only">difficulty </span>${n || "?"}</span>${kit(s.short_name || s.name, 22)}<span>${escapeHtml(s.name || s.short_name || "To be decided")}</span></span>`; };
-  return `<li class="fx-row">${side(f.home, "")}<span class="fx-mid">${f.kickoff_time ? fmtTime(f.kickoff_time, { hour: "2-digit", minute: "2-digit" }) : "TBC"}</span>${side(f.away, "is-away")}</li>`;
+const liveFor = (gw) => state.live && state.live.gameweek === gw ? state.live : null;
+// Where one match stands. The live feed has the score first; the fixture list follows within two hours.
+// FPL only calls a match finished once its bonus points are in, so there is a stretch in between.
+function matchState(f, gw) {
+  const row = ((liveFor(gw) || {}).fixtures || []).find(x => x.home && x.away && x.home.short_name === f.home.short_name && x.away.short_name === f.away.short_name);
+  const score = [row, f].map(x => x && x.home.score != null && x.away.score != null ? [x.home.score, x.away.score] : null).find(Boolean) || null;
+  const since = f.kickoff_time ? Date.now() - Date.parse(f.kickoff_time) : -1, done = !!(f.finished || (row && row.finished));
+  const note = done ? "FT" : !score ? "" : row && row.minute != null ? `${row.minute}\u2032` : since < MATCH_MS ? "In play" : "Bonus due";
+  return { score, started: !!score || since > 0, playing: !!score && !done && since < MATCH_MS, note };
+}
+
+// Your fifteen for a gameweek: the team feed's, or the live feed's eleven if that is a gameweek ahead of it.
+function squadFor(gw) {
+  const live = liveFor(gw), team = state.team;
+  if (live && live.players && (!team || team.gameweek !== gw)) return live.players.map(p => ({ ...p, in_xi: true }));
+  return team && gw >= team.gameweek ? team.squad : [];
+}
+// What he has added to your score, armband included. The live feed is refreshed every ten minutes and the
+// team feed every two hours, so while matches are on nothing is taken from the team feed alone.
+function pointsFrom(p, gw) {
+  const live = liveFor(gw), row = live && (live.players || []).find(x => x.player_id === p.player_id);
+  if (row && row.contribution != null) return row.contribution;
+  if (live && !p.in_xi) return null;
+  return state.team && state.team.gameweek === gw && p.event_points != null ? (p.event_points + (live ? liveBonusFor(p.player_id) : 0)) * (p.multiplier || 1) : null;
+}
+
+function matchRow(f, week) {
+  const gw = week.gameweek, at = matchState(f, gw), live = liveFor(gw), clubOf = (id) => (state.playersById[id] || {}).team;
+  // FPL gives points and goals per gameweek, so a club that has played twice gets one total for both.
+  const both = (short) => week.fixtures.filter(x => (x.home.short_name === short || x.away.short_name === short) && matchState(x, gw).started).length > 1 ? " (both matches)" : "";
+  const goals = (short, other) => {
+    const list = ((live && live.events) || []).flatMap(e => e.event === "goal" && clubOf(e.player_id) === short ? [`${escapeHtml(e.web_name)}${e.count > 1 ? ` \u00d7${e.count}` : ""}`]
+      : e.event === "own_goal" && clubOf(e.player_id) === other ? [`${escapeHtml(e.web_name)} (own goal)`] : []);
+    return list.length ? `<p><span class="sr-only">Goals: </span>${list.join(", ")}${both(short)}</p>` : "";
+  };
+  const yours = (short) => {
+    const list = squadFor(gw).filter(p => clubOf(p.player_id) === short).map(p => {
+      const pts = at.started ? pointsFrom(p, gw) : null, known = gw === (state.team || {}).gameweek;
+      return `${playerLink(p)}${known && p.is_captain ? " (C)" : ""}${known && !p.in_xi ? ` (bench${pts != null ? ` ${pts}` : ""})` : pts != null ? ` <b>${pts}</b>` : ""}`;
+    });
+    return list.length ? `<p class="fx-mine"><span class="sr-only">Yours: </span>${list.join(", ")}${at.started ? both(short) : ""}</p>` : "";
+  };
+  // the rating loses its colour once there is a score: red beside a winner would read as a defeat
+  const club = (s, cls) => { const n = fdrLevel(s.difficulty);
+    return `<span class="fx-club ${cls}"><span>${escapeHtml(s.name || s.short_name || "To be decided")}</span>${kit(s.short_name || s.name, 22)}<span class="fd fd${at.score ? 0 : n || 0}"><span class="sr-only">, difficulty </span>${n || "?"}</span></span>`; };
+  const more = [[f.home.short_name, f.away.short_name], [f.away.short_name, f.home.short_name]].map(([a, b]) => (at.score ? goals(a, b) : "") + yours(a));
+  return `<li class="fx-row">${club(f.home, "is-home")}
+    <span class="fx-mid">${at.score ? `<b>${at.score.join("\u2013")}</b><small>${at.playing ? `<i class="fx-dot"></i>` : ""}${at.note}</small>` : f.kickoff_time ? fmtTime(f.kickoff_time, { hour: "2-digit", minute: "2-digit" }) : "TBC"}</span>
+    ${club(f.away, "")}${more.some(Boolean) ? `<div class="fx-more"><div>${more[0]}</div><div>${more[1]}</div></div>` : ""}</li>`;
 }
 
 function matchList(gw) {
-  const week = state.fixtures.find(g => g.gameweek === gw), days = Object.entries(groupByDay(week.fixtures));
-  return days.map(([day, list]) => `<h3 class="fx-day">${day}</h3><ul class="fx-list">${list.map(matchRow).join("")}</ul>`).join("") || `<p class="empty">No matches in this gameweek.</p>`;
+  const week = state.fixtures.find(g => g.gameweek === gw), live = liveFor(gw), days = Object.entries(groupByDay(week.fixtures)), mine = squadFor(gw).length;
+  const ahead = week.deadline_time && Date.parse(week.deadline_time) > Date.now();
+  const lead = live ? `<p class="fx-lead">You have <b>${live.live_total}</b> points so far, provisional bonus included.</p><p class="fine">${freshnessBadge(live.generated_at, "live", "Scores")}</p>`
+    : ahead ? `<p class="fx-lead">Deadline ${fmtTime(week.deadline_time, { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })}</p>` : "";
+  return lead + (days.map(([day, list]) => `<h3 class="fx-day">${day}</h3><ul class="fx-list">${list.map(f => matchRow(f, week)).join("")}</ul>`).join("") || `<p class="empty">No matches in this gameweek.</p>`)
+    + `<p class="fine" style="margin-top:10px;">The number by each club is how hard the match is for them, from 1 (easy) to 5 (hard).${mine ? ` Your players are in blue${live || gw === state.team.gameweek ? ", with the points they have added to your score" : ""}.` : ""}</p>`;
 }
 
 function drawMatches() {
