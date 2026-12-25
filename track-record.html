@@ -56,7 +56,7 @@
   .site{display:flex;align-items:center;gap:8px;height:64px;}
   .brand{display:flex;align-items:center;gap:9px;min-height:44px;margin-right:auto;font-size:var(--t-4);font-weight:800;font-stretch:112%;letter-spacing:-.02em;white-space:nowrap;text-decoration:none;}
   .site-nav{display:flex;align-items:center;gap:10px;} .site-nav a{white-space:nowrap;} .site-nav .btn{padding:0 12px;font-size:var(--t-2);}
-  .site-nav [aria-current]{display:none;}
+  .site-nav [aria-current]{display:none;} @media (max-width:379px){ .the{display:none;} } .site-nav .btn{gap:.26em;}
   main:focus{outline:none;}
   .foot{margin-top:var(--s-7);padding-top:var(--s-4);border-top:1px solid var(--line);}
   .foot p+p{margin-top:var(--s-2);} .foot nav{display:flex;flex-wrap:wrap;gap:0 20px;margin-bottom:var(--s-2);}
@@ -147,7 +147,7 @@
   <nav class="site-nav" aria-label="Main">
     <a class="link" href="landing.html">About</a>
     <a class="link" href="track-record.html" aria-current="page">Track record</a>
-    <a class="btn" href="index.html">Open the app</a>
+    <a class="btn" href="index.html">Open <span class="the">the </span>app</a>
   </nav>
 </header>
 <main id="main" tabindex="-1" class="record">

@@ -56,7 +56,7 @@
   .site{display:flex;align-items:center;gap:8px;height:64px;}
   .brand{display:flex;align-items:center;gap:9px;min-height:44px;margin-right:auto;font-size:var(--t-4);font-weight:800;font-stretch:112%;letter-spacing:-.02em;white-space:nowrap;text-decoration:none;}
   .site-nav{display:flex;align-items:center;gap:10px;} .site-nav a{white-space:nowrap;} .site-nav .btn{padding:0 12px;font-size:var(--t-2);}
-  .site-nav [aria-current]{display:none;}
+  .site-nav [aria-current]{display:none;} @media (max-width:379px){ .the{display:none;} } .site-nav .btn{gap:.26em;}
   main:focus{outline:none;}
   .foot{margin-top:var(--s-7);padding-top:var(--s-4);border-top:1px solid var(--line);}
   .foot p+p{margin-top:var(--s-2);} .foot nav{display:flex;flex-wrap:wrap;gap:0 20px;margin-bottom:var(--s-2);}
@@ -73,7 +73,7 @@
   .after{margin:12px 2px 0;}
   .board .swap,.board .swaps-h{grid-template-columns:repeat(2,minmax(0,1fr));}
   .board .key .who-n{font-size:var(--t-4);font-weight:650;font-stretch:96%;}
-  .board .key .is-out,.board .key .is-in{min-height:40px;}
+  .board .key .swap .who{min-height:40px;}
   .board-side .board-go+.board-cap{margin-top:10px;text-align:center;}
   .led-blank{display:block;width:55px;height:35px;margin-top:8px;background:radial-gradient(circle,var(--led-off) 38%,transparent 42%) 0 0/5px 5px;} .board-r .led-blank{width:126px;height:24.5px;margin-left:auto;background-size:3.5px 3.5px;}
   .board-more{padding:2px 0 4px;}
@@ -99,11 +99,11 @@
   @media (min-width:1080px){
     .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:0 72px;align-items:end;}
     h1.display{margin:var(--s-5) 0 0;font-size:58px;line-height:1;} .hero .board,.hero .cap,.hero .after{grid-column:1/-1;} .cap{margin-top:var(--s-6);}
-    .board{display:grid;grid-template-columns:224px minmax(0,1fr) 344px;gap:0 36px;padding:28px 32px;}
+    .board{display:grid;grid-template-columns:172px minmax(0,1fr) 344px;gap:0 36px;padding:28px 32px;}
     .board-top{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:22px;padding:0;} .board-r{text-align:left;} .board-r .led,.board-r .led-blank{margin-left:0;}
     .board-gw .led{width:auto;height:98px;} .board-gw .led-blank{width:126px;height:98px;background-size:14px 14px;}
-    .board-moves{padding:0 0 0 36px;border-top:0;border-left:1px solid var(--board-line);} .board-side{padding-left:36px;border-left:1px solid var(--board-line);} .board-side .board-sec{border-top:0;padding:0;}
-    .board-moves .who-n{font-size:25px;} .board-moves .swap{min-height:54px;} .board .key .who-n{font-size:var(--t-5);}
+    .board-moves{padding:0 0 0 36px;border-top:0;border-left:1px solid var(--board-line);} .board-side{padding-left:36px;border-left:1px solid var(--board-line);} .board-side .board-sec{border-top:0;padding:0;} .board .board-pick,.board .swaps-h{padding-top:0;}
+    .board-moves .who-n{font-size:25px;} .board-moves .who-n.tighter{font-size:21px;} .board-moves .swap{min-height:54px;} .board .key .who-n{font-size:var(--t-5);}
     .board-side .board-go{margin-top:26px;}
     .part{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:0 72px;align-items:start;margin-top:var(--s-7);padding-top:var(--s-4);border-top:1px solid var(--line);}
     .show{margin-top:4px;} .part .rows{border-top:0;margin-top:-8px;}
@@ -118,7 +118,7 @@
   <nav class="site-nav" aria-label="Main">
     <a class="link" href="landing.html" aria-current="page">About</a>
     <a class="link" href="track-record.html">Track record</a>
-    <a class="btn" href="index.html">Open the app</a>
+    <a class="btn" href="index.html">Open <span class="the">the </span>app</a>
   </nav>
 </header>
 <main id="main" tabindex="-1">
@@ -130,7 +130,7 @@
     <div class="board" id="board">
       <div class="board-top"><div class="board-gw"><div class="board-cap">Gameweek</div><span class="led-blank"></span></div><div class="board-r"><div class="board-cap">Time to the deadline</div><span class="led-blank"></span></div></div>
       <div class="board-sec board-moves key">
-        <div class="swaps-h"><span class="is-out">Out</span><span class="is-in">In</span></div>
+        <div class="swaps-h"><span class="is-out"><svg class="i" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg>Out</span><span class="is-in"><svg class="i" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 20V5M5.5 11.5 12 5l6.5 6.5"/></svg>In</span></div>
         <div class="swap"><span class="who is-out"><span class="who-n">Who to sell</span></span><span class="who is-in"><span class="who-n">Who to buy</span></span></div>
         <p class="board-say">A row for every transfer worth making. When none is, it says hold.</p>
       </div>
@@ -340,7 +340,7 @@ function proofHtml(seasons, team) {
   const n = seasons.length, won = seasons.filter(s => s.lead > 0).length, mean = Math.round(seasons.reduce((t, s) => t + s.lead, 0) / n);
   const now = team && team.by_engine && team.by_engine["engine-v2"];
   const live = !team ? "" : !now ? " Live, it is too early to say: its first gameweek hasn't been scored yet."
-    : ` Live, it is ${now.vs_field > 0 ? `${plural(now.vs_field, "point")} ahead of` : now.vs_field < 0 ? `${plural(-now.vs_field, "point")} behind` : "level with"} the average manager after ${plural(now.gameweeks, "gameweek")}${now.gameweeks < 8 ? ", too few to say much" : ""}.`;
+    : ` Live, it is ${now.vs_field > 0 ? `${plural(now.vs_field, "point")} ahead of` : now.vs_field < 0 ? `${plural(-now.vs_field, "point")} behind` : "level with"} the average manager after ${plural(now.gameweeks, "gameweek")}${now.gameweeks < 8 ? ": too early to judge" : ""}.`;
   return `<p class="small">Replayed through ${plural(n, "full season")}, the engine beat the median manager in <b>${won === n ? "every one" : won ? `${won} of them` : "none of them"}</b>, ${mean < 0 ? "finishing" : "by"} <b>${plural(Math.abs(mean), "point")}</b> ${mean < 0 ? "behind" : "a season"} on average.${live}</p>`;
 }
 function proofChart(seasons) {
@@ -361,7 +361,7 @@ const get = (path) => fetchJSON(path).catch(() => null);
 async function loadBoard() {
   const fixtures = get("data/dashboard/app_fixtures.json"), plan = await get("data/forward_plan/model_team.json");
   if (!plan || !plan.weeks || !plan.weeks.length) {
-    document.querySelector("#board .key .board-say").insertAdjacentHTML("afterend", `<p class="board-flag" style="margin-top:8px;">${icon("info", 16)}<span>This week's call didn't load here. The app has it.</span></p>`);
+    document.querySelector("#board .key .board-say").insertAdjacentHTML("afterend", `<p class="board-flag" style="margin-top:8px;">${icon("info", 16)}<span>This week's call didn't load. <a href="landing.html">Try again</a></span></p>`);
     return;
   }
   const gw = plan.weeks[0].gameweek, board = document.getElementById("board");
