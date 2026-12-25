@@ -2221,7 +2221,7 @@ function chipDirective(chips) {
   return {
     title: `Play ${label} this week`, sub: rec.score != null ? `Worth ${rec.score.toFixed(1)} points this week` : "Best week to play it",
     confidence: estimateConfidence(rec.score, 15, 5), chipType: rec.chip_type,
-    explainHtml: chipTimingLine(rec), logKind: "chip", logRec: `Play ${label}`,
+    explainHtml: chipTimingLine(rec) || "This is the best week in view to play it.", logKind: "chip", logRec: `Play ${label}`,
   };
 }
 
@@ -2322,7 +2322,7 @@ function movesThisWeekCard() {
           <p class="board-say">${chip ? "Play it this week" : next ? `${CHIP_LABELS[next.chip]} is planned for GW${next.gameweek}` : "Save them for now"}</p></a>` : ""}
       </div>
       <div class="board-acts">${act.join("")}</div>
-      <p class="board-cap" style="margin-top:10px;text-align:center;">Opens the official FPL site. Nothing is submitted for you.</p>
+      <p class="board-cap" style="margin-top:10px;text-align:center;">Opens FPL. Nothing is submitted for you.</p>
     </div>`;
 }
 
@@ -2935,13 +2935,13 @@ function teamNowView() {
     const cap = ls.captainId != null ? ls.captainId === p.player_id : p.is_captain, vice = ls.viceId != null ? ls.viceId === p.player_id : p.is_vice_captain;
     const mine = ls.captainId === p.player_id || ls.viceId === p.player_id || (ls.lockedIds || []).includes(p.player_id);
     return { name: p.web_name, club: p.team, pos: p.position, href: `#player-${p.player_id}`, arm: cap ? "C" : vice ? "V" : "", flag: playerFlag(p.player_id), cls: mine ? "mine" : "",
-      value: `${(p.event_points + bonus) * times}${bonus ? ` <small>+${bonus * times} bonus</small>` : ""}${(ls.lockedIds || []).includes(p.player_id) ? ` ${icon("lock", 12, "Locked")}` : ""}`, fix: nextFixtureChip(p.team) };
+      value: `${(p.event_points + bonus) * times}${bonus ? ` <small>+${bonus * times}</small>` : ""}${(ls.lockedIds || []).includes(p.player_id) ? ` ${icon("lock", 12, "Locked")}` : ""}`, fix: nextFixtureChip(p.team) };
   };
   return `
     ${pitchHtml(squad.filter(p => p.in_xi).map(card))}
     ${benchHtml(bench.map(p => ({ ...card(p), value: `${p.event_points} <small>${p.position}</small>` })), "Bench")}
     ${bench.length > 1 ? `<div class="bench-move">${bench.map((p, i) => `<span><button aria-label="Move ${escapeHtml(p.web_name)} earlier on the bench" ${i === 0 ? "disabled" : ""} onclick="moveBenchLocal(${JSON.stringify(ids)}, ${p.player_id}, -1)">${icon("left", 16)}</button><button aria-label="Move ${escapeHtml(p.web_name)} later on the bench" ${i === bench.length - 1 ? "disabled" : ""} onclick="moveBenchLocal(${JSON.stringify(ids)}, ${p.player_id}, 1)">${icon("right", 16)}</button></span>`).join("")}</div>` : ""}
-    <p class="fine" style="margin-top:10px;">Gameweek ${state.team.gameweek ?? ""} points and the next fixture. Tap a player to try him as captain or vice, or to lock him out of transfer ideas; the arrows reorder the bench. Those changes are <span class="tag tag-you">Yours</span>: kept on this device and never sent to FPL.</p>
+    <p class="fine" style="margin-top:10px;">Gameweek ${state.team.gameweek ?? ""} points${state.live ? " (+ is provisional bonus)" : ""} and the next fixture. Tap a player to try him as captain or vice, or to lock him out of transfer ideas; the arrows reorder the bench. Those changes are <span class="tag tag-you">Yours</span>: kept on this device and never sent to FPL.</p>
     ${local ? `<button class="btn btn-sm" style="margin-top:10px;" onclick="resetLocalOverrides()">${icon("undo", 16)}Reset my changes</button>` : ""}`;
 }
 
@@ -2968,7 +2968,7 @@ function renderTeam() {
     <div class="stats four" style="--n:4;">
       ${stat(`GW${t.gameweek ?? ""} points`, t.gameweek_points ?? "&ndash;")}${stat("bank", fmtMoney(t.bank))}${stat("value", fmtMoney(t.team_value))}${stat(t.free_transfers === 1 ? "free transfer" : "free transfers", t.free_transfers ?? "&ndash;")}
     </div>
-    ${plan ? `<div class="seg views" style="margin:var(--s-4) 0 var(--s-3);" role="group" aria-label="Line-up"><button class="${next ? "" : "on"}" aria-pressed="${!next}" onclick="setTeamView('now')">Now</button><button class="${next ? "on" : ""}" aria-pressed="${!!next}" onclick="setTeamView('next')">After this week's moves</button></div>` : `<div style="height:var(--s-4);"></div>`}
+    ${plan ? `<div class="seg views" style="margin:var(--s-4) 0 var(--s-3);" role="group" aria-label="Line-up"><button class="${next ? "" : "on"}" aria-pressed="${!next}" onclick="setTeamView('now')">Now</button><button class="${next ? "on" : ""}" aria-pressed="${!!next}" onclick="setTeamView('next')">After the moves</button></div>` : `<div style="height:var(--s-4);"></div>`}
     <div class="team">
       <div>
         ${next ? teamNextView(plan) : teamNowView()}
@@ -5601,9 +5601,9 @@ async function init() {
     initSheetA11y();
     initPullToRefresh();
     window.addEventListener("scroll", updateBackToTop, { passive: true });
+    populateAccountSwitcher();
     await loadShared();
     await loadAccount(state.accountId);
-    populateAccountSwitcher();
     updateStaleBanner();
     route();
     // Only on a plain fresh open, never over a deep link someone was sent to. It gets its own hash entry,
