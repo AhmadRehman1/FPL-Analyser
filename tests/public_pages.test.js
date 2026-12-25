@@ -21,7 +21,7 @@ const words = (html) => html.replace(/<style[\s\S]*?<\/style>/g, "").replace(/<[
 const REAL = { team: feed("dashboard/app_model_team.json"), record: feed("dashboard/app_track_record.json"), backtest: feed("engine/backtest.json") };
 const copy = (x) => JSON.parse(JSON.stringify(x));
 
-const TR = scriptOf("track-record.html", ["page", "finish", "fullSeasons", "pastAnswer", "liveAnswer", "eras", "decision", "scoreText", "weeksTable", "newest", "signed"]);
+const TR = scriptOf("track-record.html", ["page", "finish", "fullSeasons", "pastAnswer", "liveAnswer", "eras", "decision", "scoreText", "weeksTable", "liveSection", "newest", "signed"]);
 const season = (points, median = 1900) => ({ points, real: { median, top_1m: median + 350, top_500k: median + 450, top_100k: median + 550 } });
 const seasons = (...points) => TR.fullSeasons({ seasons: Object.fromEntries(points.map((p, i) => [`20${20 + i}-${21 + i}`, season(p)])) });
 const week = (gameweek, engine, realized_points, field_average, extra = {}) => ({
@@ -83,6 +83,12 @@ test("track record: reads both generations of ledger wording", () => {
   assert.deepStrictEqual(say("free_hit", ""), { what: "Free Hit", moves: [], gain: null });
   assert.match(say("hold", "no run before this deadline").what, /nothing ran before the deadline/);
   assert.match(say("hold", "Hold: save the free transfer").what, /Held its transfer/);
+});
+
+test("track record: gameweeks filled in after their deadline are named", () => {
+  const live = (simulated) => words(TR.liveSection({ ready: true, by_engine: {}, total_vs_field: 0, weeks: [week(1, "engine-v1", 54, 50, { simulated }), week(2, "engine-v1", 62, 81)] }));
+  assert.match(live(true), /before its deadline \(GW1 was filled in afterwards\)/);
+  assert.doesNotMatch(live(false), /filled in afterwards/i);
 });
 
 test("track record: names from the feed are escaped", () => {

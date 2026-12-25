@@ -370,11 +370,12 @@ function weeksTable(team) {
 
 function liveSection(team) {
   if (!team || !team.ready) return `<section class="sec"><h2>This season, live</h2>${missing("The live team's results")}</section>`;
+  const filled = (team.weeks || []).filter(w => w.simulated).map(w => `GW${w.gameweek}`);
   const chips = (team.weeks || []).filter(w => CHIPS[w.action]).map(w => `${CHIPS[w.action]} GW${w.gameweek}`);
   return `
     <section class="sec" id="live">
       <h2>This season, live</h2>
-      <p class="small">The engine also plays a team of its own, with no human in the loop. Every decision is committed to the public repository before its deadline and scored by FPL's own rules. The current engine took this team over mid-season, so the two are kept apart.</p>
+      <p class="small">The engine also plays a team of its own, with no human in the loop. Every decision is committed to the public repository before its deadline${filled.length ? ` (${filled.join(" and ")} ${filled.length > 1 ? "were" : "was"} filled in afterwards)` : ""} and scored by FPL's own rules. The current engine took this team over mid-season, so the two are kept apart.</p>
       ${weeksChart(team)}
       ${bestAndWorst(team)}
       <p class="small" style="margin-top:var(--s-3);">Together: <b>${team.total_realized_points}</b> points after GW${team.current_gameweek}, ${versus(team.total_vs_field)} the average manager.${chips.length ? ` Chips: ${chips.join(", ")}.` : ""}</p>
