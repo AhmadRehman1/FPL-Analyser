@@ -7,10 +7,13 @@
 const { test } = require("node:test");
 const assert = require("node:assert");
 const { extractHtmlFn, extractHtmlConst } = require("./_extract_html_fn");
+const { icon } = require("../assets/ui.js");
 
 function harness() {
   const src = [
     extractHtmlConst("FP_CHIP_LABEL"),
+    extractHtmlFn("secHead"),
+    extractHtmlFn("sheetHead"),
     extractHtmlFn("forwardPlanForEntity"),
     extractHtmlFn("forwardPlanChipLine"),
     extractHtmlFn("forwardPlanCard"),
@@ -20,7 +23,7 @@ function harness() {
   const state = {};
   let sheet = null;
   const sandbox = {
-    state,
+    state, icon,
     escapeHtml: (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])),
     chipPreviewSquadBlock: (type, squad) => `<!--squad:${type}:${(squad || []).length}-->`,
     openSheet: () => {},
@@ -83,7 +86,8 @@ test("forwardPlanCard summarises move count + projected points and links to the 
   assert.ok(card.includes("The plan to GW18"));
   assert.ok(card.includes("2 moves"), "3 weeks, 1 hold + 1 transfer + 1 wildcard = 2 non-hold");
   assert.ok(card.includes("812 projected points") || card.includes("~812"));
-  assert.ok(card.includes("location.hash='forward-plan-model_team'"));
+  assert.ok(card.includes('href="#forward-plan-model_team"'));
+  assert.ok(card.includes("GW3") && card.includes("GW10") && card.includes(">61<"), "each week shows its gameweek and points");
 });
 
 test("forwardPlanCard is empty when there is no plan for that entity", () => {

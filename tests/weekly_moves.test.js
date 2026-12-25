@@ -6,11 +6,13 @@ const assert = require("node:assert");
 const fs = require("node:fs");
 const path = require("node:path");
 const { extractHtmlFn } = require("./_extract_html_fn");
+const { icon } = require("../assets/ui.js");
 
-const FNS = ["transferDirective", "chipPlanCard"];
+const FNS = ["transferDirective", "chipPlanCard", "chipExpiryNote", "secHead"];
 
 function harness(realSquad) {
   const sandbox = {
+    icon,
     escapeHtml: (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])),
     estimateConfidence: () => "high",
     riskForPlayerName: () => null,
