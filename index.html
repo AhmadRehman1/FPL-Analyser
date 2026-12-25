@@ -4804,13 +4804,14 @@ function squadFor(gw) {
   if (live && live.players && (!team || team.gameweek !== gw)) return live.players.map(p => ({ ...p, in_xi: true }));
   return team && gw >= team.gameweek ? team.squad : [];
 }
-// What he has added to your score, armband included. The live feed is refreshed every ten minutes and the
-// team feed every two hours, so while matches are on nothing is taken from the team feed alone.
+// What he has added to your score, armband included: the number the Team tab shows. The live feed is
+// minutes old and the squad feed can be two hours old, so while matches are on a substitute gets no
+// number at all, because the live feed leaves the bench out.
 function pointsFrom(p, gw) {
   const live = liveFor(gw), row = live && (live.players || []).find(x => x.player_id === p.player_id);
   if (row && row.contribution != null) return row.contribution;
-  if (live && !p.in_xi) return null;
-  return state.team && state.team.gameweek === gw && p.event_points != null ? (p.event_points + (live ? liveBonusFor(p.player_id) : 0)) * (p.multiplier || 1) : null;
+  if ((live && !p.in_xi) || !state.team || state.team.gameweek !== gw || p.event_points == null) return null;
+  return (p.event_points + ((row && row.provisional_bonus) || 0)) * (p.multiplier || 1);
 }
 
 function matchRow(f, week) {

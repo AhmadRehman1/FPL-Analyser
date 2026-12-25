@@ -5,7 +5,7 @@ const { test } = require("node:test");
 const assert = require("node:assert");
 const { extractHtmlFn, extractHtmlConst } = require("./_extract_html_fn");
 
-const FNS = ["escapeHtml", "liveBonusFor", "matchState", "pointsFrom", "matchesGw", "runEnds", "ordinal", "rankMove", "leagueGap"];
+const FNS = ["escapeHtml", "matchState", "pointsFrom", "matchesGw", "runEnds", "ordinal", "rankMove", "leagueGap"];
 const CONSTS = ["MATCH_MS", "liveFor", "byShort"];
 
 function load(state) {
