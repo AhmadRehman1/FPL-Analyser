@@ -25,6 +25,8 @@ from .planner import Problem, Settings
 
 WILDCARD_BAR = (12.0, 1.2)   # points a Wildcard must add: with 8+ gameweeks left to use it, and in the last
 PATIENCE = 0.97              # a later week's chip value counts this much per week of waiting
+SCHEDULES = 4                # chip schedules worth re-planning the transfers around
+SWITCH = 1.0                 # points a new plan must add to replace the advice already given for a deadline
 
 
 @dataclass
@@ -79,6 +81,14 @@ class Squad:
     chips_played: dict[str, list[int]] = field(default_factory=dict)
 
 
+@dataclass(frozen=True)
+class Advice:
+    """What a manager has already been told to do for a deadline."""
+    sell: tuple[int, ...] = ()
+    buy: tuple[int, ...] = ()
+    chips: dict[int, str] = field(default_factory=dict)          # gameweek -> chip
+
+
 @dataclass
 class Decision:
     gw: int
@@ -96,6 +106,10 @@ class Decision:
     value: float                 # plan value over the horizon
     chip_plan: dict[int, str] = field(default_factory=dict)          # gameweek -> chip
     chip_values: dict[str, dict] = field(default_factory=dict)       # chip -> now, later, by_week, expires
+
+    @property
+    def advice(self) -> Advice:
+        return Advice(tuple(self.sell), tuple(self.buy), self.chip_plan)
 
 
 @functools.lru_cache(maxsize=1)
@@ -146,6 +160,14 @@ class Desk:
                                               ban_buys=np.array(key[2], int))
         return self._solved[key]
 
+    def follow(self, advice: Advice, chips: dict[int, str]) -> planner.Plan | None:
+        """The best plan that starts with the transfers already advised, or None if they can't be made any more."""
+        row = {int(e): n for n, e in enumerate(self.board.ids[self.k])}
+        if not set(advice.sell) <= set(self.squad.paid) or set(advice.buy) & set(self.squad.paid) or not set(advice.buy) <= set(row):
+            return None
+        sell, buy = (np.array([row[e] for e in side], int) for side in (advice.sell, advice.buy))
+        return planner.solve(self.small, self.cfg, chips=chips, exactly=(sell, buy))
+
     def ids(self, rows: np.ndarray) -> list[int]:
         return [int(e) for e in self.board.ids[self.k[rows]]]
 
@@ -170,9 +192,9 @@ def value_chips(desk: Desk, base: planner.Plan, available: dict[str, int]) -> di
     return out
 
 
-def chip_schedules(values: dict[str, dict], gw: int, weeks: int, count: int = 4) -> list[tuple[dict[int, str], float]]:
-    """The `count` best ways to give each chip its own week (0 = now), and what the chips each
-    schedule holds back for a week beyond the horizon are worth."""
+def chip_schedules(values: dict[str, dict], gw: int, weeks: int) -> list[tuple[dict[int, str], float]]:
+    """Every way to give each chip its own week (0 = now), best first, with what the chips it holds
+    back for a week beyond the horizon are worth."""
     options = {}
     for chip, v in values.items():
         left = v["expires"] - gw            # gameweeks after this one it could still be played
@@ -202,8 +224,7 @@ def chip_schedules(values: dict[str, dict], gw: int, weeks: int, count: int = 4)
         key, total = tuple(sorted(plan.items())), sum(x for _, x in combo)
         if key not in ranked or total > ranked[key][0]:
             ranked[key] = (total, plan, held)
-    best = sorted(ranked.values(), key=lambda r: -r[0])[:count]
-    return [(plan, held) for _, plan, held in best]
+    return [(plan, held) for _, plan, held in sorted(ranked.values(), key=lambda r: -r[0])]
 
 
 def _worth(desk: Desk, plan: planner.Plan, chips: dict[int, str], values: dict[str, dict], held: float) -> float:
@@ -224,35 +245,38 @@ def _worth(desk: Desk, plan: planner.Plan, chips: dict[int, str], values: dict[s
 
 
 def decide(board: Board, squad: Squad, cfg: Settings = Settings(), *, use_chips: bool = True, free_rebuild: bool = False,
-           force_chip: str | None = None, desk: Desk | None = None) -> Decision:
+           force_chip: str | None = None, standing: Advice | None = None, desk: Desk | None = None) -> Decision:
     """This deadline's move. `free_rebuild` is a gameweek of unlimited transfers (the 2022 World Cup break).
-    Pass a `desk` to reuse what it has already solved."""
+
+    `standing` is the advice already given for this deadline. Many plans are worth almost the same,
+    so without it the smallest update would swap one for another; it stays until something is
+    clearly better. Pass a `desk` to reuse what it has already solved."""
     desk = desk or Desk(board, squad, cfg)
     base = desk.solve()
     if base is None:
         raise RuntimeError(f"no legal plan for GW{board.gw}")
-    chips: dict[int, str] = {}
-    values: dict[str, dict] = {}
-    plan = base
     if free_rebuild:
-        plan = desk.solve({0: "wc"}) or base
-    elif use_chips:
-        available = rules.chips_available(board.season, board.gw, squad.chips_played)
-        if available:
-            values = value_chips(desk, base, available)
-            schedules = chip_schedules(values, board.gw, desk.weeks)
-            if force_chip:
-                rest = {t: c for t, c in schedules[0][0].items() if t and c != force_chip}
-                schedules = [(rest | {0: force_chip}, 0.0)]
-            best = -np.inf
-            for schedule, held in schedules:
-                # a Wildcard is decided week by week: it isn't pencilled in ahead
-                solved = {t: c for t, c in schedule.items() if t == 0 or c != "wc"}
-                option = desk.solve(solved) if solved else base
-                if option is not None and (worth := _worth(desk, option, schedule, values, held)) > best:
-                    best, chips, plan = worth, schedule, option
-    chip = chips.get(0)
-    return _carry_out(desk, plan, chip, free_rebuild, chips, values)
+        return _carry_out(desk, desk.solve({0: "wc"}) or base, None, True, {}, {})
+    values = value_chips(desk, base, rules.chips_available(board.season, board.gw, squad.chips_played)) if use_chips else {}
+    schedules = chip_schedules(values, board.gw, desk.weeks)
+    if force_chip:
+        schedules = [({t: c for t, c in schedules[0][0].items() if t and c != force_chip} | {0: force_chip}, 0.0)]
+
+    def option(chips: dict[int, str], held: float, follow: Advice | None = None) -> tuple[float, dict[int, str], planner.Plan | None]:
+        solved = {t: c for t, c in chips.items() if t == 0 or c != "wc"}    # a Wildcard is decided week by week, not pencilled in
+        plan = desk.follow(follow, solved) if follow else desk.solve(solved)
+        return (-np.inf if plan is None else _worth(desk, plan, chips, values, held)), chips, plan
+
+    worth, chips, plan = max((option(*s) for s in schedules[:SCHEDULES]), key=lambda o: o[0])
+    if standing:
+        given = {g - board.gw: c for g, c in standing.chips.items()}
+        held = next((h for c, h in schedules if c == given), None)
+        if held is not None:
+            rebuild = given.get(0) in ("wc", "fh")          # then the squad is picked afresh: only the chip stands
+            kept = option(given, held, None if rebuild else standing)
+            if kept[0] > worth - SWITCH:
+                worth, chips, plan = kept
+    return _carry_out(desk, plan or base, chips.get(0), False, chips, values)
 
 
 def _carry_out(desk: Desk, plan: planner.Plan, chip: str | None, free_rebuild: bool, chips: dict[int, str],

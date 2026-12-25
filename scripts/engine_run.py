@@ -37,16 +37,24 @@ def write(root: Path, files: dict[str, dict]) -> None:
         target.write_text(json.dumps(feeds.public(payload), indent=indent, ensure_ascii=False, allow_nan=False), encoding="utf-8")
 
 
-def plan_manager(week: live.Week, entry_id: int, label: str) -> dict:
+def read(path: Path) -> dict | None:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def plan_manager(week: live.Week, entry_id: int, label: str, out: Path) -> dict:
     """Everything for one manager: their feeds, their forward plan and fixture swing for the shared files, and a log line."""
     writer = feeds.Writer(week)
     entry = live.fetch_entry(entry_id, week)
-    plan = writer.plan(entry, label)
+    standing = {p: feeds.published_advice(read(out / f"dashboard/real_squad_{entry_id}{p}.json"), week.gw) for p in ("", "_attack")}
+    plan = writer.plan(entry, label, standing=standing[""])
     d = plan["_"]["decision"]
     forward = writer.forward(str(entry_id), entry.name, d, entry_id, entry.current_gw)
     files = {
         f"dashboard/real_squad_{entry_id}.json": plan,
-        f"dashboard/real_squad_{entry_id}_attack.json": writer.plan(entry, label, posture="attack"),
+        f"dashboard/real_squad_{entry_id}_attack.json": writer.plan(entry, label, posture="attack", standing=standing["_attack"]),
         f"forward_plan/{entry_id}.json": forward,
         f"decision_log/{entry_id}_{feeds.app_season(week.season)}_gw{week.gw}.json": record.advice(writer, entry, d),
     }
@@ -101,7 +109,7 @@ def main() -> None:
     entries = [e.partition(":") for e in a.entries or TRACKED]
     failed, plans, swings = [], {}, []
     with concurrent.futures.ProcessPoolExecutor(min(len(entries) + 1, os.cpu_count() or 1)) as pool:
-        jobs = {pool.submit(plan_manager, week, int(i), label or f"Manager {i}"): i for i, _, label in entries}
+        jobs = {pool.submit(plan_manager, week, int(i), label or f"Manager {i}", a.out): i for i, _, label in entries}
         if not a.only_entries:
             plans["model_team"], line = plan_model_team(writer, a.out)
             print(line, flush=True)
@@ -125,7 +133,7 @@ def main() -> None:
         write(a.out, {"dashboard/app_track_record.json": record.track_record(a.out / "decision_log", writer),
                       "dashboard/chip_timing_roadmap.json": writer.roadmap(sorted(swings, key=lambda x: x["entry_id"]))})
     shared = a.out / "forward_plan" / "forward_plan_latest.json"
-    entities = json.loads(shared.read_text(encoding="utf-8"))["entities"] if shared.exists() else {}
+    entities = (read(shared) or {}).get("entities", {})
     write(a.out, {"forward_plan/forward_plan_latest.json": {
         "generated_at": feeds.timestamp(), "target_season": feeds.app_season(week.season), "engine": feeds.ENGINE,
         "entities": {**entities, **plans}}})

@@ -114,6 +114,19 @@ def test_a_run_close_to_a_deadline_stays_until_40_minutes_before_it(hours, waits
     assert sum(seen) <= 330                 # GitHub ends a job after six hours
 
 
+def test_a_published_plan_is_read_back_for_the_same_deadline_only(writer, entry):
+    plan = writer.plan(entry, "Main")
+    d = plan["_"]["decision"]
+    feed = json.loads(json.dumps(feeds.public(plan)))
+    advice = feeds.published_advice(feed, writer.week.gw)
+    assert advice.chips == d.chip_plan
+    if d.chip not in ("wc", "fh"):
+        assert (set(advice.sell), set(advice.buy)) == (set(d.sell), set(d.buy))
+    assert writer.plan(entry, "Main", standing=advice)["_"]["decision"].buy == d.buy
+    assert feeds.published_advice(feed, writer.week.gw + 1) is None
+    assert feeds.published_advice(feed | {"engine": "original"}, writer.week.gw) is None and feeds.published_advice(None, 1) is None
+
+
 def test_flags():
     assert [history.flag_value(*x) for x in (("a", None), ("i", 0), ("s", None), ("d", 75), ("d", None))] == [0, -100, -100, -25, -50]
 
@@ -287,6 +300,17 @@ def test_a_missed_deadline_is_recorded_as_the_same_team_again_and_scored(writer,
     assert missed["action"] == "hold" and missed["simulated"] and missed["state"]["ft"] == 3
     assert missed["xi_uids"] == before["xi_uids"] and len(missed["xi_ids"]) == 11 and len(missed["bench_ids"]) == 4
     assert ledger.settle(state, current) == 1 and missed["realized_points"] > 0 and missed["realized_final"]
+
+
+def test_a_row_the_original_model_left_unscored_is_scored_too(writer, current):
+    state = original_state(writer)
+    row = state["ledger"][-1]
+    row |= {"realized_points": None, "realized_final": False}
+    assert ledger.settle(state, current) == 1
+    assert row["realized_points"] > 0 and row["realized_final"] and row["captain_id"] in row["xi_ids"] and len(row["bench_ids"]) == 4
+    stranger = original_state(writer)
+    stranger["ledger"][-1] |= {"realized_final": False, "captain_uid": "player_who_left_the_game"}
+    assert ledger.settle(stranger, current) == 0
 
 
 def test_settling_scores_by_the_official_rules_and_the_summary_splits_the_engines(writer, league, current):

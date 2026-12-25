@@ -161,6 +161,43 @@ def test_waiting_is_worth_more_with_more_weeks_left():
     assert worth[0] == 0 and all(a < b for a, b in zip(worth, worth[1:]))
 
 
+def test_advice_already_given_stands_until_something_is_clearly_better():
+    board, squad, _, _ = two_choice_board()
+    first = manager.decide(board, squad, CFG)
+    assert first.buy
+    row = board.rows([first.buy[0]])[0]
+    rival = next(int(board.ids[r]) for r in np.argsort(-board.ep[:, 0]) if board.posn[r] == board.posn[row] and board.price[r] <= board.price[row]
+                 and int(board.ids[r]) not in squad.paid and r != row and board.team[r] not in board.team[board.rows(list(squad.paid))])
+    for edge, stays in ((0.05, True), (2.0, False)):
+        ep = board.ep.copy()
+        ep[board.rows([rival])[0]] = ep[row] + edge             # someone else is now a touch, or a lot, better each week
+        later = Board(board.season, board.gw, board.ids, ep, board.price, board.posn, board.team)
+        assert rival in manager.decide(later, squad, CFG).buy, "without the earlier advice he'd be the pick"
+        d = manager.decide(later, squad, CFG, standing=first.advice)
+        assert (d.buy == first.buy) is stays and (rival in d.buy) is not stays
+
+
+def test_advice_that_can_no_longer_be_followed_is_dropped():
+    board, squad, _, _ = two_choice_board()
+    first = manager.decide(board, squad, CFG)
+    price = board.price.copy()
+    price[board.rows(first.buy)] += 100                         # priced out since
+    later = Board(board.season, board.gw, board.ids, board.ep, price, board.posn, board.team)
+    d = manager.decide(later, squad, CFG, standing=first.advice)
+    assert not set(first.buy) & set(d.buy)
+    gone = manager.Advice(sell=(10**6,), buy=(first.buy[0],))   # advice about a player he doesn't own
+    assert manager.decide(board, squad, CFG, standing=gone).buy == first.buy
+
+
+def test_a_chip_already_advised_for_this_week_is_not_moved_for_next_to_nothing():
+    board = make_board(3, weeks=3, gw=17)
+    board.ep = board.ep.mean(1, keepdims=True).repeat(3, 1)     # identical weeks: when it's played hardly matters
+    squad = manager.first_squad(board, CFG).after
+    squad.chips_played = {"wc": [4], "tc": [3], "fh": [5]}
+    for gw in (17, 18):
+        assert manager.decide(board, squad, CFG, standing=manager.Advice(chips={gw: "bb"})).chip_plan == {gw: "bb"}
+
+
 def test_walk_follows_from_the_first_decision():
     board = make_board(6)
     first = manager.decide(board, cheap_squad(board), CFG)

@@ -32,6 +32,8 @@ The original's numbers are the projections it published before each deadline. Th
 
 A published return date ("Expected back 30 Dec") rules a player out until then.
 
+Many plans are worth almost the same, so a tiny change in the inputs can swap one for another, chip included. Once the app has given its advice for a deadline, that advice stands until a new plan is worth at least a full point more, or the old one can't be followed any more.
+
 ## Does it work?
 
 `scripts/engine_backtest.py` plays whole seasons with the same `manager.decide()` the live run uses. One squad starts at £100m and carries on through real prices, transfer limits, hits, chips and auto-subs. Each season is projected by a model trained only on earlier seasons.

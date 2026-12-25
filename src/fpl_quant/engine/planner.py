@@ -113,12 +113,14 @@ class _Rows:
 
 
 def solve(p: Problem, cfg: Settings = Settings(), *, chips: dict[int, str] | None = None, transfers_now: int | None = None,
-          ban_buys: np.ndarray | None = None, exact_weeks: int | None = None) -> Plan | None:
+          ban_buys: np.ndarray | None = None, exactly: tuple[np.ndarray, np.ndarray] | None = None,
+          exact_weeks: int | None = None) -> Plan | None:
     """The best plan, or None if the constraints can't be met.
 
     `chips` maps a week (0 = this one) to wc / fh / bb / tc. A Free Hit week is left out of the
     objective: its one-off squad is a separate problem (see one_week()).
-    `transfers_now` caps this week's transfers; `ban_buys` rules out buying players this week.
+    `transfers_now` caps this week's transfers; `ban_buys` rules out buying players this week;
+    `exactly` fixes this week's transfers to (players sold, players bought).
     """
     chips = chips or {}
     n, weeks = p.ep.shape
@@ -187,6 +189,10 @@ def solve(p: Problem, cfg: Settings = Settings(), *, chips: dict[int, str] | Non
         rows.add(1, [(zero, buy(0), 1)], 0, transfers_now)
     if ban_buys is not None and len(ban_buys):
         high[buy(0)[ban_buys]] = 0
+    if exactly is not None:
+        for move, chosen in zip((sell(0), buy(0)), exactly):
+            high[move] = 0
+            low[move[chosen]] = high[move[chosen]] = 1
     cost[ft + weeks] -= cfg.ft_value * cfg.decay ** (weeks - 1)
     res = milp(cost, constraints=rows.build(width), integrality=integer, bounds=Bounds(low, high),
                options={"time_limit": cfg.time_limit, "mip_rel_gap": cfg.gap})

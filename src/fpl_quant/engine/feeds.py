@@ -17,7 +17,7 @@ import pandas as pd
 
 from . import manager, model, planner, rules
 from .live import Entry, Week
-from .manager import Board, Decision, Desk, Squad
+from .manager import Advice, Board, Decision, Desk, Squad
 from .planner import Settings
 
 ENGINE = "engine-v2"
@@ -43,6 +43,16 @@ def player_uid(full_name: str) -> str:
     """The app's stable name-based id, spelled exactly as the original model spelled it."""
     plain = "".join(c for c in unicodedata.normalize("NFKD", full_name.casefold()) if not unicodedata.combining(c))
     return "player_" + re.sub(r"[^a-z0-9]+", "_", plain).strip("_")
+
+
+def published_advice(feed: dict | None, gw: int) -> Advice | None:
+    """What a real_squad_<id>.json already told its manager to do, if it is about this deadline."""
+    if not feed or feed.get("engine") != ENGINE or feed.get("plan_for_gameweek") != gw:
+        return None
+    short = {name: c for c, name in rules.CHIP_NAMES.items()}
+    chips = {c["gameweek"]: short[c["chip"]] for c in feed["chip_plan"]}
+    moves = [r for r in feed["transfer_recommendations"] if r["in_plan"]]
+    return Advice(tuple(r["player_out_id"] for r in moves), tuple(r["player_in_id"] for r in moves), chips)
 
 
 class Writer:
@@ -129,20 +139,20 @@ class Writer:
             out += list(zip(sells, buys))
         return out
 
-    def plan(self, entry: Entry, label: str, *, posture: str = "balanced") -> dict:
+    def plan(self, entry: Entry, label: str, *, posture: str = "balanced", standing: Advice | None = None) -> dict:
         """real_squad_<id>.json, plus the pieces the other per-manager feeds reuse (under `_`)."""
         board = self.board if posture == "balanced" else upside_board(self.board)
         cfg, squad = self.cfg, entry.squad
         desk = Desk(board, squad, cfg)
-        d = manager.decide(board, squad, cfg, desk=desk)
+        d = manager.decide(board, squad, cfg, standing=standing, desk=desk)
         rebuild = d.chip in ("wc", "fh")
         singles = manager.transfer_options(desk, 5 if posture == "balanced" else 1)
         # judge this week's transfers without the chip, so the two are separate decisions in the app
         no_chip = d if d.chip is None else manager.decide(board, squad, cfg, use_chips=False, desk=desk)
         moves = no_chip if rebuild else d
         chips = {} if rebuild else {g - d.gw: c for g, c in d.chip_plan.items() if c != "wc"}
-        best, hold = desk.solve(chips), desk.solve(chips, transfers_now=0)
-        total = best.value - hold.value if best and hold else 0.0
+        hold = desk.solve(chips, transfers_now=0)
+        total = moves.value - hold.value if hold else 0.0
         recs = self._recommendations(moves, singles, total, squad)
         gain_now = max(total, 0.0) if moves.buy else (singles[0]["gain"] if singles else 0.0)
         windows = rules.chip_windows(self.week.season)
@@ -290,7 +300,7 @@ class Writer:
         for e in dict.fromkeys([d.captain, *d.buy[:1]]):
             ep = self.board.ep.copy()
             ep[self.board.rows([e])[0], 0] = 0.0
-            other = manager.decide(replace(self.board, ep=ep), entry.squad, QUICK)
+            other = manager.decide(replace(self.board, ep=ep), entry.squad, QUICK, standing=d.advice)
             was, now = self.label(d)[1], self.label(other)[1]
             if other.captain != d.captain and e == d.captain:
                 now = f"captain {self.name[other.captain]}" + ("" if now == was else f"; {now}")

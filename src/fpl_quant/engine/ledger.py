@@ -86,13 +86,14 @@ def adopt(state: dict, week: Week) -> Squad:
 def decide_next(state: dict, writer: Writer) -> tuple[dict, manager.Decision]:
     """Write (or rewrite) the coming gameweek's row."""
     week, gw = writer.week, writer.week.gw
+    standing = next((_advice(r) for r in state["ledger"] if r["gameweek"] == gw and r.get("engine") == ENGINE), None)
     state["ledger"] = [r for r in state["ledger"] if r["gameweek"] < gw]
     last = _rows(state)[-1]
     for missed in range(last["gameweek"] + 1, gw):
         state["ledger"].append(_stood_still(state, writer, missed))
     squad = squad_after(state, week)
     board = writer.board.with_missing({e: (p, 3, "?") for e, p in squad.paid.items()})
-    d = manager.decide(board, squad, writer.cfg)
+    d = manager.decide(board, squad, writer.cfg, standing=standing)
     pairs = writer.pairs(d)
     uid = writer.uid
     row = {
@@ -115,6 +116,12 @@ def decide_next(state: dict, writer: Writer) -> tuple[dict, manager.Decision]:
             key = "chips_used_set1" if g <= rules.HALF else "chips_used_set2"
             state[key] = sorted({*state.get(key, []), rules.CHIP_NAMES[c]})
     return row, d
+
+
+def _advice(row: dict) -> manager.Advice:
+    short = {name: c for c, name in rules.CHIP_NAMES.items()}
+    return manager.Advice(tuple(t["out_id"] for t in row["transfers"]), tuple(t["in_id"] for t in row["transfers"]),
+                          {int(g): short[c] for g, c in row["chip_plan"].items()})
 
 
 def _stood_still(state: dict, writer: Writer, gw: int) -> dict:
@@ -149,11 +156,14 @@ def _dump(s: Squad) -> dict:
 
 
 def settle(state: dict, current: history.Current) -> int:
-    """Score the engine's rows from real results. A row locks once FPL has finished the gameweek."""
+    """Score rows from real results. A row locks once FPL has finished the gameweek."""
     changed = 0
     posn = {e["id"]: e["element_type"] - 1 for e in current.bootstrap["elements"]}
+    by_uid = {player_uid(f"{e['first_name']} {e['second_name']}"): e["id"] for e in current.bootstrap["elements"]}
     for row in state["ledger"]:
-        if "xi_ids" not in row or row.get("realized_final"):
+        if row.get("realized_final"):
+            continue
+        if "xi_ids" not in row and not _add_ids(row, by_uid):
             continue
         gw = row["gameweek"]
         got = current.players[current.players.gw == gw].groupby("element")[["total_points", "minutes"]].sum()
@@ -168,6 +178,18 @@ def settle(state: dict, current: history.Current) -> int:
         row["realized_points"], row["realized_final"] = round(total, 1), bool(current.events[gw]["finished"])
         changed += 1
     return changed
+
+
+def _add_ids(row: dict, by_uid: dict[str, int]) -> bool:
+    """Give a row the original model wrote, which only has name-based ids, the FPL ids scoring needs."""
+    order = row.get("bench_order") or {}
+    bench = sorted((u for u in row["squad_uids"] if u not in row["xi_uids"]), key=lambda u: order.get(u, 0))
+    captain, vice = row["captain_uid"], row.get("vice_captain_uid") or row["captain_uid"]
+    if not {*row["xi_uids"], *bench, captain, vice} <= set(by_uid):
+        return False
+    row |= {"xi_ids": [by_uid[u] for u in row["xi_uids"]], "bench_ids": [by_uid[u] for u in bench],
+            "captain_id": by_uid[captain], "vice_id": by_uid[vice]}
+    return True
 
 
 def summary(state: dict, writer: Writer) -> dict:

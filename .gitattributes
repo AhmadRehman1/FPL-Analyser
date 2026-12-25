@@ -2,3 +2,8 @@
 # ending makes bash choke on `\r` (a Windows checkout with core.autocrlf=true would otherwise
 # rewrite them).
 *.sh text eol=lf
+
+# What scheduled runs write. When two of them race, keep one run's whole file: merging line by line
+# would splice two different plans into one.
+data/**/*.json -merge
+data/**/*.csv -merge

@@ -31,6 +31,8 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}      # the newest commit, not the one from when a queued run was triggered
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
