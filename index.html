@@ -349,17 +349,10 @@
 <script src="planner/storage.js"></script>
 
 <script>
-// Origin-aware data source (docs/BUSINESS_PLAN.md 2.5 / app gap 7): GitHub Pages stages this
-// shell only (see deploy_pages.yml) -- data/ is never deployed to the CANONICAL site, so
-// production must fetch from raw.githubusercontent.com (which also reflects a new commit within
-// seconds -- the add-team SLA depends on that, vs. waiting on a Pages redeploy).
-//
-// A safe STAGING copy (a personal fork/branch that also deploys data/ and wants to experiment
-// without touching the raw feed the real live-followed teams read) opts in explicitly, one of:
-//   * <meta name="fq-data-base" content="">                  (same-origin) or content="/sub"
-//   * window.FQ_DATA_BASE = "";  before this script
-// Anything else -> localhost/127.0.0.1 uses the on-disk data/ next to this file; every other
-// host uses RAW_FALLBACK. Nothing about the canonical deployment changes.
+// Where the data lives. The sites on GitHub Pages and Cloudflare hold only the app, so they read data/
+// from raw.githubusercontent.com, which has a new commit within seconds (adding a team relies on that).
+// localhost reads the data/ folder next to this file. A staging copy that ships its own data/ opts in
+// with <meta name="fq-data-base" content=""> (or a sub-path), or window.FQ_DATA_BASE before this script.
 const RAW_FALLBACK = "https://raw.githubusercontent.com/AhmadRehman1/FPL-Analyser/master";
 const isLocalDev = location.hostname === "localhost" || location.hostname === "127.0.0.1";
 
@@ -394,7 +387,6 @@ const TABS = ["home", "plan", "transfers", "team", "fixtures", "leagues"]; // th
 
 // Drawn parts (assets/ui.js) and the bits of markup every screen repeats.
 const { led, kit, icon } = FQUI;
-const esc = (s) => escapeHtml(s);
 // +2.7, −8.7, 0.0: a real minus sign, and no sign on nothing.
 function signed(n, digits = 1) {
   const s = Math.abs(n).toFixed(digits);
@@ -451,7 +443,7 @@ const FPL_MY_TEAM_URL = "https://fantasy.premierleague.com/my-team";
 
 const state = {
   accountId: Number(localStorage.getItem("fq_account_id")) || ACCOUNTS[1].id,
-  players: null, playersById: null,
+  players: null, playersById: {},
   fixtures: null, roadmap: null,
   team: null, profile: null, leagues: null, realSquad: null, live: null,
   lastTab: "home",
@@ -715,15 +707,10 @@ function saveConfirmedTransfer(record) {
 }
 
 // ============================================================
-// Decision log (app gap 4 / docs/BUSINESS_PLAN.md 2.6) -- a privacy-first, LOCAL-ONLY record
-// of whether the user actually followed each weekly model recommendation (transfer / captain /
-// chip), so they can self-audit their own adherence. Never transmitted anywhere: this static
-// PWA has no client->server write path by design, and adding a third-party tracker is
-// explicitly ruled out. This is separate from, and complementary to, the SERVER-side
-// data/decision_log/ counterfactual (the "if followed" points delta on the Track Record page),
-// which is objective but only exists for the two tracked accounts.
+// Decision log: did you follow the call? One entry per gameweek and kind, on this device only; there is
+// no way for the app to send it anywhere. The track record's "if you had followed it" is separate,
+// worked out by the engine, and only exists for the tracked accounts.
 // Shape: { [accountId]: { [gameweek]: { transfer|captain|chip: { choice, rec, ts } } } }
-// choice is one of "followed" | "modified" | "skipped".
 // ============================================================
 
 const DECISION_LOG_KEY = "fq_decision_log_v1";
@@ -1169,11 +1156,8 @@ function renderNotifBell() {
     : on ? "Notifications on (app open only)" : "Turn on notifications";
 }
 
-// ---- Web Push (app gap 1) --------------------------------------------------
-// VAPID public key: safe to ship in the client (it IS public). Empty until the repo owner
-// generates a keypair and pastes the public key here (see docs/PUSH_SETUP.md). While empty the
-// app still does LOCAL notifications (fired while it's open/backgrounded) -- it just can't do
-// closed-app push.
+// ---- Web push. The public key is safe to ship. While it is empty (docs/PUSH_SETUP.md) the app can only
+// notify while it is open or in the background.
 const VAPID_PUBLIC_KEY = "";
 const PUSH_SUB_KEY = "fq_push_sub";
 
@@ -1293,15 +1277,9 @@ function fmtTime(iso, opts) {
 }
 function fmtMoney(v) { return v == null ? "&mdash;" : `£${v.toFixed(1)}m`; }
 
-// ---- Per-feed freshness (PR #137 Tier-A / Tier-B split follow-up) -----------------------------
-// Two refresh cadences now feed the app: live_data.yml rewrites app_*.json every ~2h (Tier A),
-// engine.yml rewrites the model feeds (real_squad_* / projections_latest /
-// chip_timing_roadmap / forward_plan_latest) every ~2h through the day (Tier B). freshnessBadge() is
-// the one reusable "updated Nm ago" chip; each data section renders its own against its tier's
-// threshold instead of the app showing a single global "Last run" line that can't tell a stale
-// price feed from a stale recommendation. Every dashboard/forward_plan JSON already carries
-// generated_at (ISO UTC); freshnessTsOf() falls back to data_asof (a YYYY-MM-DD date, so coarser
-// -- it parses to UTC midnight) only if a feed somehow lacks generated_at.
+// ---- How old each feed is. Player data (app_*.json) and the engine's feeds refresh on separate schedules,
+// so each section shows the age of its own feed against its own limits: amber when late, red when it
+// has probably failed. generated_at is in every feed; data_asof, a plain date, is the fallback.
 const FRESHNESS_TIERS = {
   live: { amberMs: 90 * 60 * 1000, redMs: 4 * 60 * 60 * 1000 },
   model: { amberMs: 14 * 60 * 60 * 1000, redMs: 30 * 60 * 60 * 1000 },
@@ -1455,15 +1433,11 @@ async function loadShared() {
   }
   const [playersPayload, fixturesPayload, roadmap, trackRecord, priceWatch, projections, leaderboard, eliteDivergence, modelTeam, forwardPlan] = await Promise.all([
     fetchJSON("data/dashboard/app_players.json"),
-    fetchJSON("data/dashboard/app_fixtures.json"),
+    fetchJSON("data/dashboard/app_fixtures.json").then(f => { state.fixtures = f.gameweeks; paintBoardEarly(); return f; }),
     fetchJSON("data/dashboard/chip_timing_roadmap.json").catch(() => null),
     fetchJSON("data/dashboard/app_track_record.json").catch(() => null),
     fetchJSON("data/dashboard/app_price_watch.json").catch(() => null),
-    // Roadmap Feature 1/7/9: each fetched from its own stable "_latest" file (see
-    // export_projections.py/export_leaderboard.py/track_elite.py's own comments on why --
-    // the dated file alongside it is a historical record this static-site PWA has no way to
-    // discover the name of on its own). .catch(() => null) throughout: any one of these being
-    // absent (the underlying script hasn't been run yet) must never blank the rest of the app.
+    // Everything from the roadmap on is optional: a missing feed hides its own section, nothing else.
     fetchJSON("data/dashboard/projections_latest.json").catch(() => null),
     fetchJSON("data/dashboard/leaderboard_latest.json").catch(() => null),
     fetchJSON("data/dashboard/elite_divergence_latest.json").catch(() => null),
@@ -1483,11 +1457,16 @@ async function loadShared() {
   state.eliteDivergence = eliteDivergence;
   state.modelTeam = modelTeam;
   state.forwardPlan = forwardPlan;
-  // Tier A ("live") freshness: app_players/app_fixtures are written together by live_data.yml's
-  // single export step, so app_players' generated_at is the age of the whole live feed. The
-  // per-section model-tier badges read their own payloads' generated_at directly.
+  // players and fixtures are written together, so either one gives the age of the player data
   state.liveDataTs = freshnessTsOf(playersPayload) || freshnessTsOf(fixturesPayload);
   document.getElementById("updated-at").innerHTML = freshnessBadge(state.liveDataTs, "live", "Live data");
+}
+
+// First load only: the call needs two small feeds, so it goes up without waiting for the player list.
+function paintBoardEarly() {
+  if (state.players || !state.fixtures || !state.realSquad || !["", "#home"].includes(location.hash)) return;
+  document.getElementById("home-content").innerHTML = `<h1 class="sr-only">This week's call</h1><div class="home"><div class="home-call">${movesThisWeekCard()}</div><p class="small home-more" style="padding:14px 2px;">Loading the reasons&hellip;</p></div>`;
+  state.boardShown = true;
 }
 
 async function loadAccount(id) {
@@ -1501,16 +1480,11 @@ async function loadAccount(id) {
     fetchJSON(`data/dashboard/app_team_${id}.json`).catch(() => null),
     fetchJSON(`data/dashboard/app_profile_${id}.json`).catch(() => null),
     fetchJSON(`data/dashboard/app_leagues_${id}.json`).catch(() => null),
-    fetchJSON(`data/dashboard/real_squad_${id}.json`).catch(() => null),
-    // Roadmap Feature 2/3/4: same "_latest" stable-file convention as loadShared()'s own
-    // projections/leaderboard/elite-divergence fetches -- see grade_squad.py/
-    // explain_my_move.py/run_scenarios.py's own comments.
+    fetchJSON(`data/dashboard/real_squad_${id}.json`).catch(() => null).then(rs => { state.realSquad = rs; paintBoardEarly(); return rs; }),
     fetchJSON(`data/dashboard/squad_grade_${id}_latest.json`).catch(() => null),
     fetchJSON(`data/dashboard/decision_${id}_latest.json`).catch(() => null),
     fetchJSON(`data/dashboard/scenarios_${id}_latest.json`).catch(() => null),
-    // App gap 6: the "Attack rank" risk-posture variant plan. Optional -- absent until the
-    // scheduled pipeline's opt-in variant step has run at least once. .catch(() => null) so a
-    // missing file just means the toggle offers Balanced only.
+    // without this one the risk setting only offers Balanced
     fetchJSON(`data/dashboard/real_squad_${id}_attack.json`).catch(() => null),
   ]);
   state.team = team; state.profile = profile; state.leagues = leagues; state.realSquad = realSquad;
@@ -1518,13 +1492,8 @@ async function loadAccount(id) {
   state.realSquadAttack = realSquadAttack;
   document.getElementById("avatar-btn").textContent = initials(profile ? profile.manager_name : team ? team.team_name : "");
 
-  // Roadmap Feature 6: live_rank_<id>_<gw>.json is gameweek-scoped, not dated -- the PWA
-  // already knows the right gameweek (real_squad's own current_gameweek, the same "gameweek
-  // the manager's CURRENT squad is set for" run_transfer_planner_for_real_squad.py itself
-  // reads) once loadAccount's other fetches above have resolved, so no "_latest" file is
-  // needed here. Deliberately NOT fetchLiveData's un-cached pattern -- this is a real,
-  // append-only historical record (see app_export.append_live_rank_snapshot()), not a
-  // "nothing live right now" signal, so fetchJSON's normal stale-cache fallback is correct.
+  // The day's rank readings, one file per gameweek. A record rather than a "live now" signal, so an
+  // older cached copy is fine here.
   const rankGw = (realSquad && realSquad.current_gameweek) || (team && team.gameweek);
   state.liveRank = rankGw ? await fetchJSON(`data/dashboard/live_rank_${id}_${rankGw}.json`).catch(() => null) : null;
 }
@@ -2892,13 +2861,7 @@ function squadGradeCard() {
     </section>`;
 }
 
-// ---- Roadmap Feature 4: "What if...?" -- a precomputed subset of scenario.py's own
-// apply_scenario() mechanism (see run_scenarios.py's own module docstring for the real,
-// disclosed v1 scope: only "would starting THIS bench player instead change the model's
-// plan", for each of the manager's own real bench players -- not the fully free-form,
-// interactive layer scenario.py's own docstring describes, which this static PWA has no
-// backend to support). Absent entirely (no card) when scenarios_<id>_latest.json hasn't
-// been generated yet for this account, same graceful per-panel degradation as squadGradeCard().
+// ---- What ifs worked out in advance by the engine: each bench player starting, each armband missing out.
 const ARMBAND_ROLE_LABELS = { captain: "Captain", vice_captain: "Vice-captain" };
 // Each what-if is measured against the engine's line-up for the week, with everything else fixed.
 function whatIfRow(label, r) {
@@ -5016,11 +4979,7 @@ function fixturesForClub(shortName, fromGw, count) {
   return out.slice(0, count);
 }
 
-// ---- New feature: real set-piece taker order, straight from FPL's own bootstrap-static (see
-// app_export.build_player_directory()'s own comment) -- 1 is the club's designated primary
-// taker, 2/3 backup. Absent entirely (no row) for the vast majority of players who aren't on
-// any club's set-piece list at all, same "no badge, not a fabricated 'not a taker'" convention
-// as every other optional panel in this app.
+// Set-piece order from FPL: 1 is the club's first choice. Most players have none.
 function setPieceOrdinal(n) {
   return n === 1 ? "1st" : n === 2 ? "2nd" : n === 3 ? "3rd" : `${n}th`;
 }
@@ -5505,8 +5464,7 @@ function initPullToRefresh() {
     setPull(PULL_MAX_PX, true);
     try {
       state.staleSince = null;
-      await loadShared();
-      await loadAccount(state.accountId);
+      await Promise.all([loadShared(), loadAccount(state.accountId)]);
       updateStaleBanner();
       renderCurrentTab();
       await pollLiveData();
@@ -5570,8 +5528,7 @@ async function refetchAllData() {
   _refetchInFlight = true;
   try {
     state.staleSince = null;
-    await loadShared();
-    await loadAccount(state.accountId);
+    await Promise.all([loadShared(), loadAccount(state.accountId)]);
     updateStaleBanner();
     renderCurrentTab();
     await pollLiveData();
@@ -5602,8 +5559,7 @@ async function init() {
     initPullToRefresh();
     window.addEventListener("scroll", updateBackToTop, { passive: true });
     populateAccountSwitcher();
-    await loadShared();
-    await loadAccount(state.accountId);
+    await Promise.all([loadShared(), loadAccount(state.accountId)]);
     updateStaleBanner();
     route();
     // Only on a plain fresh open, never over a deep link someone was sent to. It gets its own hash entry,
