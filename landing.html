@@ -3,21 +3,45 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>FPL Quant — Fantasy Premier League decisions, backed by transparent model evidence</title>
-<meta name="description" content="FPL Quant turns your real Fantasy Premier League squad into weekly transfer, captain and chip decisions — with a public track record and data provenance behind every recommendation. Free.">
-<meta name="theme-color" content="#0f2a1d">
-<link rel="icon" href="icons/icon-192.png">
+<title>FPL Quant: who to sell, buy and captain this gameweek</title>
+<meta name="description" content="Free Fantasy Premier League help. One clear call for your own squad before every deadline: who to sell, who to buy, who to captain, and when to play a chip.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FPL Quant">
+<meta property="og:title" content="Your FPL moves this week, on one board">
+<meta property="og:description" content="One clear call for your own squad before every deadline: who to sell, who to buy, who to captain, and when to play a chip. Free, with no sign-up.">
+<meta property="og:image" content="https://ahmadrehman1.github.io/FPL-Analyser/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A substitution board: who to sell, who to buy, who gets the armband, and whether to play a chip.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f2f4f3">
+<script>
+// Theme before first paint: the choice saved in the app's Profile, else the device's.
+(function () {
+  var saved = null;
+  try { saved = localStorage.getItem("fq_theme"); } catch (e) {}
+  var media = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
+  window.fqApplyTheme = function (choice) {
+    var dark = choice === "dark" || (choice !== "light" && media && media.matches);
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    document.querySelector('meta[name="theme-color"]').setAttribute("content", dark ? "#151918" : "#f2f4f3");
+  };
+  fqApplyTheme(saved);
+  if (media && media.addEventListener) media.addEventListener("change", function () {
+    try { fqApplyTheme(localStorage.getItem("fq_theme")); } catch (e) {}
+  });
+})();
+</script>
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&display=swap">
-<!-- Analytics (Track D-3, docs/plans/2026-08_roadmap_plan.md; privacy gate: docs/BUSINESS_PLAN.md
-     2.6): self-hosted, cookie-less, privacy-first (Plausible-compatible). Inert by default --
-     both constants stay empty until the operator self-hosts an instance and makes the explicit
-     privacy decision BUSINESS_PLAN.md 2.6 requires, so nothing loads and nothing is sent about
-     any visitor until then. Same inert-until-configured constant in index.html/track-record.html. -->
+<link rel="icon" href="icons/icon-192.png">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/ui.css">
+<!-- Analytics: self-hosted, cookie-less, off. Nothing loads until both constants are filled in, which
+     needs an explicit privacy decision first. Same block in index.html and track-record.html. -->
 <script>
 (function () {
-  var ANALYTICS_DOMAIN = "";     // e.g. "fplquant.app" -- set once self-hosted + privacy decision made
-  var ANALYTICS_SCRIPT_SRC = ""; // e.g. "https://analytics.example.com/js/script.js" (your self-hosted instance)
+  var ANALYTICS_DOMAIN = "";     // e.g. "fplquant.app"
+  var ANALYTICS_SCRIPT_SRC = ""; // e.g. "https://analytics.example.com/js/script.js"
   if (!ANALYTICS_DOMAIN || !ANALYTICS_SCRIPT_SRC) return;
   var s = document.createElement("script");
   s.defer = true;
@@ -26,475 +50,356 @@
   document.head.appendChild(s);
 })();
 </script>
-<script>document.documentElement.classList.add('js');</script>
 <style>
-  :root{
-    --bg: oklch(0.19 0.04 158);
-    --bg-2: oklch(0.155 0.03 160);
-    --surface: oklch(1 0 0 / 0.045);
-    --surface-hi: oklch(1 0 0 / 0.075);
-    --line: oklch(1 0 0 / 0.09);
-    --line-hi: oklch(1 0 0 / 0.18);
-    --text: oklch(0.97 0.008 95);
-    --text-dim: oklch(0.84 0.025 150);
-    --text-mute: oklch(0.7 0.03 150);
-    --green: oklch(0.8 0.15 150);
-    --green-deep: oklch(0.38 0.1 152);
-    --gold: oklch(0.9 0.12 85);
-    --gold-2: oklch(0.82 0.15 78);
-    --gold-ink: oklch(0.3 0.09 60);
-    --radius: 22px;
-    --ease: cubic-bezier(.2,.7,.2,1);
-  }
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-  html{background:var(--bg-2);scroll-behavior:smooth;}
-  body{
-    margin:0;color:var(--text);font-family:"Barlow",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;
-    background:
-      radial-gradient(60% 40% at 85% 55%, oklch(0.4 0.1 150 / 0.22), transparent 70%),
-      radial-gradient(50% 35% at 10% 80%, oklch(0.55 0.12 85 / 0.08), transparent 70%),
-      linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
-  }
-  a{color:var(--gold);}
-  :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:10px;}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 20px;}
+  /* Tokens and shared components are in assets/ui.css. */
 
-  /* Nav: CSS glass pill, floats over the hero and follows the scroll */
-  .nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:100;width:min(1040px, calc(100% - 24px));
-    display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 14px;border-radius:999px;
-    background:oklch(0.17 0.035 158 / 0.42);border:1px solid oklch(1 0 0 / 0.12);
-    -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
-    box-shadow:inset 0 1px 0 oklch(1 0 0 / 0.14), 0 10px 30px oklch(0.1 0.03 160 / 0.35);}
-  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);}
-  .brand .mark{width:30px;height:30px;display:block;}
-  .brand .name{font-family:"Anton",sans-serif;font-size:19px;letter-spacing:0.03em;line-height:1;}
-  .nav-links{display:flex;gap:6px;}
-  .nav-links a{font-size:13px;font-weight:600;color:var(--text);text-decoration:none;padding:9px 15px;border-radius:999px;transition:background .2s;}
-  .nav-links a:hover{background:oklch(1 0 0 / 0.08);}
-  .nav-links a.solid{background:var(--gold);color:var(--gold-ink);}
-  .nav-links a.solid:hover{background:oklch(0.94 0.12 88);}
+  /* ==== SITE: same block in track-record.html ==== */
+  body{overflow-x:hidden;}
+  .skip{position:absolute;left:12px;top:-60px;z-index:90;} .skip:focus{top:12px;}
+  .wrap{width:100%;max-width:560px;margin:0 auto;padding:env(safe-area-inset-top) var(--gutter) calc(var(--s-6) + env(safe-area-inset-bottom));}
+  .site{display:flex;align-items:center;gap:8px;height:64px;}
+  .brand{display:flex;align-items:center;gap:9px;min-height:44px;margin-right:auto;font-size:var(--t-4);font-weight:800;font-stretch:112%;letter-spacing:-.02em;white-space:nowrap;text-decoration:none;}
+  .site-nav{display:flex;align-items:center;gap:10px;} .site-nav a{white-space:nowrap;} .site-nav .btn{padding:0 12px;font-size:var(--t-2);}
+  .site-nav [aria-current]{display:none;} @media (max-width:379px){ .the{display:none;} } .site-nav .btn{gap:.26em;}
+  main:focus{outline:none;}
+  .foot{margin-top:var(--s-7);padding-top:var(--s-4);border-top:1px solid var(--line);}
+  .foot p+p{margin-top:var(--s-2);} .foot nav{display:flex;flex-wrap:wrap;gap:0 20px;margin-bottom:var(--s-2);}
+  details>summary{list-style:none;cursor:pointer;} details>summary::-webkit-details-marker{display:none;}
+  .fold>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;font-weight:650;}
+  .fold>summary .i{color:var(--ink-3);transition:transform .2s var(--ease);} .fold[open]>summary .i{transform:rotate(180deg);}
+  @media (min-width:700px){ .wrap{max-width:760px;padding-inline:28px;} .site{height:80px;} .site-nav{gap:26px;} .site-nav a.link,.site-nav a.btn{font-size:var(--t-3);} .site-nav a.btn{padding:0 16px;} .site-nav [aria-current]{display:inline-flex;font-weight:750;} }
+  @media (min-width:1080px){ .wrap{max-width:1140px;padding-inline:40px;} }
 
-  /* Hero: full-bleed shader gradient, fades into the page at the bottom */
-  .hero{position:relative;min-height:min(100svh, 900px);display:flex;align-items:center;padding:120px 0 90px;overflow:hidden;}
-  .hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none;
-    background:
-      radial-gradient(55% 60% at 78% 30%, oklch(0.78 0.14 85 / 0.55), transparent 65%),
-      radial-gradient(70% 80% at 15% 20%, oklch(0.5 0.13 150 / 0.9), transparent 70%),
-      linear-gradient(160deg, oklch(0.3 0.08 155), oklch(0.17 0.04 160));
-    -webkit-mask-image:linear-gradient(180deg, #000 70%, transparent 100%);mask-image:linear-gradient(180deg, #000 70%, transparent 100%);}
-  .hero-bg canvas{opacity:0;transition:opacity 1.2s var(--ease);}
-  .hero-bg.is-live canvas{opacity:1;}
-  .hero-scrim{position:absolute;inset:0;z-index:0;pointer-events:none;
-    background:linear-gradient(90deg, oklch(0.14 0.03 160 / 0.62) 0%, oklch(0.14 0.03 160 / 0.28) 55%, transparent 100%),
-               linear-gradient(180deg, transparent 60%, var(--bg) 100%);}
-  .hero-inner{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:48px;align-items:center;}
-  .chip{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-dim);
-    padding:8px 14px;border-radius:999px;background:oklch(1 0 0 / 0.07);border:1px solid oklch(1 0 0 / 0.12);
-    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);margin-bottom:22px;}
-  .chip .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 oklch(0.8 0.15 150 / 0.6);animation:pulse 2.4s infinite;}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 oklch(0.8 0.15 150 / 0.55);}70%{box-shadow:0 0 0 9px oklch(0.8 0.15 150 / 0);}100%{box-shadow:0 0 0 0 oklch(0.8 0.15 150 / 0);}}
-  .hero h1{font-family:"Anton",sans-serif;font-weight:400;font-size:clamp(44px,6.6vw,84px);line-height:0.95;margin:0 0 22px;letter-spacing:0.005em;text-wrap:balance;}
-  .hero h1 .accent{background:linear-gradient(100deg, var(--gold) 10%, oklch(0.95 0.06 95) 50%, var(--gold-2) 90%);-webkit-background-clip:text;background-clip:text;color:transparent;}
-  .lede{font-size:clamp(16px,1.6vw,18.5px);line-height:1.6;color:var(--text-dim);max-width:54ch;margin:0 0 30px;}
-  .ticks{display:flex;flex-wrap:wrap;gap:8px 22px;margin:26px 0 0;padding:0;list-style:none;font-size:13.5px;color:var(--text-mute);}
-  .ticks li{display:flex;align-items:center;gap:7px;}
-  .ticks svg{width:15px;height:15px;color:var(--green);flex-shrink:0;}
+  /* ==== THE BOARD ==== */
+  h1.display{margin:var(--s-3) 0 var(--s-3);font-size:var(--t-7);}
+  .say{font-size:var(--t-4);line-height:1.42;}
+  .cap{margin:var(--s-5) 2px 8px;font-size:var(--t-2);font-weight:650;}
+  .after{margin:12px 2px 0;}
+  .board .swap,.board .swaps-h{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .board .key .who-n{font-size:var(--t-4);font-weight:650;font-stretch:96%;}
+  .board .key .swap .who{min-height:40px;}
+  .board-side .board-go+.board-cap{margin-top:10px;text-align:center;}
+  .led-blank{display:block;width:55px;height:35px;margin-top:8px;background:radial-gradient(circle,var(--led-off) 38%,transparent 42%) 0 0/5px 5px;} .board-r .led-blank{width:126px;height:24.5px;margin-left:auto;background-size:3.5px 3.5px;}
+  .board-more{padding:2px 0 4px;}
 
-  /* Big liquid-metal logo; the SVG is the static fallback until the shader is ready */
-  .hero-mark{position:relative;justify-self:center;width:min(100%, 320px);aspect-ratio:1;}
-  .hero-mark::before{content:"";position:absolute;inset:-18%;border-radius:50%;background:radial-gradient(closest-side, oklch(0.85 0.13 85 / 0.28), transparent);filter:blur(10px);}
-  .hero-mark .mark-static{position:absolute;inset:6%;width:88%;height:88%;filter:drop-shadow(0 20px 40px oklch(0.1 0.03 160 / 0.5));transition:opacity .8s var(--ease);}
-  .hero-mark canvas{opacity:0;transition:opacity .8s var(--ease);}
-  .hero-mark.is-live canvas{opacity:1;}
-  .hero-mark.is-live .mark-static{opacity:0;}
+  /* ==== WHAT IS BEHIND IT ==== */
+  .part>div:first-child .small{margin-top:6px;} .part .link{margin-top:2px;}
+  .show{margin-top:var(--s-4);} .show h3{margin-bottom:2px;}
+  .leads .lead{display:grid;grid-template-columns:62px minmax(0,1fr) 62px;align-items:center;height:40px;font-size:var(--t-2);font-variant-numeric:tabular-nums;}
+  .lead-t{position:relative;height:100%;} .lead-t::before{content:"";position:absolute;left:var(--zero);top:0;bottom:0;border-left:1px solid var(--line-2);}
+  .lead-t i{position:absolute;top:13px;height:14px;background:var(--in-fill);border-radius:0 4px 4px 0;} .lead-t i.down{background:var(--out-fill);border-radius:4px 0 0 4px;}
+  .lead-v{text-align:right;line-height:1.2;} .lead-v b{font-size:var(--t-3);font-weight:750;} .lead-v small{display:block;font-size:var(--t-1);color:var(--ink-3);}
 
-  /* Buttons */
-  .cta-row{display:flex;flex-wrap:wrap;gap:12px;}
-  .btn{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:700;padding:15px 24px;border-radius:14px;text-decoration:none;border:none;cursor:pointer;font-family:inherit;line-height:1;
-    transition:transform .25s var(--ease), box-shadow .25s var(--ease), background .25s;}
-  .btn-primary{color:var(--gold-ink);background:linear-gradient(180deg, oklch(0.95 0.1 90), var(--gold-2));
-    box-shadow:inset 0 1px 0 oklch(1 0 0 / 0.6), 0 10px 28px oklch(0.8 0.14 80 / 0.28);}
-  .btn-primary:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 oklch(1 0 0 / 0.6), 0 16px 36px oklch(0.8 0.14 80 / 0.4);}
-  .btn-ghost{color:var(--text);background:oklch(1 0 0 / 0.07);border:1px solid oklch(1 0 0 / 0.16);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);}
-  .btn-ghost:hover{background:oklch(1 0 0 / 0.13);transform:translateY(-2px);}
-  .btn .arrow{transition:transform .25s var(--ease);}
-  .btn:hover .arrow{transform:translateX(3px);}
+  .strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin-top:8px;border-block:1px solid var(--line);}
+  .strip-c{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 2px 9px;text-align:center;font-size:var(--t-1);line-height:1.2;} .strip-c+.strip-c{border-left:1px solid var(--line);}
+  .strip-c b{font-size:var(--t-4);font-weight:760;} .strip-gw{color:var(--ink-3);font-weight:600;}
+  .strip-a{display:flex;align-items:center;justify-content:center;gap:2px;height:26px;min-width:26px;border-radius:7px;font-weight:700;color:var(--ink-2);} .strip-a.chip{background:var(--hot-fill);color:#201500;}
 
-  /* Sections */
-  .block{padding:72px 0 8px;}
-  .kicker{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
-  .kicker::after{content:"";height:1px;width:48px;background:linear-gradient(90deg, var(--gold), transparent);}
-  .block h2{font-family:"Anton",sans-serif;font-weight:400;font-size:clamp(32px,4.4vw,52px);line-height:1;margin:0 0 14px;letter-spacing:0.005em;text-wrap:balance;}
-  .block .sub{font-size:16.5px;line-height:1.6;color:var(--text-dim);max-width:60ch;margin:0 0 34px;}
+  .steps{counter-reset:step;} .steps .row{align-items:flex-start;padding:12px 0;counter-increment:step;}
+  .steps .row::before{content:counter(step);flex:0 0 26px;font-size:var(--t-5);font-weight:780;font-stretch:104%;line-height:1;}
+  .steps+.btn{margin-top:var(--s-4);}
 
-  /* Glass cards with a cursor-following glow */
-  .grid{display:grid;gap:16px;}
-  .grid-4{grid-template-columns:repeat(4, 1fr);}
-  .grid-2{grid-template-columns:repeat(2, 1fr);}
-  .card{position:relative;overflow:hidden;padding:26px;border-radius:var(--radius);background:linear-gradient(180deg, var(--surface-hi), var(--surface));
-    border:1px solid var(--line);box-shadow:inset 0 1px 0 oklch(1 0 0 / 0.06);transition:transform .35s var(--ease), border-color .35s;}
-  .card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;
-    background:radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), oklch(0.85 0.13 85 / 0.12), transparent 45%);}
-  .card:hover{transform:translateY(-4px);border-color:var(--line-hi);}
-  .card:hover::before{opacity:1;}
-  .card .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:20px;color:var(--gold);
-    background:linear-gradient(145deg, oklch(0.45 0.11 152), oklch(0.28 0.07 156));box-shadow:inset 0 1px 0 oklch(1 0 0 / 0.18), 0 8px 18px oklch(0.1 0.03 160 / 0.4);}
-  .card .ico svg{width:22px;height:22px;}
-  .card h3{font-size:18px;font-weight:700;margin:0 0 8px;line-height:1.25;}
-  .card p{font-size:14.5px;line-height:1.6;color:var(--text-mute);margin:0;}
-
-  /* Steps */
-  .steps{display:grid;grid-template-columns:repeat(3, 1fr);gap:16px;counter-reset:step;}
-  .step{position:relative;padding:28px 26px 26px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);}
-  .step .n{font-family:"Anton",sans-serif;font-size:64px;line-height:1;margin-bottom:14px;color:transparent;-webkit-text-stroke:1.2px oklch(0.88 0.12 85 / 0.8);}
-  .step h3{font-size:17px;font-weight:700;margin:0 0 8px;}
-  .step p{font-size:14.5px;line-height:1.6;color:var(--text-mute);margin:0;}
-
-  .note{display:flex;gap:14px;align-items:flex-start;margin-top:16px;padding:18px 22px;border-radius:18px;
-    background:oklch(0.85 0.13 85 / 0.08);border:1px solid oklch(0.85 0.13 85 / 0.3);color:var(--text-dim);font-size:14.5px;line-height:1.6;}
-  .note svg{width:20px;height:20px;color:var(--gold);flex-shrink:0;margin-top:2px;}
-  .note strong{color:var(--text);}
-
-  /* Final CTA: a drawn pitch with a liquid-glass card floating over it */
-  .pitch-cta{position:relative;isolation:isolate;overflow:hidden;margin:88px 0 0;border-radius:32px;padding:clamp(64px,9vw,110px) 20px;
-    display:grid;place-items:center;border:1px solid var(--line);box-shadow:0 30px 80px oklch(0.08 0.03 160 / 0.5);}
-  .pitch{position:absolute;inset:0;z-index:0;
-    background:
-      radial-gradient(60% 70% at 50% 50%, transparent 40%, oklch(0.14 0.04 158 / 0.75) 100%),
-      radial-gradient(40% 50% at 8% 0%, oklch(0.95 0.08 90 / 0.35), transparent 70%),
-      radial-gradient(40% 50% at 92% 0%, oklch(0.95 0.08 90 / 0.3), transparent 70%),
-      repeating-linear-gradient(90deg, oklch(0.47 0.12 148) 0 64px, oklch(0.42 0.11 149) 64px 128px);}
-  .pitch svg{position:absolute;inset:0;width:100%;height:100%;}
-  .cta-card{position:relative;z-index:3;width:min(560px, 100%);text-align:center;padding:40px 34px;border-radius:28px;
-    background:oklch(0.16 0.04 158 / 0.55);border:1px solid oklch(1 0 0 / 0.16);
-    -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
-    box-shadow:inset 0 1px 0 oklch(1 0 0 / 0.2), 0 20px 50px oklch(0.08 0.03 160 / 0.45);}
-  .pitch-cta.has-lens .cta-card{background:transparent;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;}
-  .cta-card h2{font-family:"Anton",sans-serif;font-weight:400;font-size:clamp(34px,4.6vw,50px);line-height:1;margin:0 0 12px;text-shadow:0 2px 18px oklch(0.1 0.03 160 / 0.6);}
-  .cta-card p{font-size:16px;line-height:1.6;color:var(--text);margin:0 auto 26px;max-width:40ch;text-shadow:0 1px 10px oklch(0.1 0.03 160 / 0.7);}
-  .cta-card .cta-row{justify-content:center;}
-
-  .footer{color:var(--text-mute);font-size:13px;line-height:1.7;margin-top:64px;padding:26px 0 60px;border-top:1px solid var(--line);}
-  .footer a{color:var(--text-dim);}
-  .footer code{font-size:12px;}
-  .footer .frow{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;}
-
-  /* Scroll reveal (only when JS is running, see <head>) */
-  .js .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease), transform .8s var(--ease);transition-delay:calc(var(--i, 0) * 80ms);}
-  .js .reveal.in{opacity:1;transform:none;}
-
-  @media (max-width:980px){
-    .grid-4{grid-template-columns:repeat(2, 1fr);}
-  }
-  @media (max-width:760px){
-    .hero{min-height:auto;padding:104px 0 70px;}
-    .hero-inner{grid-template-columns:1fr;gap:10px;}
-    .hero-mark{grid-row:1;justify-self:start;width:112px;margin-bottom:6px;}
-    .hero-scrim{background:linear-gradient(180deg, oklch(0.14 0.03 160 / 0.45), oklch(0.14 0.03 160 / 0.65) 60%, var(--bg) 100%);}
-    .steps, .grid-2{grid-template-columns:1fr;}
-    .nav-links a.hide-sm{display:none;}
-  }
-  @media (max-width:520px){
-    .chip{font-size:10.5px;letter-spacing:0.12em;padding:7px 12px;}
-    .grid-4{grid-template-columns:1fr;}
-    .block{padding-top:56px;}
-    .cta-card{padding:32px 22px;}
-  }
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto;}
-    .js .reveal{opacity:1;transform:none;transition:none;}
-    .chip .dot{animation:none;}
-    .card, .btn, .btn .arrow{transition:none;}
-    .card:hover, .btn:hover{transform:none;}
+  @media (min-width:700px){ .steps+.btn{width:auto;min-width:220px;} }
+  @media (min-width:1080px){
+    .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:0 72px;align-items:end;}
+    h1.display{margin:var(--s-5) 0 0;font-size:58px;line-height:1;} .hero .board,.hero .cap,.hero .after{grid-column:1/-1;} .cap{margin-top:var(--s-6);}
+    .board{display:grid;grid-template-columns:172px minmax(0,1fr) 344px;gap:0 36px;padding:28px 32px;}
+    .board-top{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:22px;padding:0;} .board-r{text-align:left;} .board-r .led,.board-r .led-blank{margin-left:0;}
+    .board-gw .led{width:auto;height:98px;} .board-gw .led-blank{width:126px;height:98px;background-size:14px 14px;}
+    .board-moves{padding:0 0 0 36px;border-top:0;border-left:1px solid var(--board-line);} .board-side{padding-left:36px;border-left:1px solid var(--board-line);} .board-side .board-sec{border-top:0;padding:0;} .board .board-pick,.board .swaps-h{padding-top:0;}
+    .board-moves .who-n{font-size:25px;} .board-moves .who-n.tighter{font-size:21px;} .board-moves .swap{min-height:54px;} .board .key .who-n{font-size:var(--t-5);}
+    .board-side .board-go{margin-top:26px;}
+    .part{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:0 72px;align-items:start;margin-top:var(--s-7);padding-top:var(--s-4);border-top:1px solid var(--line);}
+    .show{margin-top:4px;} .part .rows{border-top:0;margin-top:-8px;}
   }
 </style>
 </head>
 <body>
-<nav class="nav" aria-label="Main">
-  <a class="brand" href="index.html" aria-label="FPL Quant home">
-    <svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-      <rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="oklch(0.38 0.12 150)"/>
-      <path d="M9 27 L16 20 L21 24 L31 13" stroke="oklch(0.98 0.005 90)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <circle cx="31" cy="13" r="3.2" fill="oklch(0.94 0.1 85)"/>
-    </svg>
-    <span class="name">FPL&nbsp;Quant</span>
-  </a>
-  <div class="nav-links">
-    <a href="track-record.html" class="hide-sm">Track record</a>
-    <a href="index.html" class="solid">Open app</a>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="hero-bg" id="hero-shader-bg" aria-hidden="true"></div>
-  <div class="hero-scrim" aria-hidden="true"></div>
-  <div class="wrap">
-    <div class="hero-inner">
-      <div>
-        <div class="chip reveal"><span class="dot" aria-hidden="true"></span>Fantasy Premier League · Decision support</div>
-        <h1 class="reveal" style="--i:1">Weekly FPL decisions, <span class="accent">backed by model evidence.</span></h1>
-        <p class="lede reveal" style="--i:2">FPL Quant reads your real Fantasy Premier League squad and turns it into clear transfer, captain and chip calls each gameweek &mdash; with a dated audit trail and data provenance behind every recommendation. No invented accuracy scores.</p>
-        <div class="cta-row reveal" style="--i:3">
-          <a class="btn btn-primary" href="index.html">Open the app <span class="arrow" aria-hidden="true">&rarr;</span></a>
-          <a class="btn btn-ghost" href="track-record.html">View model track record</a>
-        </div>
-        <ul class="ticks reveal" style="--i:4">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Free</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>No signup</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Read-only &mdash; never touches your FPL account</li>
-        </ul>
-      </div>
-      <div class="hero-mark reveal" id="hero-mark" style="--i:2" aria-hidden="true">
-        <svg class="mark-static" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
-          <rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="oklch(0.38 0.12 150)"/>
-          <path d="M9 27 L16 20 L21 24 L31 13" stroke="oklch(0.98 0.005 90)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-          <circle cx="31" cy="13" r="3.2" fill="oklch(0.94 0.1 85)"/>
-        </svg>
-      </div>
-    </div>
-  </div>
+<a class="skip btn btn-main" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="site">
+  <a class="brand" href="landing.html" aria-label="FPL Quant, about this app"><svg class="mark" viewBox="0 0 32 32" width="32" height="32" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 7v16M6.2 18.2 11 23l4.8-4.8" stroke="var(--led-out)"/><path d="M21 25V9M16.2 13.8 21 9l4.8 4.8" stroke="var(--led-in)"/></svg>FPL Quant</a>
+  <nav class="site-nav" aria-label="Main">
+    <a class="link" href="landing.html" aria-current="page">About</a>
+    <a class="link" href="track-record.html">Track record</a>
+    <a class="btn" href="index.html">Open <span class="the">the </span>app</a>
+  </nav>
 </header>
+<main id="main" tabindex="-1">
+  <section class="hero">
+    <h1 class="display">Your FPL moves this week, on one board</h1>
+    <p class="say">FPL Quant reads your real squad and gives you one clear call before every deadline: who to sell, who to buy, who to captain, and whether to play a chip.</p>
+    <p class="cap" id="board-cap">What the board tells you</p>
+    <!-- The key to the board. It stays if the live call can't load, and there is nothing in it that could go stale. -->
+    <div class="board" id="board">
+      <div class="board-top"><div class="board-gw"><div class="board-cap">Gameweek</div><span class="led-blank"></span></div><div class="board-r"><div class="board-cap">Time to the deadline</div><span class="led-blank"></span></div></div>
+      <div class="board-sec board-moves key">
+        <div class="swaps-h"><span class="is-out"><svg class="i" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg>Out</span><span class="is-in"><svg class="i" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 20V5M5.5 11.5 12 5l6.5 6.5"/></svg>In</span></div>
+        <div class="swap"><span class="who is-out"><span class="who-n">Who to sell</span></span><span class="who is-in"><span class="who-n">Who to buy</span></span></div>
+        <p class="board-say">A row for every transfer worth making. When none is, it says hold.</p>
+      </div>
+      <div class="board-side">
+        <div class="board-sec board-duo key">
+          <div class="board-pick"><span class="board-cap">Captain</span><span class="who"><span class="who-n">Who gets the armband</span></span></div>
+          <div class="board-pick"><span class="board-cap">Chip</span><span class="who"><span class="who-n">Play one, or save it</span></span></div>
+        </div>
+        <a class="board-go" href="index.html">Open the app</a>
+        <p class="board-cap">Free, with no sign-up. It can't touch your FPL account.</p>
+      </div>
+    </div>
+    <p class="small after">The engine plays a team of its own in public. <a href="index.html#add-team"><b>Add yours</b></a> and you get a board for your own squad.</p>
+  </section>
 
-<main class="wrap">
-  <section class="block">
-    <div class="kicker reveal">01 &middot; What you get</div>
-    <h2 class="reveal">What it gives you</h2>
-    <p class="sub reveal">A second opinion on the three decisions that decide most FPL gameweeks &mdash; built from your actual squad, not a generic template.</p>
-    <div class="grid grid-4">
-      <article class="card reveal">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
-        <h3>Transfer calls</h3>
-        <p>Hold vs. use your free transfer, ranked player swaps, and the horizon value of each &mdash; per gameweek.</p>
-      </article>
-      <article class="card reveal" style="--i:1">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-        <h3>Captain &amp; chips</h3>
-        <p>Who gets the armband this week, and whether Wildcard, Free Hit, Triple Captain or Bench Boost is worth playing now.</p>
-      </article>
-      <article class="card reveal" style="--i:2">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
-        <h3>Future planner</h3>
-        <p>See your squad and projected points across upcoming gameweeks, and try a hypothetical transfer before you commit.</p>
-      </article>
-      <article class="card reveal" style="--i:3">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="9"/></svg></div>
-        <h3>Live tracking</h3>
-        <p>Rank movement and live points during matches, plus price-watch and injury news surfaced when they matter.</p>
-      </article>
+  <section class="sec part">
+    <div>
+      <h2>Does it beat the average manager?</h2>
+      <div id="proof"><p class="small">Past seasons replayed against real managers, and a team of its own scored every gameweek. The good weeks and the bad are all in the track record.</p></div>
+      <p class="small">A replay is evidence, not a promise. Luck alone moves a season by about 100 points either way, and single weeks still go wrong.</p>
+      <a class="link" href="track-record.html">The full track record</a>
+    </div>
+    <div class="show" id="proof-chart" hidden></div>
+  </section>
+
+  <section class="sec part">
+    <div>
+      <h2>It says how sure it is</h2>
+      <p class="small">Every call comes with the numbers behind it, and with the range your week should land in.</p>
+    </div>
+    <div class="show" id="expected" hidden></div>
+  </section>
+
+  <section class="sec part">
+    <div>
+      <h2>It thinks past this week</h2>
+      <p class="small">This week's call is the first step of a longer plan for transfers, captains and chips. In the app you can open every week of it, or draft your own version next to it.</p>
+    </div>
+    <div class="show" id="ahead" hidden></div>
+  </section>
+
+  <section class="sec part">
+    <div>
+      <h2>And the rest of the week</h2>
+      <p class="small">The same app follows the gameweek as it happens.</p>
+    </div>
+    <div class="show"><div class="rows" id="tabs">
+      <a class="row" href="index.html#home"><span class="row-main"><span class="row-t">Home</span><br><span class="row-s">Live points and your rank while matches are on</span></span></a>
+      <a class="row" href="index.html#team"><span class="row-main"><span class="row-t">Team</span><br><span class="row-s">Your 15 on the pitch, with injuries flagged</span></span></a>
+      <a class="row" href="index.html#transfers"><span class="row-main"><span class="row-t">Transfers</span><br><span class="row-s">Price moves, injury news and players to look at</span></span></a>
+      <a class="row" href="index.html#fixtures"><span class="row-main"><span class="row-t">Fixtures</span><br><span class="row-s">Every club's next games, rated 1 to 5</span></span></a>
+      <a class="row" href="index.html#leagues"><span class="row-main"><span class="row-t">Leagues</span><br><span class="row-s">Your mini-league tables</span></span></a>
+    </div></div>
+  </section>
+
+  <section class="sec part" id="add">
+    <div>
+      <h2>Put your own team on the board</h2>
+      <p class="small">It runs in your browser, with no account to make here. You can install it like an app if you want to.</p>
+    </div>
+    <div class="show">
+      <ol class="rows steps">
+        <li class="row"><div class="row-main"><div class="row-t">Find your FPL team ID</div><div class="row-s">It is the number in your team's address on fantasy.premierleague.com, after /entry/.</div></div></li>
+        <li class="row"><div class="row-main"><div class="row-t">Add it in the app</div><div class="row-s">The app opens a GitHub issue with it filled in, and you submit that. You need a GitHub account for this step.</div></div></li>
+        <li class="row"><div class="row-main"><div class="row-t">Come back for your call</div><div class="row-s">Usually ready in 1 to 2 minutes. After that it refreshes by itself before every deadline.</div></div></li>
+      </ol>
+      <a class="btn btn-main btn-wide" href="index.html#add-team">Add your team</a>
     </div>
   </section>
 
-  <section class="block">
-    <div class="kicker reveal">02 &middot; Get started</div>
-    <h2 class="reveal">Add your team in a minute</h2>
-    <p class="sub reveal">No account to create here &mdash; it runs on free infrastructure you already have.</p>
-    <div class="steps">
-      <div class="step reveal">
-        <div class="n" aria-hidden="true">01</div>
-        <h3>Open the app</h3>
-        <p>Tap &ldquo;Open the app&rdquo; above. It loads instantly as a installable web app &mdash; no install required to try it.</p>
-      </div>
-      <div class="step reveal" style="--i:1">
-        <div class="n" aria-hidden="true">02</div>
-        <h3>Add your FPL team ID</h3>
-        <p>From your team&rsquo;s URL on fantasy.premierleague.com. This opens a GitHub issue that a workflow processes automatically &mdash; usually ready in 1&ndash;2 minutes, no approval needed.</p>
-      </div>
-      <div class="step reveal" style="--i:2">
-        <div class="n" aria-hidden="true">03</div>
-        <h3>Get your weekly plan</h3>
-        <p>Your real squad&rsquo;s transfer, captain and chip recommendations refresh on a schedule. Everything is read-only &mdash; nothing is ever submitted to FPL for you.</p>
-      </div>
-    </div>
+  <section class="sec part">
+    <div><h2>What it won't do</h2></div>
+    <div class="show"><div class="rows">
+      <div class="row"><div class="row-main"><div class="row-t">Touch your FPL account</div><div class="row-s">It only reads what FPL makes public. Nothing is ever submitted for you, so every move is yours to make.</div></div></div>
+      <div class="row"><div class="row-main"><div class="row-t">Promise you points</div><div class="row-s">It is a second opinion to set against your own judgement.</div></div></div>
+      <div class="row"><div class="row-main"><div class="row-t">Cost you anything</div><div class="row-s">FPL Quant is a free project.</div></div></div>
+    </div></div>
   </section>
-
-  <section class="block">
-    <div class="kicker reveal">03 &middot; Transparency</div>
-    <h2 class="reveal">Trust, not marketing</h2>
-    <p class="sub reveal">Every recommendation links to the evidence behind it &mdash; and there&rsquo;s a public page for the model&rsquo;s whole history.</p>
-    <div class="grid grid-2">
-      <article class="card reveal">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
-        <h3>Public track record</h3>
-        <p>The model&rsquo;s own team, scored every gameweek; past seasons replayed against real managers; and what its advice would have earned you. <a href="track-record.html">See it &rsaquo;</a></p>
-      </article>
-      <article class="card reveal" style="--i:1">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-6 4 4 6-7"/><path d="M14 8h6v6"/></svg></div>
-        <h3>Honest about limits</h3>
-        <p>Replayed over the last six full seasons, it beat the median manager in all six. That is a backtest, not a promise: single weeks still go wrong, and the track record shows those too.</p>
-      </article>
-    </div>
-    <div class="note reveal">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
-      <div><strong>What this is, and isn&rsquo;t.</strong> FPL Quant is decision support, not a promise of points. Treat its calls as a transparent second opinion alongside your own judgement.</div>
-    </div>
-  </section>
-
-  <section class="pitch-cta reveal" id="pitch-cta">
-    <div class="pitch" id="pitch-decor" aria-hidden="true">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 680" preserveAspectRatio="xMidYMid slice" fill="none" stroke="oklch(0.98 0.01 100 / 0.6)" stroke-width="3">
-        <rect x="30" y="30" width="990" height="620"/>
-        <line x1="525" y1="30" x2="525" y2="650"/>
-        <circle cx="525" cy="340" r="91.5"/>
-        <circle cx="525" cy="340" r="4" fill="oklch(0.98 0.01 100 / 0.7)"/>
-        <rect x="30" y="138.5" width="165" height="403"/>
-        <rect x="855" y="138.5" width="165" height="403"/>
-        <rect x="30" y="248.5" width="55" height="183"/>
-        <rect x="965" y="248.5" width="55" height="183"/>
-        <circle cx="140" cy="340" r="4" fill="oklch(0.98 0.01 100 / 0.7)"/>
-        <circle cx="910" cy="340" r="4" fill="oklch(0.98 0.01 100 / 0.7)"/>
-        <path d="M195 267 A91.5 91.5 0 0 1 195 413"/>
-        <path d="M855 267 A91.5 91.5 0 0 0 855 413"/>
-        <path d="M30 45 A15 15 0 0 0 45 30M1005 30 A15 15 0 0 0 1020 45M1020 635 A15 15 0 0 0 1005 650M45 650 A15 15 0 0 0 30 635"/>
-      </svg>
-    </div>
-    <div class="cta-card" id="cta-card">
-      <h2>Try it with your team</h2>
-      <p>Free, no signup, installable as an app on your phone. Your squad&rsquo;s real recommendations load in a couple of minutes.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="index.html">Open the app <span class="arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="btn btn-ghost" href="track-record.html">See the track record</a>
-      </div>
-    </div>
-  </section>
-
-  <footer class="footer">
-    FPL Quant is a free project. Data refreshes automatically before every real gameweek
-    deadline. Analytics: off by default. If ever enabled, it will be a self-hosted, cookie-less,
-    privacy-first service (no personal data, no cross-site tracking).
-    <div class="frow">
-      <a href="track-record.html">Model track record</a>
-      <a href="index.html">Open the app</a>
-    </div>
-  </footer>
 </main>
+<footer class="foot fine">
+  <nav aria-label="Pages"><a class="link" href="index.html">Open the app</a><a class="link" href="track-record.html">Track record</a></nav>
+  <p>FPL Quant only advises: it has no access to your FPL account and never submits anything. Data refreshes automatically before every deadline.</p>
+  <p>Analytics are off; if they are ever turned on they will be self-hosted, with no cookies, personal data or cross-site tracking.</p>
+</footer>
+</div>
+
+<script src="assets/ui.js"></script>
 <script>
-// Scroll reveal + cursor glow on cards. Plain CSS fallback: everything visible.
-(function () {
-  var els = document.querySelectorAll('.reveal');
-  if (!('IntersectionObserver' in window)) {
-    els.forEach(function (el) { el.classList.add('in'); });
-  } else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    els.forEach(function (el) { io.observe(el); });
+const { led, kit, icon } = FQUI;
+
+// Production reads the committed JSON from raw.githubusercontent.com (the site ships without data/);
+// only a local server has data/ next to the page, with raw as its fallback.
+const RAW_FALLBACK = "https://raw.githubusercontent.com/AhmadRehman1/FPL-Analyser/master";
+const isLocalDev = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+const DATA_BASE = isLocalDev ? "" : RAW_FALLBACK;
+
+async function fetchJSON(path) {
+  let error;
+  for (const base of DATA_BASE ? [DATA_BASE] : ["", RAW_FALLBACK]) {
+    try {
+      const res = await fetch(`${base ? base + "/" : ""}${path}?t=${Date.now()}`, { cache: "no-store" });
+      if (res.ok) return await res.json();
+      error = new Error(`${path}: HTTP ${res.status}`);
+    } catch (e) { error = e; }
   }
-  document.querySelectorAll('.card').forEach(function (card) {
-    card.addEventListener('pointermove', function (e) {
-      var r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-    });
-  });
-})();
-</script>
-<script type="module">
-// WebGL effects from assets/effects/ (source: web/effects/). Each loads when its
-// section nears the viewport and is torn down when it leaves. All are skipped under
-// prefers-reduced-motion or without WebGL; the CSS underneath already looks finished.
-(function () {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  try {
-    var probe = document.createElement('canvas');
-    if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) return;
-  } catch (e) {
+  throw error;
+}
+
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const signed = (n) => n === 0 ? "0" : (n < 0 ? "\u2212" : "+") + Math.abs(n);
+const plural = (n, one) => `${n} ${n === 1 ? one : one + "s"}`;
+const CHIPS = { wildcard: "Wildcard", free_hit: "Free Hit", bench_boost: "Bench Boost", triple_captain: "Triple Captain" };
+
+// These two change the whole squad, and the feed lists no single moves for a Free Hit. That isn't a hold.
+const REBUILD = { wildcard: "Rebuild the squad", free_hit: "A new team, for one week" };
+
+// ---- the board: this week's call for the engine's own team, drawn as the app draws yours -----
+// A Wildcard can list a player as sold and bought straight back, which is no change at all. Join the two
+// moves that player is in: A for B, then B for C, is A for C.
+function realMoves(transfers) {
+  const moves = (transfers || []).map(t => ({ out: t.out, in: t.in }));
+  for (;;) {
+    const first = moves.findIndex(m => moves.some(n => n !== m && n.out === m.in));
+    if (first < 0) return moves.filter(m => m.out !== m.in);
+    const next = moves.findIndex(n => n.out === moves[first].in);
+    moves[first] = { out: moves[first].out, in: moves[next].in };
+    moves.splice(next, 1);
+  }
+}
+
+function timeLeft(iso, now) {
+  const all = Math.floor((Date.parse(iso) - now) / 60000), d = Math.floor(all / 1440), h = Math.floor(all / 60) % 24, m = all % 60;
+  if (!(all >= 0)) return { text: "CLOSED", said: "The deadline has passed" };
+  const text = d ? `${d}D ${h}H` : h ? `${h}H ${m}M` : `${m}M`;
+  return { text, said: `${[d && plural(d, "day"), h && plural(h, "hour"), !d && plural(m, "minute")].filter(Boolean).join(" ")} to the deadline` };
+}
+function deadlineHtml(iso, now = Date.now()) {
+  if (!iso) return "";
+  const { text, said } = timeLeft(iso, now);
+  return `<div class="board-cap">Deadline ${new Date(iso).toLocaleString(undefined, { weekday: "short", hour: "2-digit", minute: "2-digit" })}</div>${led(text, { pitch: text.length > 6 ? 3 : 3.5, label: said })}`;
+}
+
+// Long names narrow instead of wrapping or being cut off, as on the app's own board.
+const who = (name, cls, club, said) => `<span class="who ${cls || ""}">${club ? kit(club, 28) : ""}<span class="who-n ${name.length > 15 ? "tighter" : name.length > 11 ? "tight" : ""}">${esc(name)}${said ? `<span class="sr-only"> ${said}</span>` : ""}</span></span>`;
+
+function boardHtml(plan) {
+  const w = plan.weeks[0], squad = w.squad || [], captain = squad.find(p => p.is_captain), vice = squad.find(p => p.is_vice);
+  const one = (name) => squad.find(p => p.player_name === name) || {};
+  // the armband first, then the starters: with a dozen changes only the first few fit
+  const weight = (m) => { const p = one(m.in); return p.is_captain ? 0 : p.is_vice ? 1 : p.in_xi ? 2 : 3; };
+  const moves = realMoves(w.transfers).sort((a, b) => weight(a) - weight(b)), shown = moves.length > 4 ? moves.slice(0, 3) : moves;
+  const later = (plan.chips_planned || []).find(c => c.gameweek > w.gameweek);
+  return `
+    <div class="board-top"><div class="board-gw"><div class="board-cap">Gameweek</div>${led(String(w.gameweek), { pitch: 5, label: String(w.gameweek) })}</div><div class="board-r" id="deadline"></div></div>
+    <div class="board-sec board-moves">
+      ${moves.length ? `<div class="swaps-h" aria-hidden="true"><span class="is-out">${icon("arrow-down", 14)}Out</span><span class="is-in">${icon("arrow-up", 14)}In</span></div>
+        ${shown.map(m => `<div class="swap">${who(m.out, "is-out", null, "out,")}${who(m.in, "is-in", one(m.in).club, "in")}</div>`).join("")}
+        ${moves.length > shown.length ? `<p class="board-say board-more">and ${moves.length - shown.length} more changes</p>` : ""}`
+        : REBUILD[w.chip] ? `<div style="padding:2px 0;"><p class="board-lead">${REBUILD[w.chip]}</p><p class="board-say" style="margin-top:6px;">${squad.filter(p => p.in_xi).map(p => esc(p.player_name)).join(", ")}</p></div>`
+        : `<div style="padding:4px 0 2px;">${led("HOLD", { pitch: 5, label: "Hold" })}<p class="board-say" style="margin-top:10px;">Save the transfer. No move available now is worth more than having an extra one later.</p></div>`}
+      ${w.hit_cost ? `<p class="board-flag" style="margin-top:6px;">${icon("info", 16)}<span>Includes a \u2212${w.hit_cost} point hit.</span></p>` : ""}
+    </div>
+    <div class="board-side">
+      <div class="board-sec board-duo">
+        ${captain ? `<div class="board-pick"><span class="board-cap">Captain</span>${who(captain.player_name, "", captain.club)}${vice ? `<p class="board-say">Vice: ${esc(vice.player_name)}</p>` : ""}</div>` : ""}
+        <div class="board-pick"><span class="board-cap">Chip</span><span class="who">${icon(CHIPS[w.chip] ? w.chip : "close", 26)}<span class="who-n" ${w.chip ? 'style="color:var(--led-hot);"' : ""}>${w.chip ? CHIPS[w.chip] || esc(w.chip) : "None"}</span></span>
+          <p class="board-say">${w.chip ? "Play it this week" : later ? `${CHIPS[later.chip] || esc(later.chip)} is planned for GW${later.gameweek}` : "Save them for now"}</p></div>
+      </div>
+      <a class="board-go" href="index.html">Open the app</a>
+      <p class="board-cap">Free, with no sign-up. It can't touch your FPL account.</p>
+    </div>`;
+}
+
+// ---- what is behind it ----------------------------------------------------------------------
+function expectedHtml(plan) {
+  const w = plan.weeks[0], [lo, hi] = w.band || [];
+  if (w.projected_points == null || lo == null) return "";
+  const max = Math.max(120, hi * 1.1), at = (v) => `${(100 * Math.max(0, v) / max).toFixed(1)}%`;
+  return `
+    <h3>${w.projected_points.toFixed(0)} points expected for the engine's team in GW${w.gameweek}</h3>
+    <div role="img" aria-label="Most likely between ${lo.toFixed(0)} and ${hi.toFixed(0)} points" style="margin-top:12px;">
+      <div class="range"><span class="range-b" style="left:${at(lo)};right:calc(100% - ${at(hi)})"></span><span class="range-m" style="left:${at(w.projected_points)}"></span></div>
+      <div class="range-x"><span style="left:${at(lo)}">${lo.toFixed(0)}</span><span style="left:${at(hi)}">${hi.toFixed(0)}</span></div>
+    </div>
+    <p class="fine">Nine weeks in ten should land in the shaded range. That is how much luck is in one gameweek.</p>`;
+}
+
+function aheadHtml(plan) {
+  if (plan.weeks.length < 2) return "";
+  const cell = (w) => {
+    const n = realMoves(w.transfers).length;
+    return `<div class="strip-c"><span class="strip-gw">GW${w.gameweek}</span><span class="strip-a ${w.chip ? "chip" : ""}">${w.chip ? icon(w.chip, 19, CHIPS[w.chip]) : n ? `${icon("transfers", 17)}${n}<span class="sr-only"> ${n === 1 ? "transfer" : "transfers"}</span>` : `<span aria-hidden="true">&ndash;</span><span class="sr-only">Hold</span>`}</span><b>${w.projected_points.toFixed(0)}<span class="sr-only"> points</span></b></div>`;
+  };
+  const chips = (plan.chips_planned || []).map(c => `${CHIPS[c.chip] || esc(c.chip)} in GW${c.gameweek}`);
+  return `
+    <h3>The engine's team to GW${plan.weeks[plan.weeks.length - 1].gameweek}</h3>
+    <div class="strip">${plan.weeks.slice(0, 6).map(cell).join("")}</div>
+    <p class="fine" style="margin-top:8px;">Transfers and expected points each week${chips.length ? `, with a ${chips.join(" and a ")}` : ""}. Only this week is a call; the rest will change as injuries, prices and odds move.</p>`;
+}
+
+const fullSeasons = (bt) => Object.entries((bt && bt.seasons) || {}).filter(([, s]) => s.real && s.real.median).reverse()
+  .map(([name, s]) => ({ name: name.replace("-", "\u2013"), points: s.points, real: s.real, lead: s.points - s.real.median }));
+function finish({ points, real }) {
+  if (points >= real.top_100k) return "Top 100k";
+  if (points >= real.top_500k) return "Top 500k";
+  if (points >= real.top_1m) return "Top 1m";
+  return points >= real.median ? "Top half" : "Bottom half";
+}
+
+// What the replays say, then what the live team says. The model this engine replaced had its own record, so it isn't counted here.
+function proofHtml(seasons, team) {
+  const n = seasons.length, won = seasons.filter(s => s.lead > 0).length, mean = Math.round(seasons.reduce((t, s) => t + s.lead, 0) / n);
+  const now = team && team.by_engine && team.by_engine["engine-v2"];
+  const live = !team ? "" : !now ? " Live, it is too early to say: its first gameweek hasn't been scored yet."
+    : ` Live, it is ${now.vs_field > 0 ? `${plural(now.vs_field, "point")} ahead of` : now.vs_field < 0 ? `${plural(-now.vs_field, "point")} behind` : "level with"} the average manager after ${plural(now.gameweeks, "gameweek")}${now.gameweeks < 8 ? ": too early to judge" : ""}.`;
+  return `<p class="small">Replayed through ${plural(n, "full season")}, the engine beat the median manager in <b>${won === n ? "every one" : won ? `${won} of them` : "none of them"}</b>, ${mean < 0 ? "finishing" : "by"} <b>${plural(Math.abs(mean), "point")}</b> ${mean < 0 ? "behind" : "a season"} on average.${live}</p>`;
+}
+function proofChart(seasons) {
+  const lo = Math.min(0, ...seasons.map(s => s.lead)) * 1.04, hi = Math.max(1, ...seasons.map(s => s.lead)) * 1.02, at = (v) => 100 * (v - lo) / (hi - lo);
+  return `
+    <h3>Points ahead of the median manager</h3>
+    <div class="leads" style="--zero:${at(0).toFixed(2)}%">${seasons.map(s => `<div class="lead"><span>${esc(s.name)}</span><span class="lead-t"><i class="${s.lead < 0 ? "down" : ""}" style="left:${at(Math.min(0, s.lead)).toFixed(2)}%;width:${(at(Math.max(0, s.lead)) - at(Math.min(0, s.lead))).toFixed(2)}%"></i></span><span class="lead-v"><b>${signed(s.lead)}</b><small>${finish(s)}</small></span></div>`).join("")}</div>`;
+}
+
+// ---- the page -------------------------------------------------------------------------------
+function show(id, html) {
+  const el = document.getElementById(id);
+  el.innerHTML = html;
+  el.hidden = !html;
+}
+const get = (path) => fetchJSON(path).catch(() => null);
+
+async function loadBoard() {
+  const fixtures = get("data/dashboard/app_fixtures.json"), plan = await get("data/forward_plan/model_team.json");
+  if (!plan || !plan.weeks || !plan.weeks.length) {
+    document.querySelector("#board .key .board-say").insertAdjacentHTML("afterend", `<p class="board-flag" style="margin-top:8px;">${icon("info", 16)}<span>This week's call didn't load. <a href="landing.html">Try again</a></span></p>`);
     return;
   }
-
-  var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-  var modules = {};
-  function load(name) {
-    if (!modules[name]) modules[name] = import('./assets/effects/' + name + '.js');
-    return modules[name];
-  }
-
-  // Mounts on enter, destroys on exit. Handles a mount that resolves after exit.
-  function whileVisible(el, mount) {
-    if (!el) return;
-    var current = null;
-    var visible = false;
-    new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        visible = entry.isIntersecting;
-        if (visible && !current) {
-          current = Promise.resolve(mount()).catch(function () { return null; });
-        } else if (!visible && current) {
-          var pending = current;
-          current = null;
-          pending.then(function (inst) { if (inst) inst.destroy(); });
-        }
-      });
-    }, { rootMargin: '200px 0px' }).observe(el);
-  }
-
-  var heroBg = document.getElementById('hero-shader-bg');
-  whileVisible(heroBg, function () {
-    return load('shader-gradient-bg').then(function (mod) {
-      var inst = mod.mount(heroBg, { pixelDensity: dpr });
-      requestAnimationFrame(function () { heroBg.classList.add('is-live'); });
-      return {
-        destroy: function () {
-          heroBg.classList.remove('is-live');
-          inst.destroy();
-        },
-      };
-    });
+  const gw = plan.weeks[0].gameweek, board = document.getElementById("board");
+  board.innerHTML = boardHtml(plan);
+  board.classList.add("goes-up");
+  document.getElementById("board-cap").textContent = `The engine's own team, GW${gw}`;
+  show("expected", expectedHtml(plan));
+  show("ahead", aheadHtml(plan));
+  const at = ((await fixtures) || {}).gameweeks, mine = at && at.find(g => g.gameweek === gw);
+  const tick = () => { document.getElementById("deadline").innerHTML = deadlineHtml(mine && mine.deadline_time); };
+  tick();
+  setInterval(tick, 30000);
+}
+async function loadProof() {
+  const [backtest, team] = await Promise.all([get("data/engine/backtest.json"), get("data/dashboard/app_model_team.json")]), seasons = fullSeasons(backtest);
+  if (!seasons.length) return;
+  document.getElementById("proof").innerHTML = proofHtml(seasons, team);
+  show("proof-chart", proofChart(seasons));
+}
+function load() {
+  document.querySelectorAll("#tabs .row").forEach(a => {
+    a.insertAdjacentHTML("afterbegin", icon(a.hash.slice(1), 22));
+    a.insertAdjacentHTML("beforeend", icon("right", 14));
   });
-
-  // Knockout version of the logo: the liquid-metal shader reads the shape's edges,
-  // so the trend line and dot are cut out of the tile and catch the light.
-  var LOGO_SVG =
-    '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 40 40">' +
-    '<defs><mask id="m"><rect width="40" height="40" fill="#fff"/>' +
-    '<path d="M9 27 L16 20 L21 24 L31 13" stroke="#000" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' +
-    '<circle cx="31" cy="13" r="3.8" fill="#000"/></mask></defs>' +
-    '<rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="#000" mask="url(#m)"/></svg>';
-  var heroMark = document.getElementById('hero-mark');
-  whileVisible(heroMark, function () {
-    return load('liquid-logo').then(function (mod) {
-      return mod.mount(heroMark, {
-        image: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(LOGO_SVG),
-        minPixelRatio: 1,
-        maxPixelCount: 700 * 700,
-      });
-    }).then(function (inst) {
-      heroMark.classList.add('is-live');
-      return {
-        destroy: function () {
-          heroMark.classList.remove('is-live');
-          inst.destroy();
-        },
-      };
-    });
-  });
-
-  var pitchCta = document.getElementById('pitch-cta');
-  whileVisible(pitchCta, function () {
-    return load('liquid-glass').then(function (mod) {
-      var inst = mod.mountInSection(pitchCta, document.getElementById('pitch-decor'), document.getElementById('cta-card'), {
-        radius: 28,
-        scale: 58,
-        depth: 34,
-        curvature: 3.2,
-        chroma: 0.14,
-        blur: 1.5,
-        glow: 0.25,
-        edge: 0.8,
-        tint: 0.28,
-        tintColor: 'oklch(0.2 0.05 158)',
-      });
-      pitchCta.classList.add('has-lens');
-      return {
-        destroy: function () {
-          pitchCta.classList.remove('has-lens');
-          inst.destroy();
-        },
-      };
-    });
-  });
-})();
+  document.querySelectorAll("a.link[href='track-record.html']").forEach(a => { if (a.closest("main")) a.insertAdjacentHTML("beforeend", icon("right", 14)); });
+  loadBoard();
+  loadProof();
+}
+load();
 </script>
 </body>
 </html>
