@@ -31,7 +31,7 @@ function harness() {
   const sandbox = {
     state, icon,
     escapeHtml: (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])),
-    kit: () => "", playerIdByName: () => null, playerFlag: () => null, tickerStartGw: () => 3, fmtTime: () => "",
+    kit: () => "", SAY_NEW: "", playerIdByName: () => null, playerFlag: () => null, tickerStartGw: () => 3, fmtTime: () => "",
     projectionsByElementId: () => new Map(), epForElementAtGw: () => null, weekFixtures: () => "",
     rangeBar: (mid, band) => `<!--range:${band.join("-")}-->`,
     pitchHtml: (players) => `<!--pitch:${players.length}:${players.filter((p) => p.cls === "new").map((p) => p.name)}-->`,
