@@ -22,6 +22,7 @@ function harness() {
     extractHtmlFn("forwardPlanWeeks"),
     extractHtmlFn("forwardPlanWeekRow"),
     extractHtmlFn("forwardPlanWeekBody"),
+    extractHtmlFn("weekCard"),
     extractHtmlFn("heldWildcardNote"),
     extractHtmlFn("openForwardPlanSheet"),
   ].join("\n\n");

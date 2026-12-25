@@ -231,7 +231,7 @@
   .draft-pick{display:flex;align-items:center;gap:12px;min-height:62px;padding:9px 14px;border-radius:var(--r-3);background:var(--you-soft);text-decoration:none;}
   .drafts-top .note{margin-top:10px;} .note-act{display:block;min-height:32px;font-weight:700;text-decoration:underline;text-underline-offset:.18em;}
   .gws{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:calc(100% / 6.35);margin:var(--s-3) 0;border-block:1px solid var(--line);}
-  .gws .strip-c{min-height:92px;} .gws .past,.gws .past b{color:var(--ink-3);} .gws .strip-c .down{margin-top:-4px;font-weight:700;} .gws .bad{color:var(--out);}
+  .gws .strip-c{min-height:92px;} .gws .past,.gws .past b{color:var(--ink-3);} .gws .strip-c .down{margin-top:-4px;font-weight:700;}
   .gws .on{background:var(--you-soft);box-shadow:inset 0 3px 0 var(--you-fill);} .gws .on .strip-gw{color:var(--you);} .gws :focus-visible{outline-offset:-3px;}
   .draft-h{display:flex;align-items:center;justify-content:space-between;gap:12px;} .draft-h h2{display:flex;align-items:center;gap:8px;} .draft-h .seg{flex:0 0 132px;} .drafts-main .stats{margin:10px 0 14px;} .drafts-main .note{margin-bottom:12px;}
   .yours .pl .fd{min-width:0;margin-top:1px;} .yours .pl.new .pl-n{color:var(--you);} .yours .pl.new .pl-n::before{content:none;} .yours .pl.new .pl-kit::after{background:var(--you-fill);color:#fff;}
@@ -242,6 +242,10 @@
   .yours .row-v .up{color:var(--in);} .yours .row-v .down{color:var(--out);} .pick-acts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;} .pick-acts .btn{padding:0 8px;font-size:var(--t-2);}
   .chip-row .strip-a{background:var(--sunk);} .chip-row.on .strip-a{background:var(--hot-fill);} .chip-row.on>.i{color:var(--you);}
   .draft-list{margin-top:14px;} .draft-list .row-s{display:block;} .draft-list .hbar{display:block;margin-top:6px;} .draft-list .hbar-t{display:block;height:8px;}
+  .lineup .pl .fd{min-width:0;margin-top:1px;}
+  .best{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border-bottom:1px solid var(--line);} .best button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;min-height:104px;padding:8px 0;font-size:var(--t-1);font-variant-numeric:tabular-nums;text-align:center;} .best b{font-weight:600;}
+  .best span{display:flex;align-items:flex-end;justify-content:center;gap:2px;width:100%;border-bottom:1px solid var(--line-2);} .best i{width:min(20px,38%);border-radius:4px 4px 0 0;background:var(--line-2);} .best small{font-size:var(--t-1);color:var(--ink-3);}
+  .best .on{background:var(--sunk);box-shadow:inset 0 3px 0 var(--ink);} .best .on b{font-weight:800;} .best .on small{color:var(--ink);font-weight:650;} .best .on i{background:var(--ink-3);} .best i.you,.best .on i.you{background:var(--you-fill);}
   .plan-spent{border-top:0;} .plan-spent .row{color:var(--ink-2);} .plan-spent .row-t{font-weight:550;}
   @media (min-width:1080px){
     /* the route on the left, the open week's line-up beside it */
@@ -1658,46 +1662,44 @@ function chipTimingLine(chip) {
   // When this chip is best played, from the plan's own week-by-week values.
   const t = chip && chip.timing;
   if (!t || !t.available) return chip && chip.detail_timing ? escapeHtml(chip.detail_timing) : "";
-  if (t.is_best_week_now) return `<b style="color:var(--good);">This is the week to play it.</b>`;
+  if (t.is_best_week_now) return `<b>This is the week to play it.</b>`;
   if (chip.detail_timing) return escapeHtml(chip.detail_timing);
-  if (t.best_gameweek) return `Its best week in view is <b style="color:var(--ink);">GW${t.best_gameweek}</b>.`;
+  if (t.best_gameweek) return `Its best week in view is <b>GW${t.best_gameweek}</b>.`;
   return "";
 }
 
+// One chip: play it or keep it, what it is worth each week, and what would be on the pitch.
 function openChipSheet(chipType) {
-  const rs = activeRealSquad();
-  const names = { wildcard: "Wildcard", free_hit: "Free Hit", triple_captain: "Triple Captain", bench_boost: "Bench Boost" };
-  const chip = rs && rs.chip_evaluations && rs.chip_evaluations.find(c => c.chip_type === chipType);
-  const detail = rs && rs.explain && rs.explain.chips && rs.explain.chips[chipType] && rs.explain.chips[chipType].detail;
-  const gw19 = rs && rs.explain && rs.explain.gw19_deadline;
-  const content = document.getElementById("sheet-content");
-  if (!chip) { content.innerHTML = `<p class="empty-state">No evaluation available for this chip yet.</p>`; openSheet(); return; }
-  content.innerHTML = `
-    <div class="player-hero" style="padding-bottom:10px;">
-      <div class="name" style="font-size:19px;">${names[chipType] || chipType}</div>
-      <div class="sub">${chip.recommended ? "Recommended this week" : "Not recommended this week"}</div>
-      ${chipTimingLine(chip) ? `<div class="sub" style="margin-top:4px;">${chipTimingLine(chip)}</div>` : ""}
-    </div>
-    <div class="stat-grid4" style="grid-template-columns:repeat(2,1fr);">
-      <div class="g-tile"><div class="g-label">Model edge</div><div class="g-value">${chip.score != null ? chip.score.toFixed(2) : "&mdash;"}</div></div>
-      <div class="g-tile"><div class="g-label">State</div><div class="g-value" style="font-size:12px;">${chip.recommended ? "Play" : "Save"}</div></div>
-    </div>
-    ${gw19 && gw19.urgent ? `<div class="flag-banner"><b>GW19 deadline approaching</b> &mdash; unused Set 1 chips are forfeited after this gameweek.</div>` : ""}
-    <div class="section-title" style="color:var(--on-dark);"><span>Why</span></div>
-    <div class="stat-list">
-      ${renderDetailBullets(detail) || `<div class="sl-row"><div class="sl-label">Detailed rationale not available in this snapshot yet.</div></div>`}
-    </div>
-    ${state.decision && state.decision.action === chipType ? whatWouldChangeBlock() : ""}
-    ${state.decision && state.decision.action === chipType && state.decision.downside_ci
-      ? `<div class="stat-list" style="margin-bottom:12px;"><div class="sl-row"><div class="sl-label">Squad downside if you play it (5th&ndash;95th)</div><div class="sl-value">[${(+state.decision.downside_ci[0]).toFixed(1)}, ${(+state.decision.downside_ci[1]).toFixed(1)}]</div></div></div>`
-      : ""}
+  const rs = activeRealSquad(), name = CHIP_LABELS[chipType] || humanizeKey(chipType), el = document.getElementById("sheet-content");
+  const chip = ((rs && rs.chip_evaluations) || []).find(c => c.chip_type === chipType), ex = (rs && rs.explain) || {};
+  const end = `<p class="fine sheet-end">The app never plays a chip for you. It only shows what the engine thinks; you play it on the official FPL site.</p>`;
+  if (!chip) { el.innerHTML = `${sheetHead(name)}<p class="empty">The engine hasn't looked at this chip for your team yet.</p>${end}`; openSheet(); return; }
+  const detail = (ex.chips && ex.chips[chipType] && ex.chips[chipType].detail) || {}, held = chip.timing && chip.timing.available, now = rs.plan_for_gameweek;
+  const plan = rs.chip_plan || [], planned = chip.recommended ? now : (plan.find(p => p.chip === chipType) || {}).gameweek, weeks = chipWeeks(detail, planned);
+  // a better week can be taken by another chip
+  const top = weeks.length ? weeks.reduce((a, b) => b.value > a.value ? b : a) : null, own = weeks.find(w => w.label === `GW${planned}`);
+  const inTheWay = own && top.value.toFixed(1) !== own.value.toFixed(1) && plan.find(p => `GW${p.gameweek}` === top.label && p.chip !== chipType);
+  const d = activePosture() === "balanced" && state.decision && state.decision.action === chipType ? state.decision : null, week = planThisWeek(), counts = chipType === "bench_boost" && week && week.chip === chipType ? week.squad.filter(p => !p.in_xi) : [];
+  const rebuild = TRANSFER_SUPERSEDING_CHIPS[chipType], expires = ex.gw19_deadline && (ex.gw19_deadline.unused_set1_chips || []).includes(chipType);
+  const { value_now, value_of_waiting, expires_after_gameweek, value_by_gameweek, note, ...other } = detail;
+  el.innerHTML = `
+    ${sheetHead(name, chipTimingLine(chip) || (chip.recommended ? "Play it this week." : "Keep it for now."))}
+    ${held ? `
+      <div class="stats">
+        ${stat("extra points now", chip.score != null ? chip.score.toFixed(1) : "&ndash;")}
+        ${value_of_waiting != null ? stat("if you keep it", value_of_waiting.toFixed(1)) : stat("this week", chip.recommended ? "Play" : "Keep")}
+        ${expires_after_gameweek ? stat("last week to use it", `GW${expires_after_gameweek}`) : ""}
+      </div>
+      ${expires ? `<div style="margin-top:16px;">${chipExpiryNote({ explain: { gw19_deadline: { ...ex.gw19_deadline, unused_set1_chips: [chipType] } } })}</div>` : ""}
+      ${weeks.length > 1 ? `<h3 class="sheet-h">Which week <small>Extra points</small></h3>${columns(weeks, "extra points if played that week")}
+        ${inTheWay ? `<p class="small" style="margin-top:10px;">${top.label} is worth more, but the plan plays ${CHIP_LABELS[inTheWay.chip]} then, and only one chip fits in a gameweek.</p>` : ""}` : ""}` : ""}
+    ${renderDetailBullets(other)}
+    ${counts.length ? `<div class="lineup">${`<h3 class="sheet-h">The bench it would count <small>Expected points</small></h3>`}<div class="bench">${counts.map(p => pitchPlayer(weekCard(p, week.gameweek))).join("")}</div></div>` : ""}
     ${chipPreviewSquadBlock(chipType, chip.preview_squad)}
-    <p style="font-size:10.5px;color:var(--on-dark-dim);line-height:1.6;">
-      This app never activates a chip for you &mdash; it only tells you what the model thinks.
-      Play it yourself on the official FPL site.
-    </p>
-    <a class="profile-menu-link" href="${FPL_TRANSFERS_URL}" target="_blank" rel="noopener">Open FPL transfers/chips &rsaquo;</a>
-  `;
+    ${d ? whatWouldChangeBlock() : ""}
+    ${d && d.downside_ci ? `<p class="small" style="margin-top:12px;">If you play it, the whole team most likely scores between <b>${(+d.downside_ci[0]).toFixed(0)}</b> and <b>${(+d.downside_ci[1]).toFixed(0)}</b> (nine weeks in ten).</p>` : ""}
+    ${held ? `<div class="sheet-acts"><a class="btn ${chip.recommended ? "btn-main" : ""}" href="${rebuild ? FPL_TRANSFERS_URL : FPL_MY_TEAM_URL}" target="_blank" rel="noopener">${chip.recommended ? "Play it on FPL" : "Open FPL"}${icon("out", 17)}</a><a class="btn" href="#plan-gw-${planned || now}">Try it in a draft</a></div>` : ""}
+    ${end}`;
   openSheet();
 }
 
@@ -1868,7 +1870,8 @@ function confirmTransferReview(outId, inId) {
 }
 
 // ============================================================
-// PLANNER sheet -- see the block comment above fixturesForClubAtGw() for the mechanism.
+// #planner: the best eleven and captain your squad can field in each gameweek that has projections, and what one
+// transfer would do to it. For more than one move there are drafts, on the Plan tab.
 // ============================================================
 
 let plannerGwIndex = 0;
@@ -1878,163 +1881,56 @@ function plannerGameweeks() {
 }
 
 function openPlannerSheet() {
-  const gws = plannerGameweeks();
-  if (plannerGwIndex >= gws.length) plannerGwIndex = 0;
-  document.getElementById("sheet-content").innerHTML = `<div id="planner-body"></div>`;
+  if (plannerGwIndex >= plannerGameweeks().length) plannerGwIndex = 0;
+  document.getElementById("sheet-content").innerHTML = `<div id="planner-body" class="yours lineup"></div>`;
   renderPlannerBody();
   openSheet();
 }
-
-function shiftPlannerGw(delta) {
-  const gws = plannerGameweeks();
-  plannerGwIndex = Math.max(0, Math.min(gws.length - 1, plannerGwIndex + delta));
+function setPlannerGw(i) {
+  plannerGwIndex = i;
   renderPlannerBody();
 }
 
-function plannerRow(r, byId, captain, vice) {
-  const p = byId[r.id];
-  if (!p) return "";
-  const fixtures = fixturesForClubAtGw(p.team, r.gw);
-  const fixtureText = fixtures.length ? fixtures.map(f => `${f.opp} (${f.home ? "H" : "A"})`).join(", ") : "No fixture (blank)";
-  const fdrText = fixtures.length ? ` &middot; FDR ${fixtures.map(f => f.difficulty ?? "-").join("/")}` : "";
-  const isCap = captain && captain.id === r.id, isVice = !isCap && vice && vice.id === r.id;
-  const tag = isCap
-    ? `<span style="display:inline-flex;width:15px;height:15px;border-radius:50%;background:var(--amber);color:#241a00;font-size:8.5px;font-weight:800;align-items:center;justify-content:center;font-family:'Anton',sans-serif;margin-left:5px;">C</span>`
-    : isVice
-      ? `<span style="display:inline-flex;width:15px;height:15px;border-radius:50%;background:oklch(0.85 0.01 90);color:#333;font-size:8.5px;font-weight:800;align-items:center;justify-content:center;font-family:'Anton',sans-serif;margin-left:5px;">V</span>`
-      : "";
-  return `
-    <div class="sl-row">
-      <div class="sl-label">
-        <span style="color:var(--ink);font-weight:600;">${escapeHtml(p.web_name)}</span>${tag}
-        <div style="font-size:10px;color:var(--ink-dim2);margin-top:2px;">${p.position} &middot; ${escapeHtml(fixtureText)}${fdrText}</div>
-      </div>
-      <div class="sl-value">${r.ep != null ? r.ep.toFixed(1) : "&mdash;"}</div>
-    </div>`;
-}
-
-function plannerTrajectoryBlock(trajectory, hypoTrajectory) {
-  const real = trajectory.map(t => t.totalEp ?? 0);
-  const hasHypo = !!hypoTrajectory;
-  const allVals = hasHypo ? [...real, ...hypoTrajectory.map(t => t.totalEp ?? 0)] : real;
-  const maxV = Math.max(1, ...allVals);
-  // .card below gives this a light background (same as every other stat block on this sheet)
-  // -- var(--green)/the orange accent below are both calibrated for that context. No flex:1 on
-  // the bar itself: its wrapper is flex-direction:column, so flex:1 there fights the explicit
-  // height (flex-basis wins the main axis, which is height in a column container) -- width
-  // just needs the wrapper's own default align-items:stretch, not a second flex declaration.
-  const bar = (v) => `<div style="background:var(--green);border-radius:3px;height:${(6 + (Math.max(0, v) / maxV) * 30).toFixed(0)}px;"></div>`;
-  const hypoBar = (v) => `<div style="background:oklch(0.62 0.19 45);border-radius:3px;height:${(6 + (Math.max(0, v) / maxV) * 30).toFixed(0)}px;margin-top:2px;"></div>`;
-  return `
-    <div class="card" style="margin:14px 0 10px;">
-      <div style="font-size:10.5px;font-weight:700;color:var(--ink-dim2);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:10px;">
-        Projected XI points by gameweek${hasHypo ? ` <span style="color:var(--green-text);">(green = current)</span> <span style="color:oklch(0.62 0.19 45);">(orange = with transfer)</span>` : ""}
-      </div>
-      <div style="display:flex;align-items:flex-end;gap:5px;height:${hasHypo ? "72px" : "36px"};">
-        ${trajectory.map((t, i) => `<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;">${bar(t.totalEp ?? 0)}${hasHypo ? hypoBar(hypoTrajectory[i].totalEp ?? 0) : ""}</div>`).join("")}
-      </div>
-      <div style="display:flex;gap:5px;margin-top:4px;">
-        ${trajectory.map(t => `<div style="flex:1;text-align:center;font-size:9px;color:var(--ink-dim2);">${t.gw}</div>`).join("")}
-      </div>
-    </div>`;
+// Expected points week by week, which is also how you pick the week. With a transfer to try, its bar stands beside.
+function plannerTrajectoryBlock(now, tried) {
+  const max = Math.max(1, ...now.concat(tried || []).map(t => t.totalEp || 0)), bar = (t, cls) => `<i class="${cls}" style="height:${(58 * (t.totalEp || 0) / max).toFixed(0)}px"></i>`, pts = t => t.totalEp == null ? "\u2013" : t.totalEp.toFixed(1);
+  return `<div class="best" role="group" aria-label="Gameweek">${now.map((t, i) => `
+    <button id="planner-gw-${i}" class="${i === plannerGwIndex ? "on" : ""}" aria-pressed="${i === plannerGwIndex}" onclick="setPlannerGw(${i})" aria-label="GW${t.gw}: ${pts(t)} points${tried ? `, ${pts(tried[i])} with the transfer` : ""}"><b>${pts(tried ? tried[i] : t)}</b><span>${bar(t, "")}${tried ? bar(tried[i], "you") : ""}</span><small>GW${t.gw}</small></button>`).join("")}</div>`;
 }
 
 function renderPlannerBody() {
-  const body = document.getElementById("planner-body");
+  const body = document.getElementById("planner-body"), gws = plannerGameweeks();
   if (!body) return;
-  const gws = plannerGameweeks();
-  if (!gws.length || !state.projections) {
-    body.innerHTML = `
-      <div class="player-hero" style="padding-bottom:8px;"><div class="name" style="font-size:18px;">Planner</div></div>
-      <p class="empty-state">No projections published yet for future gameweeks &mdash; check back after the next scheduled run.</p>`;
+  const head = sheetHead("Your best side in the weeks ahead", "The best eleven and captain your squad can field each gameweek, and what one transfer would do.");
+  if (!gws.length || !state.team) {
+    body.innerHTML = `${head}<p class="empty">${state.team ? "No projections have been published for the weeks ahead yet. Check back after the next run." : "Your squad hasn't loaded for this team."}</p>`;
     return;
   }
-  if (!state.team) {
-    body.innerHTML = `<p class="empty-state">No live team data yet for this account.</p>`;
-    return;
-  }
-
-  const projByElement = projectionsByElementId();
-  const ls = loadLocalState(state.accountId);
-  const targetGw = gws[plannerGwIndex];
-  const t = ls.plannerTransfer;
-  const hasHypo = !!(t && t.outId != null && t.inId != null);
-
-  const realSquad = state.team.squad;
-  const effSquad = hasHypo ? effectiveSquadForPlanner(ls) : realSquad;
-
-  const withEpAt = (squad, gw) => squad.map(p => ({ id: p.player_id, position: p.position, ep: epForElementAtGw(projByElement, p.player_id, gw) }));
-  const realBest = bestXIForSquad(withEpAt(realSquad, targetGw));
-  const effBest = hasHypo ? bestXIForSquad(withEpAt(effSquad, targetGw)) : realBest;
-  const displaySquad = hasHypo ? effSquad : realSquad;
-  const displayBest = hasHypo ? effBest : realBest;
-  const byId = Object.fromEntries(displaySquad.map(p => [p.player_id, p]));
-
-  const realTrajectory = squadEpTrajectory(realSquad, projByElement, gws);
-  const hypoTrajectory = hasHypo ? squadEpTrajectory(effSquad, projByElement, gws) : null;
-
-  const outPlayer = t && t.outId != null ? state.playersById[t.outId] : null;
-  const inPlayer = t && t.inId != null ? state.playersById[t.inId] : null;
-  const squadOptions = realSquad.map(p => `<option value="${p.player_id}" ${t && t.outId === p.player_id ? "selected" : ""}>${escapeHtml(p.web_name)} (${p.position})</option>`).join("");
-  // A real FPL transfer can't change squad position quotas -- the replacement list is
-  // restricted to the outgoing player's own position once one is picked (see
-  // setPlannerTransferOut()'s own matching safety check for the reverse direction).
-  const playerOptions = (state.players || []).slice()
-    .filter(p => !outPlayer || p.position === outPlayer.position)
-    .sort((a, b) => a.web_name.localeCompare(b.web_name))
-    .map(p => `<option value="${p.id}" ${t && t.inId === p.id ? "selected" : ""}>${escapeHtml(p.web_name)} (${p.position}, ${fmtMoney(p.price)})</option>`).join("");
-  const priceDiff = (outPlayer && inPlayer) ? (inPlayer.price - outPlayer.price) : null;
-  const affordable = priceDiff == null || priceDiff <= ((state.team.bank ?? 0) + 1e-9);
-
+  const proj = projectionsByElementId(), ls = loadLocalState(state.accountId), t = ls.plannerTransfer || {}, gw = gws[plannerGwIndex], focused = document.activeElement && document.activeElement.id;
+  const out = state.playersById[t.outId], coming = state.playersById[t.inId], trying = !!(out && coming), real = state.team.squad, squad = trying ? effectiveSquadForPlanner(ls) : real;
+  const now = squadEpTrajectory(real, proj, gws), tried = trying ? squadEpTrajectory(squad, proj, gws) : null, best = bestXIForSquad(squad.map(p => ({ id: p.player_id, position: p.position, ep: epForElementAtGw(proj, p.player_id, gw) })));
+  const byId = Object.fromEntries(squad.map(p => [p.player_id, p])), short = trying ? out.price - coming.price + (state.team.bank || 0) : 0, sum = list => list.reduce((s, x) => s + (x.totalEp || 0), 0);
+  const card = r => {
+    const p = byId[r.id];
+    return { name: p.web_name, club: p.team, pos: p.position, href: `#player-${r.id}`, arm: best.captain && best.captain.id === r.id ? "C" : best.vice && best.vice.id === r.id ? "V" : "", cls: trying && r.id === t.inId ? "new" : "", flag: gw === tickerStartGw() ? playerFlag(r.id) : null, value: r.ep != null ? r.ep.toFixed(1) : "&ndash;", fix: weekFixtures(p.team, gw) };
+  };
+  const pick = (id, label, first, list, chosen, fn) => `<label class="label" for="${id}">${label}</label><select id="${id}" class="field" onchange="${fn}(this.value)"><option value="">${first}</option>${list.map(p => `<option value="${p.id}" ${chosen === p.id ? "selected" : ""}>${escapeHtml(p.web_name)}, ${escapeHtml(p.position)}, ${fmtMoney(p.price)}</option>`).join("")}</select>`;
   body.innerHTML = `
-    <div class="player-hero" style="padding-bottom:4px;">
-      <div class="name" style="font-size:18px;">Planner</div>
-      <div class="sub" style="max-width:280px;text-align:center;">See your own squad's best XI, captain and projected points across future gameweeks -- and try one hypothetical transfer.</div>
-    </div>
-    <div class="gw-switch" style="margin:10px auto 14px;width:fit-content;">
-      <button class="gw-btn" ${plannerGwIndex === 0 ? "disabled" : ""} onclick="shiftPlannerGw(-1)" aria-label="Previous gameweek"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-      <span class="gw-label">GW ${targetGw}</span>
-      <button class="gw-btn" ${plannerGwIndex === gws.length - 1 ? "disabled" : ""} onclick="shiftPlannerGw(1)" aria-label="Next gameweek"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
-    </div>
-    ${!displayBest ? `<p class="empty-state">Not enough squad data to pick a legal XI for this gameweek.</p>` : `
-    <div class="stat-row">
-      <div class="stat-tile"><div class="k">Projected XI pts</div><div class="v g">${displayBest.totalEp.toFixed(1)}</div></div>
-      <div class="stat-tile"><div class="k">Captain</div><div class="v" style="font-size:13px;">${displayBest.captain && byId[displayBest.captain.id] ? escapeHtml(byId[displayBest.captain.id].web_name) : "&mdash;"}</div></div>
-    </div>
-    <div class="stat-list" style="margin-bottom:4px;">
-      ${displayBest.xi.map(r => plannerRow({ ...r, gw: targetGw }, byId, displayBest.captain, displayBest.vice)).join("")}
-    </div>
-    <div style="font-size:10.5px;font-weight:700;color:var(--ink-dim2);text-transform:uppercase;letter-spacing:0.05em;margin:12px 0 4px;">Bench</div>
-    <div class="stat-list">
-      ${displayBest.bench.map(r => plannerRow({ ...r, gw: targetGw }, byId, null, null)).join("")}
-    </div>
-    ${plannerTrajectoryBlock(realTrajectory, hypoTrajectory)}
-    `}
-    <div class="section-title" style="color:var(--on-dark);margin-top:6px;"><span>Try a hypothetical transfer</span></div>
-    <label class="sr-only" for="planner-out-select">Outgoing player</label>
-    <div class="review-row">
-      <select id="planner-out-select" class="review-select ${outPlayer ? "filled" : ""}" onchange="setPlannerTransferOut(this.value)">
-        <option value="">Select outgoing player from your squad&hellip;</option>
-        ${squadOptions}
-      </select>
-    </div>
-    <div class="review-row" style="justify-content:center;"><span class="review-arrow" aria-hidden="true">&darr;</span></div>
-    <label class="sr-only" for="planner-in-select">Replacement player</label>
-    <div class="review-row">
-      <select id="planner-in-select" class="review-select ${inPlayer ? "filled" : ""}" onchange="setPlannerTransferIn(this.value)">
-        <option value="">Select replacement&hellip;</option>
-        ${playerOptions}
-      </select>
-    </div>
-    ${hasHypo ? `
-      ${!affordable ? `<p style="font-size:11px;color:var(--red);margin:8px 0 0;">This costs ${(priceDiff).toFixed(1)}m more than your bank (${fmtMoney(state.team.bank)}) covers -- shown anyway, but you couldn't actually afford it right now.</p>` : ""}
-      <button class="local-btn" style="margin-top:10px;" onclick="clearPlannerTransfer()">Clear hypothetical transfer</button>
-    ` : ""}
-    <p style="font-size:10.5px;color:var(--on-dark-dim);line-height:1.6;margin-top:14px;">
-      Local workspace only &mdash; nothing here is ever submitted to FPL. Best XI/captain is this
-      model's own pick from among your (real or hypothetical) 15 players for the selected
-      gameweek, not a guaranteed lineup.
-    </p>`;
+    ${head}
+    ${plannerTrajectoryBlock(now, tried)}
+    ${tried ? `<p class="small" style="margin-top:10px;">Bringing in ${escapeHtml(coming.web_name)} for ${escapeHtml(out.web_name)} takes ${gws.length} gameweeks from ${sum(now).toFixed(1)} to <b>${sum(tried).toFixed(1)}</b>.</p>` : ""}
+    ${best ? `
+      <h3 class="sheet-h">GW${gw} <small>${best.totalEp.toFixed(1)} expected points, ${best.captain && byId[best.captain.id] ? `${escapeHtml(byId[best.captain.id].web_name)} captain` : "no captain"}</small></h3>
+      ${pitchHtml(best.xi.map(card))}
+      ${benchHtml(best.bench.map(card), "Bench")}` : `<p class="empty">Not enough of this squad has projections to pick a side for GW${gw}.</p>`}
+    <h3 class="sheet-h">Try one transfer</h3>
+    ${pick("planner-out", "Out", "Choose from your squad", real.map(p => ({ ...p, id: p.player_id })), t.outId, "setPlannerTransferOut")}
+    <div style="margin-top:12px;">${pick("planner-in", "In", out ? `Choose a ${escapeHtml(out.position)}` : "Choose a player", (state.players || []).filter(p => !out || p.position === out.position).sort((a, b) => a.web_name.localeCompare(b.web_name)), t.inId, "setPlannerTransferIn")}</div>
+    ${trying && short < -1e-9 ? `<div class="note note-out" style="margin-top:12px;">${icon("alert", 18)}<span>You are £${Math.abs(short).toFixed(1)}m short of affording this with ${fmtMoney(state.team.bank)} in the bank. The line-up above shows it anyway.</span></div>` : ""}
+    <div class="sheet-acts">${t.outId || t.inId ? `<button class="btn" onclick="clearPlannerTransfer()">${icon("undo", 17)}Clear the transfer</button>` : ""}<a class="btn" href="#plan" onclick="state.planView='drafts'">Plan more moves in My drafts</a></div>
+    <p class="fine sheet-end">Kept on this device and never submitted to FPL. The line-up is the engine's pick from these 15 players for that gameweek, not a promise of who will start.</p>`;
+  const again = focused && document.getElementById(focused);
+  if (again) again.focus({ preventScroll: true });
 }
 
 // ---- confidence/risk labels -- deliberately NOT presented as a separate model output. No
@@ -2085,7 +1981,7 @@ function renderDetailBullets(detail) {
   if (!detail || typeof detail !== "object") return "";
   const lines = Object.entries(detail).map(([k, v]) => [k, formatDetailValue(v)]).filter(([, v]) => v !== null);
   if (!lines.length) return "";
-  return lines.map(([k, v]) => `<div class="sl-row"><div class="sl-label">${humanizeKey(k)}</div><div class="sl-value">${v}</div></div>`).join("");
+  return `<div class="rows kv" style="margin-top:16px;">${lines.map(([k, v]) => `<div class="row"><span class="row-main row-t">${humanizeKey(k)}</span><span class="row-v">${v}</span></div>`).join("")}</div>`;
 }
 function explainLinesFallback() {
   return `<p class="small">The full rationale isn't in this snapshot yet. A later run will include it.</p>`;
@@ -2613,13 +2509,7 @@ function forwardPlanWeekRow(entityKey, plan, w, open) {
 
 // The side the engine would play that week: each player's expected points and fixture for that gameweek.
 function forwardPlanWeekBody(entityKey, plan, w) {
-  const gw = w.gameweek, proj = projectionsByElementId(), coming = new Set((w.transfers || []).map(t => t.in)), mine = entityKey === String(state.accountId);
-  const card = p => {
-    const full = state.playersById[p.player_id] || {}, ep = epForElementAtGw(proj, p.player_id, gw);
-    return { name: full.web_name || p.player_name, club: full.team || p.club, pos: full.position, href: p.player_id != null ? `#player-${p.player_id}` : null,
-      arm: p.is_captain ? "C" : p.is_vice ? "V" : "", flag: gw === tickerStartGw() ? playerFlag(p.player_id) : null, cls: coming.has(p.player_name) ? "new" : "",
-      value: ep == null ? null : ep.toFixed(1), fix: weekFixtures(full.team, gw) };
-  };
+  const gw = w.gameweek, coming = new Set((w.transfers || []).map(t => t.in)), mine = entityKey === String(state.accountId), card = p => weekCard(p, gw, coming.has(p.player_name));
   const squad = w.squad || [], bench = squad.filter(p => !p.in_xi), gain = w.chip === "wildcard" && plan.wildcard && plan.wildcard.gameweek === gw ? plan.wildcard.projected_gain : null;
   return `
     <h3>${w.projected_points != null ? `${w.projected_points.toFixed(0)} points expected in GW${gw}` : `GW${gw} line-up`}</h3>
@@ -2630,6 +2520,12 @@ function forwardPlanWeekBody(entityKey, plan, w) {
       ${bench.length ? benchHtml(bench.map(card), w.chip === "bench_boost" ? "Bench, which counts this week" : "Bench") : ""}
       <p class="fine" style="margin-top:10px;">Expected points for each player, before the armband doubles them.${coming.size ? ` <span class="up">\u2191</span> marks a player coming in that week.` : ""}</p>` : `<p class="small">No line-up was published for this week.</p>`}
     ${mine ? `<div class="links">${gw === plan.weeks[0].gameweek ? `<a class="link" href="#home">Why this week's call${icon("right", 14)}</a>` : ""}${w.chip ? `<a class="link" href="#chip-${w.chip}">When to play ${FP_CHIP_LABEL[w.chip] || "it"}${icon("right", 14)}</a>` : ""}</div>` : ""}`;
+}
+function weekCard(p, gw, isNew) {
+  const full = state.playersById[p.player_id] || {}, ep = epForElementAtGw(projectionsByElementId(), p.player_id, gw);
+  return { name: full.web_name || p.player_name, club: full.team || p.club, pos: full.position, href: p.player_id != null ? `#player-${p.player_id}` : null,
+    arm: p.is_captain ? "C" : p.is_vice ? "V" : "", flag: gw === tickerStartGw() ? playerFlag(p.player_id) : null, cls: isNew ? "new" : "",
+    value: ep == null ? null : ep.toFixed(1), fix: weekFixtures(full.team, gw) };
 }
 function heldWildcardNote(plan) {
   const held = !plan.wildcard && plan.wildcard_held_until;
@@ -4103,7 +3999,7 @@ function planDraftsView() {
       <div class="drafts-side">
         ${planMovesBlock(row)}
         ${compared ? `<section class="sec"><div class="sec-head"><h2>How it compares</h2><a class="link" href="#plan-compare">Your drafts${icon("right", 14)}</a></div>
-          <p class="small" style="margin-bottom:12px;">Expected points from ${spanName()}, after any hits.</p>${compared}
+          <p class="small" style="margin-bottom:12px;">Expected points from ${spanName()}, after any hits. The eleven on the pitch, with the captain twice.</p>${compared}
           <div style="margin-top:14px;">${spanPicker()}</div></section>` : ""}
         <p class="fine" style="margin-top:var(--s-5);">Drafts are kept on this device and never submitted to FPL.</p>
       </div>
@@ -4117,8 +4013,8 @@ function planWeekTab(r) {
   const says = [r.chip && CHIP_LABELS[r.chip], r.transferPairs.length && plural(r.transferPairs.length, "transfer"), r.transferCost && `${r.transferCost} point hit`, !r.isValid && "breaks a squad rule", past && "already played"].filter(Boolean).join(", ") || "no changes";
   return `<button class="strip-c ${on ? "on" : ""} ${past ? "past" : ""}" id="plan-tab-${r.gw}" role="tab" aria-selected="${on}" tabindex="${on ? 0 : -1}" onclick="setPlanGw(${r.gw})" aria-label="GW${r.gw}: ${says}${r.hasProjections ? `, ${pts} points expected` : ""}">
       <span class="strip-gw">GW${r.gw}</span>
-      <span class="strip-a ${r.isValid ? (r.chip ? "chip" : "") : "bad"}">${!r.isValid ? icon("alert", 18) : r.chip ? icon(r.chip, 19) : r.transferPairs.length ? `${icon("transfers", 17)}${r.transferPairs.length}` : "&ndash;"}</span>
-      <b>${pts}</b>${r.transferCost ? `<span class="down">\u2212${r.transferCost}</span>` : ""}
+      <span class="strip-a ${r.chip ? "chip" : ""}">${r.chip ? icon(r.chip, 19) : r.transferPairs.length ? `${icon("transfers", 17)}${r.transferPairs.length}` : "&ndash;"}</span>
+      <b>${pts}</b>${r.transferCost || !r.isValid ? `<span class="down">${r.isValid ? "" : icon("alert", 14)}${r.transferCost ? `\u2212${r.transferCost}` : ""}</span>` : ""}
     </button>`;
 }
 function setPlanGw(gw) {
@@ -4179,7 +4075,7 @@ function planMovesBlock(row) {
       <div class="sec-head"><h2>Your moves in GW${gw}</h2></div>
       <div class="rows">${row.transferPairs.map((m, i) => {
         const gone = !had.has(m.outId) && !row.transferPairs.slice(0, i).some(x => x.inId === m.outId);
-        return `<div class="row"><div class="row-main">${swapLine(m.outId, m.inId)}<div class="row-s">${gone ? `<span class="down">${escapeHtml(planName(m.outId))} has already left by then.</span> Undo this one.` : row.hasProjections ? `${signed(gain(m))} points over the next ${gws.length} gameweeks` : "No projections yet"}</div></div><button class="btn btn-sm" onclick="planUndoTransfer(${i})" aria-label="Undo ${escapeHtml(planName(m.outId))} to ${escapeHtml(planName(m.inId))}">${icon("undo", 16)}Undo</button></div>`;
+        return `<div class="row"><div class="row-main">${swapLine(m.outId, m.inId)}<div class="row-s">${gone ? `<span class="down">${escapeHtml(planName(m.outId))} has already left by then.</span> Undo this one.` : row.hasProjections ? `${signed(gain(m))} points over ${gws.length} gameweeks` : "No projections yet"}</div></div><button class="btn btn-sm" onclick="planUndoTransfer(${i})" aria-label="Undo ${escapeHtml(planName(m.outId))} to ${escapeHtml(planName(m.inId))}">${icon("undo", 16)}Undo</button></div>`;
       }).join("")}</div>
     </section>`;
 }
@@ -4390,7 +4286,7 @@ function renderPlanCompareSheet() {
           <span class="row-s">${planSays(t)}. ${planMoney(t.last.bank)} in the bank, squad worth ${fmtMoney(PlannerModel.squadValue(t.last.squad, state.playersById))}</span>${t.scored ? bar(t.points, "you") : ""}</span>
         <span class="row-v">${t.scored ? t.points.toFixed(1) : "&ndash;"}</span>
       </button>`).join("")}
-      ${engine != null ? `<div class="row"><span class="row-main"><span class="row-t">The engine's plan</span><span class="row-s">Added up the same way, for comparison</span>${bar(engine, "")}</span><span class="row-v">${engine.toFixed(1)}</span></div>` : ""}
+      ${engine != null ? `<div class="row"><span class="row-main"><span class="row-t">The engine's plan</span><span class="row-s">Added up the same way as yours, so a little lower than on its own page, which allows for substitutes</span>${bar(engine, "")}</span><span class="row-v">${engine.toFixed(1)}</span></div>` : ""}
     </div>
     ${engine == null && planSpan() > 6 ? `<p class="fine" style="padding-top:8px;">The engine plans six gameweeks ahead, so it isn't in this one.</p>` : ""}
     <h3 class="sheet-h">New draft</h3>
