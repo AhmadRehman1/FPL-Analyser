@@ -117,7 +117,9 @@ def test_a_wildcard_is_never_worth_less_than_standing_still():
     for seed in range(4):
         board = make_board(seed)
         desk = manager.Desk(board, cheap_squad(board), CFG)
-        assert desk.solve({0: "wc"}).value >= desk.solve().value * (1 - CFG.gap)
+        wild = desk.solve({0: "wc"})
+        assert wild.value >= desk.solve().value * (1 - CFG.gap)
+        assert not set(wild.buy) & set(wild.sell)               # nobody is sold and bought back
 
 
 def test_an_awful_squad_wildcards_and_a_free_hit_leaves_it_untouched():
@@ -196,6 +198,44 @@ def test_a_chip_already_advised_for_this_week_is_not_moved_for_next_to_nothing()
     squad.chips_played = {"wc": [4], "tc": [3], "fh": [5]}
     for gw in (17, 18):
         assert manager.decide(board, squad, CFG, standing=manager.Advice(chips={gw: "bb"})).chip_plan == {gw: "bb"}
+
+
+def test_a_transfer_left_over_after_the_last_gameweek_is_worth_nothing():
+    board = make_board(3, weeks=1, gw=38)
+    squad = cheap_squad(board)
+    rows = board.rows(list(squad.paid))
+    ep = np.full_like(board.ep, 0.1)
+    ep[rows] = 4.0
+    new = next(i for i in range(len(ep)) if board.posn[i] == 2 and i not in rows and board.team[i] not in board.team[rows])
+    ep[new], squad.bank = 4.6, 50.0                       # +0.6 in the XI and +0.6 with the armband, in the last gameweek there is
+    d = manager.decide(Board(board.season, 38, board.ids, ep, board.price, board.posn, board.team), squad, CFG, use_chips=False)
+    assert d.buy == [int(board.ids[new])]
+
+
+def test_a_free_hit_keeps_your_own_players_at_their_selling_price():
+    board = make_board(2)
+    squad = cheap_squad(board)
+    squad.paid = {e: p - 1.0 for e, p in squad.paid.items()}       # each has risen £1.0m: he sells for £0.5m less than he costs
+    squad.bank = 0.0
+    desk = manager.Desk(board, squad, CFG)
+    ep = np.where(desk.full.owned, 5.0, 0.0)              # the best Free Hit team is the one he already has
+    fielded, _ = planner.one_week(ep, desk.full, desk.budget, CFG)
+    assert set(fielded) == set(np.flatnonzero(desk.full.owned))
+
+
+def test_four_from_one_club_can_stay_until_the_next_transfer():
+    board = make_board(6)
+    squad = cheap_squad(board)
+    rows, team = board.rows(list(squad.paid)), board.team.copy()
+    team[rows] = 100 + np.arange(15) // 3                 # three from each of five clubs, then one of them moves in January
+    team[rows[0]] = team[rows[14]]
+    moved = Board(board.season, 24, board.ids, board.ep, board.price, board.posn, team)
+    desk = manager.Desk(moved, squad, CFG)
+    hold = desk.solve(transfers_now=0)
+    assert hold is not None and not len(hold.buy)         # FPL: "the squad can remain as it is"
+    assert desk.solve({0: "fh"}) is not None
+    after = moved.team[moved.rows(list(manager.decide(moved, squad, CFG, use_chips=False).after.paid))]
+    assert np.unique(after, return_counts=True)[1].max() <= 3     # "back under the limit when making their next transfer"
 
 
 def test_walk_follows_from_the_first_decision():

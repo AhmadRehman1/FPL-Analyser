@@ -143,10 +143,12 @@ class Desk:
     """A squad's planning problem, cut down to the players that matter. Each question is solved once."""
 
     def __init__(self, board: Board, squad: Squad, cfg: Settings) -> None:
+        self.weeks = min(cfg.horizon, board.ep.shape[1], rules.LAST_GW - board.gw + 1)
+        if board.gw + self.weeks > rules.LAST_GW:       # the plan ends with the season: a transfer saved past it is worth nothing
+            cfg = replace(cfg, ft_value=0.0)
         self.board, self.squad, self.cfg = board, squad, cfg
         self._solved: dict[tuple, planner.Plan | None] = {}
         self.full, self.sell_prices = problem(board, squad)
-        self.weeks = min(cfg.horizon, board.ep.shape[1], rules.LAST_GW - board.gw + 1)
         value = planner.horizon_value(board.ep[:, :self.weeks], cfg.decay)
         self.k = planner.shortlist(self.full, value)
         self.small = self.full.subset(self.k, self.weeks)

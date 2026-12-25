@@ -256,9 +256,10 @@ class Writer:
 
     def decision(self, plan: dict, entry: Entry) -> dict:
         d: Decision = plan["_"]["decision"]
+        planned = [r for r in plan["transfer_recommendations"] if r["in_plan"]]
         swaps = [{"out_player_uid": self.uid[r["player_out_id"]], "in_player_uid": self.uid[r["player_in_id"]],
-                  "out_name": r["player_out"], "in_name": r["player_in"], "delta_ep": r["net"], "reason": self._why(r)}
-                 for r in plan["transfer_recommendations"] if r["in_plan"]]
+                  "out_name": r["player_out"], "in_name": r["player_in"], "delta_ep": r["net"],
+                  "reason": self._why(r, self._pays_for(r, planned, entry.squad))} for r in planned]
         action, display = self.label(d)
         lift = d.chip_values[d.chip]["now"] if d.chip else sum(s["delta_ep"] for s in swaps)
         alternatives = [r for r in plan["transfer_recommendations"] if not r["in_plan"]]
@@ -283,14 +284,25 @@ class Writer:
         first = self.pairs(d)[0]
         return f"transfer_in:{self.uid[first[0]]}->{self.uid[first[1]]}", moves
 
-    def _why(self, rec: dict) -> str:
-        """One plain sentence on what drives a move."""
+    def _pays_for(self, rec: dict, planned: list[dict], squad: Squad) -> list[str]:
+        """The players this week's other moves couldn't afford without the money this one frees."""
+        spare = [rules.selling_price(self.info.price[r["player_out_id"]], squad.paid[r["player_out_id"]]) - self.info.price[r["player_in_id"]]
+                 for r in planned]
+        freed = spare[planned.index(rec)]
+        if freed <= 0 or squad.bank + sum(spare) - freed > -0.01:
+            return []
+        return [r["player_in"] for s, r in sorted(zip(spare, planned), key=lambda x: x[0]) if s < 0]
+
+    def _why(self, rec: dict, pays_for: list[str] | None = None) -> str:
+        """What drives a move, in a plain sentence or two."""
         out, new = rec["player_out_id"], rec["player_in_id"]
         news, weeks = self.info.news[out], min(5, len(self.gws))
         a, b = float(self.ep.loc[new].iloc[:weeks].sum()), float(self.ep.loc[out].iloc[:weeks].sum())
         lead = f"{self.name[out]} is flagged ({news[0].lower() + news[1:]}). " if self.info.flag[out] < 0 and news else ""
         freed = self.info.price[out] - self.info.price[new]
-        if not lead and freed >= 0.5 and a - b < 2:
+        if pays_for:
+            lead += f"Frees £{freed:.1f}m to pay for {' and '.join(pays_for)}. "
+        elif not lead and freed >= 0.5 and a - b < 2:
             lead = f"Frees £{freed:.1f}m for the rest of the plan. "
         return f"{lead}Projected {a:.1f} points over the next {weeks} gameweeks against {b:.1f}"
 
@@ -418,7 +430,7 @@ class Writer:
         rows = []
         for d in steps:
             pairs = self.pairs(d)
-            moves = [{"out": self.name[o], "in": self.name[i], "net": round(float((self.ep.loc[i] - self.ep.loc[o])[d.gw:].sum()), 1)}
+            moves = [{"out": self.name[o], "in": self.name[i], "net": round(float((self.ep.loc[i] - self.ep.loc[o]).loc[d.gw:].sum()), 1)}
                      for o, i in pairs]
             text = ", ".join(f"{m['out']} → {m['in']}" for m in moves)
             chip = rules.CHIP_NAMES[d.chip] if d.chip else None

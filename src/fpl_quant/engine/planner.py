@@ -137,7 +137,8 @@ def solve(p: Problem, cfg: Settings = Settings(), *, chips: dict[int, str] | Non
     squad, xi, cap, buy, sell = (lambda t, k=k: (5 * t + k) * n + i for k in range(5))
     ft, hits = 5 * n * weeks, 5 * n * weeks + weeks + 1
     bank = hits + weeks
-    cost, low, high, integer = np.zeros(width), np.zeros(width), np.ones(width), np.zeros(width)
+    any_move = width                # one more, at the end: 1 if there is any transfer this week
+    cost, low, high, integer = np.zeros(width + 1), np.zeros(width + 1), np.ones(width + 1), np.r_[np.zeros(width), 1]
     rows = _Rows()
 
     for t in range(weeks):
@@ -151,13 +152,19 @@ def solve(p: Problem, cfg: Settings = Settings(), *, chips: dict[int, str] | Non
         rows.add(4, [(p.posn, xi(t), 1)], XI_MIN, XI_MAX)
         rows.add(1, [(zero, xi(t), 1)], 11, 11)
         rows.add(1, [(zero, cap(t), 1)], 1, 1)
-        rows.add(len(club), [(club_row, squad(t), 1)], 0, 3)
+        over = np.maximum(np.bincount(club_row, owned) - 3, 0)
+        if t == 0 and over.any():   # a real-life move left four from one club, which is allowed until the next transfer
+            rows.add(len(club), [(club_row, squad(0), 1), (np.arange(len(club)), np.full(len(club), any_move), over)], 0, 3 + over)
+            rows.add(1, [(zero, buy(0), 1), (np.zeros(1, int), np.array([any_move]), -15)], -np.inf, 0)
+        else:
+            rows.add(len(club), [(club_row, squad(t), 1)], 0, 3)
         rows.add(n, [(i, xi(t), 1), (i, squad(t), -1)], -np.inf, 0)
         rows.add(n, [(i, cap(t), 1), (i, xi(t), -1)], -np.inf, 0)
         high[bank + t] = 400
         high[ft + t + 1], high[hits + t] = p.max_ft, cfg.max_hits
         if t == 0:
             low[ft] = high[ft] = p.ft
+            high[buy(0)[owned > 0]] = 0     # with free transfers, selling a player and buying him back would cost nothing
         one = np.zeros(1, int)
         if fresh and t == 0:
             rows.add(n, [(i, squad(0), 1), (i, buy(0), -1)], 0, 0)
@@ -194,7 +201,7 @@ def solve(p: Problem, cfg: Settings = Settings(), *, chips: dict[int, str] | Non
             high[move] = 0
             low[move[chosen]] = high[move[chosen]] = 1
     cost[ft + weeks] -= cfg.ft_value * cfg.decay ** (weeks - 1)
-    res = milp(cost, constraints=rows.build(width), integrality=integer, bounds=Bounds(low, high),
+    res = milp(cost, constraints=rows.build(width + 1), integrality=integer, bounds=Bounds(low, high),
                options={"time_limit": cfg.time_limit, "mip_rel_gap": cfg.gap})
     if res.x is None:
         return None
@@ -209,7 +216,8 @@ def solve(p: Problem, cfg: Settings = Settings(), *, chips: dict[int, str] | Non
 
 def one_week(ep: np.ndarray, p: Problem, budget: float, cfg: Settings = Settings()) -> tuple[np.ndarray, float]:
     """The best squad for a single week (a Free Hit): its row indices and its XI + captain points."""
-    single = Problem(ep[:, None], p.price, p.posn, p.team, budget=budget)
+    price = p.price if p.owned is None or p.sell is None else np.where(p.owned, p.sell, p.price)    # keeping your own player costs what he'd fetch
+    single = Problem(ep[:, None], price, p.posn, p.team, budget=budget)
     k = shortlist(single, ep, sizes=(6, 20, 24, 14))
     plan = solve(single.subset(k), Settings(1, 1.0, 0.0, 0, cfg.bench, 1, cfg.gap, cfg.time_limit))
     if plan is None:

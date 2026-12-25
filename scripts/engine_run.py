@@ -45,17 +45,16 @@ def read(path: Path) -> dict | None:
 
 
 def plan_manager(week: live.Week, entry_id: int, label: str, out: Path) -> dict:
-    """Everything for one manager: their feeds, their forward plan and fixture swing for the shared files, and a log line."""
+    """Everything for one manager: their feeds, their fixture swing for the shared roadmap, and a log line."""
     writer = feeds.Writer(week)
     entry = live.fetch_entry(entry_id, week)
     standing = {p: feeds.published_advice(read(out / f"dashboard/real_squad_{entry_id}{p}.json"), week.gw) for p in ("", "_attack")}
     plan = writer.plan(entry, label, standing=standing[""])
     d = plan["_"]["decision"]
-    forward = writer.forward(str(entry_id), entry.name, d, entry_id, entry.current_gw)
     files = {
         f"dashboard/real_squad_{entry_id}.json": plan,
         f"dashboard/real_squad_{entry_id}_attack.json": writer.plan(entry, label, posture="attack", standing=standing["_attack"]),
-        f"forward_plan/{entry_id}.json": forward,
+        f"forward_plan/{entry_id}.json": writer.forward(str(entry_id), entry.name, d, entry_id, entry.current_gw),
         f"decision_log/{entry_id}_{feeds.app_season(week.season)}_gw{week.gw}.json": record.advice(writer, entry, d),
     }
     for name, payload in (("decision", writer.decision(plan, entry)), ("squad_grade", writer.grade(entry, plan)),
@@ -63,13 +62,13 @@ def plan_manager(week: live.Week, entry_id: int, label: str, out: Path) -> dict:
         files[f"dashboard/{name}_{entry_id}_latest.json"] = payload
         files[f"dashboard/{name}_{entry_id}_{week.gw}_{writer.asof}.json"] = payload      # the dated copy is the record
     return {
-        "files": files, "forward": forward, "swing": writer.fixture_swing(entry, label, plan),
+        "files": files, "swing": writer.fixture_swing(entry, label, plan),
         "line": f"[{entry.name}] GW{week.gw}: {writer.label(d)[1]} | captain {writer.name[d.captain]} | "
                 f"{d.expected:.1f} projected | chips {plan['chip_plan']}",
     }
 
 
-def plan_model_team(writer: feeds.Writer, out: Path) -> tuple[dict, str]:
+def plan_model_team(writer: feeds.Writer, out: Path) -> str:
     """Score the model's own team, commit its next decision, and write its feeds."""
     state = ledger.load(LEDGER)
     ledger.settle(state, writer.week.current)
@@ -77,7 +76,7 @@ def plan_model_team(writer: feeds.Writer, out: Path) -> tuple[dict, str]:
     ledger.save(out / "model_team" / "state.json", state)
     forward = writer.forward("model_team", ledger.LABEL, decision, None, max(writer.week.current.finished_gws, default=0))
     write(out, {"dashboard/app_model_team.json": ledger.summary(state, writer), "forward_plan/model_team.json": forward})
-    return forward, f"[model team] GW{row['gameweek']}: {row['action']}: {row['action_detail']} | {row['projected_points']} projected"
+    return f"[model team] GW{row['gameweek']}: {row['action']}: {row['action_detail']} | {row['projected_points']} projected"
 
 
 def main() -> None:
@@ -107,12 +106,11 @@ def main() -> None:
           f"({time.time() - started:.0f}s)", flush=True)
 
     entries = [e.partition(":") for e in a.entries or TRACKED]
-    failed, plans, swings = [], {}, []
+    failed, swings = [], []
     with concurrent.futures.ProcessPoolExecutor(min(len(entries) + 1, os.cpu_count() or 1)) as pool:
         jobs = {pool.submit(plan_manager, week, int(i), label or f"Manager {i}", a.out): i for i, _, label in entries}
         if not a.only_entries:
-            plans["model_team"], line = plan_model_team(writer, a.out)
-            print(line, flush=True)
+            print(plan_model_team(writer, a.out), flush=True)
             projections = writer.projections()
             write(a.out, {"dashboard/projections_latest.json": projections, f"dashboard/projections_{writer.asof}.json": projections})
         for job in concurrent.futures.as_completed(jobs):
@@ -124,7 +122,6 @@ def main() -> None:
                 print(f"::error::engine: entry {entry_id} failed: {type(e).__name__}: {e}", flush=True)
                 continue
             write(a.out, done["files"])
-            plans[entry_id] = done["forward"]
             swings.append(done["swing"])
             print(done["line"], flush=True)
     if not a.only_entries:
@@ -132,11 +129,10 @@ def main() -> None:
         print(f"[record] scored {scored} logged decisions", flush=True)
         write(a.out, {"dashboard/app_track_record.json": record.track_record(a.out / "decision_log", writer),
                       "dashboard/chip_timing_roadmap.json": writer.roadmap(sorted(swings, key=lambda x: x["entry_id"]))})
-    shared = a.out / "forward_plan" / "forward_plan_latest.json"
-    entities = (read(shared) or {}).get("entities", {})
+    each = sorted(p for p in (a.out / "forward_plan").glob("*.json") if p.stem != "forward_plan_latest")
     write(a.out, {"forward_plan/forward_plan_latest.json": {
         "generated_at": feeds.timestamp(), "target_season": feeds.app_season(week.season), "engine": feeds.ENGINE,
-        "entities": {**entities, **plans}}})
+        "entities": {p.stem: plan for p in each if (plan := read(p))}}})
     print(f"[engine] done in {time.time() - started:.0f}s", flush=True)
     if failed:
         raise SystemExit(1)

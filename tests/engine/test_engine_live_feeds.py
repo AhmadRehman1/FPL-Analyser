@@ -1,5 +1,6 @@
 """The weekly run: reading real managers, writing the app's feeds, and the model team's ledger. No network."""
 
+import copy
 import json
 
 import numpy as np
@@ -237,12 +238,29 @@ def test_other_manager_feeds(writer, entry):
     assert scenarios["armband_what_ifs"][0]["delta_ep"] < 0
 
 
+def test_a_move_that_funds_another_says_so(writer, entry):
+    w, mids = copy.copy(writer), [int(e) for e in writer.info.index if writer.info.posn[e] == 2]
+    sell, buy = [e for e in mids if e in entry.squad.paid][:2], [e for e in mids if e not in entry.squad.paid][:2]
+    w.info = writer.info.copy()
+    w.info.loc[[*sell, *buy], "price"] = [9.5, 4.0, 6.8, 5.8]           # the first swap is what buys the second player
+    planned = [{"player_out_id": o, "player_in_id": i, "player_in": w.name[i]} for o, i in zip(sell, buy)]
+    squad = Squad({sell[0]: 9.5, sell[1]: 4.0}, bank=0.4)
+    assert w._pays_for(planned[0], planned, squad) == [w.name[buy[1]]] and w._pays_for(planned[1], planned, squad) == []
+    assert f"to pay for {w.name[buy[1]]}" in w._why(planned[0], [w.name[buy[1]]])
+    squad.bank = 2.0                                                    # now it's affordable either way
+    assert w._pays_for(planned[0], planned, squad) == []
+
+
 def test_forward_plan_starts_with_this_weeks_decision(writer, entry):
     d = manager.decide(writer.board, entry.squad, QUICK)
     f = writer.forward("42", "Mine", d, 42, 5, weeks=3)
     no_nans(f)
     assert [w["gameweek"] for w in f["weeks"]] == [6, 7, 8] and f["weeks"][0]["captain"] == writer.name[d.captain]
     assert f["total_projected_points"] == pytest.approx(sum(w["projected_points"] for w in f["weeks"]), abs=0.05)
+    ids = {n: e for e, n in writer.name.items()}
+    for w in f["weeks"]:                        # a move is worth the difference from its own week on
+        for m in w["transfers"]:
+            assert m["net"] == pytest.approx(sum(writer.points(ids[m["in"]], g) - writer.points(ids[m["out"]], g) for g in writer.gws if g >= w["gameweek"]), abs=0.06)
 
 
 def test_attack_posture_still_returns_a_legal_plan(writer, entry):
