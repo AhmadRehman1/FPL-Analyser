@@ -181,10 +181,10 @@ _TEAMS = [
 
 def test_build_live_fixture_rows_only_started_fixtures():
     fixtures = [
-        {"id": 100, "team_h": 1, "team_a": 2, "started": True, "finished": False, "minute": 34,
+        {"id": 100, "team_h": 1, "team_a": 2, "started": True, "finished": False, "minutes": 34,
          "team_h_score": 1, "team_a_score": 0, "kickoff_time": "2026-08-24T15:00:00Z"},
-        {"id": 101, "team_h": 3, "team_a": 1, "started": False, "finished": False, "minute": None},
-        {"id": 102, "team_h": 2, "team_a": 3, "started": True, "finished": True, "minute": 90,
+        {"id": 101, "team_h": 3, "team_a": 1, "started": False, "finished": False, "minutes": 0},
+        {"id": 102, "team_h": 2, "team_a": 3, "started": True, "finished": True, "minutes": 90,
          "team_h_score": 2, "team_a_score": 2, "kickoff_time": "2026-08-24T17:30:00Z"},
     ]
     rows = lt.build_live_fixture_rows(fixtures, {"teams": _TEAMS})

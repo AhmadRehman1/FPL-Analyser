@@ -150,7 +150,7 @@ def estimate_live_rank(your_points: int, sample_points: list[int], total_players
 def build_live_fixture_rows(fixtures: list[dict], bootstrap: dict) -> list[dict]:
     """One row per fixture that has kicked off in the current gameweek, with the live score
     from FPL's own team_h_score/team_a_score. Pure read of fixture + bootstrap-static team
-    fields -- started/finished/minute are FPL's own, never inferred."""
+    fields -- started/finished/minutes are FPL's own, never inferred."""
     teams_by_id = {t.get("id"): t for t in bootstrap.get("teams", [])}
     rows: list[dict] = []
     for f in fixtures:
@@ -161,7 +161,7 @@ def build_live_fixture_rows(fixtures: list[dict], bootstrap: dict) -> list[dict]
         rows.append({
             "id": f.get("id"),
             "kickoff": f.get("kickoff_time"),
-            "minute": f.get("minute"),
+            "minute": f.get("minutes"),
             "started": bool(f.get("started")),
             "finished": bool(f.get("finished")),
             "home": {"short_name": home.get("short_name"), "name": home.get("name"), "score": f.get("team_h_score")},
