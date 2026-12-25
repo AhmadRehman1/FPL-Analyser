@@ -203,6 +203,38 @@
   /* ==== TRANSFERS ==== */
 
   /* ==== PLAN ==== */
+  .plan-views{max-width:420px;margin-bottom:var(--s-4);}
+  .risk-h{display:flex;align-items:center;justify-content:space-between;gap:12px;} .risk-h .seg{flex:0 0 212px;}
+  .risk .small{margin-top:6px;} .risk .rows,.risk .note{margin-top:12px;} .risk .row-v span{display:block;}
+
+  .plan-sum{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding-bottom:14px;} .plan-sum p{margin-top:6px;} .plan-sum .stat{flex-shrink:0;padding:0;text-align:right;}
+
+  /* The plan as a route, one stop per gameweek. Dashed, because only this week is a recommendation. */
+  .weeks{border-top:1px solid var(--line);}
+  .week{border-bottom:1px solid var(--line);}
+  .week-h{position:relative;display:grid;grid-template-columns:46px 26px minmax(0,1fr) auto;gap:0 12px;align-items:start;width:100%;min-height:68px;padding:12px 0;line-height:1.3;}
+  .week-h::before{content:"";position:absolute;left:70px;top:0;bottom:-1px;border-left:2px dashed var(--line-2);}
+  .week:first-child .week-h::before{top:20px;} .week:last-child .week-h::before{bottom:auto;height:20px;} .week.open .week-h::before{bottom:0;}
+  .week-gw{padding-top:3px;} .week-gw b{font-weight:760;} .week-gw small{display:block;font-size:var(--t-1);color:var(--ink-3);white-space:nowrap;}
+  .week .strip-a{position:relative;background:var(--sunk);box-shadow:0 0 0 3px var(--page);} .week .strip-a.chip{background:var(--hot-fill);}
+  .week-do{display:grid;gap:4px;padding-top:3px;} .week-do b{font-weight:700;}
+  .week-swap{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;font-weight:620;font-stretch:88%;} .week-swap span{display:inline-flex;align-items:center;gap:6px;} .week-swap .i{color:var(--ink-3);}
+  .week-pts{display:flex;flex-direction:column;align-items:flex-end;gap:4px;padding-top:1px;font-size:var(--t-4);font-weight:760;font-variant-numeric:tabular-nums;}
+  .week-pts .i{color:var(--ink-3);transition:transform .2s var(--ease);} .week.open .week-pts .i{transform:rotate(180deg);}
+  .week-body{display:none;padding:4px 0 var(--s-5);} .week.open .week-body{display:block;}
+  .week-body>h3{font-size:var(--t-4);font-weight:740;} .week-body .pitch{margin-top:var(--s-4);} .week-body .links{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:4px;}
+  .week-body .pl .fd{min-width:0;margin-top:1px;}
+  /* the "in" arrow sits on the shirt here, so a new player's name isn't cut to make room for it */
+  .week-body .pl.new .pl-n::before{content:none;} .week-body .pl.new .pl-kit::after{content:"\2191";position:absolute;left:-9px;bottom:0;width:17px;border-radius:5px;background:var(--in-fill);color:var(--page);font-size:var(--t-1);font-weight:800;line-height:17px;text-align:center;}
+  @media (hover:hover){ .week-h:hover .week-pts,.week-h:hover .week-gw b{text-decoration:underline;text-underline-offset:.16em;} }
+  .plan-spent{border-top:0;} .plan-spent .row{color:var(--ink-2);} .plan-spent .row-t{font-weight:550;}
+  @media (min-width:1080px){
+    /* the route on the left, the open week's line-up beside it */
+    .plan-engine{position:relative;min-height:900px;} .plan-engine>*{max-width:440px;}
+    .plan-engine .week-body{position:absolute;top:0;left:496px;right:0;padding:0;}
+    .plan-engine .week-pts .i,.plan-engine .week.open .week-pts .i{transform:rotate(-90deg);} .plan-engine .week.open .week-pts .i{color:var(--ink);stroke-width:2.6;}
+    .plan-engine .week.open .week-h{background:var(--sunk);box-shadow:-12px 0 0 var(--sunk),12px 0 0 var(--sunk);} .plan-engine .week.open .week-h::before{bottom:-1px;} .plan-engine .week.open .strip-a{box-shadow:0 0 0 3px var(--sunk);} .plan-engine .week.open .strip-a:not(.chip){background:var(--ink);color:var(--page);}
+  }
 
   /* ==== FIXTURES ==== */
 
@@ -769,33 +801,29 @@ function activeRealSquad() {
   return p === "balanced" ? state.realSquad : state[POSTURE_VARIANT[p]];
 }
 
-// The Plan-tab control. A 2-position segmented toggle. Shows what the setting actually changes, and -- when Attack is on -- the attack plan's own captain
-// + chip call inline, so the effect is visible right here, not just implied.
+// Which of the engine's two styles this team plays by. With Attack rank on, it says what that changes this week,
+// so the setting never looks as if it did nothing.
 function riskPostureCard() {
-  const cur = riskPosture();
-  const balRs = state.realSquad;
-  const chipRec = rs => rs && rs.chip_evaluations && rs.chip_evaluations.find(c => c.recommended);
-  const seg = (key, label) => {
-    const have = key === "balanced" || !!state[POSTURE_VARIANT[key]];
-    return `<button class="${cur === key ? "active" : ""}" aria-pressed="${cur === key}" onclick="setRiskPosture('${key}')" ${have ? "" : "disabled title='Not published yet — the pipeline will produce it on the next scheduled run'"}>${label}</button>`;
-  };
-  const varRs = cur !== "balanced" ? state[POSTURE_VARIANT[cur]] : null;
+  const cur = riskPosture(), balanced = state.realSquad, variant = cur !== "balanced" ? state[POSTURE_VARIANT[cur]] : null;
+  const choice = key => `<button class="${cur === key ? "on" : ""}" aria-pressed="${cur === key}" onclick="setRiskPosture('${key}')" ${key === "balanced" || state[POSTURE_VARIANT[key]] ? "" : "disabled"}>${RISK_POSTURES[key].label}</button>`;
+  const captain = rs => (rs && rs.captain_recommendation && rs.captain_recommendation.recommended_name) || "No captain yet";
+  const chip = rs => { const c = ((rs && rs.chip_evaluations) || []).find(x => x.recommended); return c ? CHIP_LABELS[c.chip_type] || c.chip_type : "No chip"; };
+  const moves = rs => movesNow(rs).map(r => `${r.player_out} \u2192 ${r.player_in}`), now = moves(variant), was = moves(balanced);
+  const only = (a, b) => a.filter(m => !b.includes(m)), parts = [
+    ["Captain", [captain(variant)], [captain(balanced)], `${captain(variant)} as captain`],
+    ["Chip", [chip(variant)], [chip(balanced)], chip(variant).replace("No chip", "no chip")],
+    ["Transfers", only(now, was), only(was, now), now.length ? "the same transfers" : "the same hold"],
+  ].map(([label, a, b, same]) => ({ label, a, b, same: a.join() === b.join() ? escapeHtml(same) : "" }));
+  const kept = parts.filter(p => p.same).map(p => p.same), changed = parts.filter(p => !p.same);
+  const list = (names) => (names.length ? names : ["Hold"]).map(n => `<span>${escapeHtml(n)}</span>`).join("");
   return `
-    <div class="card" style="margin-bottom:14px;">
-      <div class="card-title" style="margin-bottom:2px;">Risk &middot; this team</div>
-      <p style="font-size:10.5px;color:var(--ink-dim2);margin:0 0 10px;">Applies to the captain pick, transfer plan, chip-squad previews and from-scratch builds shown across the app for this account.</p>
-      <div class="risk-seg" role="group" aria-label="Risk posture">
-        ${seg("balanced", "Balanced")}${seg("attack", "Attack rank")}
-      </div>
-      <p class="explain-line" style="margin:10px 0 0;">${RISK_POSTURES[cur].blurb}</p>
-      ${cur !== "balanced" && !varRs ? `<p class="explain-line" style="margin:6px 0 0;color:var(--amber);">The ${RISK_POSTURES[cur].label} plan hasn't been published yet — showing Balanced until the next scheduled run.</p>` : ""}
-      ${cur !== "balanced" && varRs ? `
-        <div class="stat-list" style="margin-top:10px;">
-          <div class="sl-row"><div class="sl-label">Captain</div><div class="sl-value">${varRs.captain_recommendation ? escapeHtml(varRs.captain_recommendation.recommended_name) : "&mdash;"}${balRs && balRs.captain_recommendation && varRs.captain_recommendation && balRs.captain_recommendation.recommended_name !== varRs.captain_recommendation.recommended_name ? ` <span style="color:var(--ink-dim2);font-weight:500;">(vs ${escapeHtml(balRs.captain_recommendation.recommended_name)})</span>` : ""}</div></div>
-          <div class="sl-row"><div class="sl-label">Chip</div><div class="sl-value">${chipRec(varRs) ? CHIP_LABELS[chipRec(varRs).chip_type] || chipRec(varRs).chip_type : "None this week"}</div></div>
-          <div class="sl-row"><div class="sl-label">Top transfer</div><div class="sl-value" style="font-size:11px;">${varRs.transfer_recommendations && varRs.transfer_recommendations[0] ? escapeHtml(varRs.transfer_recommendations[0].player_out + " → " + varRs.transfer_recommendations[0].player_in) : "Hold"}</div></div>
-        </div>` : ""}
-    </div>`;
+    <section class="risk">
+      <div class="risk-h"><h2 class="h3">Risk</h2><div class="seg" role="group" aria-label="Risk">${choice("balanced")}${choice("attack")}</div></div>
+      <p class="small">${RISK_POSTURES[cur].blurb}${cur === "balanced" && !state.realSquadAttack ? " Attack rank isn't published for this team yet." : ""}</p>
+      ${cur !== "balanced" && !variant ? `<div class="note note-hot">${icon("info", 18)}<span>The ${RISK_POSTURES[cur].label} plan hasn't been published yet, so you are seeing Balanced until the next run.</span></div>` : ""}
+      ${variant ? `<p class="small">${kept.length ? `This week it keeps ${listOf(kept)}.` : ""}${changed.length ? " It changes:" : " So the call is the same either way."}</p>
+        ${changed.length ? `<div class="rows kv">${changed.map(p => `<div class="row"><span class="row-main row-t">${p.label}</span><span class="row-v">${list(p.a)}</span></div><div class="row"><span class="row-main row-t">Balanced has</span><span class="row-v soft">${list(p.b)}</span></div>`).join("")}</div>` : ""}` : ""}
+    </section>`;
 }
 
 // ============================================================
@@ -2532,60 +2560,96 @@ function forwardPlanCard(entityKey) {
     </section>`;
 }
 
-function forwardPlanWeekRow(w) {
-  const isChip = !!w.chip;
-  const hasSquad = w.squad && w.squad.length;
-  const tag = isChip
-    ? `<span style="display:inline-block;background:oklch(0.9 0.1 30);color:oklch(0.38 0.15 30);font-weight:700;font-size:10px;border-radius:5px;padding:1px 6px;">${FP_CHIP_LABEL[w.chip] || w.chip}</span>`
-    : w.action === "transfer" ? `<span style="color:var(--on-dark-dim);font-size:10px;font-weight:600;">TRANSFER</span>` : "";
+function forwardPlanSummary(plan) {
   return `
-    <div class="fp-week" style="border-bottom:1px solid oklch(1 0 0 / 0.08);padding:9px 0;">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">
-        <span style="font-weight:700;font-size:12px;color:var(--on-dark);">GW${w.gameweek}</span>
-        <span style="flex:1;font-size:11.5px;color:var(--on-dark-dim);text-align:left;">${escapeHtml(w.summary)}</span>
-        ${tag}
-      </div>
-      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:3px;">
-        <span style="font-size:10.5px;color:var(--on-dark-dim);">${w.captain ? `C: ${escapeHtml(w.captain)}` : ""}</span>
-        <span style="font-size:10.5px;color:var(--on-dark-dim);">${w.projected_points != null ? `${w.projected_points.toFixed(1)} pts` : ""}${w.band ? ` <span style="opacity:0.6;">[${w.band[0].toFixed(0)}&ndash;${w.band[1].toFixed(0)}]</span>` : ""}</span>
-      </div>
-      ${hasSquad ? `
-        <button class="local-btn" style="margin:6px 0 2px;font-size:10.5px;padding:4px 8px;" onclick="this.nextElementSibling.hidden = !this.nextElementSibling.hidden">Show / hide this week's team</button>
-        <div hidden style="margin-top:6px;">${chipPreviewSquadBlock(w.chip || "plan", w.squad)}</div>` : ""}
+    <div class="plan-sum">
+      <div><h2>The plan to GW${plan.end_gameweek}</h2><p class="small">Only this week is a recommendation; the rest shows where it is heading.</p></div>
+      ${stat("points expected", plan.total_projected_points.toFixed(0))}
     </div>`;
 }
 
+// One stop per gameweek, one open at a time: the last one tapped, else `start`.
+function forwardPlanWeeks(entityKey, plan, start) {
+  const picked = (state.planWeek || {})[entityKey], open = picked === undefined ? start : picked;
+  return `<ol class="weeks" style="--n:${plan.weeks.length};">${plan.weeks.map(w => forwardPlanWeekRow(entityKey, plan, w, w.gameweek === open)).join("")}</ol>`;
+}
+
+function forwardPlanWeekRow(entityKey, plan, w, open) {
+  const chip = w.chip && (FP_CHIP_LABEL[w.chip] || w.chip), rebuild = w.chip === "wildcard" || w.chip === "free_hit";
+  const moves = rebuild ? [] : w.transfers || [], deadline = ((state.fixtures || []).find(g => g.gameweek === w.gameweek) || {}).deadline_time;
+  const who = name => `${kit((state.playersById[playerIdByName(name)] || {}).team, 19)}${escapeHtml(name)}`;
+  return `
+    <li class="week ${open ? "open" : ""}">
+      <button class="week-h" aria-expanded="${!!open}" onclick="toggleForwardWeek(this, '${entityKey}', ${w.gameweek})">
+        <span class="week-gw"><b>GW${w.gameweek}</b>${deadline ? `<small>${fmtTime(deadline, { day: "numeric", month: "short" })}</small>` : ""}</span>
+        <span class="strip-a ${chip ? "chip" : ""}">${chip ? icon(w.chip, 19) : moves.length ? icon("transfers", 17) : "&ndash;"}</span>
+        <span class="week-do">
+          ${chip ? `<b>${chip}</b>` : ""}
+          ${moves.length ? moves.map(m => `<span class="week-swap"><span>${who(m.out)}</span><span>${icon("arrow-right", 13, "out, in:")}${who(m.in)}</span></span>`).join("") : `<span class="${chip ? "row-s" : ""}">${chip ? escapeHtml(w.summary) : `<b>${escapeHtml(w.summary)}</b>`}</span>`}
+          ${w.captain ? `<span class="row-s">Captain ${escapeHtml(w.captain)}</span>` : ""}
+        </span>
+        <span class="week-pts"><span>${w.projected_points != null ? `${w.projected_points.toFixed(0)}<span class="sr-only"> points expected</span>` : "&ndash;"}</span>${icon("down", 16)}</span>
+      </button>
+      <div class="week-body">${open ? forwardPlanWeekBody(entityKey, plan, w) : ""}</div>
+    </li>`;
+}
+
+// The side the engine would play that week: each player's expected points and fixture for that gameweek.
+function forwardPlanWeekBody(entityKey, plan, w) {
+  const gw = w.gameweek, proj = projectionsByElementId(), coming = new Set((w.transfers || []).map(t => t.in)), mine = entityKey === String(state.accountId);
+  const card = p => {
+    const full = state.playersById[p.player_id] || {}, ep = epForElementAtGw(proj, p.player_id, gw);
+    return { name: full.web_name || p.player_name, club: full.team || p.club, pos: full.position, href: p.player_id != null ? `#player-${p.player_id}` : null,
+      arm: p.is_captain ? "C" : p.is_vice ? "V" : "", flag: gw === tickerStartGw() ? playerFlag(p.player_id) : null, cls: coming.has(p.player_name) ? "new" : "",
+      value: ep == null ? null : ep.toFixed(1), fix: weekFixtures(full.team, gw) };
+  };
+  const squad = w.squad || [], bench = squad.filter(p => !p.in_xi), gain = w.chip === "wildcard" && plan.wildcard && plan.wildcard.gameweek === gw ? plan.wildcard.projected_gain : null;
+  return `
+    <h3>${w.projected_points != null ? `${w.projected_points.toFixed(0)} points expected in GW${gw}` : `GW${gw} line-up`}</h3>
+    ${gain != null ? `<p class="small">Playing the Wildcard here is worth about <b>${signed(gain)}</b> points over keeping it.</p>` : ""}
+    ${w.band ? rangeBar(w.projected_points, w.band) : ""}
+    ${squad.length ? `
+      ${pitchHtml(squad.filter(p => p.in_xi).map(card))}
+      ${bench.length ? benchHtml(bench.map(card), w.chip === "bench_boost" ? "Bench, which counts this week" : "Bench") : ""}
+      <p class="fine" style="margin-top:10px;">Expected points for each player, before the armband doubles them.${coming.size ? ` <span class="up">\u2191</span> marks a player coming in that week.` : ""}</p>` : `<p class="small">No line-up was published for this week.</p>`}
+    ${mine ? `<div class="links">${gw === plan.weeks[0].gameweek ? `<a class="link" href="#home">Why this week's call${icon("right", 14)}</a>` : ""}${w.chip ? `<a class="link" href="#chip-${w.chip}">When to play ${FP_CHIP_LABEL[w.chip] || "it"}${icon("right", 14)}</a>` : ""}</div>` : ""}`;
+}
+function heldWildcardNote(plan) {
+  const held = !plan.wildcard && plan.wildcard_held_until;
+  return held ? `<div class="note" style="margin-bottom:14px;">${icon("wildcard", 18)}<span>The engine keeps its Wildcard through these weeks. Its best week to rebuild is <b>GW${held.gameweek}</b>, worth about ${signed(held.projected_gain)} points, just past GW${plan.end_gameweek}.</span></div>` : "";
+}
+// Every game a club has in one gameweek: none in a blank, two in a double.
+const weekFixtures = (club, gw) => fixturesForClubAtGw(club, gw).map(fixtureChip).join("") || `<span class="fd fd0">No game</span>`;
+
+function toggleForwardWeek(btn, entityKey, gw) {
+  const row = btn.closest(".week"), was = row.classList.contains("open"), plan = forwardPlanForEntity(entityKey);
+  if (was && isWide() && !btn.closest(".sheet")) return; // beside the list there is always one open
+  const top = btn.getBoundingClientRect().top;
+  const show = (li, w) => {
+    li.classList.toggle("open", !!w);
+    li.querySelector(".week-h").setAttribute("aria-expanded", String(!!w));
+    li.querySelector(".week-body").innerHTML = w ? forwardPlanWeekBody(entityKey, plan, w) : "";
+  };
+  row.parentElement.querySelectorAll(".week.open").forEach(li => show(li, null));
+  if (!was) show(row, plan.weeks.find(w => w.gameweek === gw));
+  state.planWeek = { ...state.planWeek, [entityKey]: was ? null : gw };
+  // closing a week further up would pull the one just tapped out from under the thumb
+  (btn.closest(".sheet") || window).scrollBy(0, btn.getBoundingClientRect().top - top);
+}
+
 function openForwardPlanSheet(entityKey) {
-  const plan = forwardPlanForEntity(entityKey);
-  const content = document.getElementById("sheet-content");
+  const plan = forwardPlanForEntity(entityKey), el = document.getElementById("sheet-content");
   if (!plan || !plan.weeks || !plan.weeks.length) {
-    content.innerHTML = `<p class="empty-state">The model hasn't produced a forward plan for this squad yet &mdash; the daily run seeds it.</p>`;
+    el.innerHTML = `${sheetHead("No plan yet")}<p class="empty">The engine hasn't produced a plan for this squad yet. It is made with each day's run.</p>`;
     openSheet();
     return;
   }
-  const wc = plan.wildcard;
-  content.innerHTML = `
-    <div class="player-hero" style="padding-bottom:10px;">
-      <div class="name" style="font-size:19px;">${escapeHtml(plan.label || "The model's plan")}</div>
-      <div class="sub" style="max-width:300px;text-align:center;">What the model would do from GW${plan.start_gameweek} to GW${plan.end_gameweek} on today's projections. Only this week is a recommendation; the rest shows where it is heading.</div>
-    </div>
-    <div class="stat-grid4" style="grid-template-columns:repeat(2,1fr);">
-      <div class="g-tile"><div class="g-label">Projected pts</div><div class="g-value">${plan.total_projected_points.toFixed(0)}</div></div>
-      <div class="g-tile"><div class="g-label">Planned moves</div><div class="g-value">${plan.weeks.filter(w => w.action !== "hold").length}</div></div>
-    </div>
-    ${forwardPlanChipLine(plan) ? `<p style="font-size:11.5px;color:var(--on-dark-dim);text-align:center;margin:8px 0 4px;">${forwardPlanChipLine(plan)}</p>` : ""}
-    ${wc ? `
-      <div class="section-title" style="color:var(--on-dark);margin-top:8px;"><span>Wildcard squad &middot; GW${wc.gameweek}</span></div>
-      ${wc.projected_gain != null ? `<p style="font-size:11px;color:var(--on-dark-dim);margin:-2px 0 6px;">Projected gain over not playing it: ${wc.projected_gain >= 0 ? "+" : ""}${wc.projected_gain.toFixed(1)} pts. Captain: ${escapeHtml(wc.captain || "&mdash;")}.</p>` : ""}
-      ${chipPreviewSquadBlock("wildcard", wc.squad)}
-    ` : plan.wildcard_held_until ? `
-      <p style="font-size:11.5px;color:var(--on-dark-dim);margin:8px 0;">The model holds its Wildcard through this window &mdash; its own best week to rebuild is <b style="color:var(--on-dark);">GW${plan.wildcard_held_until.gameweek}</b> (projected +${plan.wildcard_held_until.projected_gain.toFixed(1)} pts), just outside GW${plan.end_gameweek}.</p>
-    ` : ""}
-    <div class="section-title" style="color:var(--on-dark);margin-top:10px;"><span>Week by week</span></div>
-    <div style="margin-bottom:12px;">${plan.weeks.map(forwardPlanWeekRow).join("")}</div>
-    <p style="font-size:10.5px;color:var(--on-dark-dim);line-height:1.6;">
-      The plan is rebuilt several times a day as injuries, prices and odds move, so later weeks will change. Nothing here is submitted to FPL.
-    </p>`;
+  el.innerHTML = `
+    ${sheetHead(escapeHtml(plan.label || "The engine's plan"), `What the engine would do from GW${plan.start_gameweek} to GW${plan.end_gameweek} on today's projections.`)}
+    ${forwardPlanSummary(plan)}
+    ${heldWildcardNote(plan)}
+    ${forwardPlanWeeks(entityKey, plan, plan.wildcard && plan.wildcard.gameweek)}
+    <p class="fine sheet-end">The plan is rebuilt several times a day as injuries, prices and odds move, so later weeks will change. Nothing here is submitted to FPL.</p>`;
   openSheet();
 }
 
@@ -3590,16 +3654,49 @@ function renderTransfers() {
 }
 
 // ============================================================
-// PLAN -- multi-gameweek transfer planner. Draft data/rules/carry-forward/solver logic all
-// lives in planner/*.js (loaded above, before this script) so it's DOM-free and unit-tested
-// (tests/planner/*.test.js, run via `npm test`) -- everything in this section is UI glue over
-// those pure modules, same split the task's own implementation notes ask for.
+// PLAN -- two views. The engine's plan is read-only: the next six gameweeks, and when to play each chip.
+// My drafts is the user's own what-if. Its rules, carry-forward and suggestions are in planner/*.js, which
+// have no DOM and are tested in tests/planner/; what is here is the screen over them.
 //
-// A "draft" is a hypothetical future squad state, entirely separate from the live squad
-// (state.team) and never submitted anywhere -- same local-workspace convention as
-// fq_local_team_<accountId> elsewhere in this file. Up to 5 saved per account (PlannerStorage's
-// own cap), persisted to localStorage since this app has no accounts system.
+// A draft is a squad that doesn't exist yet: separate from state.team, kept in localStorage and never sent
+// anywhere. PlannerStorage keeps up to five.
 // ============================================================
+
+function setPlanView(view) {
+  state.planView = view;
+  renderPlan();
+}
+
+function renderPlan() {
+  const mine = state.planView === "drafts", asOf = freshnessTsOf(state.realSquad) || freshnessTsOf(state.forwardPlan);
+  const view = (key, label, on) => `<button class="${on ? "on" : ""}" aria-pressed="${on}" onclick="setPlanView('${key}')">${label}</button>`;
+  document.getElementById("plan-content").innerHTML = `
+    <div class="screen-title"><h1 class="display">Plan</h1>${!mine && asOf ? freshnessBadge(asOf, "model", "Plan") : ""}</div>
+    <div class="seg plan-views" role="group" aria-label="Plan view">${view("engine", "The engine's plan", !mine)}${view("drafts", "My drafts", mine)}</div>
+    ${mine ? planDraftsView() : planEngineView()}`;
+}
+
+// ---- The engine's plan ---------------------------------------------------------------------
+
+function planEngineView() {
+  const key = String(state.accountId), plan = forwardPlanForEntity(key), weeks = plan && plan.weeks && plan.weeks.length;
+  return `<div class="plan-engine">
+    ${riskPostureCard()}
+    ${weeks ? `<section class="sec">${forwardPlanSummary(plan)}
+        ${attackPostureActive() ? `<div class="note" style="margin-bottom:14px;">${icon("info", 18)}<span>These weeks are the <b>Balanced</b> plan. The engine only plans this far ahead for Balanced.</span></div>` : ""}
+        ${heldWildcardNote(plan)}
+        ${forwardPlanWeeks(key, plan, isWide() ? plan.weeks[0].gameweek : null)}</section>`
+      : `<section class="sec">${secHead("The next six gameweeks")}<p class="small">The engine hasn't published a plan for this team yet. New teams usually appear a couple of minutes after they are added; everyone else's updates through the day.</p></section>`}
+    <div>${chipPlanCard()}${spentChips(activeRealSquad())}</div></div>`;
+}
+const isWide = () => window.matchMedia("(min-width:1080px)").matches;
+
+// Chips already played, in the feed's own words. chipPlanCard() lists the ones still in hand.
+function spentChips(rs) {
+  const spent = ((rs && rs.chip_evaluations) || []).filter(c => !(c.timing && c.timing.available) && c.detail_timing);
+  return spent.length ? `<div class="rows plan-spent">${spent.map(c => `
+    <a class="row" href="#chip-${c.chip_type}">${icon(c.chip_type, 22)}<span class="row-main"><span class="row-t">${CHIP_LABELS[c.chip_type] || c.chip_type}</span><br><span class="row-s">${escapeHtml(c.detail_timing)}</span></span>${icon("right", 14)}</a>`).join("")}</div>` : "";
+}
 
 const PLAN_HORIZON_GAMEWEEKS = 5;
 
@@ -4546,9 +4643,9 @@ function planSummaryCard(computed, projByElement, rows) {
     </div>`;
 }
 
-function renderPlan() {
-  const el = document.getElementById("plan-content");
-  if (state.isMock) { el.innerHTML = `<p class="empty-state">Transfer planner needs real account data &mdash; not available in development mode.</p>`; return; }
+function planDraftsView() {
+  const el = {};
+  if (state.isMock) { el.innerHTML = `<p class="empty-state">Transfer planner needs real account data &mdash; not available in development mode.</p>`; return el.innerHTML; }
   ensurePlanDraft();
   if (!state.planDraft) {
     // Specific, helpful empty state (redesign_spec.md's Quality states section) rather than a
@@ -4562,7 +4659,7 @@ function renderPlan() {
           <p class="empty-state" style="padding:0 0 14px;">Start from your current squad to see a multi-gameweek plan &mdash; projected points, transfers, and chip timing, all as drafts you can review before doing anything on the real FPL site.</p>
           <button class="local-btn active" onclick="ensurePlanDraft();renderPlan();">Start from my current squad</button>
         </div>`;
-    return;
+    return el.innerHTML;
   }
 
   const computed = planComputedState();
@@ -4578,7 +4675,6 @@ function renderPlan() {
   el.innerHTML = `
     <div class="section-title" style="margin-bottom:4px;"><span>Transfer planner</span><span class="link-sm" onclick="location.hash='plan-compare'">Compare drafts &rsaquo;</span></div>
     <div style="margin:0 0 12px;">${freshnessBadge(freshnessTsOf(state.realSquad) || freshnessTsOf(state.forwardPlan), "model", "Plan")}</div>
-    ${riskPostureCard()}
     ${planDraftPickerBlock()}
     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
       <input class="review-select" style="width:auto;flex:1;padding:9px 12px;font-size:12.5px;" value="${escapeHtml(state.planDraft.name)}" onchange="planRenameDraft(this.value)">
@@ -4622,7 +4718,7 @@ function renderPlan() {
       Local workspace only &mdash; nothing here is ever submitted to FPL.
     </p>
   `;
-  wireTimelineScrollFade();
+  return el.innerHTML;
 }
 
 /** "Why this plan?" -- mirrors playerWhyLine()'s own approach of synthesizing an explanation
