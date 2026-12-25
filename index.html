@@ -290,7 +290,7 @@
   .spread-x b{position:absolute;transform:translateX(-50%);color:var(--ink);white-space:nowrap;}
   .lg-picks .hbars{gap:0;border-top:1px solid var(--line);} .lg-picks .hbar>*{display:flex;align-items:center;height:44px;border:0;border-bottom:1px solid var(--line);} .lg-picks .hbar-l{padding-right:12px;} .lg-picks .hbar-t i{height:14px;} .lg-picks .hbar-v{justify-content:flex-end;padding-left:12px;}
   .hbar.yours i{background:var(--you-fill);}
-  .lg-live{display:flex;align-items:center;gap:7px;color:var(--board-ink);font-weight:700;} .lg-from{display:flex;align-items:center;gap:5px;margin-bottom:2px;font-weight:650;}
+  .lg-live{display:flex;align-items:center;gap:7px;color:var(--board-ink);font-weight:700;} .lg-from.is-in{color:var(--led-in);} .lg-from.is-out{color:var(--led-out);} .lg-from{display:flex;align-items:center;gap:5px;margin-bottom:2px;font-weight:650;}
   @media (min-width:1080px){
     .lg{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 56px;align-items:start;}
     .lg-list,.lg-other{grid-column:1;} .lg-detail{grid-column:2;grid-row:1 / span 2;margin-top:0;} .lg-elite{grid-column:2;}
@@ -5036,9 +5036,9 @@ function liveRankBoard() {
   const snaps = (state.liveRank && state.liveRank.gw === live.gameweek && state.liveRank.snapshots) || [], from = snaps.length > 1 ? snaps[0].overall_rank : null, text = rk.estimated_rank.toLocaleString("en-GB");
   const word = from == null || from === rk.estimated_rank ? "" : rk.estimated_rank < from ? "up" : "down";
   return `
-    <section class="board" style="margin-bottom:var(--s-4);" aria-label="Live rank, gameweek ${live.gameweek}">
+    <section class="board" style="margin-bottom:var(--s-4);" aria-label="Live overall rank, gameweek ${live.gameweek}">
       <div class="board-top">
-        <div><div class="board-cap lg-live"><span class="live-dot"></span>Live rank, gameweek ${live.gameweek}</div>${led(text, { pitch: text.length > 7 ? 4 : 5, label: `About ${text}` })}</div>
+        <div><div class="board-cap lg-live"><span class="live-dot"></span>Live overall rank, GW${live.gameweek}</div>${led(text, { pitch: text.length > 7 ? 4 : 5, label: `About ${text}` })}</div>
         <div class="board-r"><div class="board-cap">Points</div><div class="board-lead" style="margin-top:4px;">${live.live_total}</div></div>
       </div>
       <div class="board-sec">
