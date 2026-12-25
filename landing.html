@@ -9,7 +9,11 @@
 <meta property="og:site_name" content="FPL Quant">
 <meta property="og:title" content="Your FPL moves this week, on one board">
 <meta property="og:description" content="One clear call for your own squad before every deadline: who to sell, who to buy, who to captain, and when to play a chip. Free, with no sign-up.">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://ahmadrehman1.github.io/FPL-Analyser/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A substitution board: who to sell, who to buy, who gets the armband, and whether to play a chip.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f2f4f3">
 <script>
 // Theme before first paint: the choice saved in the app's Profile, else the device's.
@@ -270,7 +274,7 @@ function deadlineHtml(iso, now = Date.now()) {
 }
 
 // Long names narrow instead of wrapping or being cut off, as on the app's own board.
-const who = (name, cls, club) => `<span class="who ${cls || ""}">${club ? kit(club, 28) : ""}<span class="who-n ${name.length > 15 ? "tighter" : name.length > 11 ? "tight" : ""}">${esc(name)}</span></span>`;
+const who = (name, cls, club, said) => `<span class="who ${cls || ""}">${club ? kit(club, 28) : ""}<span class="who-n ${name.length > 15 ? "tighter" : name.length > 11 ? "tight" : ""}">${esc(name)}${said ? `<span class="sr-only"> ${said}</span>` : ""}</span></span>`;
 
 function boardHtml(plan) {
   const w = plan.weeks[0], squad = w.squad || [], captain = squad.find(p => p.is_captain), vice = squad.find(p => p.is_vice);
@@ -282,8 +286,8 @@ function boardHtml(plan) {
   return `
     <div class="board-top"><div class="board-gw"><div class="board-cap">Gameweek</div>${led(String(w.gameweek), { pitch: 5, label: String(w.gameweek) })}</div><div class="board-r" id="deadline"></div></div>
     <div class="board-sec board-moves">
-      ${moves.length ? `<div class="swaps-h"><span class="is-out">${icon("arrow-down", 14)}Out</span><span class="is-in">${icon("arrow-up", 14)}In</span></div>
-        ${shown.map(m => `<div class="swap">${who(m.out, "is-out")}${who(m.in, "is-in", one(m.in).club)}</div>`).join("")}
+      ${moves.length ? `<div class="swaps-h" aria-hidden="true"><span class="is-out">${icon("arrow-down", 14)}Out</span><span class="is-in">${icon("arrow-up", 14)}In</span></div>
+        ${shown.map(m => `<div class="swap">${who(m.out, "is-out", null, "out,")}${who(m.in, "is-in", one(m.in).club, "in")}</div>`).join("")}
         ${moves.length > shown.length ? `<p class="board-say board-more">and ${moves.length - shown.length} more changes</p>` : ""}`
         : `<div style="padding:4px 0 2px;">${led("HOLD", { pitch: 5, label: "Hold" })}<p class="board-say" style="margin-top:10px;">Save the transfer. No move available now is worth more than having an extra one later.</p></div>`}
       ${w.hit_cost ? `<p class="board-flag" style="margin-top:6px;">${icon("info", 16)}<span>Includes a \u2212${w.hit_cost} point hit.</span></p>` : ""}

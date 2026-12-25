@@ -119,10 +119,10 @@ test("landing: a player sold and bought straight back is not a change", () => {
 
 test("landing: the board leads with the armband and says how many changes it left out", () => {
   const many = words(LP.boardHtml(planWith({ chip: "wildcard", transfers: moves(["Leno", "Hume"], ["Palmer", "Rogers"], ["Rice", "Saka"], ["Evanilson", "Haaland"], ["Gabriel", "Hill"]) })));
-  assert.match(many, /Out In Evanilson Haaland Rice Saka Palmer Rogers and 2 more changes/);
+  assert.match(many, /Out In Evanilson out, Haaland in Rice out, Saka in Palmer out, Rogers in and 2 more changes/);
   assert.match(many, /Captain Haaland Vice: Saka Chip Wildcard Play it this week/);
   const few = words(LP.boardHtml(planWith({ transfers: moves(["Leno", "Hume"], ["Palmer", "Rogers"]), hit_cost: 4 }, { chips_planned: [{ chip: "bench_boost", gameweek: 21 }] })));
-  assert.match(few, /Palmer Rogers Leno Hume Includes a \u22124 point hit/);
+  assert.match(few, /Palmer out, Rogers in Leno out, Hume in Includes a \u22124 point hit/);
   assert.match(few, /Chip None Bench Boost is planned for GW21/);
   assert.doesNotMatch(few, /more changes/);
 });
@@ -204,6 +204,8 @@ for (const [name, html] of Object.entries(PAGES)) {
     assert.ok(head.match(/<title>([^<]+)<\/title>/)[1].length <= 65);
     const description = head.match(/<meta name="description" content="([^"]+)"/)[1];
     assert.ok(description.length > 70 && description.length <= 165, String(description.length));
+    const share = head.match(/property="og:image" content="https:\/\/[^"]+?\/(assets\/[^"]+)"/)[1];
+    assert.deepStrictEqual([16, 20].map(at => fs.readFileSync(path.join(ROOT, share)).readUInt32BE(at)), [1200, 630]);
     for (const p of ["og:title", "og:description", "og:type"]) assert.match(head, new RegExp(`property="${p}" content="[^"]+"`));
   });
 }
