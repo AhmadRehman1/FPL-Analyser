@@ -130,7 +130,7 @@
   .sheet h3.sheet-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:var(--s-5) 0 var(--s-2);font-size:var(--t-4);font-weight:740;}
   .sheet-h small{font-size:var(--t-1);font-weight:450;color:var(--ink-3);}
   .sheet-end{margin-top:var(--s-5);}
-  .sheet-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--s-5);} .sheet-acts .btn{flex:1 1 180px;}
+  .sheet-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--s-5);} .sheet-acts .btn{flex:1 1 auto;}
   @media (min-width:700px){ .sheet-overlay{align-items:center;padding:28px;} .sheet{max-width:620px;max-height:86vh;border-radius:22px;padding-inline:28px;} .sheet-bar{margin-right:-14px;} }
 
   /* ==== HOME ==== */
@@ -161,7 +161,7 @@
   .strip-a{display:flex;align-items:center;justify-content:center;gap:2px;height:26px;min-width:26px;border-radius:7px;font-weight:700;color:var(--ink-2);}
   .strip-a.chip{background:var(--hot-fill);color:#201500;}
 
-  .board-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;} .board-acts .board-go{flex:1 1 150px;width:auto;margin:0;padding:0 12px;}
+  .board-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;} .board-acts .board-go{flex:1 1 150px;width:auto;margin:0;padding:0 8px;gap:6px;font-size:14.5px;}
   .board-go.second{background:var(--board-2);color:var(--board-ink);box-shadow:inset 0 0 0 1px var(--board-line);}
   .home-stand{margin-top:var(--s-3);}
   .live-games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;}
@@ -189,11 +189,11 @@
   .pl-kit{position:relative;}
   .pl-arm{position:absolute;top:-4px;right:-9px;display:flex;align-items:center;justify-content:center;min-width:19px;height:19px;border-radius:5px;background:var(--hot-fill);color:#201500;font-size:var(--t-1);font-weight:800;line-height:1;box-shadow:0 0 0 1.5px var(--turf);}
   .pl-arm.vice{background:var(--panel);color:var(--ink);}
-  .pl-flag{position:absolute;top:-4px;left:-12px;display:flex;align-items:center;gap:1px;height:18px;padding:0 4px;border-radius:5px;background:var(--out-fill);color:#fff;font-size:var(--t-1);font-weight:700;line-height:1;} .pl-flag.doubt{background:var(--hot-fill);color:#201500;}
+  .pl-flag{position:absolute;top:-4px;left:-12px;display:flex;align-items:center;gap:1px;height:18px;padding:0 4px;border-radius:5px;background:var(--out);color:var(--page);font-size:var(--t-1);font-weight:700;line-height:1;} .pl-flag.doubt{background:var(--hot-fill);color:#201500;}
   .pl-n{max-width:100%;padding:0 3px;font-size:var(--t-2);font-weight:680;font-stretch:84%;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
   .pl-v{font-size:var(--t-2);font-weight:750;line-height:1.2;font-variant-numeric:tabular-nums;} .pl-v small{font-size:var(--t-1);font-weight:500;color:var(--ink-2);}
   .pl-n.long{font-stretch:75%;letter-spacing:-.012em;padding:0;}
-  .pl.new .pl-n{color:var(--in);} .pl.new .pl-kit::after{content:"\2191";position:absolute;top:-4px;left:-10px;width:18px;height:18px;border-radius:5px;background:var(--in-fill);color:#fff;font-size:var(--t-1);font-weight:800;line-height:18px;text-align:center;}
+  .pl.new .pl-n{color:var(--in);} .pl.new .pl-kit::after{content:"\2191";position:absolute;top:-4px;left:-10px;width:18px;height:18px;border-radius:5px;background:var(--in);color:var(--page);font-size:var(--t-1);font-weight:800;line-height:18px;text-align:center;}
   :root[data-theme="light"] .pitch .fd3{background:var(--panel);}
   .pl.sel{background:var(--you-soft);box-shadow:0 0 0 2px var(--you-fill);} .pl.drag-over{box-shadow:0 0 0 2px var(--you-fill);}
   .bench{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:8px;padding:12px 4px 10px;border-radius:var(--r-3);background:var(--sunk);}
@@ -221,7 +221,7 @@
     .player-list{display:none;} .player-table{display:block;}
     .ptable-scroll{max-height:min(72vh,840px);overflow:auto;border:1px solid var(--line);border-radius:var(--r-3);background:var(--panel);overscroll-behavior:contain;}
     .ptable{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:var(--t-2);}
-    .ptable .c-player{width:25%;} .ptable .c-fix{width:168px;} .ptable .c-cmp{width:50px;}
+    .ptable col{width:54px;} .ptable .c-player{width:auto;} .ptable .c-price,.ptable .c-value,.ptable .c-ownership,.ptable .c-ict{width:66px;} .ptable .c-x5{width:82px;} .ptable .c-fix{width:180px;} .ptable .c-cmp{width:50px;}
     .ptable th{position:sticky;top:0;z-index:2;padding:0;background:var(--panel);border-bottom:1px solid var(--line-2);text-align:right;font-weight:600;} .ptable th:first-child,.ptable .pt-h-fix{text-align:left;}
     .pt-sort{display:inline-flex;align-items:center;gap:2px;min-height:44px;padding:0 8px;font-size:var(--t-1);font-weight:600;color:var(--ink-2);white-space:nowrap;} .is-sorted .pt-sort{color:var(--ink);font-weight:750;}
     .pt-n{font-size:var(--t-1);color:var(--ink-3);}
@@ -299,7 +299,6 @@
   /* ==== PLAYER, PROFILE AND OTHER SHEETS ==== */
   .player-head{display:flex;align-items:center;gap:14px;margin-bottom:10px;} .player-head p{margin-top:3px;}
   .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;} .tags:empty{display:none;} a.tag{text-decoration:none;}
-  .sheet-acts.three .btn{flex-basis:90px;}
   .xp{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);}
   .xp-c{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0 6px;border-radius:var(--r-2);font-size:var(--t-1);font-variant-numeric:tabular-nums;text-align:center;} .xp-c b{font-weight:600;} .xp-c.pick{background:var(--sunk);} .xp-c.pick b{font-weight:800;}
   .xp-c .fine{line-height:1.3;} .xp-c .fd{min-width:0;padding:1px 4px;gap:2px;font-stretch:78%;}
@@ -408,17 +407,10 @@
 <script src="planner/storage.js"></script>
 
 <script>
-// Origin-aware data source (docs/BUSINESS_PLAN.md 2.5 / app gap 7): GitHub Pages stages this
-// shell only (see deploy_pages.yml) -- data/ is never deployed to the CANONICAL site, so
-// production must fetch from raw.githubusercontent.com (which also reflects a new commit within
-// seconds -- the add-team SLA depends on that, vs. waiting on a Pages redeploy).
-//
-// A safe STAGING copy (a personal fork/branch that also deploys data/ and wants to experiment
-// without touching the raw feed the real live-followed teams read) opts in explicitly, one of:
-//   * <meta name="fq-data-base" content="">                  (same-origin) or content="/sub"
-//   * window.FQ_DATA_BASE = "";  before this script
-// Anything else -> localhost/127.0.0.1 uses the on-disk data/ next to this file; every other
-// host uses RAW_FALLBACK. Nothing about the canonical deployment changes.
+// Where the data lives. The sites on GitHub Pages and Cloudflare hold only the app, so they read data/
+// from raw.githubusercontent.com, which has a new commit within seconds (adding a team relies on that).
+// localhost reads the data/ folder next to this file. A staging copy that ships its own data/ opts in
+// with <meta name="fq-data-base" content=""> (or a sub-path), or window.FQ_DATA_BASE before this script.
 const RAW_FALLBACK = "https://raw.githubusercontent.com/AhmadRehman1/FPL-Analyser/master";
 const isLocalDev = location.hostname === "localhost" || location.hostname === "127.0.0.1";
 
@@ -453,7 +445,6 @@ const TABS = ["home", "plan", "transfers", "team", "fixtures", "leagues"]; // th
 
 // Drawn parts (assets/ui.js) and the bits of markup every screen repeats.
 const { led, kit, icon } = FQUI;
-const esc = (s) => escapeHtml(s);
 // +2.7, −8.7, 0.0: a real minus sign, and no sign on nothing.
 function signed(n, digits = 1) {
   const s = Math.abs(n).toFixed(digits);
@@ -468,7 +459,7 @@ function secHead(title, link) {
 }
 // Every sheet starts with this; openSheet() reads the h2 as the dialog's name.
 function sheetHead(title, sub) {
-  return `<header class="sheet-head"><h2>${title}</h2>${sub ? `<p class="small">${sub}</p>` : ""}</header>`;
+  return `<div class="sheet-head"><h2>${title}</h2>${sub ? `<p class="small">${sub}</p>` : ""}</div>`;
 }
 function stat(label, value, cls) {
   return `<div class="stat"><div class="stat-v ${cls || ""}">${value}</div><div class="stat-l">${label}</div></div>`;
@@ -510,7 +501,7 @@ const FPL_MY_TEAM_URL = "https://fantasy.premierleague.com/my-team";
 
 const state = {
   accountId: Number(localStorage.getItem("fq_account_id")) || ACCOUNTS[1].id,
-  players: null, playersById: null,
+  players: null, playersById: {},
   fixtures: null, roadmap: null,
   team: null, profile: null, leagues: null, realSquad: null, live: null,
   lastTab: "home",
@@ -538,7 +529,7 @@ function prefersReducedMotion() {
 // is open and goes back to whatever opened it.
 // ============================================================
 
-let _sheetTriggerEl = null;
+let _sheetTrigger = null;
 function sheetLabelFromContent() {
   const heading = document.querySelector("#sheet-content h2, #sheet-content h3");
   return heading ? heading.textContent.trim() : "Details";
@@ -567,7 +558,7 @@ function initSheetA11y() {
 function openSheet() {
   const overlay = document.getElementById("sheet-overlay");
   const dialog = document.getElementById("sheet-dialog");
-  if (overlay.hidden) { _sheetTriggerEl = document.activeElement; dialog.scrollTop = 0; }
+  if (overlay.hidden) { _sheetTrigger = document.activeElement; dialog.scrollTop = 0; }
   overlay.hidden = false;
   document.documentElement.style.overflow = "hidden";
   document.getElementById("sheet-heading-anchor").textContent = sheetLabelFromContent();
@@ -586,11 +577,14 @@ function closeSheet() {
   const finish = () => {
     if (overlay.classList.contains("open")) return; // reopened meanwhile
     overlay.hidden = true;
-    if (_sheetTriggerEl && document.body.contains(_sheetTriggerEl)) _sheetTriggerEl.focus({ preventScroll: true });
-    _sheetTriggerEl = null;
+    // the screen behind was redrawn, so look the link up again if the original is gone
+    const was = _sheetTrigger, href = was && was.getAttribute && was.getAttribute("href");
+    const back = was && was.isConnected && was !== document.body ? was : href ? document.querySelector(`.screen.active a[href="${CSS.escape(href)}"]`) : null;
+    if (back) back.focus({ preventScroll: true });
+    _sheetTrigger = null;
   };
   clearTimeout(_sheetCloseTimer);
-  if (prefersReducedMotion()) finish(); else _sheetCloseTimer = setTimeout(finish, 240);
+  if (prefersReducedMotion()) setTimeout(finish, 0); else _sheetCloseTimer = setTimeout(finish, 240);
 }
 
 // ============================================================
@@ -774,15 +768,10 @@ function saveConfirmedTransfer(record) {
 }
 
 // ============================================================
-// Decision log (app gap 4 / docs/BUSINESS_PLAN.md 2.6) -- a privacy-first, LOCAL-ONLY record
-// of whether the user actually followed each weekly model recommendation (transfer / captain /
-// chip), so they can self-audit their own adherence. Never transmitted anywhere: this static
-// PWA has no client->server write path by design, and adding a third-party tracker is
-// explicitly ruled out. This is separate from, and complementary to, the SERVER-side
-// data/decision_log/ counterfactual (the "if followed" points delta on the Track Record page),
-// which is objective but only exists for the two tracked accounts.
+// Decision log: did you follow the call? One entry per gameweek and kind, on this device only; there is
+// no way for the app to send it anywhere. The track record's "if you had followed it" is separate,
+// worked out by the engine, and only exists for the tracked accounts.
 // Shape: { [accountId]: { [gameweek]: { transfer|captain|chip: { choice, rec, ts } } } }
-// choice is one of "followed" | "modified" | "skipped".
 // ============================================================
 
 const DECISION_LOG_KEY = "fq_decision_log_v1";
@@ -1112,35 +1101,40 @@ function fetchWithTimeout(url, opts) {
     .finally(() => clearTimeout(timer));
 }
 
-async function fetchJSON(path) {
-  const primary = DATA_BASE ? `${DATA_BASE}/${path}` : path;
+// The last good copy of every feed, kept for when the network is down. In the Cache API rather than
+// localStorage: the feeds are over a megabyte, and writing that on the main thread makes phones stutter.
+const FEED_CACHE = "fq-feeds";
+const feedKey = (path) => `${location.origin}/${FEED_CACHE}/${path}`;
+async function saveFeed(path, response) {
   try {
-    const res = await fetchWithTimeout(`${primary}?t=${Date.now()}`, { cache: "no-store" });
-    if (!res.ok) throw new Error(`${path}: HTTP ${res.status}`);
-    const data = await res.json();
-    try { localStorage.setItem(cacheKeyFor(path), JSON.stringify({ data, cachedAt: Date.now() })); } catch {}
-    return data;
-  } catch (err) {
-    // Local dev with data/ missing (e.g. served without the repo's own data/ present) -> try raw
-    // before falling back to a stale cached copy, same as track-record.html's fallback order.
-    if (!DATA_BASE && RAW_FALLBACK) {
-      try {
-        const res = await fetchWithTimeout(`${RAW_FALLBACK}/${path}?t=${Date.now()}`, { cache: "no-store" });
-        if (res.ok) {
-          const data = await res.json();
-          try { localStorage.setItem(cacheKeyFor(path), JSON.stringify({ data, cachedAt: Date.now() })); } catch {}
-          return data;
-        }
-      } catch {}
-    }
-    let cached = null;
-    try { cached = JSON.parse(localStorage.getItem(cacheKeyFor(path))); } catch {}
-    if (cached) {
-      state.staleSince = state.staleSince ? Math.min(state.staleSince, cached.cachedAt) : cached.cachedAt;
-      return cached.data;
-    }
-    throw err;
+    const copy = new Response(await response.blob(), { headers: { "x-saved-at": String(Date.now()) } });
+    await (await caches.open(FEED_CACHE)).put(feedKey(path), copy);
+  } catch {} // private mode, a full disk or file://: the app just won't have an offline copy
+}
+async function savedFeed(path) {
+  try {
+    const hit = await (await caches.open(FEED_CACHE)).match(feedKey(path));
+    return hit ? { data: await hit.json(), savedAt: Number(hit.headers.get("x-saved-at")) } : null;
+  } catch { return null; }
+}
+
+async function fetchJSON(path) {
+  const sources = [DATA_BASE ? `${DATA_BASE}/${path}` : path];
+  if (!DATA_BASE) sources.push(`${RAW_FALLBACK}/${path}`); // local copy without its own data/
+  let failure = null;
+  for (const url of sources) {
+    try {
+      const res = await fetchWithTimeout(`${url}?t=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) throw new Error(`${path}: HTTP ${res.status}`);
+      const copy = res.clone(), data = await res.json();
+      saveFeed(path, copy);
+      return data;
+    } catch (err) { failure = failure || err; }
   }
+  const saved = await savedFeed(path);
+  if (!saved) throw failure;
+  state.staleSince = state.staleSince ? Math.min(state.staleSince, saved.savedAt) : saved.savedAt;
+  return saved.data;
 }
 
 // Deliberately NOT fetchJSON: a missing app_live_<id>.json means "nothing is live right now",
@@ -1228,11 +1222,8 @@ function renderNotifBell() {
     : on ? "Notifications on (app open only)" : "Turn on notifications";
 }
 
-// ---- Web Push (app gap 1) --------------------------------------------------
-// VAPID public key: safe to ship in the client (it IS public). Empty until the repo owner
-// generates a keypair and pastes the public key here (see docs/PUSH_SETUP.md). While empty the
-// app still does LOCAL notifications (fired while it's open/backgrounded) -- it just can't do
-// closed-app push.
+// ---- Web push. The public key is safe to ship. While it is empty (docs/PUSH_SETUP.md) the app can only
+// notify while it is open or in the background.
 const VAPID_PUBLIC_KEY = "";
 const PUSH_SUB_KEY = "fq_push_sub";
 
@@ -1338,12 +1329,8 @@ function notifyLiveChanges(live) {
 
 function updateStaleBanner() {
   const banner = document.getElementById("stale-banner");
-  if (state.staleSince) {
-    banner.hidden = false;
-    banner.textContent = `Showing cached data from ${fmtTime(new Date(state.staleSince).toISOString())} — couldn't reach the network just now.`;
-  } else {
-    banner.hidden = true;
-  }
+  banner.hidden = !state.staleSince;
+  if (state.staleSince) banner.textContent = `You're offline. This is the copy saved ${fmtTime(new Date(state.staleSince).toISOString())}.`;
 }
 
 function fmtTime(iso, opts) {
@@ -1352,15 +1339,9 @@ function fmtTime(iso, opts) {
 }
 function fmtMoney(v) { return v == null ? "&mdash;" : `£${v.toFixed(1)}m`; }
 
-// ---- Per-feed freshness (PR #137 Tier-A / Tier-B split follow-up) -----------------------------
-// Two refresh cadences now feed the app: live_data.yml rewrites app_*.json every ~2h (Tier A),
-// engine.yml rewrites the model feeds (real_squad_* / projections_latest /
-// chip_timing_roadmap / forward_plan_latest) every ~2h through the day (Tier B). freshnessBadge() is
-// the one reusable "updated Nm ago" chip; each data section renders its own against its tier's
-// threshold instead of the app showing a single global "Last run" line that can't tell a stale
-// price feed from a stale recommendation. Every dashboard/forward_plan JSON already carries
-// generated_at (ISO UTC); freshnessTsOf() falls back to data_asof (a YYYY-MM-DD date, so coarser
-// -- it parses to UTC midnight) only if a feed somehow lacks generated_at.
+// ---- How old each feed is. Player data (app_*.json) and the engine's feeds refresh on separate schedules,
+// so each section shows the age of its own feed against its own limits: amber when late, red when it
+// has probably failed. generated_at is in every feed; data_asof, a plain date, is the fallback.
 const FRESHNESS_TIERS = {
   live: { amberMs: 90 * 60 * 1000, redMs: 4 * 60 * 60 * 1000 },
   model: { amberMs: 14 * 60 * 60 * 1000, redMs: 30 * 60 * 60 * 1000 },
@@ -1491,10 +1472,17 @@ function toast(msg, opts) {
 }
 function flashToast(msg) { return toast(msg); }
 
-// Which model produced a number, and from data as of when.
+// Which model produced a number, and how old its data is.
 function provenanceLine(p) {
   if (!p || (!p.model_version && !p.data_asof)) return "";
-  return `<p class="fine" style="margin-top:12px;overflow-wrap:anywhere;">${[p.model_version && `Model: ${escapeHtml(p.model_version)}`, p.data_asof && `data as of ${escapeHtml(p.data_asof)}`].filter(Boolean).join(", ")}</p>`;
+  return `<p class="fine" style="margin-top:12px;overflow-wrap:anywhere;">${[p.model_version && `Model: ${escapeHtml(p.model_version)}`, p.data_asof && `Updated ${dayName(p.data_asof)}`].filter(Boolean).join(". ")}.</p>`;
+}
+// "today", "yesterday" or "25 Dec". A plain date is a day in the reader's calendar, not midnight UTC.
+function dayName(iso) {
+  const plain = /^(\d{4})-(\d\d)-(\d\d)$/.exec(iso), d = plain ? new Date(+plain[1], plain[2] - 1, +plain[3]) : new Date(iso);
+  if (Number.isNaN(d.getTime())) return escapeHtml(iso);
+  const days = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(d).setHours(0, 0, 0, 0)) / 86400000);
+  return days === 0 ? "today" : days === 1 ? "yesterday" : fmtTime(d.toISOString(), { day: "numeric", month: "short" });
 }
 
 // ============================================================
@@ -1514,15 +1502,11 @@ async function loadShared() {
   }
   const [playersPayload, fixturesPayload, roadmap, trackRecord, priceWatch, projections, leaderboard, eliteDivergence, modelTeam, forwardPlan] = await Promise.all([
     fetchJSON("data/dashboard/app_players.json"),
-    fetchJSON("data/dashboard/app_fixtures.json"),
+    fetchJSON("data/dashboard/app_fixtures.json").then(f => { state.fixtures = f.gameweeks; paintBoardEarly(); return f; }),
     fetchJSON("data/dashboard/chip_timing_roadmap.json").catch(() => null),
     fetchJSON("data/dashboard/app_track_record.json").catch(() => null),
     fetchJSON("data/dashboard/app_price_watch.json").catch(() => null),
-    // Roadmap Feature 1/7/9: each fetched from its own stable "_latest" file (see
-    // export_projections.py/export_leaderboard.py/track_elite.py's own comments on why --
-    // the dated file alongside it is a historical record this static-site PWA has no way to
-    // discover the name of on its own). .catch(() => null) throughout: any one of these being
-    // absent (the underlying script hasn't been run yet) must never blank the rest of the app.
+    // Everything from the roadmap on is optional: a missing feed hides its own section, nothing else.
     fetchJSON("data/dashboard/projections_latest.json").catch(() => null),
     fetchJSON("data/dashboard/leaderboard_latest.json").catch(() => null),
     fetchJSON("data/dashboard/elite_divergence_latest.json").catch(() => null),
@@ -1542,11 +1526,16 @@ async function loadShared() {
   state.eliteDivergence = eliteDivergence;
   state.modelTeam = modelTeam;
   state.forwardPlan = forwardPlan;
-  // Tier A ("live") freshness: app_players/app_fixtures are written together by live_data.yml's
-  // single export step, so app_players' generated_at is the age of the whole live feed. The
-  // per-section model-tier badges read their own payloads' generated_at directly.
+  // players and fixtures are written together, so either one gives the age of the player data
   state.liveDataTs = freshnessTsOf(playersPayload) || freshnessTsOf(fixturesPayload);
   document.getElementById("updated-at").innerHTML = freshnessBadge(state.liveDataTs, "live", "Live data");
+}
+
+// First load only: the call needs two small feeds, so it goes up without waiting for the player list.
+function paintBoardEarly() {
+  if (state.players || !state.fixtures || !state.realSquad || !["", "#home"].includes(location.hash)) return;
+  document.getElementById("home-content").innerHTML = `<h1 class="sr-only">This week's call</h1><div class="home"><div class="home-call">${movesThisWeekCard()}</div><p class="small home-more" style="padding:14px 2px;">Loading the reasons&hellip;</p></div>`;
+  state.boardShown = true;
 }
 
 async function loadAccount(id) {
@@ -1560,16 +1549,11 @@ async function loadAccount(id) {
     fetchJSON(`data/dashboard/app_team_${id}.json`).catch(() => null),
     fetchJSON(`data/dashboard/app_profile_${id}.json`).catch(() => null),
     fetchJSON(`data/dashboard/app_leagues_${id}.json`).catch(() => null),
-    fetchJSON(`data/dashboard/real_squad_${id}.json`).catch(() => null),
-    // Roadmap Feature 2/3/4: same "_latest" stable-file convention as loadShared()'s own
-    // projections/leaderboard/elite-divergence fetches -- see grade_squad.py/
-    // explain_my_move.py/run_scenarios.py's own comments.
+    fetchJSON(`data/dashboard/real_squad_${id}.json`).catch(() => null).then(rs => { state.realSquad = rs; paintBoardEarly(); return rs; }),
     fetchJSON(`data/dashboard/squad_grade_${id}_latest.json`).catch(() => null),
     fetchJSON(`data/dashboard/decision_${id}_latest.json`).catch(() => null),
     fetchJSON(`data/dashboard/scenarios_${id}_latest.json`).catch(() => null),
-    // App gap 6: the "Attack rank" risk-posture variant plan. Optional -- absent until the
-    // scheduled pipeline's opt-in variant step has run at least once. .catch(() => null) so a
-    // missing file just means the toggle offers Balanced only.
+    // without this one the risk setting only offers Balanced
     fetchJSON(`data/dashboard/real_squad_${id}_attack.json`).catch(() => null),
   ]);
   state.team = team; state.profile = profile; state.leagues = leagues; state.realSquad = realSquad;
@@ -1577,13 +1561,8 @@ async function loadAccount(id) {
   state.realSquadAttack = realSquadAttack;
   document.getElementById("avatar-btn").textContent = initials(profile ? profile.manager_name : team ? team.team_name : "");
 
-  // Roadmap Feature 6: live_rank_<id>_<gw>.json is gameweek-scoped, not dated -- the PWA
-  // already knows the right gameweek (real_squad's own current_gameweek, the same "gameweek
-  // the manager's CURRENT squad is set for" run_transfer_planner_for_real_squad.py itself
-  // reads) once loadAccount's other fetches above have resolved, so no "_latest" file is
-  // needed here. Deliberately NOT fetchLiveData's un-cached pattern -- this is a real,
-  // append-only historical record (see app_export.append_live_rank_snapshot()), not a
-  // "nothing live right now" signal, so fetchJSON's normal stale-cache fallback is correct.
+  // The day's rank readings, one file per gameweek. A record rather than a "live now" signal, so an
+  // older cached copy is fine here.
   const rankGw = (realSquad && realSquad.current_gameweek) || (team && team.gameweek);
   state.liveRank = rankGw ? await fetchJSON(`data/dashboard/live_rank_${id}_${rankGw}.json`).catch(() => null) : null;
 }
@@ -2280,7 +2259,7 @@ function chipDirective(chips) {
   return {
     title: `Play ${label} this week`, sub: rec.score != null ? `Worth ${rec.score.toFixed(1)} points this week` : "Best week to play it",
     confidence: estimateConfidence(rec.score, 15, 5), chipType: rec.chip_type,
-    explainHtml: chipTimingLine(rec), logKind: "chip", logRec: `Play ${label}`,
+    explainHtml: chipTimingLine(rec) || "This is the best week in view to play it.", logKind: "chip", logRec: `Play ${label}`,
   };
 }
 
@@ -2361,8 +2340,8 @@ function movesThisWeekCard() {
   const capPlayer = cr && (state.playersById[cr.recommended_id] || state.playersById[playerIdByName(cr.recommended_name)]);
   const plan = planThisWeek(), vice = plan && plan.squad.find(p => p.is_vice);
   const risky = moves.map(r => [r.player_in, riskForPlayerName(r.player_in)]).filter(([, risk]) => risk);
-  const act = [moves.length || rebuild ? `<a class="board-go" href="${FPL_TRANSFERS_URL}" target="_blank" rel="noopener" onclick="openedFpl(${gw})">${rebuild ? `Play ${rebuild}` : moves.length > 1 ? "Make transfers" : "Make transfer"}${icon("out", 17)}</a>` : "",
-    `<a class="board-go ${moves.length || rebuild ? "second" : ""}" href="${FPL_MY_TEAM_URL}" target="_blank" rel="noopener" onclick="openedFpl(${gw})">${cr && !cr.matches_current ? (chip && !rebuild ? "Set captain and chip" : "Set captain") : chip && !rebuild ? `Play ${CHIP_LABELS[chip.chip_type]}` : "Check your team"}${icon("out", 17)}</a>`];
+  const act = [moves.length || rebuild ? `<a class="board-go" href="${FPL_TRANSFERS_URL}" target="_blank" rel="noopener" onclick="openedFpl(${gw})">${rebuild ? `Play ${rebuild}` : moves.length > 1 ? "Make transfers" : "Make transfer"}${icon("out", 15)}</a>` : "",
+    `<a class="board-go ${moves.length || rebuild ? "second" : ""}" href="${FPL_MY_TEAM_URL}" target="_blank" rel="noopener" onclick="openedFpl(${gw})">${cr && !cr.matches_current ? (chip && !rebuild ? "Captain and chip" : "Set captain") : chip && !rebuild ? `Play ${CHIP_LABELS[chip.chip_type]}` : "Check your team"}${icon("out", 15)}</a>`];
   return `
     <div class="board ${state.boardShown ? "" : "goes-up"}">
       ${boardTop(gw)}
@@ -2377,11 +2356,11 @@ function movesThisWeekCard() {
       <div class="board-sec board-duo">
         ${cap ? `<a class="board-pick" href="#why-captain"><span class="board-cap">Captain</span>${who(capPlayer && capPlayer.team, cr.recommended_name)}<p class="board-say">${cr.matches_current ? "Already your captain" : cap.sub}${vice ? `<br>Vice: ${escapeHtml(vice.player_name)}` : ""}</p></a>` : ""}
         ${ch ? `<a class="board-pick" href="#chip-${chip ? chip.chip_type : next ? next.chip : "wildcard"}"><span class="board-cap">Chip</span>
-          <span class="who">${icon(chip ? chip.chip_type : "close", 26)}<span class="who-n" ${chip ? `style="color:var(--led-hot);"` : ""}>${chip ? CHIP_LABELS[chip.chip_type] : "None"}</span></span>
+          <span class="who">${icon(chip ? chip.chip_type : "close", 26)}<span class="who-n ${chip ? nameFit(CHIP_LABELS[chip.chip_type]) : ""}" ${chip ? `style="color:var(--led-hot);"` : ""}>${chip ? CHIP_LABELS[chip.chip_type] : "None"}</span></span>
           <p class="board-say">${chip ? "Play it this week" : next ? `${CHIP_LABELS[next.chip]} is planned for GW${next.gameweek}` : "Save them for now"}</p></a>` : ""}
       </div>
       <div class="board-acts">${act.join("")}</div>
-      <p class="board-cap" style="margin-top:10px;text-align:center;">Opens the official FPL site. Nothing is submitted for you.</p>
+      <p class="board-cap" style="margin-top:10px;text-align:center;">Opens FPL. Nothing is submitted for you.</p>
     </div>`;
 }
 
@@ -2695,14 +2674,14 @@ function proofNote() {
 
 function standingBlock() {
   const t = state.team, league = state.leagues && state.leagues.tables[0];
-  const points = p => p.event_points * (p.multiplier || 1); // what he actually added, armband included
+  const points = p => pointsNow(p).points;
   const best = [...t.squad].sort((a, b) => points(b) - points(a)).slice(0, 4);
   const captain = t.squad.find(p => p.is_captain);
   return `
     <section class="sec">
       ${secHead(escapeHtml(t.team_name || "Your team"), { href: "#team", label: "See the pitch" })}
       <div class="stats home-stand">
-        ${stat(`points in GW${t.gameweek ?? ""}`, t.gameweek_points ?? "&ndash;")}
+        ${stat(`points in GW${t.gameweek ?? ""}`, teamPointsNow() ?? "&ndash;")}
         ${stat("overall rank", state.profile && state.profile.overall_rank ? fmtCompact(state.profile.overall_rank) : "&ndash;")}
         ${stat("team value", fmtMoney(t.team_value))}
       </div>
@@ -2768,11 +2747,14 @@ function wireLiveScore() {
 // TEAM
 // ============================================================
 
-function liveBonusFor(playerId) {
-  if (!state.live) return 0;
-  const row = state.live.players.find(p => p.player_id === playerId);
-  return row ? row.provisional_bonus : 0;
+// What a player has scored this gameweek, armband included. During matches the live feed is minutes old
+// (provisional bonus included) and the squad feed can be two hours old, so prefer the live one.
+const liveNow = () => state.live && state.team && state.live.gameweek === state.team.gameweek ? state.live : null;
+function pointsNow(p) {
+  const live = liveNow(), row = live && (live.players || []).find(x => x.player_id === p.player_id), times = p.multiplier || 1;
+  return row ? { points: row.live_points * times, bonus: (row.provisional_bonus || 0) * times } : { points: p.event_points * times, bonus: 0 };
 }
+const teamPointsNow = () => { const live = liveNow(); return live ? live.live_total : state.team.gameweek_points; };
 
 // ============================================================
 // CHIP PREVIEW SQUAD -- Wildcard/Free Hit already ran a real, solved candidate squad to
@@ -2826,7 +2808,7 @@ function resolvePreviewSquad(previewSquad) {
 const CHIP_PREVIEW_TITLES = {
   wildcard: "What Wildcard would look like",
   free_hit: "What Free Hit would look like",
-  "model-team": "The model's current squad",
+  "model-team": "The engine's current squad",
   plan: "The squad that week",
 };
 
@@ -2835,7 +2817,7 @@ function chipPreviewSquadBlock(chipType, previewSquad) {
   const card = p => ({ name: p.web_name, club: p.team_name, pos: p.position, value: p.price != null ? fmtMoney(p.price) : null, arm: p.isCaptain ? "C" : p.isVice ? "V" : "", href: p.id != null ? `#player-${p.id}` : null });
   const squad = resolvePreviewSquad(previewSquad), bench = squad.filter(p => !p.in_xi);
   const note = {
-    "model-team": "The model's actual 15, committed before the last deadline. It plays this team itself, with no human in the loop.",
+    "model-team": "The engine's actual 15, committed before the last deadline. It plays this team itself, with no human in the loop.",
     plan: "The projected line-up for that gameweek. Not a pick, and never submitted to FPL.",
   }[chipType] || "The squad the engine solved for while valuing this chip. Not a pick, and never submitted to FPL.";
   return `
@@ -2946,18 +2928,12 @@ function squadGradeCard() {
       <div class="grade"><b>${escapeHtml(g.grade)}</b><div><p class="row-t">${verdict}</p><p class="small">Expected to score ${g.user_squad_ep.toFixed(0)} over the next ${plural(weeks, "gameweek")}, against ${g.optimal_ep.toFixed(0)} for the ideal squad at the same budget.</p></div></div>
       <div class="hbar-t grade-bar" role="img" aria-label="${(share * 100).toFixed(0)}% of the ideal squad's points"><i style="width:${(share * 100).toFixed(1)}%"></i></div>
       <div class="sub-head"><h3>${g.top_swaps.length ? "What would close the gap" : "No single upgrade stands out"}</h3></div>
-      ${g.top_swaps.length ? `<div class="rows">${g.top_swaps.map(s => `<div class="row"><div class="row-main"><div class="row-t">${escapeHtml(s.out_name)}${icon("arrow-right", 14)} ${escapeHtml(s.in_name)}</div></div><div class="row-v">${signed(s.delta_ep)}</div></div>`).join("")}</div>` : ""}
+      ${g.top_swaps.length ? `<div class="rows">${g.top_swaps.map(s => `<div class="row"><div class="row-main"><div class="row-t">${escapeHtml(s.out_name)} ${icon("arrow-right", 14)} ${escapeHtml(s.in_name)}</div></div><div class="row-v">${signed(s.delta_ep)}</div></div>`).join("")}</div>` : ""}
       ${provenanceLine(g.provenance)}
     </section>`;
 }
 
-// ---- Roadmap Feature 4: "What if...?" -- a precomputed subset of scenario.py's own
-// apply_scenario() mechanism (see run_scenarios.py's own module docstring for the real,
-// disclosed v1 scope: only "would starting THIS bench player instead change the model's
-// plan", for each of the manager's own real bench players -- not the fully free-form,
-// interactive layer scenario.py's own docstring describes, which this static PWA has no
-// backend to support). Absent entirely (no card) when scenarios_<id>_latest.json hasn't
-// been generated yet for this account, same graceful per-panel degradation as squadGradeCard().
+// ---- What ifs worked out in advance by the engine: each bench player starting, each armband missing out.
 const ARMBAND_ROLE_LABELS = { captain: "Captain", vice_captain: "Vice-captain" };
 // Each what-if is measured against the engine's line-up for the week, with everything else fixed.
 function whatIfRow(label, r) {
@@ -2990,17 +2966,17 @@ function teamNowView() {
   const bench = effectiveBenchOrder(squad.filter(p => !p.in_xi).sort((a, b) => a.squad_position - b.squad_position), ls), ids = bench.map(p => p.player_id);
   const local = ls.captainId != null || ls.viceId != null || (ls.lockedIds || []).length > 0 || (ls.benchOrder || []).length > 0;
   const card = p => {
-    const bonus = liveBonusFor(p.player_id), times = p.multiplier || 1; // FPL doubles (or triples) the armband's score, bonus included
+    const { points, bonus } = pointsNow(p);
     const cap = ls.captainId != null ? ls.captainId === p.player_id : p.is_captain, vice = ls.viceId != null ? ls.viceId === p.player_id : p.is_vice_captain;
     const mine = ls.captainId === p.player_id || ls.viceId === p.player_id || (ls.lockedIds || []).includes(p.player_id);
     return { name: p.web_name, club: p.team, pos: p.position, href: `#player-${p.player_id}`, arm: cap ? "C" : vice ? "V" : "", flag: playerFlag(p.player_id), cls: mine ? "mine" : "",
-      value: `${(p.event_points + bonus) * times}${bonus ? ` <small>+${bonus * times} bonus</small>` : ""}${(ls.lockedIds || []).includes(p.player_id) ? ` ${icon("lock", 12, "Locked")}` : ""}`, fix: nextFixtureChip(p.team) };
+      value: `${points}${bonus ? ` <small>+${bonus}</small>` : ""}${(ls.lockedIds || []).includes(p.player_id) ? ` ${icon("lock", 12, "Locked")}` : ""}`, fix: nextFixtureChip(p.team) };
   };
   return `
     ${pitchHtml(squad.filter(p => p.in_xi).map(card))}
     ${benchHtml(bench.map(p => ({ ...card(p), value: `${p.event_points} <small>${p.position}</small>` })), "Bench")}
     ${bench.length > 1 ? `<div class="bench-move">${bench.map((p, i) => `<span><button aria-label="Move ${escapeHtml(p.web_name)} earlier on the bench" ${i === 0 ? "disabled" : ""} onclick="moveBenchLocal(${JSON.stringify(ids)}, ${p.player_id}, -1)">${icon("left", 16)}</button><button aria-label="Move ${escapeHtml(p.web_name)} later on the bench" ${i === bench.length - 1 ? "disabled" : ""} onclick="moveBenchLocal(${JSON.stringify(ids)}, ${p.player_id}, 1)">${icon("right", 16)}</button></span>`).join("")}</div>` : ""}
-    <p class="fine" style="margin-top:10px;">Gameweek ${state.team.gameweek ?? ""} points and the next fixture. Tap a player to try him as captain or vice, or to lock him out of transfer ideas; the arrows reorder the bench. Those changes are <span class="tag tag-you">Yours</span>: kept on this device and never sent to FPL.</p>
+    <p class="fine" style="margin-top:10px;">Gameweek ${state.team.gameweek ?? ""} points${liveNow() ? ", live (+ is provisional bonus, already counted)," : ""} and the next fixture. Tap a player to try him as captain or vice, or to lock him out of transfer ideas; the arrows reorder the bench. Those changes are <span class="tag tag-you">Yours</span>: kept on this device and never sent to FPL.</p>
     ${local ? `<button class="btn btn-sm" style="margin-top:10px;" onclick="resetLocalOverrides()">${icon("undo", 16)}Reset my changes</button>` : ""}`;
 }
 
@@ -3025,9 +3001,9 @@ function renderTeam() {
   el.innerHTML = `
     <div class="screen-title"><h1 class="display">${escapeHtml(t.team_name || "My team")}</h1></div>
     <div class="stats four" style="--n:4;">
-      ${stat(`GW${t.gameweek ?? ""} points`, t.gameweek_points ?? "&ndash;")}${stat("bank", fmtMoney(t.bank))}${stat("value", fmtMoney(t.team_value))}${stat(t.free_transfers === 1 ? "free transfer" : "free transfers", t.free_transfers ?? "&ndash;")}
+      ${stat(`GW${t.gameweek ?? ""} points`, teamPointsNow() ?? "&ndash;")}${stat("bank", fmtMoney(t.bank))}${stat("value", fmtMoney(t.team_value))}${stat(t.free_transfers === 1 ? "free transfer" : "free transfers", t.free_transfers ?? "&ndash;")}
     </div>
-    ${plan ? `<div class="seg views" style="margin:var(--s-4) 0 var(--s-3);" role="group" aria-label="Line-up"><button class="${next ? "" : "on"}" aria-pressed="${!next}" onclick="setTeamView('now')">Now</button><button class="${next ? "on" : ""}" aria-pressed="${!!next}" onclick="setTeamView('next')">After this week's moves</button></div>` : `<div style="height:var(--s-4);"></div>`}
+    ${plan ? `<div class="seg views" style="margin:var(--s-4) 0 var(--s-3);" role="group" aria-label="Line-up"><button class="${next ? "" : "on"}" aria-pressed="${!next}" onclick="setTeamView('now')">Now</button><button class="${next ? "on" : ""}" aria-pressed="${!!next}" onclick="setTeamView('next')">After the moves</button></div>` : `<div style="height:var(--s-4);"></div>`}
     <div class="team">
       <div>
         ${next ? teamNextView(plan) : teamNowView()}
@@ -3433,7 +3409,7 @@ function renderTransferTable() {
     <div class="ptable-scroll" id="ptable-scroll" onscroll="onPlayerTableScroll()" tabindex="0" role="region" aria-label="Players">
       <table class="ptable num">
         <caption class="sr-only">${rows.length} players. Activate a column header to sort by it; Shift plus click adds a second sort.</caption>
-        <colgroup><col class="c-player">${TABLE_COLUMNS.slice(1, -1).map(() => "<col>").join("")}<col class="c-fix"><col class="c-cmp"></colgroup>
+        <colgroup><col class="c-player">${TABLE_COLUMNS.slice(1, -1).map(k => `<col class="c-${k}">`).join("")}<col class="c-fix"><col class="c-cmp"></colgroup>
         <thead><tr>${TABLE_COLUMNS.map(k => playerTableHeaderCell(k, sortKeys)).join("")}<th><span class="sr-only">Compare</span></th></tr></thead>
         <tbody id="ptable-body"></tbody>
       </table>
@@ -5198,11 +5174,7 @@ function fixturesForClub(shortName, fromGw, count) {
   return out.slice(0, count);
 }
 
-// ---- New feature: real set-piece taker order, straight from FPL's own bootstrap-static (see
-// app_export.build_player_directory()'s own comment) -- 1 is the club's designated primary
-// taker, 2/3 backup. Absent entirely (no row) for the vast majority of players who aren't on
-// any club's set-piece list at all, same "no badge, not a fabricated 'not a taker'" convention
-// as every other optional panel in this app.
+// Set-piece order from FPL: 1 is the club's first choice. Most players have none.
 function setPieceOrdinal(n) {
   return n === 1 ? "1st" : n === 2 ? "2nd" : n === 3 ? "3rd" : `${n}th`;
 }
@@ -5315,13 +5287,13 @@ function openPlayerSheet(id) {
   const watched = (state.planWatchlist || loadPlanWatchlist()).includes(p.id), picked = state.compareSelection.includes(p.id);
   const kv = (label, value) => `<div class="row"><div class="row-main row-t">${label}</div><div class="row-v">${value}</div></div>`;
   content.innerHTML = `
-    <header class="sheet-head player-head">${kit(p.team, 58)}<div><h2>${escapeHtml(p.web_name)}</h2>
-      <p class="small">${p.full_name && p.full_name !== p.web_name ? `${escapeHtml(p.full_name)}, ` : ""}${escapeHtml(p.team_name || p.team || "")} ${escapeHtml(p.position || "")}</p></div></header>
+    <div class="sheet-head player-head">${kit(p.team, 58)}<div><h2>${escapeHtml(p.web_name)}</h2>
+      <p class="small">${p.full_name && p.full_name !== p.web_name ? `${escapeHtml(p.full_name)}, ` : ""}${escapeHtml(p.team_name || p.team || "")} ${escapeHtml(p.position || "")}</p></div></div>
     <p class="tags">${into ? `<a class="tag tag-in" href="${whyHref(into)}">${icon("arrow-up", 12)}Bring him in this week</a>` : ""}${away ? `<a class="tag tag-out" href="${whyHref(away)}">${icon("arrow-down", 12)}Sell him this week</a>` : ""}${inSquad ? `<span class="tag">In your squad</span>` : ""}${setPieceBadgeRow(p)}</p>
     ${isFlagged(p) ? `<div class="note ${isSevereFlag(p) ? "note-out" : "note-hot"}" style="margin-bottom:14px;">${icon("alert", 18)}<span><b>${escapeHtml(p.news || "Flagged by the club")}</b>${p.chance_of_playing_next_round != null ? `<br>${p.chance_of_playing_next_round}% chance of playing next` : ""}</span></div>` : ""}
     <div class="stats four" style="--n:4;">${stat("next 5 GWs", m.x5 != null ? m.x5.toFixed(1) : "&ndash;")}${stat("price", fmtMoney(p.price))}${stat("form", p.form ?? "&ndash;")}${stat("owned", p.selected_by_percent != null ? `${p.selected_by_percent}%` : "&ndash;")}</div>
     ${playerWhyLine(p, upcoming[0])}
-    <div class="sheet-acts three" style="margin-top:14px;">
+    <div class="sheet-acts" style="margin-top:14px;">
       <button class="btn ${picked ? "btn-you" : ""}" aria-pressed="${picked}" onclick="toggleCompare(${p.id});openPlayerSheet(${p.id});">${icon(picked ? "check" : "compare", 18)}${picked ? "Comparing" : "Compare"}</button>
       <button class="btn ${watched ? "btn-you" : ""}" aria-pressed="${watched}" onclick="togglePlanWatchlist(${p.id}, true);openPlayerSheet(${p.id});">${icon("star", 18)}${watched ? "Watching" : "Watch"}</button>
     </div>
@@ -5351,7 +5323,7 @@ function playerSheetLocalActions(p) {
   const btn = (on, label, act) => `<button class="btn ${on ? "btn-you" : ""}" aria-pressed="${on}" onclick="${act};openPlayerSheet(${p.id});">${on ? icon("check", 16) : ""}${label}</button>`;
   return `
     <h3 class="sheet-h">Try on your pitch</h3>
-    <div class="sheet-acts three" style="margin-top:0;">${btn(cap, "Captain", `setLocalCaptain(${cap ? "null" : p.id})`)}${btn(vice, "Vice", `setLocalVice(${vice ? "null" : p.id})`)}${btn(locked, locked ? "Locked" : "Lock", `toggleLock(${p.id})`)}</div>
+    <div class="sheet-acts" style="margin-top:0;">${btn(cap, "Captain", `setLocalCaptain(${cap ? "null" : p.id})`)}${btn(vice, "Vice", `setLocalVice(${vice ? "null" : p.id})`)}${btn(locked, locked ? "Locked" : "Lock", `toggleLock(${p.id})`)}</div>
     <p class="fine sheet-end">Shown on your Team tab on this device only. A locked player is kept out of transfer ideas. Nothing is sent to FPL.</p>`;
 }
 
@@ -5374,8 +5346,8 @@ function leaderboardBlock() {
   const rows = [model, ...others].sort((a, b) => b.total_points - a.total_points);
   return `
     <h3 class="sheet-h">Against simple strategies<small>${escapeHtml(lb.season || "")}, GW${lb.start_gameweek ?? "?"} to GW${lb.end_gameweek ?? "?"}</small></h3>
-    <div class="rows kv">${rows.map(r => `<div class="row"><div class="row-main row-t" ${r === model ? `style="font-weight:700;color:var(--ink);"` : ""}>${escapeHtml(r.name)}${r.n_gameweeks_skipped ? `, ${r.n_gameweeks_skipped} skipped` : ""}</div><div class="row-v">${r.total_points.toFixed(0)}<small>${r === model ? `over ${plural(r.n_gameweeks, "gameweek")}` : r.model_beats_baseline_by === 0 ? "level with the model" : `model ${Math.abs(r.model_beats_baseline_by).toFixed(0)} ${r.model_beats_baseline_by > 0 ? "ahead" : "behind"}`}</small></div></div>`).join("")}</div>
-    <p class="small" style="margin-top:8px;">One evolving squad for the whole run, not a fresh pick each week. ${lb.honest_losses && lb.honest_losses.length ? `The model did <b>not</b> beat ${listOf(lb.honest_losses.map(escapeHtml))} over this stretch.` : "The model beat every one of them over this stretch."}</p>`;
+    <div class="rows kv">${rows.map(r => `<div class="row"><div class="row-main row-t" ${r === model ? `style="font-weight:700;color:var(--ink);"` : ""}>${escapeHtml(r.name)}${r.n_gameweeks_skipped ? `, ${r.n_gameweeks_skipped} skipped` : ""}</div><div class="row-v">${r.total_points.toFixed(0)}<small>${r === model ? `over ${plural(r.n_gameweeks, "gameweek")}` : r.model_beats_baseline_by === 0 ? "level with the engine" : `engine ${Math.abs(r.model_beats_baseline_by).toFixed(0)} ${r.model_beats_baseline_by > 0 ? "ahead" : "behind"}`}</small></div></div>`).join("")}</div>
+    <p class="small" style="margin-top:8px;">One evolving squad for the whole run, not a fresh pick each week. ${lb.honest_losses && lb.honest_losses.length ? `The engine did <b>not</b> beat ${listOf(lb.honest_losses.map(escapeHtml))} over this stretch.` : "It beat every one of them over this stretch."}</p>`;
 }
 
 function modelTeamBlock() {
@@ -5385,7 +5357,7 @@ function modelTeamBlock() {
   const squad = (mt.current_squad || []).map(p => ({ player_name: p.name, club: null, in_xi: p.in_xi, is_captain: p.is_captain, is_vice: false }));
   const kv = (label, value, cls) => `<div class="row"><div class="row-main row-t">${label}</div><div class="row-v ${cls || ""}">${value}</div></div>`, tone = n => n > 0 ? "up" : n < 0 ? "down" : "";
   return `
-    <h3 class="sheet-h">The model's own team</h3>
+    <h3 class="sheet-h">Its own team</h3>
     <p class="small" style="margin-bottom:10px;">It plays FPL itself. Every call is published before the deadline with no human in the loop, then scored by FPL's rules.</p>
     <div class="stats" style="margin-bottom:12px;">${stat(`points after GW${mt.current_gameweek}`, mt.total_realized_points)}${stat("against the average", sign(mt.total_vs_field), tone(mt.total_vs_field))}${stat("gameweeks scored", mt.n_gameweeks_scored)}</div>
     <div class="rows kv">
@@ -5595,7 +5567,7 @@ function appearanceBlock() {
 }
 
 // Three views, so settings aren't at the bottom of the model's whole history.
-const PROFILE_VIEWS = { you: "You", model: "The model", app: "App" };
+const PROFILE_VIEWS = { you: "You", model: "The engine", app: "App" };
 function setProfileView(view) { state.profileView = view; openProfileSheet(); }
 function openProfileSheet() {
   const p = state.profile, view = PROFILE_VIEWS[state.profileView] ? state.profileView : "you";
@@ -5687,8 +5659,7 @@ function initPullToRefresh() {
     setPull(PULL_MAX_PX, true);
     try {
       state.staleSince = null;
-      await loadShared();
-      await loadAccount(state.accountId);
+      await Promise.all([loadShared(), loadAccount(state.accountId)]);
       updateStaleBanner();
       renderCurrentTab();
       await pollLiveData();
@@ -5752,8 +5723,7 @@ async function refetchAllData() {
   _refetchInFlight = true;
   try {
     state.staleSince = null;
-    await loadShared();
-    await loadAccount(state.accountId);
+    await Promise.all([loadShared(), loadAccount(state.accountId)]);
     updateStaleBanner();
     renderCurrentTab();
     await pollLiveData();
@@ -5783,9 +5753,8 @@ async function init() {
     initSheetA11y();
     initPullToRefresh();
     window.addEventListener("scroll", updateBackToTop, { passive: true });
-    await loadShared();
-    await loadAccount(state.accountId);
     populateAccountSwitcher();
+    await Promise.all([loadShared(), loadAccount(state.accountId)]);
     updateStaleBanner();
     route();
     // Only on a plain fresh open, never over a deep link someone was sent to. It gets its own hash entry,
