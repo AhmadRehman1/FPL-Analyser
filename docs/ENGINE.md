@@ -56,9 +56,11 @@ The projections are also honest about size. The 1,146 times a player was project
 
 - **Luck is large.** The same engine with tiny changes can score 100 points more or less in a season. By its own projections it expected 2333 a season, so about 42 of the 2375 was good fortune. Judge it on the average, not on one season.
 - **It is a backtest, and a slightly flattering one.** No model saw the season it was projecting, but the planner's settings and chip rules were chosen with these seasons in view. Nearby settings all scored about the same.
-- **The fixture list is the final one.** Rearranged matches are therefore seen early. Replaying 2022-23 with only the fixtures published at the time cost about 21 expected points; the other seasons have not been checked.
+- **The fixture list is the final one.** Rearranged matches are therefore seen early. Replaying all six seasons with only the fixtures FPL had published by each deadline costs 7 to 18 expected points a season on average, and at most 76 (2020-21, when Covid moved many matches). Those replays scored 2315 to 2334 a season, and beat the median by at least 290 in every one.
+- **Nothing else leaks backwards.** Scrambling every result, price, odds line and injury flag recorded after a deadline changed no projection or decision at the eight deadlines tested.
 - **Injury flags only exist from 2024-25.** Older seasons are played without them, which works against the engine.
 - **The rank columns are estimates**, interpolated from a random sample of 900 real managers' histories.
+- **The median is a low bar.** It counts teams abandoned during the season. Among sampled managers who still play today, the median past season was about 2086, and the engine's replays beat about 90% of them.
 
 The real test is live. The model's own team commits every decision before its deadline, and the [track record page](../track-record.html) reports it separately from the original model's.
 
