@@ -1,846 +1,3107 @@
 {
-  "generated_at": "2026-12-25T11:24:37.777961+00:00",
-  "target_season": "2026-2027",
-  "entities": {
-    "model_team": {
-      "entity_key": "model_team",
-      "entry_id": null,
-      "label": "FPL Quant Model Team",
-      "target_season": "2026-2027",
-      "base_gameweek": 16,
-      "start_gameweek": 17,
-      "end_gameweek": 18,
-      "total_projected_points": 115.6,
-      "band": [
-        82.9,
-        148.3
-      ],
-      "chips_planned": [],
-      "wildcard": null,
-      "wildcard_held_until": null,
-      "free_hit": null,
-      "weeks": [
-        {
-          "gameweek": 17,
-          "action": "transfer",
-          "summary": "Ethan Ampadu \u2192 Julio Enciso",
-          "transfers": [
-            {
-              "out": "Ethan Ampadu",
-              "in": "Julio Enciso",
-              "net": 19.43
-            }
-          ],
-          "chip": null,
-          "captain": "Cole Palmer",
-          "projected_points": 57.4,
-          "band": [
-            41.1,
-            73.7
-          ],
-          "wildcard_gain": -42.4,
-          "wildcard_recommended": false,
-          "squad": [
-            {
-              "player_name": "Bart Verbruggen",
-              "club": "Brighton",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": true
-            },
-            {
-              "player_name": "Bernd Leno",
-              "club": "Fulham",
-              "in_xi": false,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Bruno Borges Fernandes",
-              "club": "Man Utd",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Cole Palmer",
-              "club": "Chelsea",
-              "in_xi": true,
-              "is_captain": true,
-              "is_vice": false
-            },
-            {
-              "player_name": "Dara O'Shea",
-              "club": "Ipswich",
-              "in_xi": false,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Declan Rice",
-              "club": "Arsenal",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Dominic Calvert-Lewin",
-              "club": "Leeds",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Elliot Anderson",
-              "club": "Man City",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Francisco Evanilson de Lima Barbosa",
-              "club": "Bournemouth",
-              "in_xi": false,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Gabriel dos Santos Magalh\u00e3es",
-              "club": "Arsenal",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "James Hill",
-              "club": "Bournemouth",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Julio Enciso",
-              "club": "Ipswich",
-              "in_xi": false,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Luka Vu\u0161kovi\u0107",
-              "club": "Brighton",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Maxim De Cuyper",
-              "club": "Brighton",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Nicolas Jackson",
-              "club": "Aston Villa",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            }
-          ]
-        },
-        {
-          "gameweek": 18,
-          "action": "transfer",
-          "summary": "Bernd Leno \u2192 Konstantinos Tzolakis",
-          "transfers": [
-            {
-              "out": "Bernd Leno",
-              "in": "Konstantinos Tzolakis",
-              "net": 4.4
-            }
-          ],
-          "chip": null,
-          "captain": "Cole Palmer",
-          "projected_points": 58.2,
-          "band": [
-            41.8,
-            74.6
-          ],
-          "wildcard_gain": -11.8,
-          "wildcard_recommended": false,
-          "squad": [
-            {
-              "player_name": "Bart Verbruggen",
-              "club": "Brighton",
-              "in_xi": false,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Bruno Borges Fernandes",
-              "club": "Man Utd",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": true
-            },
-            {
-              "player_name": "Cole Palmer",
-              "club": "Chelsea",
-              "in_xi": true,
-              "is_captain": true,
-              "is_vice": false
-            },
-            {
-              "player_name": "Dara O'Shea",
-              "club": "Ipswich",
-              "in_xi": false,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Declan Rice",
-              "club": "Arsenal",
-              "in_xi": false,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Dominic Calvert-Lewin",
-              "club": "Leeds",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Elliot Anderson",
-              "club": "Man City",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Francisco Evanilson de Lima Barbosa",
-              "club": "Bournemouth",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Gabriel dos Santos Magalh\u00e3es",
-              "club": "Arsenal",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "James Hill",
-              "club": "Bournemouth",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Julio Enciso",
-              "club": "Ipswich",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Konstantinos Tzolakis",
-              "club": "Hull City",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Luka Vu\u0161kovi\u0107",
-              "club": "Brighton",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Maxim De Cuyper",
-              "club": "Brighton",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Nicolas Jackson",
-              "club": "Aston Villa",
-              "in_xi": false,
-              "is_captain": false,
-              "is_vice": false
-            }
-          ]
-        }
-      ],
-      "generated_at": "2026-12-25T11:23:13.855980+00:00",
-      "current_event": 16,
-      "elapsed_seconds": 86.2
+ "generated_at": "2026-12-26T08:59:41+00:00",
+ "target_season": "2026-2027",
+ "engine": "engine-v2",
+ "entities": {
+  "1305242": {
+   "entity_key": "1305242",
+   "entry_id": 1305242,
+   "label": "Matippy toes",
+   "target_season": "2026-2027",
+   "base_gameweek": 16,
+   "start_gameweek": 17,
+   "end_gameweek": 22,
+   "total_projected_points": 348.1,
+   "band": [
+    201.8,
+    494.2
+   ],
+   "chips_planned": [
+    {
+     "chip": "bench_boost",
+     "gameweek": 17
     },
-    "7139944": {
-      "entity_key": "7139944",
-      "entry_id": 7139944,
-      "label": "Ahmad sucks",
-      "target_season": "2026-2027",
-      "base_gameweek": 16,
-      "start_gameweek": 17,
-      "end_gameweek": 18,
-      "total_projected_points": 108.0,
-      "band": [
-        75.8,
-        140.1
-      ],
-      "chips_planned": [],
-      "wildcard": null,
-      "wildcard_held_until": {
-        "gameweek": 18,
-        "projected_gain": 24.73
-      },
-      "free_hit": null,
-      "weeks": [
-        {
-          "gameweek": 17,
-          "action": "transfer",
-          "summary": "Yoane Wissa \u2192 Thierno Barry",
-          "transfers": [
-            {
-              "out": "Yoane Wissa",
-              "in": "Thierno Barry",
-              "net": 22.59
-            }
-          ],
-          "chip": null,
-          "captain": "Cole Palmer",
-          "projected_points": 53.5,
-          "band": [
-            37.5,
-            69.5
-          ],
-          "wildcard_gain": 18.3,
-          "wildcard_recommended": true,
-          "squad": [
-            {
-              "player_name": "Anton\u00edn Kinsky",
-              "club": "Spurs",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": true
-            },
-            {
-              "player_name": "Bobby Thomas",
-              "club": "Coventry City",
-              "in_xi": false,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Bukayo Saka",
-              "club": "Arsenal",
-              "in_xi": false,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Cole Palmer",
-              "club": "Chelsea",
-              "in_xi": true,
-              "is_captain": true,
-              "is_vice": false
-            },
-            {
-              "player_name": "Erling Haaland",
-              "club": "Man City",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Gabriel dos Santos Magalh\u00e3es",
-              "club": "Arsenal",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Jo\u00e3o Pedro Junqueira de Jesus",
-              "club": "Chelsea",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Leif Davis",
-              "club": "Ipswich",
-              "in_xi": false,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Lewis Hall",
-              "club": "Newcastle",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Martin \u00d8degaard",
-              "club": "Arsenal",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Martin D\u00fabravka",
-              "club": "Spurs",
-              "in_xi": false,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Pascal Gro\u00df",
-              "club": "Brighton",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Regan Slater",
-              "club": "Hull City",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Tarik Muharemovi\u0107",
-              "club": "Leeds",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Thierno Barry",
-              "club": "Everton",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            }
-          ]
-        },
-        {
-          "gameweek": 18,
-          "action": "transfer",
-          "summary": "Bukayo Saka \u2192 Florian Wirtz",
-          "transfers": [
-            {
-              "out": "Bukayo Saka",
-              "in": "Florian Wirtz",
-              "net": 22.95
-            }
-          ],
-          "chip": null,
-          "captain": "Cole Palmer",
-          "projected_points": 54.4,
-          "band": [
-            38.3,
-            70.6
-          ],
-          "wildcard_gain": 24.7,
-          "wildcard_recommended": true,
-          "squad": [
-            {
-              "player_name": "Anton\u00edn Kinsky",
-              "club": "Spurs",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": true
-            },
-            {
-              "player_name": "Bobby Thomas",
-              "club": "Coventry City",
-              "in_xi": false,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Cole Palmer",
-              "club": "Chelsea",
-              "in_xi": true,
-              "is_captain": true,
-              "is_vice": false
-            },
-            {
-              "player_name": "Erling Haaland",
-              "club": "Man City",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Florian Wirtz",
-              "club": "Liverpool",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Gabriel dos Santos Magalh\u00e3es",
-              "club": "Arsenal",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Jo\u00e3o Pedro Junqueira de Jesus",
-              "club": "Chelsea",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Leif Davis",
-              "club": "Ipswich",
-              "in_xi": false,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Lewis Hall",
-              "club": "Newcastle",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Martin \u00d8degaard",
-              "club": "Arsenal",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Martin D\u00fabravka",
-              "club": "Spurs",
-              "in_xi": false,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Pascal Gro\u00df",
-              "club": "Brighton",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Regan Slater",
-              "club": "Hull City",
-              "in_xi": false,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Tarik Muharemovi\u0107",
-              "club": "Leeds",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Thierno Barry",
-              "club": "Everton",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            }
-          ]
-        }
-      ],
-      "generated_at": "2026-12-25T11:24:01.872336+00:00",
-      "current_event": 16,
-      "elapsed_seconds": 125.7
-    },
-    "1305242": {
-      "entity_key": "1305242",
-      "entry_id": 1305242,
-      "label": "Matippy toes",
-      "target_season": "2026-2027",
-      "base_gameweek": 16,
-      "start_gameweek": 17,
-      "end_gameweek": 18,
-      "total_projected_points": 113.1,
-      "band": [
-        80.5,
-        145.6
-      ],
-      "chips_planned": [],
-      "wildcard": null,
-      "wildcard_held_until": null,
-      "free_hit": null,
-      "weeks": [
-        {
-          "gameweek": 17,
-          "action": "transfer",
-          "summary": "Leif Davis \u2192 John Egan",
-          "transfers": [
-            {
-              "out": "Leif Davis",
-              "in": "John Egan",
-              "net": 2.76
-            }
-          ],
-          "chip": null,
-          "captain": "Cole Palmer",
-          "projected_points": 56.1,
-          "band": [
-            39.8,
-            72.4
-          ],
-          "wildcard_gain": -38.1,
-          "wildcard_recommended": false,
-          "squad": [
-            {
-              "player_name": "Anton\u00edn Kinsky",
-              "club": "Spurs",
-              "in_xi": false,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Bart Verbruggen",
-              "club": "Brighton",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": true
-            },
-            {
-              "player_name": "Bobby Thomas",
-              "club": "Coventry City",
-              "in_xi": false,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Cole Palmer",
-              "club": "Chelsea",
-              "in_xi": true,
-              "is_captain": true,
-              "is_vice": false
-            },
-            {
-              "player_name": "Dominic Calvert-Lewin",
-              "club": "Leeds",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Erling Haaland",
-              "club": "Man City",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Ezri Konsa Ngoyo",
-              "club": "Arsenal",
-              "in_xi": false,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Florian Wirtz",
-              "club": "Liverpool",
-              "in_xi": false,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Gabriel dos Santos Magalh\u00e3es",
-              "club": "Arsenal",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Harvey Barnes",
-              "club": "Newcastle",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "James Justin",
-              "club": "Leeds",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "John Egan",
-              "club": "Hull City",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Morgan Rogers",
-              "club": "Chelsea",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Pascal Gro\u00df",
-              "club": "Brighton",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Thierno Barry",
-              "club": "Everton",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            }
-          ]
-        },
-        {
-          "gameweek": 18,
-          "action": "transfer",
-          "summary": "Ezri Konsa Ngoyo \u2192 Semi Ajayi",
-          "transfers": [
-            {
-              "out": "Ezri Konsa Ngoyo",
-              "in": "Semi Ajayi",
-              "net": 2.62
-            }
-          ],
-          "chip": null,
-          "captain": "Cole Palmer",
-          "projected_points": 57.0,
-          "band": [
-            40.7,
-            73.2
-          ],
-          "wildcard_gain": -5.2,
-          "wildcard_recommended": false,
-          "squad": [
-            {
-              "player_name": "Anton\u00edn Kinsky",
-              "club": "Spurs",
-              "in_xi": false,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Bart Verbruggen",
-              "club": "Brighton",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": true
-            },
-            {
-              "player_name": "Bobby Thomas",
-              "club": "Coventry City",
-              "in_xi": false,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Cole Palmer",
-              "club": "Chelsea",
-              "in_xi": true,
-              "is_captain": true,
-              "is_vice": false
-            },
-            {
-              "player_name": "Dominic Calvert-Lewin",
-              "club": "Leeds",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Erling Haaland",
-              "club": "Man City",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Florian Wirtz",
-              "club": "Liverpool",
-              "in_xi": false,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Gabriel dos Santos Magalh\u00e3es",
-              "club": "Arsenal",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Harvey Barnes",
-              "club": "Newcastle",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "James Justin",
-              "club": "Leeds",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "John Egan",
-              "club": "Hull City",
-              "in_xi": false,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Morgan Rogers",
-              "club": "Chelsea",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Pascal Gro\u00df",
-              "club": "Brighton",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Semi Ajayi",
-              "club": "Hull City",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            },
-            {
-              "player_name": "Thierno Barry",
-              "club": "Everton",
-              "in_xi": true,
-              "is_captain": false,
-              "is_vice": false
-            }
-          ]
-        }
-      ],
-      "generated_at": "2026-12-25T11:24:10.735481+00:00",
-      "current_event": 16,
-      "elapsed_seconds": 136.9
+    {
+     "chip": "free_hit",
+     "gameweek": 18
     }
+   ],
+   "wildcard": null,
+   "wildcard_held_until": null,
+   "free_hit": {
+    "gameweek": 18,
+    "captain": "B.Fernandes",
+    "squad": [
+     {
+      "player_name": "Trafford",
+      "player_id": 385,
+      "club": "Leeds",
+      "in_xi": true,
+      "is_captain": false,
+      "is_vice": false
+     },
+     {
+      "player_name": "Muharemović",
+      "player_id": 334,
+      "club": "Leeds",
+      "in_xi": true,
+      "is_captain": false,
+      "is_vice": false
+     },
+     {
+      "player_name": "Silva",
+      "player_id": 566,
+      "club": "Bournemouth",
+      "in_xi": true,
+      "is_captain": false,
+      "is_vice": false
+     },
+     {
+      "player_name": "Ajer",
+      "player_id": 87,
+      "club": "Brentford",
+      "in_xi": true,
+      "is_captain": false,
+      "is_vice": false
+     },
+     {
+      "player_name": "B.Fernandes",
+      "player_id": 426,
+      "club": "Man Utd",
+      "in_xi": true,
+      "is_captain": true,
+      "is_vice": false
+     },
+     {
+      "player_name": "Rogers",
+      "player_id": 40,
+      "club": "Chelsea",
+      "in_xi": true,
+      "is_captain": false,
+      "is_vice": false
+     },
+     {
+      "player_name": "Haaland",
+      "player_id": 411,
+      "club": "Man City",
+      "in_xi": true,
+      "is_captain": false,
+      "is_vice": true
+     },
+     {
+      "player_name": "Barnes",
+      "player_id": 453,
+      "club": "Newcastle",
+      "in_xi": true,
+      "is_captain": false,
+      "is_vice": false
+     },
+     {
+      "player_name": "Thiago",
+      "player_id": 106,
+      "club": "Brentford",
+      "in_xi": true,
+      "is_captain": false,
+      "is_vice": false
+     },
+     {
+      "player_name": "O.Dango",
+      "player_id": 95,
+      "club": "Brentford",
+      "in_xi": true,
+      "is_captain": false,
+      "is_vice": false
+     },
+     {
+      "player_name": "Calvert-Lewin",
+      "player_id": 346,
+      "club": "Leeds",
+      "in_xi": true,
+      "is_captain": false,
+      "is_vice": false
+     },
+     {
+      "player_name": "Rushworth",
+      "player_id": 110,
+      "club": "Coventry",
+      "in_xi": false,
+      "is_captain": false,
+      "is_vice": false
+     },
+     {
+      "player_name": "Hume",
+      "player_id": 534,
+      "club": "Sunderland",
+      "in_xi": false,
+      "is_captain": false,
+      "is_vice": false
+     },
+     {
+      "player_name": "Ahoka",
+      "player_id": 613,
+      "club": "Sunderland",
+      "in_xi": false,
+      "is_captain": false,
+      "is_vice": false
+     },
+     {
+      "player_name": "O'Nien",
+      "player_id": 539,
+      "club": "Sunderland",
+      "in_xi": false,
+      "is_captain": false,
+      "is_vice": false
+     }
+    ]
+   },
+   "weeks": [
+    {
+     "gameweek": 17,
+     "action": "bench_boost",
+     "summary": "Davis → De Cuyper, Palmer → Ødegaard",
+     "transfers": [
+      {
+       "out": "Davis",
+       "in": "De Cuyper",
+       "net": 18.2
+      },
+      {
+       "out": "Palmer",
+       "in": "Ødegaard",
+       "net": 0.4
+      }
+     ],
+     "chip": "bench_boost",
+     "hit_cost": 0.0,
+     "captain": "Haaland",
+     "projected_points": 69.0,
+     "band": [
+      42.5,
+      95.4
+     ],
+     "wildcard_gain": null,
+     "wildcard_recommended": false,
+     "squad": [
+      {
+       "player_name": "Verbruggen",
+       "player_id": 109,
+       "club": "Brighton",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "De Cuyper",
+       "player_id": 115,
+       "club": "Brighton",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": true
+      },
+      {
+       "player_name": "Gabriel",
+       "player_id": 4,
+       "club": "Arsenal",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Konsa",
+       "player_id": 31,
+       "club": "Arsenal",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Rogers",
+       "player_id": 40,
+       "club": "Chelsea",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Wirtz",
+       "player_id": 366,
+       "club": "Liverpool",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Haaland",
+       "player_id": 411,
+       "club": "Man City",
+       "in_xi": true,
+       "is_captain": true,
+       "is_vice": false
+      },
+      {
+       "player_name": "Ødegaard",
+       "player_id": 15,
+       "club": "Arsenal",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Barry",
+       "player_id": 249,
+       "club": "Everton",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Groß",
+       "player_id": 124,
+       "club": "Brighton",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Barnes",
+       "player_id": 453,
+       "club": "Newcastle",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Kinsky",
+       "player_id": 496,
+       "club": "Spurs",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Calvert-Lewin",
+       "player_id": 346,
+       "club": "Leeds",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Justin",
+       "player_id": 332,
+       "club": "Leeds",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Thomas",
+       "player_id": 173,
+       "club": "Coventry",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      }
+     ]
+    },
+    {
+     "gameweek": 18,
+     "action": "free_hit",
+     "summary": "One-week team",
+     "transfers": [],
+     "chip": "free_hit",
+     "hit_cost": 0.0,
+     "captain": "B.Fernandes",
+     "projected_points": 59.7,
+     "band": [
+      34.4,
+      85.0
+     ],
+     "wildcard_gain": null,
+     "wildcard_recommended": false,
+     "squad": [
+      {
+       "player_name": "Trafford",
+       "player_id": 385,
+       "club": "Leeds",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Muharemović",
+       "player_id": 334,
+       "club": "Leeds",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Silva",
+       "player_id": 566,
+       "club": "Bournemouth",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Ajer",
+       "player_id": 87,
+       "club": "Brentford",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "B.Fernandes",
+       "player_id": 426,
+       "club": "Man Utd",
+       "in_xi": true,
+       "is_captain": true,
+       "is_vice": false
+      },
+      {
+       "player_name": "Rogers",
+       "player_id": 40,
+       "club": "Chelsea",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Haaland",
+       "player_id": 411,
+       "club": "Man City",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": true
+      },
+      {
+       "player_name": "Barnes",
+       "player_id": 453,
+       "club": "Newcastle",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Thiago",
+       "player_id": 106,
+       "club": "Brentford",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "O.Dango",
+       "player_id": 95,
+       "club": "Brentford",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Calvert-Lewin",
+       "player_id": 346,
+       "club": "Leeds",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Rushworth",
+       "player_id": 110,
+       "club": "Coventry",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Hume",
+       "player_id": 534,
+       "club": "Sunderland",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Ahoka",
+       "player_id": 613,
+       "club": "Sunderland",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "O'Nien",
+       "player_id": 539,
+       "club": "Sunderland",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      }
+     ]
+    },
+    {
+     "gameweek": 19,
+     "action": "transfer",
+     "summary": "Justin → Jacquet",
+     "transfers": [
+      {
+       "out": "Justin",
+       "in": "Jacquet",
+       "net": 6.0
+      }
+     ],
+     "chip": null,
+     "hit_cost": 0.0,
+     "captain": "Haaland",
+     "projected_points": 58.7,
+     "band": [
+      33.8,
+      83.5
+     ],
+     "wildcard_gain": null,
+     "wildcard_recommended": false,
+     "squad": [
+      {
+       "player_name": "Verbruggen",
+       "player_id": 109,
+       "club": "Brighton",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Gabriel",
+       "player_id": 4,
+       "club": "Arsenal",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "De Cuyper",
+       "player_id": 115,
+       "club": "Brighton",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Jacquet",
+       "player_id": 362,
+       "club": "Liverpool",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Wirtz",
+       "player_id": 366,
+       "club": "Liverpool",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": true
+      },
+      {
+       "player_name": "Ødegaard",
+       "player_id": 15,
+       "club": "Arsenal",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Haaland",
+       "player_id": 411,
+       "club": "Man City",
+       "in_xi": true,
+       "is_captain": true,
+       "is_vice": false
+      },
+      {
+       "player_name": "Rogers",
+       "player_id": 40,
+       "club": "Chelsea",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Groß",
+       "player_id": 124,
+       "club": "Brighton",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Barnes",
+       "player_id": 453,
+       "club": "Newcastle",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Calvert-Lewin",
+       "player_id": 346,
+       "club": "Leeds",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Kinsky",
+       "player_id": 496,
+       "club": "Spurs",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Konsa",
+       "player_id": 31,
+       "club": "Arsenal",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Barry",
+       "player_id": 249,
+       "club": "Everton",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Thomas",
+       "player_id": 173,
+       "club": "Coventry",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      }
+     ]
+    },
+    {
+     "gameweek": 20,
+     "action": "hold",
+     "summary": "Hold: save the transfer",
+     "transfers": [],
+     "chip": null,
+     "hit_cost": 0.0,
+     "captain": "Haaland",
+     "projected_points": 53.0,
+     "band": [
+      29.9,
+      76.2
+     ],
+     "wildcard_gain": 5.2,
+     "wildcard_recommended": false,
+     "squad": [
+      {
+       "player_name": "Verbruggen",
+       "player_id": 109,
+       "club": "Brighton",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Gabriel",
+       "player_id": 4,
+       "club": "Arsenal",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": true
+      },
+      {
+       "player_name": "De Cuyper",
+       "player_id": 115,
+       "club": "Brighton",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Jacquet",
+       "player_id": 362,
+       "club": "Liverpool",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Rogers",
+       "player_id": 40,
+       "club": "Chelsea",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Barnes",
+       "player_id": 453,
+       "club": "Newcastle",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Haaland",
+       "player_id": 411,
+       "club": "Man City",
+       "in_xi": true,
+       "is_captain": true,
+       "is_vice": false
+      },
+      {
+       "player_name": "Wirtz",
+       "player_id": 366,
+       "club": "Liverpool",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Groß",
+       "player_id": 124,
+       "club": "Brighton",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Ødegaard",
+       "player_id": 15,
+       "club": "Arsenal",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Calvert-Lewin",
+       "player_id": 346,
+       "club": "Leeds",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Kinsky",
+       "player_id": 496,
+       "club": "Spurs",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Barry",
+       "player_id": 249,
+       "club": "Everton",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Konsa",
+       "player_id": 31,
+       "club": "Arsenal",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Thomas",
+       "player_id": 173,
+       "club": "Coventry",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      }
+     ]
+    },
+    {
+     "gameweek": 21,
+     "action": "transfer",
+     "summary": "Konsa → Silva, De Cuyper → Van Hecke",
+     "transfers": [
+      {
+       "out": "Konsa",
+       "in": "Silva",
+       "net": 4.9
+      },
+      {
+       "out": "De Cuyper",
+       "in": "Van Hecke",
+       "net": 0.3
+      }
+     ],
+     "chip": null,
+     "hit_cost": 0.0,
+     "captain": "Haaland",
+     "projected_points": 57.5,
+     "band": [
+      32.9,
+      82.0
+     ],
+     "wildcard_gain": 3.6,
+     "wildcard_recommended": false,
+     "squad": [
+      {
+       "player_name": "Kinsky",
+       "player_id": 496,
+       "club": "Spurs",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Gabriel",
+       "player_id": 4,
+       "club": "Arsenal",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": true
+      },
+      {
+       "player_name": "Silva",
+       "player_id": 566,
+       "club": "Bournemouth",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Jacquet",
+       "player_id": 362,
+       "club": "Liverpool",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Wirtz",
+       "player_id": 366,
+       "club": "Liverpool",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Rogers",
+       "player_id": 40,
+       "club": "Chelsea",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Haaland",
+       "player_id": 411,
+       "club": "Man City",
+       "in_xi": true,
+       "is_captain": true,
+       "is_vice": false
+      },
+      {
+       "player_name": "Barnes",
+       "player_id": 453,
+       "club": "Newcastle",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Ødegaard",
+       "player_id": 15,
+       "club": "Arsenal",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Van Hecke",
+       "player_id": 112,
+       "club": "Spurs",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Barry",
+       "player_id": 249,
+       "club": "Everton",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Verbruggen",
+       "player_id": 109,
+       "club": "Brighton",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Calvert-Lewin",
+       "player_id": 346,
+       "club": "Leeds",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Groß",
+       "player_id": 124,
+       "club": "Brighton",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Thomas",
+       "player_id": 173,
+       "club": "Coventry",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      }
+     ]
+    },
+    {
+     "gameweek": 22,
+     "action": "hold",
+     "summary": "Hold: save the transfer",
+     "transfers": [],
+     "chip": null,
+     "hit_cost": 0.0,
+     "captain": "Haaland",
+     "projected_points": 50.2,
+     "band": [
+      28.3,
+      72.1
+     ],
+     "wildcard_gain": 4.3,
+     "wildcard_recommended": false,
+     "squad": [
+      {
+       "player_name": "Kinsky",
+       "player_id": 496,
+       "club": "Spurs",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Gabriel",
+       "player_id": 4,
+       "club": "Arsenal",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": true
+      },
+      {
+       "player_name": "Silva",
+       "player_id": 566,
+       "club": "Bournemouth",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Van Hecke",
+       "player_id": 112,
+       "club": "Spurs",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Ødegaard",
+       "player_id": 15,
+       "club": "Arsenal",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Rogers",
+       "player_id": 40,
+       "club": "Chelsea",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Haaland",
+       "player_id": 411,
+       "club": "Man City",
+       "in_xi": true,
+       "is_captain": true,
+       "is_vice": false
+      },
+      {
+       "player_name": "Calvert-Lewin",
+       "player_id": 346,
+       "club": "Leeds",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Wirtz",
+       "player_id": 366,
+       "club": "Liverpool",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Barnes",
+       "player_id": 453,
+       "club": "Newcastle",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Jacquet",
+       "player_id": 362,
+       "club": "Liverpool",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Verbruggen",
+       "player_id": 109,
+       "club": "Brighton",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Barry",
+       "player_id": 249,
+       "club": "Everton",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Groß",
+       "player_id": 124,
+       "club": "Brighton",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Thomas",
+       "player_id": 173,
+       "club": "Coventry",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      }
+     ]
+    }
+   ],
+   "generated_at": "2026-12-26T08:59:29+00:00",
+   "current_event": 16
+  },
+  "7139944": {
+   "entity_key": "7139944",
+   "entry_id": 7139944,
+   "label": "Ahmad sucks",
+   "target_season": "2026-2027",
+   "base_gameweek": 16,
+   "start_gameweek": 17,
+   "end_gameweek": 22,
+   "total_projected_points": 344.7,
+   "band": [
+    199.1,
+    490.3
+   ],
+   "chips_planned": [
+    {
+     "chip": "bench_boost",
+     "gameweek": 17
+    },
+    {
+     "chip": "free_hit",
+     "gameweek": 18
+    }
+   ],
+   "wildcard": null,
+   "wildcard_held_until": null,
+   "free_hit": {
+    "gameweek": 18,
+    "captain": "B.Fernandes",
+    "squad": [
+     {
+      "player_name": "Trafford",
+      "player_id": 385,
+      "club": "Leeds",
+      "in_xi": true,
+      "is_captain": false,
+      "is_vice": false
+     },
+     {
+      "player_name": "Muharemović",
+      "player_id": 334,
+      "club": "Leeds",
+      "in_xi": true,
+      "is_captain": false,
+      "is_vice": false
+     },
+     {
+      "player_name": "Silva",
+      "player_id": 566,
+      "club": "Bournemouth",
+      "in_xi": true,
+      "is_captain": false,
+      "is_vice": false
+     },
+     {
+      "player_name": "Ajer",
+      "player_id": 87,
+      "club": "Brentford",
+      "in_xi": true,
+      "is_captain": false,
+      "is_vice": false
+     },
+     {
+      "player_name": "B.Fernandes",
+      "player_id": 426,
+      "club": "Man Utd",
+      "in_xi": true,
+      "is_captain": true,
+      "is_vice": false
+     },
+     {
+      "player_name": "Rogers",
+      "player_id": 40,
+      "club": "Chelsea",
+      "in_xi": true,
+      "is_captain": false,
+      "is_vice": false
+     },
+     {
+      "player_name": "Haaland",
+      "player_id": 411,
+      "club": "Man City",
+      "in_xi": true,
+      "is_captain": false,
+      "is_vice": true
+     },
+     {
+      "player_name": "Barnes",
+      "player_id": 453,
+      "club": "Newcastle",
+      "in_xi": true,
+      "is_captain": false,
+      "is_vice": false
+     },
+     {
+      "player_name": "Thiago",
+      "player_id": 106,
+      "club": "Brentford",
+      "in_xi": true,
+      "is_captain": false,
+      "is_vice": false
+     },
+     {
+      "player_name": "O.Dango",
+      "player_id": 95,
+      "club": "Brentford",
+      "in_xi": true,
+      "is_captain": false,
+      "is_vice": false
+     },
+     {
+      "player_name": "Calvert-Lewin",
+      "player_id": 346,
+      "club": "Leeds",
+      "in_xi": true,
+      "is_captain": false,
+      "is_vice": false
+     },
+     {
+      "player_name": "Dubravka",
+      "player_id": 497,
+      "club": "Spurs",
+      "in_xi": false,
+      "is_captain": false,
+      "is_vice": false
+     },
+     {
+      "player_name": "Ajayi",
+      "player_id": 279,
+      "club": "Hull",
+      "in_xi": false,
+      "is_captain": false,
+      "is_vice": false
+     },
+     {
+      "player_name": "Ahoka",
+      "player_id": 613,
+      "club": "Sunderland",
+      "in_xi": false,
+      "is_captain": false,
+      "is_vice": false
+     },
+     {
+      "player_name": "O'Nien",
+      "player_id": 539,
+      "club": "Sunderland",
+      "in_xi": false,
+      "is_captain": false,
+      "is_vice": false
+     }
+    ]
+   },
+   "weeks": [
+    {
+     "gameweek": 17,
+     "action": "bench_boost",
+     "summary": "Dubravka → Trafford, Davis → De Cuyper, Hall → Jacquet, Saka → Gomez, Wissa → Calvert-Lewin",
+     "transfers": [
+      {
+       "out": "Dubravka",
+       "in": "Trafford",
+       "net": 27.8
+      },
+      {
+       "out": "Davis",
+       "in": "De Cuyper",
+       "net": 18.2
+      },
+      {
+       "out": "Hall",
+       "in": "Jacquet",
+       "net": 4.8
+      },
+      {
+       "out": "Saka",
+       "in": "Gomez",
+       "net": 22.6
+      },
+      {
+       "out": "Wissa",
+       "in": "Calvert-Lewin",
+       "net": 27.2
+      }
+     ],
+     "chip": "bench_boost",
+     "hit_cost": 0.0,
+     "captain": "Haaland",
+     "projected_points": 68.0,
+     "band": [
+      41.7,
+      94.2
+     ],
+     "wildcard_gain": null,
+     "wildcard_recommended": false,
+     "squad": [
+      {
+       "player_name": "Kinsky",
+       "player_id": 496,
+       "club": "Spurs",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "De Cuyper",
+       "player_id": 115,
+       "club": "Brighton",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": true
+      },
+      {
+       "player_name": "Gabriel",
+       "player_id": 4,
+       "club": "Arsenal",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Jacquet",
+       "player_id": 362,
+       "club": "Liverpool",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Ødegaard",
+       "player_id": 15,
+       "club": "Arsenal",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Palmer",
+       "player_id": 154,
+       "club": "Chelsea",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Haaland",
+       "player_id": 411,
+       "club": "Man City",
+       "in_xi": true,
+       "is_captain": true,
+       "is_vice": false
+      },
+      {
+       "player_name": "Groß",
+       "player_id": 124,
+       "club": "Brighton",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Gomez",
+       "player_id": 127,
+       "club": "Brighton",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Calvert-Lewin",
+       "player_id": 346,
+       "club": "Leeds",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Muharemović",
+       "player_id": 334,
+       "club": "Leeds",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Trafford",
+       "player_id": 385,
+       "club": "Leeds",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "João Pedro",
+       "player_id": 165,
+       "club": "Chelsea",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Thomas",
+       "player_id": 173,
+       "club": "Coventry",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Slater",
+       "player_id": 290,
+       "club": "Hull",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      }
+     ]
+    },
+    {
+     "gameweek": 18,
+     "action": "free_hit",
+     "summary": "One-week team",
+     "transfers": [],
+     "chip": "free_hit",
+     "hit_cost": 0.0,
+     "captain": "B.Fernandes",
+     "projected_points": 59.6,
+     "band": [
+      34.3,
+      84.8
+     ],
+     "wildcard_gain": null,
+     "wildcard_recommended": false,
+     "squad": [
+      {
+       "player_name": "Trafford",
+       "player_id": 385,
+       "club": "Leeds",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Muharemović",
+       "player_id": 334,
+       "club": "Leeds",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Silva",
+       "player_id": 566,
+       "club": "Bournemouth",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Ajer",
+       "player_id": 87,
+       "club": "Brentford",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "B.Fernandes",
+       "player_id": 426,
+       "club": "Man Utd",
+       "in_xi": true,
+       "is_captain": true,
+       "is_vice": false
+      },
+      {
+       "player_name": "Rogers",
+       "player_id": 40,
+       "club": "Chelsea",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Haaland",
+       "player_id": 411,
+       "club": "Man City",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": true
+      },
+      {
+       "player_name": "Barnes",
+       "player_id": 453,
+       "club": "Newcastle",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Thiago",
+       "player_id": 106,
+       "club": "Brentford",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "O.Dango",
+       "player_id": 95,
+       "club": "Brentford",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Calvert-Lewin",
+       "player_id": 346,
+       "club": "Leeds",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Dubravka",
+       "player_id": 497,
+       "club": "Spurs",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Ajayi",
+       "player_id": 279,
+       "club": "Hull",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Ahoka",
+       "player_id": 613,
+       "club": "Sunderland",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "O'Nien",
+       "player_id": 539,
+       "club": "Sunderland",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      }
+     ]
+    },
+    {
+     "gameweek": 19,
+     "action": "transfer",
+     "summary": "João Pedro → Barry",
+     "transfers": [
+      {
+       "out": "João Pedro",
+       "in": "Barry",
+       "net": 4.6
+      }
+     ],
+     "chip": null,
+     "hit_cost": 0.0,
+     "captain": "Haaland",
+     "projected_points": 57.4,
+     "band": [
+      32.9,
+      82.0
+     ],
+     "wildcard_gain": null,
+     "wildcard_recommended": false,
+     "squad": [
+      {
+       "player_name": "Trafford",
+       "player_id": 385,
+       "club": "Leeds",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Gabriel",
+       "player_id": 4,
+       "club": "Arsenal",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": true
+      },
+      {
+       "player_name": "De Cuyper",
+       "player_id": 115,
+       "club": "Brighton",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Jacquet",
+       "player_id": 362,
+       "club": "Liverpool",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Ødegaard",
+       "player_id": 15,
+       "club": "Arsenal",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Groß",
+       "player_id": 124,
+       "club": "Brighton",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Haaland",
+       "player_id": 411,
+       "club": "Man City",
+       "in_xi": true,
+       "is_captain": true,
+       "is_vice": false
+      },
+      {
+       "player_name": "Muharemović",
+       "player_id": 334,
+       "club": "Leeds",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Calvert-Lewin",
+       "player_id": 346,
+       "club": "Leeds",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Gomez",
+       "player_id": 127,
+       "club": "Brighton",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Palmer",
+       "player_id": 154,
+       "club": "Chelsea",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Kinsky",
+       "player_id": 496,
+       "club": "Spurs",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Barry",
+       "player_id": 249,
+       "club": "Everton",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Slater",
+       "player_id": 290,
+       "club": "Hull",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Thomas",
+       "player_id": 173,
+       "club": "Coventry",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      }
+     ]
+    },
+    {
+     "gameweek": 20,
+     "action": "hold",
+     "summary": "Hold: save the transfer",
+     "transfers": [],
+     "chip": null,
+     "hit_cost": 0.0,
+     "captain": "Haaland",
+     "projected_points": 51.5,
+     "band": [
+      28.9,
+      74.1
+     ],
+     "wildcard_gain": 6.9,
+     "wildcard_recommended": false,
+     "squad": [
+      {
+       "player_name": "Kinsky",
+       "player_id": 496,
+       "club": "Spurs",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Gabriel",
+       "player_id": 4,
+       "club": "Arsenal",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": true
+      },
+      {
+       "player_name": "De Cuyper",
+       "player_id": 115,
+       "club": "Brighton",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Jacquet",
+       "player_id": 362,
+       "club": "Liverpool",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Palmer",
+       "player_id": 154,
+       "club": "Chelsea",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Groß",
+       "player_id": 124,
+       "club": "Brighton",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Haaland",
+       "player_id": 411,
+       "club": "Man City",
+       "in_xi": true,
+       "is_captain": true,
+       "is_vice": false
+      },
+      {
+       "player_name": "Gomez",
+       "player_id": 127,
+       "club": "Brighton",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Ødegaard",
+       "player_id": 15,
+       "club": "Arsenal",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Calvert-Lewin",
+       "player_id": 346,
+       "club": "Leeds",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Barry",
+       "player_id": 249,
+       "club": "Everton",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Trafford",
+       "player_id": 385,
+       "club": "Leeds",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Muharemović",
+       "player_id": 334,
+       "club": "Leeds",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Thomas",
+       "player_id": 173,
+       "club": "Coventry",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Slater",
+       "player_id": 290,
+       "club": "Hull",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      }
+     ]
+    },
+    {
+     "gameweek": 21,
+     "action": "transfer",
+     "summary": "De Cuyper → Silva, Palmer → B.Fernandes",
+     "transfers": [
+      {
+       "out": "De Cuyper",
+       "in": "Silva",
+       "net": 1.3
+      },
+      {
+       "out": "Palmer",
+       "in": "B.Fernandes",
+       "net": 7.2
+      }
+     ],
+     "chip": null,
+     "hit_cost": 0.0,
+     "captain": "Haaland",
+     "projected_points": 55.7,
+     "band": [
+      31.7,
+      79.7
+     ],
+     "wildcard_gain": 3.5,
+     "wildcard_recommended": false,
+     "squad": [
+      {
+       "player_name": "Kinsky",
+       "player_id": 496,
+       "club": "Spurs",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Gabriel",
+       "player_id": 4,
+       "club": "Arsenal",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Silva",
+       "player_id": 566,
+       "club": "Bournemouth",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Jacquet",
+       "player_id": 362,
+       "club": "Liverpool",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "B.Fernandes",
+       "player_id": 426,
+       "club": "Man Utd",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": true
+      },
+      {
+       "player_name": "Ødegaard",
+       "player_id": 15,
+       "club": "Arsenal",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Haaland",
+       "player_id": 411,
+       "club": "Man City",
+       "in_xi": true,
+       "is_captain": true,
+       "is_vice": false
+      },
+      {
+       "player_name": "Barry",
+       "player_id": 249,
+       "club": "Everton",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Muharemović",
+       "player_id": 334,
+       "club": "Leeds",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Calvert-Lewin",
+       "player_id": 346,
+       "club": "Leeds",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Gomez",
+       "player_id": 127,
+       "club": "Brighton",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Trafford",
+       "player_id": 385,
+       "club": "Leeds",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Groß",
+       "player_id": 124,
+       "club": "Brighton",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Thomas",
+       "player_id": 173,
+       "club": "Coventry",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Slater",
+       "player_id": 290,
+       "club": "Hull",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      }
+     ]
+    },
+    {
+     "gameweek": 22,
+     "action": "hold",
+     "summary": "Hold: save the transfer",
+     "transfers": [],
+     "chip": null,
+     "hit_cost": 0.0,
+     "captain": "B.Fernandes",
+     "projected_points": 52.5,
+     "band": [
+      29.6,
+      75.5
+     ],
+     "wildcard_gain": 1.5,
+     "wildcard_recommended": false,
+     "squad": [
+      {
+       "player_name": "Trafford",
+       "player_id": 385,
+       "club": "Leeds",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Gabriel",
+       "player_id": 4,
+       "club": "Arsenal",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Silva",
+       "player_id": 566,
+       "club": "Bournemouth",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Muharemović",
+       "player_id": 334,
+       "club": "Leeds",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "B.Fernandes",
+       "player_id": 426,
+       "club": "Man Utd",
+       "in_xi": true,
+       "is_captain": true,
+       "is_vice": false
+      },
+      {
+       "player_name": "Ødegaard",
+       "player_id": 15,
+       "club": "Arsenal",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Haaland",
+       "player_id": 411,
+       "club": "Man City",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": true
+      },
+      {
+       "player_name": "Calvert-Lewin",
+       "player_id": 346,
+       "club": "Leeds",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Jacquet",
+       "player_id": 362,
+       "club": "Liverpool",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Gomez",
+       "player_id": 127,
+       "club": "Brighton",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Barry",
+       "player_id": 249,
+       "club": "Everton",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Kinsky",
+       "player_id": 496,
+       "club": "Spurs",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Groß",
+       "player_id": 124,
+       "club": "Brighton",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Thomas",
+       "player_id": 173,
+       "club": "Coventry",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Slater",
+       "player_id": 290,
+       "club": "Hull",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      }
+     ]
+    }
+   ],
+   "generated_at": "2026-12-26T08:59:14+00:00",
+   "current_event": 16
+  },
+  "model_team": {
+   "entity_key": "model_team",
+   "entry_id": null,
+   "label": "FPL Quant Model Team",
+   "target_season": "2026-2027",
+   "base_gameweek": 16,
+   "start_gameweek": 17,
+   "end_gameweek": 22,
+   "total_projected_points": 338.6,
+   "band": [
+    193.5,
+    483.6
+   ],
+   "chips_planned": [
+    {
+     "chip": "wildcard",
+     "gameweek": 17
+    }
+   ],
+   "wildcard": {
+    "gameweek": 17,
+    "projected_gain": 7.8,
+    "captain": "Haaland",
+    "squad": [
+     {
+      "player_name": "Verbruggen",
+      "player_id": 109,
+      "club": "Brighton",
+      "in_xi": true,
+      "is_captain": false,
+      "is_vice": false
+     },
+     {
+      "player_name": "De Cuyper",
+      "player_id": 115,
+      "club": "Brighton",
+      "in_xi": true,
+      "is_captain": false,
+      "is_vice": false
+     },
+     {
+      "player_name": "Branthwaite",
+      "player_id": 230,
+      "club": "Everton",
+      "in_xi": true,
+      "is_captain": false,
+      "is_vice": false
+     },
+     {
+      "player_name": "Jacquet",
+      "player_id": 362,
+      "club": "Liverpool",
+      "in_xi": true,
+      "is_captain": false,
+      "is_vice": false
+     },
+     {
+      "player_name": "B.Fernandes",
+      "player_id": 426,
+      "club": "Man Utd",
+      "in_xi": true,
+      "is_captain": false,
+      "is_vice": true
+     },
+     {
+      "player_name": "Rogers",
+      "player_id": 40,
+      "club": "Chelsea",
+      "in_xi": true,
+      "is_captain": false,
+      "is_vice": false
+     },
+     {
+      "player_name": "Haaland",
+      "player_id": 411,
+      "club": "Man City",
+      "in_xi": true,
+      "is_captain": true,
+      "is_vice": false
+     },
+     {
+      "player_name": "O.Dango",
+      "player_id": 95,
+      "club": "Brentford",
+      "in_xi": true,
+      "is_captain": false,
+      "is_vice": false
+     },
+     {
+      "player_name": "Barry",
+      "player_id": 249,
+      "club": "Everton",
+      "in_xi": true,
+      "is_captain": false,
+      "is_vice": false
+     },
+     {
+      "player_name": "Ajer",
+      "player_id": 87,
+      "club": "Brentford",
+      "in_xi": true,
+      "is_captain": false,
+      "is_vice": false
+     },
+     {
+      "player_name": "Gomez",
+      "player_id": 127,
+      "club": "Brighton",
+      "in_xi": true,
+      "is_captain": false,
+      "is_vice": false
+     },
+     {
+      "player_name": "Trafford",
+      "player_id": 385,
+      "club": "Leeds",
+      "in_xi": false,
+      "is_captain": false,
+      "is_vice": false
+     },
+     {
+      "player_name": "Calvert-Lewin",
+      "player_id": 346,
+      "club": "Leeds",
+      "in_xi": false,
+      "is_captain": false,
+      "is_vice": false
+     },
+     {
+      "player_name": "Hume",
+      "player_id": 534,
+      "club": "Sunderland",
+      "in_xi": false,
+      "is_captain": false,
+      "is_vice": false
+     },
+     {
+      "player_name": "Ahoka",
+      "player_id": 613,
+      "club": "Sunderland",
+      "in_xi": false,
+      "is_captain": false,
+      "is_vice": false
+     }
+    ]
+   },
+   "wildcard_held_until": null,
+   "free_hit": null,
+   "weeks": [
+    {
+     "gameweek": 17,
+     "action": "wildcard",
+     "summary": "Rebuild the squad",
+     "transfers": [
+      {
+       "out": "Leno",
+       "in": "Trafford",
+       "net": 3.5
+      },
+      {
+       "out": "O'Shea",
+       "in": "Jacquet",
+       "net": 11.7
+      },
+      {
+       "out": "Vuskovic",
+       "in": "Branthwaite",
+       "net": 3.4
+      },
+      {
+       "out": "Hill",
+       "in": "Ajer",
+       "net": -1.1
+      },
+      {
+       "out": "Gabriel",
+       "in": "Hume",
+       "net": -8.6
+      },
+      {
+       "out": "Ampadu",
+       "in": "Rogers",
+       "net": 25.6
+      },
+      {
+       "out": "Anderson",
+       "in": "O.Dango",
+       "net": 1.1
+      },
+      {
+       "out": "Rice",
+       "in": "Gomez",
+       "net": -1.6
+      },
+      {
+       "out": "Palmer",
+       "in": "Ahoka",
+       "net": -7.8
+      },
+      {
+       "out": "Evanilson",
+       "in": "Haaland",
+       "net": 19.8
+      },
+      {
+       "out": "N.Jackson",
+       "in": "Barry",
+       "net": -2.2
+      }
+     ],
+     "chip": "wildcard",
+     "hit_cost": 0.0,
+     "captain": "Haaland",
+     "projected_points": 60.1,
+     "band": [
+      34.9,
+      85.2
+     ],
+     "wildcard_gain": 7.8,
+     "wildcard_recommended": true,
+     "squad": [
+      {
+       "player_name": "Verbruggen",
+       "player_id": 109,
+       "club": "Brighton",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "De Cuyper",
+       "player_id": 115,
+       "club": "Brighton",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Branthwaite",
+       "player_id": 230,
+       "club": "Everton",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Jacquet",
+       "player_id": 362,
+       "club": "Liverpool",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "B.Fernandes",
+       "player_id": 426,
+       "club": "Man Utd",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": true
+      },
+      {
+       "player_name": "Rogers",
+       "player_id": 40,
+       "club": "Chelsea",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Haaland",
+       "player_id": 411,
+       "club": "Man City",
+       "in_xi": true,
+       "is_captain": true,
+       "is_vice": false
+      },
+      {
+       "player_name": "O.Dango",
+       "player_id": 95,
+       "club": "Brentford",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Barry",
+       "player_id": 249,
+       "club": "Everton",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Ajer",
+       "player_id": 87,
+       "club": "Brentford",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Gomez",
+       "player_id": 127,
+       "club": "Brighton",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Trafford",
+       "player_id": 385,
+       "club": "Leeds",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Calvert-Lewin",
+       "player_id": 346,
+       "club": "Leeds",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Hume",
+       "player_id": 534,
+       "club": "Sunderland",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Ahoka",
+       "player_id": 613,
+       "club": "Sunderland",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      }
+     ]
+    },
+    {
+     "gameweek": 18,
+     "action": "transfer",
+     "summary": "Branthwaite → Silva",
+     "transfers": [
+      {
+       "out": "Branthwaite",
+       "in": "Silva",
+       "net": 2.6
+      }
+     ],
+     "chip": null,
+     "hit_cost": 0.0,
+     "captain": "B.Fernandes",
+     "projected_points": 57.3,
+     "band": [
+      32.9,
+      81.8
+     ],
+     "wildcard_gain": null,
+     "wildcard_recommended": false,
+     "squad": [
+      {
+       "player_name": "Trafford",
+       "player_id": 385,
+       "club": "Leeds",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Silva",
+       "player_id": 566,
+       "club": "Bournemouth",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Ajer",
+       "player_id": 87,
+       "club": "Brentford",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Jacquet",
+       "player_id": 362,
+       "club": "Liverpool",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "B.Fernandes",
+       "player_id": 426,
+       "club": "Man Utd",
+       "in_xi": true,
+       "is_captain": true,
+       "is_vice": false
+      },
+      {
+       "player_name": "Rogers",
+       "player_id": 40,
+       "club": "Chelsea",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Haaland",
+       "player_id": 411,
+       "club": "Man City",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": true
+      },
+      {
+       "player_name": "O.Dango",
+       "player_id": 95,
+       "club": "Brentford",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Calvert-Lewin",
+       "player_id": 346,
+       "club": "Leeds",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "De Cuyper",
+       "player_id": 115,
+       "club": "Brighton",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Gomez",
+       "player_id": 127,
+       "club": "Brighton",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Verbruggen",
+       "player_id": 109,
+       "club": "Brighton",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Barry",
+       "player_id": 249,
+       "club": "Everton",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Hume",
+       "player_id": 534,
+       "club": "Sunderland",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Ahoka",
+       "player_id": 613,
+       "club": "Sunderland",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      }
+     ]
+    },
+    {
+     "gameweek": 19,
+     "action": "transfer",
+     "summary": "Rogers → Wirtz",
+     "transfers": [
+      {
+       "out": "Rogers",
+       "in": "Wirtz",
+       "net": -0.2
+      }
+     ],
+     "chip": null,
+     "hit_cost": 0.0,
+     "captain": "Haaland",
+     "projected_points": 58.7,
+     "band": [
+      33.8,
+      83.5
+     ],
+     "wildcard_gain": null,
+     "wildcard_recommended": false,
+     "squad": [
+      {
+       "player_name": "Trafford",
+       "player_id": 385,
+       "club": "Leeds",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "De Cuyper",
+       "player_id": 115,
+       "club": "Brighton",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Jacquet",
+       "player_id": 362,
+       "club": "Liverpool",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Silva",
+       "player_id": 566,
+       "club": "Bournemouth",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Wirtz",
+       "player_id": 366,
+       "club": "Liverpool",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": true
+      },
+      {
+       "player_name": "B.Fernandes",
+       "player_id": 426,
+       "club": "Man Utd",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Haaland",
+       "player_id": 411,
+       "club": "Man City",
+       "in_xi": true,
+       "is_captain": true,
+       "is_vice": false
+      },
+      {
+       "player_name": "O.Dango",
+       "player_id": 95,
+       "club": "Brentford",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Ajer",
+       "player_id": 87,
+       "club": "Brentford",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Hume",
+       "player_id": 534,
+       "club": "Sunderland",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Calvert-Lewin",
+       "player_id": 346,
+       "club": "Leeds",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Verbruggen",
+       "player_id": 109,
+       "club": "Brighton",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Gomez",
+       "player_id": 127,
+       "club": "Brighton",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Ahoka",
+       "player_id": 613,
+       "club": "Sunderland",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Barry",
+       "player_id": 249,
+       "club": "Everton",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      }
+     ]
+    },
+    {
+     "gameweek": 20,
+     "action": "transfer",
+     "summary": "O.Dango → Barnes",
+     "transfers": [
+      {
+       "out": "O.Dango",
+       "in": "Barnes",
+       "net": 3.6
+      }
+     ],
+     "chip": null,
+     "hit_cost": 0.0,
+     "captain": "B.Fernandes",
+     "projected_points": 54.8,
+     "band": [
+      31.0,
+      78.6
+     ],
+     "wildcard_gain": 2.2,
+     "wildcard_recommended": false,
+     "squad": [
+      {
+       "player_name": "Verbruggen",
+       "player_id": 109,
+       "club": "Brighton",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "De Cuyper",
+       "player_id": 115,
+       "club": "Brighton",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Jacquet",
+       "player_id": 362,
+       "club": "Liverpool",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Silva",
+       "player_id": 566,
+       "club": "Bournemouth",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "B.Fernandes",
+       "player_id": 426,
+       "club": "Man Utd",
+       "in_xi": true,
+       "is_captain": true,
+       "is_vice": false
+      },
+      {
+       "player_name": "Barnes",
+       "player_id": 453,
+       "club": "Newcastle",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Haaland",
+       "player_id": 411,
+       "club": "Man City",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": true
+      },
+      {
+       "player_name": "Wirtz",
+       "player_id": 366,
+       "club": "Liverpool",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Gomez",
+       "player_id": 127,
+       "club": "Brighton",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Calvert-Lewin",
+       "player_id": 346,
+       "club": "Leeds",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Barry",
+       "player_id": 249,
+       "club": "Everton",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Trafford",
+       "player_id": 385,
+       "club": "Leeds",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Hume",
+       "player_id": 534,
+       "club": "Sunderland",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Ahoka",
+       "player_id": 613,
+       "club": "Sunderland",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Ajer",
+       "player_id": 87,
+       "club": "Brentford",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      }
+     ]
+    },
+    {
+     "gameweek": 21,
+     "action": "hold",
+     "summary": "Hold: save the transfer",
+     "transfers": [],
+     "chip": null,
+     "hit_cost": 0.0,
+     "captain": "Haaland",
+     "projected_points": 55.7,
+     "band": [
+      31.7,
+      79.7
+     ],
+     "wildcard_gain": 1.5,
+     "wildcard_recommended": false,
+     "squad": [
+      {
+       "player_name": "Trafford",
+       "player_id": 385,
+       "club": "Leeds",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Silva",
+       "player_id": 566,
+       "club": "Bournemouth",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Jacquet",
+       "player_id": 362,
+       "club": "Liverpool",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "De Cuyper",
+       "player_id": 115,
+       "club": "Brighton",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "B.Fernandes",
+       "player_id": 426,
+       "club": "Man Utd",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": true
+      },
+      {
+       "player_name": "Wirtz",
+       "player_id": 366,
+       "club": "Liverpool",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Haaland",
+       "player_id": 411,
+       "club": "Man City",
+       "in_xi": true,
+       "is_captain": true,
+       "is_vice": false
+      },
+      {
+       "player_name": "Barnes",
+       "player_id": 453,
+       "club": "Newcastle",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Barry",
+       "player_id": 249,
+       "club": "Everton",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Calvert-Lewin",
+       "player_id": 346,
+       "club": "Leeds",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Gomez",
+       "player_id": 127,
+       "club": "Brighton",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Verbruggen",
+       "player_id": 109,
+       "club": "Brighton",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Ajer",
+       "player_id": 87,
+       "club": "Brentford",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Hume",
+       "player_id": 534,
+       "club": "Sunderland",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Ahoka",
+       "player_id": 613,
+       "club": "Sunderland",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      }
+     ]
+    },
+    {
+     "gameweek": 22,
+     "action": "transfer",
+     "summary": "Jacquet → Muharemović",
+     "transfers": [
+      {
+       "out": "Jacquet",
+       "in": "Muharemović",
+       "net": 1.5
+      }
+     ],
+     "chip": null,
+     "hit_cost": 0.0,
+     "captain": "B.Fernandes",
+     "projected_points": 52.0,
+     "band": [
+      29.2,
+      74.8
+     ],
+     "wildcard_gain": 1.5,
+     "wildcard_recommended": false,
+     "squad": [
+      {
+       "player_name": "Trafford",
+       "player_id": 385,
+       "club": "Leeds",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Hume",
+       "player_id": 534,
+       "club": "Sunderland",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Silva",
+       "player_id": 566,
+       "club": "Bournemouth",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Muharemović",
+       "player_id": 334,
+       "club": "Leeds",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "B.Fernandes",
+       "player_id": 426,
+       "club": "Man Utd",
+       "in_xi": true,
+       "is_captain": true,
+       "is_vice": false
+      },
+      {
+       "player_name": "Wirtz",
+       "player_id": 366,
+       "club": "Liverpool",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Haaland",
+       "player_id": 411,
+       "club": "Man City",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": true
+      },
+      {
+       "player_name": "Calvert-Lewin",
+       "player_id": 346,
+       "club": "Leeds",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Ajer",
+       "player_id": 87,
+       "club": "Brentford",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Barnes",
+       "player_id": 453,
+       "club": "Newcastle",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Gomez",
+       "player_id": 127,
+       "club": "Brighton",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Verbruggen",
+       "player_id": 109,
+       "club": "Brighton",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Barry",
+       "player_id": 249,
+       "club": "Everton",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "De Cuyper",
+       "player_id": 115,
+       "club": "Brighton",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
+       "player_name": "Ahoka",
+       "player_id": 613,
+       "club": "Sunderland",
+       "in_xi": false,
+       "is_captain": false,
+       "is_vice": false
+      }
+     ]
+    }
+   ],
+   "generated_at": "2026-12-26T08:59:01+00:00",
+   "current_event": 16
   }
+ }
 }

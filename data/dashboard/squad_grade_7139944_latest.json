@@ -1,39 +1,40 @@
 {
-  "data_asof": "2026-12-25",
-  "entry_id": 7139944,
-  "grade": "D",
-  "gw": 17,
-  "optimal_ep": 278.629352753478,
-  "points_gap": 28.49329643230024,
-  "provenance": {
-    "data_asof": "2026-12-25",
-    "model_version": "ep_v2/un_v2/miqp_run11"
+ "entry_id": 7139944,
+ "gw": 17,
+ "data_asof": "2026-12-26",
+ "grade": "C",
+ "weeks": 5,
+ "points_gap": 38.2,
+ "user_squad_ep": 241.5,
+ "optimal_ep": 279.7,
+ "top_swaps": [
+  {
+   "out_name": "Dubravka",
+   "in_name": "Trafford",
+   "out_player_uid": "player_martin_dubravka",
+   "in_player_uid": "player_james_trafford",
+   "delta_ep": 4.36,
+   "reason": "Projected 18.0 points over the next 5 gameweeks against 0.7"
   },
-  "top_swaps": [
-    {
-      "delta_ep": 26.417484040579023,
-      "in_name": "Bruno Borges Fernandes",
-      "in_player_uid": "player_bruno_borges_fernandes",
-      "out_name": "Bukayo Saka",
-      "out_player_uid": "player_bukayo_saka",
-      "reason": "higher projected points"
-    },
-    {
-      "delta_ep": 24.24744231552399,
-      "in_name": "Igor Thiago Nascimento Rodrigues",
-      "in_player_uid": "player_igor_thiago_nascimento_rodrigues",
-      "out_name": "Yoane Wissa",
-      "out_player_uid": "player_yoane_wissa",
-      "reason": "higher projected points"
-    },
-    {
-      "delta_ep": 11.181598575251307,
-      "in_name": "Maxim De Cuyper",
-      "in_player_uid": "player_maxim_de_cuyper",
-      "out_name": "Leif Davis",
-      "out_player_uid": "player_leif_davis",
-      "reason": "higher projected points"
-    }
-  ],
-  "user_squad_ep": 250.13605632117773
+  {
+   "out_name": "Wissa",
+   "in_name": "Calvert-Lewin",
+   "out_player_uid": "player_yoane_wissa",
+   "in_player_uid": "player_dominic_calvert_lewin",
+   "delta_ep": 4.34,
+   "reason": "Wissa is flagged (suspended until 30 Dec). Projected 19.6 points over the next 5 gameweeks against 2.5"
+  },
+  {
+   "out_name": "Saka",
+   "in_name": "Gomez",
+   "out_player_uid": "player_bukayo_saka",
+   "in_player_uid": "player_diego_gomez_amarilla",
+   "delta_ep": 3.69,
+   "reason": "Saka is flagged (thigh injury - Expected back 30 Dec). Projected 19.1 points over the next 5 gameweeks against 4.1"
+  }
+ ],
+ "provenance": {
+  "data_asof": "2026-12-26",
+  "model_version": "engine-v2 (trained to GW16)"
+ }
 }

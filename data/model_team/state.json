@@ -1,6 +1,6 @@
 {
   "season": "2026-2027",
-  "current_gameweek": 16,
+  "current_gameweek": 17,
   "ledger": [
     {
       "gameweek": 1,
@@ -1645,12 +1645,234 @@
       "simulated": false,
       "realized_final": true,
       "scoring_version": 2
+    },
+    {
+      "gameweek": 17,
+      "entry_label": "FPL Quant Model Team",
+      "engine": "engine-v2",
+      "simulated": false,
+      "decided_at": "2026-12-26T08:58:56+00:00",
+      "deadline": "2026-12-26T11:00:00+00:00",
+      "action": "wildcard",
+      "action_detail": "Wildcard",
+      "projected_points": 60.09,
+      "band_low": 34.9,
+      "band_high": 85.2,
+      "hit_cost": 0.0,
+      "transfers": [
+        {
+          "out_uid": "player_bernd_leno",
+          "in_uid": "player_james_trafford",
+          "out_id": 250,
+          "in_id": 385
+        },
+        {
+          "out_uid": "player_dara_o_shea",
+          "in_uid": "player_jeremy_jacquet",
+          "out_id": 304,
+          "in_id": 362
+        },
+        {
+          "out_uid": "player_luka_vuskovic",
+          "in_uid": "player_jarrad_branthwaite",
+          "out_id": 504,
+          "in_id": 230
+        },
+        {
+          "out_uid": "player_james_hill",
+          "in_uid": "player_kristoffer_ajer",
+          "out_id": 60,
+          "in_id": 87
+        },
+        {
+          "out_uid": "player_gabriel_dos_santos_magalhaes",
+          "in_uid": "player_trai_hume",
+          "out_id": 4,
+          "in_id": 534
+        },
+        {
+          "out_uid": "player_ethan_ampadu",
+          "in_uid": "player_morgan_rogers",
+          "out_id": 338,
+          "in_id": 40
+        },
+        {
+          "out_uid": "player_elliot_anderson",
+          "in_uid": "player_dango_ouattara",
+          "out_id": 481,
+          "in_id": 95
+        },
+        {
+          "out_uid": "player_declan_rice",
+          "in_uid": "player_diego_gomez_amarilla",
+          "out_id": 13,
+          "in_id": 127
+        },
+        {
+          "out_uid": "player_cole_palmer",
+          "in_uid": "player_jules_ahoka",
+          "out_id": 154,
+          "in_id": 613
+        },
+        {
+          "out_uid": "player_francisco_evanilson_de_lima_barbosa",
+          "in_uid": "player_erling_haaland",
+          "out_id": 79,
+          "in_id": 411
+        },
+        {
+          "out_uid": "player_nicolas_jackson",
+          "in_uid": "player_thierno_barry",
+          "out_id": 166,
+          "in_id": 249
+        }
+      ],
+      "squad_uids": [
+        "player_morgan_rogers",
+        "player_kristoffer_ajer",
+        "player_dango_ouattara",
+        "player_bart_verbruggen",
+        "player_maxim_de_cuyper",
+        "player_diego_gomez_amarilla",
+        "player_jarrad_branthwaite",
+        "player_thierno_barry",
+        "player_dominic_calvert_lewin",
+        "player_jeremy_jacquet",
+        "player_james_trafford",
+        "player_erling_haaland",
+        "player_bruno_borges_fernandes",
+        "player_trai_hume",
+        "player_jules_ahoka"
+      ],
+      "squad_ids": [
+        40,
+        87,
+        95,
+        109,
+        115,
+        127,
+        230,
+        249,
+        346,
+        362,
+        385,
+        411,
+        426,
+        534,
+        613
+      ],
+      "xi_uids": [
+        "player_bart_verbruggen",
+        "player_maxim_de_cuyper",
+        "player_jarrad_branthwaite",
+        "player_jeremy_jacquet",
+        "player_bruno_borges_fernandes",
+        "player_morgan_rogers",
+        "player_erling_haaland",
+        "player_dango_ouattara",
+        "player_thierno_barry",
+        "player_kristoffer_ajer",
+        "player_diego_gomez_amarilla"
+      ],
+      "xi_ids": [
+        109,
+        115,
+        230,
+        362,
+        426,
+        40,
+        411,
+        95,
+        249,
+        87,
+        127
+      ],
+      "bench_ids": [
+        385,
+        346,
+        534,
+        613
+      ],
+      "bench_order": {
+        "player_dominic_calvert_lewin": 1,
+        "player_trai_hume": 2,
+        "player_jules_ahoka": 3
+      },
+      "captain_uid": "player_erling_haaland",
+      "captain_id": 411,
+      "vice_captain_uid": "player_bruno_borges_fernandes",
+      "vice_id": 426,
+      "chips_used": [
+        "bench_boost",
+        "free_hit",
+        "triple_captain",
+        "wildcard"
+      ],
+      "chip_plan": {
+        "17": "wildcard"
+      },
+      "carryforward_squad_uids": [
+        "player_bart_verbruggen",
+        "player_bruno_borges_fernandes",
+        "player_dominic_calvert_lewin",
+        "player_maxim_de_cuyper",
+        "player_kristoffer_ajer",
+        "player_dango_ouattara",
+        "player_diego_gomez_amarilla",
+        "player_morgan_rogers",
+        "player_jarrad_branthwaite",
+        "player_thierno_barry",
+        "player_james_trafford",
+        "player_jeremy_jacquet",
+        "player_erling_haaland",
+        "player_trai_hume",
+        "player_jules_ahoka"
+      ],
+      "realized_points": null,
+      "realized_final": false,
+      "scoring_version": 2,
+      "state": {
+        "paid": {
+          "109": 4.5,
+          "426": 12.0,
+          "346": 6.1,
+          "115": 5.4,
+          "87": 4.7,
+          "95": 6.4,
+          "127": 5.1,
+          "40": 8.0,
+          "230": 5.5,
+          "249": 5.7,
+          "385": 5.2,
+          "362": 5.3,
+          "411": 15.9,
+          "534": 4.1,
+          "613": 4.4
+        },
+        "bank": 0.3,
+        "ft": 3,
+        "chips_played": {
+          "fh": [
+            3
+          ],
+          "tc": [
+            4
+          ],
+          "bb": [
+            7
+          ],
+          "wc": [
+            17
+          ]
+        }
+      }
     }
   ],
   "chips_used_set1": [
     "bench_boost",
     "free_hit",
-    "triple_captain"
+    "triple_captain",
+    "wildcard"
   ],
   "chips_used_set2": []
 }

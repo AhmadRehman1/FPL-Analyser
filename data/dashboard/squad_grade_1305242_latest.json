@@ -1,39 +1,40 @@
 {
-  "data_asof": "2026-12-25",
-  "entry_id": 1305242,
-  "grade": "A",
-  "gw": 17,
-  "optimal_ep": 278.6293527534779,
-  "points_gap": -41.007804034116305,
-  "provenance": {
-    "data_asof": "2026-12-25",
-    "model_version": "ep_v2/un_v2/miqp_run13"
+ "entry_id": 1305242,
+ "gw": 17,
+ "data_asof": "2026-12-26",
+ "grade": "A",
+ "weeks": 5,
+ "points_gap": 18.0,
+ "user_squad_ep": 261.7,
+ "optimal_ep": 279.7,
+ "top_swaps": [
+  {
+   "out_name": "Davis",
+   "in_name": "De Cuyper",
+   "out_player_uid": "player_leif_davis",
+   "in_player_uid": "player_maxim_de_cuyper",
+   "delta_ep": 2.67,
+   "reason": "Projected 21.1 points over the next 5 gameweeks against 8.9"
   },
-  "top_swaps": [
-    {
-      "delta_ep": 11.181598575251307,
-      "in_name": "Maxim De Cuyper",
-      "in_player_uid": "player_maxim_de_cuyper",
-      "out_name": "Leif Davis",
-      "out_player_uid": "player_leif_davis",
-      "reason": "higher projected points"
-    },
-    {
-      "delta_ep": 7.104478429473115,
-      "in_name": "Ant\u00f3nio Jo\u00e3o Pereira de Albuquerque Tavares da Silva",
-      "in_player_uid": "player_antonio_joao_pereira_de_albuquerque_tavares_da_silva",
-      "out_name": "Bobby Thomas",
-      "out_player_uid": "player_bobby_thomas",
-      "reason": "higher projected points"
-    },
-    {
-      "delta_ep": 5.737760252069942,
-      "in_name": "James Hill",
-      "in_player_uid": "player_james_hill",
-      "out_name": "Ezri Konsa Ngoyo",
-      "out_player_uid": "player_ezri_konsa_ngoyo",
-      "reason": "higher projected points"
-    }
-  ],
-  "user_squad_ep": 319.6371567875942
+  {
+   "out_name": "Palmer",
+   "in_name": "Ødegaard",
+   "out_player_uid": "player_cole_palmer",
+   "in_player_uid": "player_martin_degaard",
+   "delta_ep": 0.08,
+   "reason": "Frees £2.7m for the rest of the plan. Projected 21.6 points over the next 5 gameweeks against 21.2"
+  },
+  {
+   "out_name": "Justin",
+   "in_name": "Ajer",
+   "out_player_uid": "player_james_justin",
+   "in_player_uid": "player_kristoffer_ajer",
+   "delta_ep": 1.18,
+   "reason": "Projected 18.9 points over the next 5 gameweeks against 14.9"
+  }
+ ],
+ "provenance": {
+  "data_asof": "2026-12-26",
+  "model_version": "engine-v2 (trained to GW16)"
+ }
 }

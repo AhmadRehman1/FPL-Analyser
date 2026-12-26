@@ -1,1046 +1,682 @@
 {
-  "backtest_run_id": 1,
-  "n_gameweek_steps": 75,
-  "seasons_covered": [
-    "2024-2025",
-    "2025-2026"
+ "engine": "engine-v2",
+ "generated_at": "2026-12-26T08:59:41+00:00",
+ "model": {
+  "rows": 240466,
+  "rows_later": 125093,
+  "seasons": [
+   "2017-18",
+   "2018-19",
+   "2019-20",
+   "2020-21",
+   "2021-22",
+   "2022-23",
+   "2023-24",
+   "2024-25",
+   "2025-26",
+   "2026-27"
   ],
-  "headline": {
-    "beats_avg_manager_by_points_per_gw": -1.6581,
-    "n_scored_gameweeks": 74,
-    "model_squad_points_per_gw": 62.4189,
-    "avg_manager_points_per_gw": 64.077,
-    "minutes_brier": 0.273,
-    "minutes_log_score": -0.5039,
-    "ep_points_bias_per_player": -0.0743,
-    "ep_points_mae_per_player": 1.0485,
-    "benchmark_metadata": {
-      "benchmark_name": "synthetic_eo_weighted_score",
-      "source": "internal computation: fact_player_season_stats.selected_by_percent (EO) x realized event_points",
-      "endpoint_or_artefact": null,
-      "as_of": "computed per scored gameweek-step at walk-forward time, not a fixed snapshot",
-      "gross_or_net_of_hits": "gross (no transfer-hit adjustment)",
-      "stateful": false,
-      "oracle": true
-    },
-    "real_benchmark": {
-      "beats_avg_manager_by_points_per_gw": 10.7027,
-      "n_scored_gameweeks": 37,
-      "avg_manager_points_per_gw": 49.7568,
-      "benchmark_metadata": {
-        "benchmark_name": "fpl_average_entry_score",
-        "source": "FPL bootstrap-static events[].average_entry_score, via FPL-Core-Insights gameweek_summaries.csv",
-        "coverage": "seasons with that file (2025-26 on; 2024-25 has none)",
-        "gross_or_net_of_hits": "net: FPL's average already includes managers' transfer hits",
-        "oracle": true
-      }
-    }
-  },
-  "metrics": [
-    {
-      "metric_name": "avg_manager_benchmark_points",
-      "mean_value": 64.077,
-      "n_observations": 74
-    },
-    {
-      "metric_name": "beats_crowd_points_delta",
-      "mean_value": -1.6581,
-      "n_observations": 74
-    },
-    {
-      "metric_name": "beats_real_avg_points_delta",
-      "mean_value": 10.7027,
-      "n_observations": 37
-    },
-    {
-      "metric_name": "beats_template_points_delta",
-      "mean_value": 8.0811,
-      "n_observations": 74
-    },
-    {
-      "metric_name": "brier_clean_sheet_mean",
-      "mean_value": 0.0563,
-      "n_observations": 75
-    },
-    {
-      "metric_name": "brier_minutes_mean",
-      "mean_value": 0.273,
-      "n_observations": 75
-    },
-    {
-      "metric_name": "captain_ep_plus_eo_points",
-      "mean_value": 6.3378,
-      "n_observations": 74
-    },
-    {
-      "metric_name": "ep_appearance_calibration_mean_resid",
-      "mean_value": -0.0269,
-      "n_observations": 75
-    },
-    {
-      "metric_name": "ep_assists_calibration_mean_resid",
-      "mean_value": 0.0145,
-      "n_observations": 75
-    },
-    {
-      "metric_name": "ep_cleansheet_calibration_mean_resid",
-      "mean_value": -0.0244,
-      "n_observations": 75
-    },
-    {
-      "metric_name": "ep_goals_calibration_mean_resid",
-      "mean_value": -0.025,
-      "n_observations": 75
-    },
-    {
-      "metric_name": "ep_other_calibration_mean_resid",
-      "mean_value": -0.0125,
-      "n_observations": 75
-    },
-    {
-      "metric_name": "ep_total_calibration_mae",
-      "mean_value": 1.0485,
-      "n_observations": 75
-    },
-    {
-      "metric_name": "ep_total_calibration_mean_resid",
-      "mean_value": -0.0743,
-      "n_observations": 75
-    },
-    {
-      "metric_name": "log_score_assists_mean",
-      "mean_value": -0.1063,
-      "n_observations": 75
-    },
-    {
-      "metric_name": "log_score_clean_sheet_mean",
-      "mean_value": -0.1947,
-      "n_observations": 75
-    },
-    {
-      "metric_name": "log_score_goals_mean",
-      "mean_value": -0.1119,
-      "n_observations": 75
-    },
-    {
-      "metric_name": "log_score_minutes_mean",
-      "mean_value": -0.5039,
-      "n_observations": 75
-    },
-    {
-      "metric_name": "match_score_log_lik_mean",
-      "mean_value": -3.0496,
-      "n_observations": 75
-    },
-    {
-      "metric_name": "model_captain_points",
-      "mean_value": 6.3243,
-      "n_observations": 74
-    },
-    {
-      "metric_name": "model_squad_realized_points",
-      "mean_value": 62.4189,
-      "n_observations": 74
-    },
-    {
-      "metric_name": "model_xi_resid",
-      "mean_value": 0.1186,
-      "n_observations": 74
-    },
-    {
-      "metric_name": "non_template_points",
-      "mean_value": 37.4189,
-      "n_observations": 74
-    },
-    {
-      "metric_name": "poisson_calibration_mean_resid",
-      "mean_value": 0.0357,
-      "n_observations": 75
-    },
-    {
-      "metric_name": "real_avg_manager_points",
-      "mean_value": 49.7568,
-      "n_observations": 37
-    },
-    {
-      "metric_name": "template_captain_points",
-      "mean_value": 5.8919,
-      "n_observations": 74
-    },
-    {
-      "metric_name": "template_lag",
-      "mean_value": 1.0,
-      "n_observations": 75
-    },
-    {
-      "metric_name": "template_solve_seconds",
-      "mean_value": 0.653,
-      "n_observations": 75
-    },
-    {
-      "metric_name": "template_squad_realized_points",
-      "mean_value": 54.3378,
-      "n_observations": 74
-    },
-    {
-      "metric_name": "template_squad_realized_points_ungated",
-      "mean_value": 54.8243,
-      "n_observations": 74
-    },
-    {
-      "metric_name": "template_xi_overlap",
-      "mean_value": 3.5135,
-      "n_observations": 74
-    },
-    {
-      "metric_name": "template_xi_resid",
-      "mean_value": 0.1958,
-      "n_observations": 74
-    }
-  ],
-  "segment_calibration": {
-    "new_signing": {
-      "ep_appearance_calibration_mean_resid": {
-        "mean_value": -0.0795,
-        "n_observations": 38
-      },
-      "ep_assists_calibration_mean_resid": {
-        "mean_value": 0.0184,
-        "n_observations": 38
-      },
-      "ep_cleansheet_calibration_mean_resid": {
-        "mean_value": -0.0192,
-        "n_observations": 38
-      },
-      "ep_goals_calibration_mean_resid": {
-        "mean_value": -0.043,
-        "n_observations": 38
-      },
-      "ep_other_calibration_mean_resid": {
-        "mean_value": -0.0107,
-        "n_observations": 38
-      },
-      "ep_total_calibration_mae": {
-        "mean_value": 1.0031,
-        "n_observations": 38
-      },
-      "ep_total_calibration_mean_resid": {
-        "mean_value": -0.134,
-        "n_observations": 38
-      }
-    },
-    "position=Defender": {
-      "ep_appearance_calibration_mean_resid": {
-        "mean_value": -0.0284,
-        "n_observations": 75
-      },
-      "ep_assists_calibration_mean_resid": {
-        "mean_value": 0.0079,
-        "n_observations": 75
-      },
-      "ep_cleansheet_calibration_mean_resid": {
-        "mean_value": -0.0469,
-        "n_observations": 75
-      },
-      "ep_goals_calibration_mean_resid": {
-        "mean_value": -0.02,
-        "n_observations": 75
-      },
-      "ep_other_calibration_mean_resid": {
-        "mean_value": -0.0302,
-        "n_observations": 75
-      },
-      "ep_total_calibration_mae": {
-        "mean_value": 1.1487,
-        "n_observations": 75
-      },
-      "ep_total_calibration_mean_resid": {
-        "mean_value": -0.1176,
-        "n_observations": 75
-      }
-    },
-    "position=Forward": {
-      "ep_appearance_calibration_mean_resid": {
-        "mean_value": 0.0013,
-        "n_observations": 75
-      },
-      "ep_assists_calibration_mean_resid": {
-        "mean_value": 0.0358,
-        "n_observations": 75
-      },
-      "ep_cleansheet_calibration_mean_resid": {
-        "mean_value": 0.0,
-        "n_observations": 75
-      },
-      "ep_goals_calibration_mean_resid": {
-        "mean_value": -0.0467,
-        "n_observations": 75
-      },
-      "ep_other_calibration_mean_resid": {
-        "mean_value": 0.0274,
-        "n_observations": 75
-      },
-      "ep_total_calibration_mae": {
-        "mean_value": 1.127,
-        "n_observations": 75
-      },
-      "ep_total_calibration_mean_resid": {
-        "mean_value": 0.0178,
-        "n_observations": 75
-      }
-    },
-    "position=Goalkeeper": {
-      "ep_appearance_calibration_mean_resid": {
-        "mean_value": -0.081,
-        "n_observations": 75
-      },
-      "ep_assists_calibration_mean_resid": {
-        "mean_value": 0.0058,
-        "n_observations": 75
-      },
-      "ep_cleansheet_calibration_mean_resid": {
-        "mean_value": -0.0774,
-        "n_observations": 75
-      },
-      "ep_goals_calibration_mean_resid": {
-        "mean_value": -0.0,
-        "n_observations": 75
-      },
-      "ep_other_calibration_mean_resid": {
-        "mean_value": 0.0763,
-        "n_observations": 75
-      },
-      "ep_total_calibration_mae": {
-        "mean_value": 0.808,
-        "n_observations": 75
-      },
-      "ep_total_calibration_mean_resid": {
-        "mean_value": -0.0764,
-        "n_observations": 75
-      }
-    },
-    "position=Midfielder": {
-      "ep_appearance_calibration_mean_resid": {
-        "mean_value": -0.0199,
-        "n_observations": 75
-      },
-      "ep_assists_calibration_mean_resid": {
-        "mean_value": 0.0165,
-        "n_observations": 75
-      },
-      "ep_cleansheet_calibration_mean_resid": {
-        "mean_value": -0.0014,
-        "n_observations": 75
-      },
-      "ep_goals_calibration_mean_resid": {
-        "mean_value": -0.0293,
-        "n_observations": 75
-      },
-      "ep_other_calibration_mean_resid": {
-        "mean_value": -0.0296,
-        "n_observations": 75
-      },
-      "ep_total_calibration_mae": {
-        "mean_value": 1.0152,
-        "n_observations": 75
-      },
-      "ep_total_calibration_mean_resid": {
-        "mean_value": -0.0637,
-        "n_observations": 75
-      }
-    },
-    "price_band=5.0-7.0": {
-      "ep_appearance_calibration_mean_resid": {
-        "mean_value": 0.026,
-        "n_observations": 75
-      },
-      "ep_assists_calibration_mean_resid": {
-        "mean_value": 0.0278,
-        "n_observations": 75
-      },
-      "ep_cleansheet_calibration_mean_resid": {
-        "mean_value": -0.0059,
-        "n_observations": 75
-      },
-      "ep_goals_calibration_mean_resid": {
-        "mean_value": -0.0226,
-        "n_observations": 75
-      },
-      "ep_other_calibration_mean_resid": {
-        "mean_value": -0.0142,
-        "n_observations": 75
-      },
-      "ep_total_calibration_mae": {
-        "mean_value": 1.4358,
-        "n_observations": 75
-      },
-      "ep_total_calibration_mean_resid": {
-        "mean_value": 0.0111,
-        "n_observations": 75
-      }
-    },
-    "price_band=7.0-9.0": {
-      "ep_appearance_calibration_mean_resid": {
-        "mean_value": 0.0094,
-        "n_observations": 75
-      },
-      "ep_assists_calibration_mean_resid": {
-        "mean_value": 0.0825,
-        "n_observations": 75
-      },
-      "ep_cleansheet_calibration_mean_resid": {
-        "mean_value": 0.0057,
-        "n_observations": 75
-      },
-      "ep_goals_calibration_mean_resid": {
-        "mean_value": 0.1171,
-        "n_observations": 75
-      },
-      "ep_other_calibration_mean_resid": {
-        "mean_value": 0.1217,
-        "n_observations": 75
-      },
-      "ep_total_calibration_mae": {
-        "mean_value": 2.3621,
-        "n_observations": 75
-      },
-      "ep_total_calibration_mean_resid": {
-        "mean_value": 0.3363,
-        "n_observations": 75
-      }
-    },
-    "price_band=9.0+": {
-      "ep_appearance_calibration_mean_resid": {
-        "mean_value": 0.0083,
-        "n_observations": 75
-      },
-      "ep_assists_calibration_mean_resid": {
-        "mean_value": 0.1683,
-        "n_observations": 75
-      },
-      "ep_cleansheet_calibration_mean_resid": {
-        "mean_value": -0.0105,
-        "n_observations": 75
-      },
-      "ep_goals_calibration_mean_resid": {
-        "mean_value": 0.1442,
-        "n_observations": 75
-      },
-      "ep_other_calibration_mean_resid": {
-        "mean_value": 0.2366,
-        "n_observations": 75
-      },
-      "ep_total_calibration_mae": {
-        "mean_value": 3.0872,
-        "n_observations": 75
-      },
-      "ep_total_calibration_mean_resid": {
-        "mean_value": 0.5469,
-        "n_observations": 75
-      }
-    },
-    "price_band=<5.0": {
-      "ep_appearance_calibration_mean_resid": {
-        "mean_value": -0.0562,
-        "n_observations": 75
-      },
-      "ep_assists_calibration_mean_resid": {
-        "mean_value": 0.0029,
-        "n_observations": 75
-      },
-      "ep_cleansheet_calibration_mean_resid": {
-        "mean_value": -0.0373,
-        "n_observations": 75
-      },
-      "ep_goals_calibration_mean_resid": {
-        "mean_value": -0.0358,
-        "n_observations": 75
-      },
-      "ep_other_calibration_mean_resid": {
-        "mean_value": -0.0214,
-        "n_observations": 75
-      },
-      "ep_total_calibration_mae": {
-        "mean_value": 0.7647,
-        "n_observations": 75
-      },
-      "ep_total_calibration_mean_resid": {
-        "mean_value": -0.1478,
-        "n_observations": 75
-      }
-    },
-    "promoted_team": {
-      "ep_appearance_calibration_mean_resid": {
-        "mean_value": -0.0582,
-        "n_observations": 38
-      },
-      "ep_assists_calibration_mean_resid": {
-        "mean_value": 0.0205,
-        "n_observations": 38
-      },
-      "ep_cleansheet_calibration_mean_resid": {
-        "mean_value": -0.0097,
-        "n_observations": 38
-      },
-      "ep_goals_calibration_mean_resid": {
-        "mean_value": -0.0462,
-        "n_observations": 38
-      },
-      "ep_other_calibration_mean_resid": {
-        "mean_value": -0.0094,
-        "n_observations": 38
-      },
-      "ep_total_calibration_mae": {
-        "mean_value": 0.9453,
-        "n_observations": 38
-      },
-      "ep_total_calibration_mean_resid": {
-        "mean_value": -0.1031,
-        "n_observations": 38
-      }
-    },
-    "vs_promoted_team": {
-      "ep_appearance_calibration_mean_resid": {
-        "mean_value": -0.0498,
-        "n_observations": 38
-      },
-      "ep_assists_calibration_mean_resid": {
-        "mean_value": 0.0297,
-        "n_observations": 38
-      },
-      "ep_cleansheet_calibration_mean_resid": {
-        "mean_value": -0.0181,
-        "n_observations": 38
-      },
-      "ep_goals_calibration_mean_resid": {
-        "mean_value": -0.0428,
-        "n_observations": 38
-      },
-      "ep_other_calibration_mean_resid": {
-        "mean_value": 0.0332,
-        "n_observations": 38
-      },
-      "ep_total_calibration_mae": {
-        "mean_value": 1.1571,
-        "n_observations": 38
-      },
-      "ep_total_calibration_mean_resid": {
-        "mean_value": -0.0478,
-        "n_observations": 38
-      }
-    }
-  },
-  "parameters_total": 62,
-  "parameters_backtested": 9,
-  "parameters_still_invented": 53,
-  "planner_decision_accuracy": {
-    "ready": true,
-    "n_realized": 28,
-    "min_gameweeks": 8,
-    "n_uncounterfactualable_weeks": 2,
-    "mean_point_delta_if_followed": -0.43,
-    "total_point_delta_if_followed": -12,
-    "n_recommendation_would_have_scored_more": 8,
-    "n_actual_scored_more": 12,
-    "n_tied": 8,
-    "by_gameweek": [
-      {
-        "gameweek": 3,
-        "entry_id": 1305242,
-        "recommended_action": "hold",
-        "actual": 53,
-        "if_followed": 61,
-        "delta": 8
-      },
-      {
-        "gameweek": 3,
-        "entry_id": 7139944,
-        "recommended_action": "hold",
-        "actual": 51,
-        "if_followed": 56,
-        "delta": 5
-      },
-      {
-        "gameweek": 4,
-        "entry_id": 1305242,
-        "recommended_action": "hold",
-        "actual": 89,
-        "if_followed": 80,
-        "delta": -9
-      },
-      {
-        "gameweek": 4,
-        "entry_id": 7139944,
-        "recommended_action": "hold",
-        "actual": 84,
-        "if_followed": 67,
-        "delta": -17
-      },
-      {
-        "gameweek": 5,
-        "entry_id": 1305242,
-        "recommended_action": "hold",
-        "actual": 52,
-        "if_followed": 56,
-        "delta": 4
-      },
-      {
-        "gameweek": 5,
-        "entry_id": 7139944,
-        "recommended_action": "hold",
-        "actual": 52,
-        "if_followed": 60,
-        "delta": 8
-      },
-      {
-        "gameweek": 6,
-        "entry_id": 1305242,
-        "recommended_action": "transfer_now",
-        "actual": 60,
-        "if_followed": 63,
-        "delta": 3
-      },
-      {
-        "gameweek": 6,
-        "entry_id": 7139944,
-        "recommended_action": "transfer_now",
-        "actual": 52,
-        "if_followed": 42,
-        "delta": -10
-      },
-      {
-        "gameweek": 7,
-        "entry_id": 1305242,
-        "recommended_action": "transfer_now",
-        "actual": 50,
-        "if_followed": 61,
-        "delta": 11
-      },
-      {
-        "gameweek": 7,
-        "entry_id": 7139944,
-        "recommended_action": "transfer_now",
-        "actual": 50,
-        "if_followed": 65,
-        "delta": 15
-      },
-      {
-        "gameweek": 8,
-        "entry_id": 1305242,
-        "recommended_action": "transfer_now",
-        "actual": 36,
-        "if_followed": 36,
-        "delta": 0
-      },
-      {
-        "gameweek": 8,
-        "entry_id": 7139944,
-        "recommended_action": "transfer_now",
-        "actual": 53,
-        "if_followed": 52,
-        "delta": -1
-      },
-      {
-        "gameweek": 9,
-        "entry_id": 1305242,
-        "recommended_action": "transfer_now",
-        "actual": 70,
-        "if_followed": 70,
-        "delta": 0
-      },
-      {
-        "gameweek": 9,
-        "entry_id": 7139944,
-        "recommended_action": "transfer_now",
-        "actual": 44,
-        "if_followed": 43,
-        "delta": -1
-      },
-      {
-        "gameweek": 10,
-        "entry_id": 1305242,
-        "recommended_action": "transfer_now",
-        "actual": 58,
-        "if_followed": 58,
-        "delta": 0
-      },
-      {
-        "gameweek": 10,
-        "entry_id": 7139944,
-        "recommended_action": "transfer_now",
-        "actual": 54,
-        "if_followed": 54,
-        "delta": 0
-      },
-      {
-        "gameweek": 11,
-        "entry_id": 1305242,
-        "recommended_action": "transfer_now",
-        "actual": 25,
-        "if_followed": 25,
-        "delta": 0
-      },
-      {
-        "gameweek": 11,
-        "entry_id": 7139944,
-        "recommended_action": "transfer_now",
-        "actual": 33,
-        "if_followed": 31,
-        "delta": -2
-      },
-      {
-        "gameweek": 12,
-        "entry_id": 1305242,
-        "recommended_action": "transfer_now",
-        "actual": 38,
-        "if_followed": 38,
-        "delta": 0
-      },
-      {
-        "gameweek": 12,
-        "entry_id": 7139944,
-        "recommended_action": "transfer_now",
-        "actual": 55,
-        "if_followed": 55,
-        "delta": 0
-      },
-      {
-        "gameweek": 13,
-        "entry_id": 1305242,
-        "recommended_action": "transfer_now",
-        "actual": 44,
-        "if_followed": 36,
-        "delta": -8
-      },
-      {
-        "gameweek": 13,
-        "entry_id": 7139944,
-        "recommended_action": "transfer_now",
-        "actual": 37,
-        "if_followed": 37,
-        "delta": 0
-      },
-      {
-        "gameweek": 14,
-        "entry_id": 1305242,
-        "recommended_action": "transfer_now",
-        "actual": 47,
-        "if_followed": 43,
-        "delta": -4
-      },
-      {
-        "gameweek": 14,
-        "entry_id": 7139944,
-        "recommended_action": "transfer_now",
-        "actual": 45,
-        "if_followed": 44,
-        "delta": -1
-      },
-      {
-        "gameweek": 15,
-        "entry_id": 1305242,
-        "recommended_action": "transfer_now",
-        "actual": 58,
-        "if_followed": 50,
-        "delta": -8
-      },
-      {
-        "gameweek": 15,
-        "entry_id": 7139944,
-        "recommended_action": "transfer_now",
-        "actual": 69,
-        "if_followed": 68,
-        "delta": -1
-      },
-      {
-        "gameweek": 16,
-        "entry_id": 1305242,
-        "recommended_action": "hold",
-        "actual": 79,
-        "if_followed": 72,
-        "delta": -7
-      },
-      {
-        "gameweek": 16,
-        "entry_id": 7139944,
-        "recommended_action": "transfer_now",
-        "actual": 46,
-        "if_followed": 49,
-        "delta": 3
-      }
-    ]
-  },
-  "generated_at": "2026-12-26T08:38:33.129920",
-  "transparency_log": {
-    "backtest": {
-      "n_gameweek_steps": 75,
-      "seasons_covered": [
-        "2024-2025",
-        "2025-2026"
-      ],
-      "headline": {
-        "beats_avg_manager_by_points_per_gw": -1.6581,
-        "n_scored_gameweeks": 74,
-        "model_squad_points_per_gw": 62.4189,
-        "avg_manager_points_per_gw": 64.077,
-        "minutes_brier": 0.273,
-        "minutes_log_score": -0.5039,
-        "ep_points_bias_per_player": -0.0743,
-        "ep_points_mae_per_player": 1.0485,
-        "benchmark_metadata": {
-          "benchmark_name": "synthetic_eo_weighted_score",
-          "source": "internal computation: fact_player_season_stats.selected_by_percent (EO) x realized event_points",
-          "endpoint_or_artefact": null,
-          "as_of": "computed per scored gameweek-step at walk-forward time, not a fixed snapshot",
-          "gross_or_net_of_hits": "gross (no transfer-hit adjustment)",
-          "stateful": false,
-          "oracle": true
-        },
-        "real_benchmark": {
-          "beats_avg_manager_by_points_per_gw": 10.7027,
-          "n_scored_gameweeks": 37,
-          "avg_manager_points_per_gw": 49.7568,
-          "benchmark_metadata": {
-            "benchmark_name": "fpl_average_entry_score",
-            "source": "FPL bootstrap-static events[].average_entry_score, via FPL-Core-Insights gameweek_summaries.csv",
-            "coverage": "seasons with that file (2025-26 on; 2024-25 has none)",
-            "gross_or_net_of_hits": "net: FPL's average already includes managers' transfer hits",
-            "oracle": true
-          }
-        }
-      },
-      "metrics": [
-        {
-          "metric_name": "avg_manager_benchmark_points",
-          "mean_value": 64.077,
-          "n_observations": 74
-        },
-        {
-          "metric_name": "beats_crowd_points_delta",
-          "mean_value": -1.6581,
-          "n_observations": 74
-        },
-        {
-          "metric_name": "beats_real_avg_points_delta",
-          "mean_value": 10.7027,
-          "n_observations": 37
-        },
-        {
-          "metric_name": "beats_template_points_delta",
-          "mean_value": 8.0811,
-          "n_observations": 74
-        },
-        {
-          "metric_name": "brier_clean_sheet_mean",
-          "mean_value": 0.0563,
-          "n_observations": 75
-        },
-        {
-          "metric_name": "brier_minutes_mean",
-          "mean_value": 0.273,
-          "n_observations": 75
-        },
-        {
-          "metric_name": "captain_ep_plus_eo_points",
-          "mean_value": 6.3378,
-          "n_observations": 74
-        },
-        {
-          "metric_name": "ep_appearance_calibration_mean_resid",
-          "mean_value": -0.0269,
-          "n_observations": 75
-        },
-        {
-          "metric_name": "ep_assists_calibration_mean_resid",
-          "mean_value": 0.0145,
-          "n_observations": 75
-        },
-        {
-          "metric_name": "ep_cleansheet_calibration_mean_resid",
-          "mean_value": -0.0244,
-          "n_observations": 75
-        },
-        {
-          "metric_name": "ep_goals_calibration_mean_resid",
-          "mean_value": -0.025,
-          "n_observations": 75
-        },
-        {
-          "metric_name": "ep_other_calibration_mean_resid",
-          "mean_value": -0.0125,
-          "n_observations": 75
-        },
-        {
-          "metric_name": "ep_total_calibration_mae",
-          "mean_value": 1.0485,
-          "n_observations": 75
-        },
-        {
-          "metric_name": "ep_total_calibration_mean_resid",
-          "mean_value": -0.0743,
-          "n_observations": 75
-        },
-        {
-          "metric_name": "log_score_assists_mean",
-          "mean_value": -0.1063,
-          "n_observations": 75
-        },
-        {
-          "metric_name": "log_score_clean_sheet_mean",
-          "mean_value": -0.1947,
-          "n_observations": 75
-        },
-        {
-          "metric_name": "log_score_goals_mean",
-          "mean_value": -0.1119,
-          "n_observations": 75
-        },
-        {
-          "metric_name": "log_score_minutes_mean",
-          "mean_value": -0.5039,
-          "n_observations": 75
-        },
-        {
-          "metric_name": "match_score_log_lik_mean",
-          "mean_value": -3.0496,
-          "n_observations": 75
-        },
-        {
-          "metric_name": "model_captain_points",
-          "mean_value": 6.3243,
-          "n_observations": 74
-        },
-        {
-          "metric_name": "model_squad_realized_points",
-          "mean_value": 62.4189,
-          "n_observations": 74
-        },
-        {
-          "metric_name": "model_xi_resid",
-          "mean_value": 0.1186,
-          "n_observations": 74
-        },
-        {
-          "metric_name": "non_template_points",
-          "mean_value": 37.4189,
-          "n_observations": 74
-        },
-        {
-          "metric_name": "poisson_calibration_mean_resid",
-          "mean_value": 0.0357,
-          "n_observations": 75
-        },
-        {
-          "metric_name": "real_avg_manager_points",
-          "mean_value": 49.7568,
-          "n_observations": 37
-        },
-        {
-          "metric_name": "template_captain_points",
-          "mean_value": 5.8919,
-          "n_observations": 74
-        },
-        {
-          "metric_name": "template_lag",
-          "mean_value": 1.0,
-          "n_observations": 75
-        },
-        {
-          "metric_name": "template_solve_seconds",
-          "mean_value": 0.653,
-          "n_observations": 75
-        },
-        {
-          "metric_name": "template_squad_realized_points",
-          "mean_value": 54.3378,
-          "n_observations": 74
-        },
-        {
-          "metric_name": "template_squad_realized_points_ungated",
-          "mean_value": 54.8243,
-          "n_observations": 74
-        },
-        {
-          "metric_name": "template_xi_overlap",
-          "mean_value": 3.5135,
-          "n_observations": 74
-        },
-        {
-          "metric_name": "template_xi_resid",
-          "mean_value": 0.1958,
-          "n_observations": 74
-        }
-      ],
-      "parameters_total": 62,
-      "parameters_backtested": 9
-    },
-    "snapshots": [
-      {
-        "season": "2026-2027",
-        "gameweek": 14,
-        "total_projected_ep": 62.64888207508948,
-        "captain_name": "Bruno Borges Fernandes",
-        "squad_size": 15,
-        "in_xi_count": 11
-      },
-      {
-        "season": "2026-2027",
-        "gameweek": 4,
-        "total_projected_ep": 51.61923523452669,
-        "captain_name": "Erling Haaland",
-        "squad_size": 15,
-        "in_xi_count": 11
-      },
-      {
-        "season": "2026-2027",
-        "gameweek": 3,
-        "total_projected_ep": 64.3058047405868,
-        "captain_name": "Erling Haaland",
-        "squad_size": 15,
-        "in_xi_count": 11
-      },
-      {
-        "season": "2026-2027",
-        "gameweek": 2,
-        "total_projected_ep": 42.71257365366756,
-        "captain_name": "Igor Jesus Maciel da Cruz",
-        "squad_size": 15,
-        "in_xi_count": 11
-      },
-      {
-        "season": "2026-2027",
-        "gameweek": 1,
-        "total_projected_ep": 56.46095041023352,
-        "captain_name": "Erling Haaland",
-        "squad_size": 15,
-        "in_xi_count": 11
-      }
+  "seeds": 5,
+  "last_gw": 16,
+  "seconds": 100,
+  "season": "2026-27",
+  "trained_to_gw": 16,
+  "trained_at": "2026-12-26T08:58:51+00:00",
+  "names": null
+ },
+ "backtest": {
+  "generated_at": "2026-12-26T08:35:15+00:00",
+  "seasons": {
+   "2020-21": {
+    "points": 2395,
+    "expected": 2303,
+    "gameweeks": 38,
+    "per_gw": 63.0,
+    "hits": 12,
+    "transfers": 70,
+    "captain_points_per_gw": 7.08,
+    "chips": [
+     {
+      "gw": 2,
+      "chip": "wc"
+     },
+     {
+      "gw": 19,
+      "chip": "tc"
+     },
+     {
+      "gw": 24,
+      "chip": "wc"
+     },
+     {
+      "gw": 26,
+      "chip": "bb"
+     },
+     {
+      "gw": 27,
+      "chip": "fh"
+     }
     ],
-    "latest_diff": null,
-    "provenance": {
-      "data_asof": "2026-12-25",
-      "evidence_workbook": {
-        "sha256": "acecb7a71e0d4758fdce72e2b76ea7eea27edec08fcbb78dd832b704a47da927",
-        "size_bytes": 695705
-      },
-      "fpl_analyser_commit_sha": "cffd0cea834543b2374635480a5958fea0d26941",
-      "fpl_core_insights_commit_sha": "7e4b346726a5af8c4713d9e3c0bc9d76f9b7580b",
-      "installed_packages": {
-        "duckdb": "1.5.5",
-        "numpy": "2.4.6",
-        "openpyxl": "3.1.5",
-        "pandas": "3.0.5",
-        "pyscipopt": "6.2.1",
-        "pytest": "9.1.1",
-        "python-dateutil": "2.9.0.post0",
-        "requests": "2.34.2",
-        "scipy": "1.17.1"
-      },
-      "recorded_at": "2026-12-25T22:15:14.456300+00:00",
-      "research_pull_workbook": {
-        "sha256": "fe2582b0f3ab9a2fcae1197c72b028db137117879b77c3949248991e8bb950a2",
-        "size_bytes": 26584
-      }
+    "accuracy": {
+     "correlation_owned": 0.475,
+     "rmse_owned": 3.191,
+     "bias_owned": 0.066,
+     "top20_projected": 5.35,
+     "top20_scored": 5.13
+    },
+    "by_gw": [
+     52,
+     56,
+     41,
+     75,
+     61,
+     66,
+     45,
+     43,
+     57,
+     50,
+     74,
+     50,
+     47,
+     80,
+     54,
+     57,
+     38,
+     36,
+     118,
+     58,
+     39,
+     102,
+     68,
+     82,
+     67,
+     114,
+     112,
+     55,
+     53,
+     46,
+     57,
+     64,
+     66,
+     55,
+     90,
+     57,
+     64,
+     46
+    ],
+    "real": {
+     "median": 1843,
+     "top_1m": 2187,
+     "top_500k": 2269,
+     "top_100k": 2392
     }
+   },
+   "2021-22": {
+    "points": 2429,
+    "expected": 2344,
+    "gameweeks": 38,
+    "per_gw": 63.9,
+    "hits": 19,
+    "transfers": 74,
+    "captain_points_per_gw": 9.11,
+    "chips": [
+     {
+      "gw": 4,
+      "chip": "wc"
+     },
+     {
+      "gw": 20,
+      "chip": "wc"
+     },
+     {
+      "gw": 22,
+      "chip": "bb"
+     },
+     {
+      "gw": 26,
+      "chip": "tc"
+     },
+     {
+      "gw": 28,
+      "chip": "fh"
+     },
+     {
+      "gw": 30,
+      "chip": "fh"
+     }
+    ],
+    "accuracy": {
+     "correlation_owned": 0.469,
+     "rmse_owned": 3.292,
+     "bias_owned": 0.02,
+     "top20_projected": 5.58,
+     "top20_scored": 5.56
+    },
+    "by_gw": [
+     71,
+     62,
+     58,
+     54,
+     64,
+     47,
+     40,
+     57,
+     70,
+     49,
+     40,
+     76,
+     37,
+     47,
+     35,
+     64,
+     60,
+     52,
+     41,
+     48,
+     84,
+     73,
+     35,
+     68,
+     85,
+     138,
+     34,
+     87,
+     86,
+     76,
+     54,
+     53,
+     69,
+     90,
+     86,
+     95,
+     72,
+     72
+    ],
+    "real": {
+     "median": 1821,
+     "top_1m": 2233,
+     "top_500k": 2340,
+     "top_100k": 2505
+    }
+   },
+   "2022-23": {
+    "points": 2455,
+    "expected": 2392,
+    "gameweeks": 37,
+    "per_gw": 66.4,
+    "hits": 11,
+    "transfers": 70,
+    "captain_points_per_gw": 7.57,
+    "chips": [
+     {
+      "gw": 8,
+      "chip": "wc"
+     },
+     {
+      "gw": 20,
+      "chip": "wc"
+     },
+     {
+      "gw": 22,
+      "chip": "tc"
+     },
+     {
+      "gw": 29,
+      "chip": "bb"
+     },
+     {
+      "gw": 34,
+      "chip": "fh"
+     }
+    ],
+    "accuracy": {
+     "correlation_owned": 0.485,
+     "rmse_owned": 3.193,
+     "bias_owned": 0.096,
+     "top20_projected": 5.46,
+     "top20_scored": 5.47
+    },
+    "by_gw": [
+     57,
+     71,
+     37,
+     56,
+     44,
+     53,
+     93,
+     61,
+     79,
+     49,
+     43,
+     41,
+     63,
+     52,
+     44,
+     79,
+     51,
+     83,
+     80,
+     65,
+     88,
+     106,
+     61,
+     108,
+     47,
+     85,
+     41,
+     129,
+     45,
+     58,
+     64,
+     44,
+     109,
+     56,
+     100,
+     59,
+     54
+    ],
+    "real": {
+     "median": 1961,
+     "top_1m": 2355,
+     "top_500k": 2425,
+     "top_100k": 2527
+    }
+   },
+   "2023-24": {
+    "points": 2310,
+    "expected": 2288,
+    "gameweeks": 38,
+    "per_gw": 60.8,
+    "hits": 10,
+    "transfers": 65,
+    "captain_points_per_gw": 7.37,
+    "chips": [
+     {
+      "gw": 3,
+      "chip": "wc"
+     },
+     {
+      "gw": 21,
+      "chip": "wc"
+     },
+     {
+      "gw": 25,
+      "chip": "bb"
+     },
+     {
+      "gw": 28,
+      "chip": "tc"
+     },
+     {
+      "gw": 29,
+      "chip": "fh"
+     }
+    ],
+    "accuracy": {
+     "correlation_owned": 0.467,
+     "rmse_owned": 3.225,
+     "bias_owned": 0.047,
+     "top20_projected": 5.1,
+     "top20_scored": 5.24
+    },
+    "by_gw": [
+     41,
+     63,
+     45,
+     71,
+     45,
+     62,
+     73,
+     60,
+     84,
+     64,
+     29,
+     86,
+     51,
+     33,
+     32,
+     63,
+     58,
+     61,
+     34,
+     59,
+     45,
+     58,
+     80,
+     59,
+     106,
+     70,
+     84,
+     58,
+     25,
+     45,
+     79,
+     47,
+     68,
+     100,
+     43,
+     56,
+     101,
+     72
+    ],
+    "real": {
+     "median": 1945,
+     "top_1m": 2304,
+     "top_500k": 2373,
+     "top_100k": 2486
+    }
+   },
+   "2024-25": {
+    "points": 2339,
+    "expected": 2353,
+    "gameweeks": 38,
+    "per_gw": 61.6,
+    "hits": 3,
+    "transfers": 60,
+    "captain_points_per_gw": 8.5,
+    "chips": [
+     {
+      "gw": 15,
+      "chip": "wc"
+     },
+     {
+      "gw": 23,
+      "chip": "wc"
+     },
+     {
+      "gw": 24,
+      "chip": "tc"
+     },
+     {
+      "gw": 33,
+      "chip": "fh"
+     },
+     {
+      "gw": 36,
+      "chip": "bb"
+     }
+    ],
+    "accuracy": {
+     "correlation_owned": 0.465,
+     "rmse_owned": 3.067,
+     "bias_owned": 0.042,
+     "top20_projected": 5.15,
+     "top20_scored": 5.31
+    },
+    "by_gw": [
+     57,
+     82,
+     70,
+     31,
+     66,
+     95,
+     48,
+     37,
+     65,
+     36,
+     58,
+     51,
+     78,
+     50,
+     75,
+     53,
+     49,
+     73,
+     52,
+     58,
+     62,
+     44,
+     63,
+     139,
+     95,
+     64,
+     67,
+     56,
+     38,
+     41,
+     40,
+     105,
+     85,
+     46,
+     44,
+     66,
+     51,
+     49
+    ],
+    "real": {
+     "median": 1976,
+     "top_1m": 2348,
+     "top_500k": 2411,
+     "top_100k": 2512
+    }
+   },
+   "2025-26": {
+    "points": 2323,
+    "expected": 2316,
+    "gameweeks": 38,
+    "per_gw": 61.1,
+    "hits": 5,
+    "transfers": 64,
+    "captain_points_per_gw": 6.63,
+    "chips": [
+     {
+      "gw": 2,
+      "chip": "wc"
+     },
+     {
+      "gw": 4,
+      "chip": "fh"
+     },
+     {
+      "gw": 5,
+      "chip": "tc"
+     },
+     {
+      "gw": 8,
+      "chip": "bb"
+     },
+     {
+      "gw": 29,
+      "chip": "wc"
+     },
+     {
+      "gw": 30,
+      "chip": "bb"
+     },
+     {
+      "gw": 33,
+      "chip": "fh"
+     },
+     {
+      "gw": 36,
+      "chip": "tc"
+     }
+    ],
+    "accuracy": {
+     "correlation_owned": 0.406,
+     "rmse_owned": 3.129,
+     "bias_owned": 0.091,
+     "top20_projected": 4.96,
+     "top20_scored": 4.84
+    },
+    "by_gw": [
+     43,
+     43,
+     59,
+     79,
+     45,
+     30,
+     59,
+     96,
+     44,
+     73,
+     43,
+     67,
+     72,
+     46,
+     71,
+     83,
+     87,
+     53,
+     50,
+     64,
+     63,
+     36,
+     39,
+     72,
+     77,
+     70,
+     39,
+     57,
+     62,
+     66,
+     66,
+     67,
+     108,
+     45,
+     48,
+     90,
+     65,
+     46
+    ],
+    "real": {
+     "median": 1867,
+     "top_1m": 2191,
+     "top_500k": 2244,
+     "top_100k": 2326
+    }
+   },
+   "2026-27": {
+    "points": 1051,
+    "expected": 938,
+    "gameweeks": 16,
+    "per_gw": 65.7,
+    "hits": 1,
+    "transfers": 15,
+    "captain_points_per_gw": 6.25,
+    "chips": [
+     {
+      "gw": 3,
+      "chip": "bb"
+     },
+     {
+      "gw": 7,
+      "chip": "fh"
+     },
+     {
+      "gw": 13,
+      "chip": "tc"
+     }
+    ],
+    "accuracy": {
+     "correlation_owned": 0.404,
+     "rmse_owned": 3.16,
+     "bias_owned": 0.19,
+     "top20_projected": 4.73,
+     "top20_scored": 4.94
+    },
+    "by_gw": [
+     38,
+     105,
+     60,
+     86,
+     43,
+     36,
+     91,
+     66,
+     49,
+     59,
+     56,
+     72,
+     84,
+     47,
+     48,
+     111
+    ],
+    "real": {
+     "average": 858
+    },
+    "in_progress": true
+   }
   }
+ },
+ "outcome": [
+  {
+   "from": 0,
+   "to": 1,
+   "players": 78495,
+   "projected": 0.17,
+   "scored": 0.16
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "players": 19000,
+   "projected": 1.5,
+   "scored": 1.55
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "players": 17679,
+   "projected": 2.48,
+   "scored": 2.59
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "players": 11995,
+   "projected": 3.46,
+   "scored": 3.51
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "players": 3914,
+   "projected": 4.38,
+   "scored": 4.35
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "players": 1146,
+   "projected": 5.43,
+   "scored": 5.35
+  },
+  {
+   "from": 6,
+   "to": 8,
+   "players": 779,
+   "projected": 6.81,
+   "scored": 7.01
+  },
+  {
+   "from": 8,
+   "to": 30,
+   "players": 178,
+   "projected": 9.06,
+   "scored": 9.22
+  }
+ ],
+ "planner_decision_accuracy": {
+  "n_realized": 0,
+  "ready": false,
+  "min_gameweeks": 8,
+  "mean_point_delta_if_followed": null,
+  "total_point_delta_if_followed": 0,
+  "n_recommendation_would_have_scored_more": 0,
+  "n_actual_scored_more": 0,
+  "n_tied": 0,
+  "by_gameweek": []
+ },
+ "original_model_decision_accuracy": {
+  "n_realized": 28,
+  "ready": true,
+  "min_gameweeks": 8,
+  "mean_point_delta_if_followed": -0.43,
+  "total_point_delta_if_followed": -12,
+  "n_recommendation_would_have_scored_more": 8,
+  "n_actual_scored_more": 12,
+  "n_tied": 8
+ }
 }

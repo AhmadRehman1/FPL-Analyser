@@ -1,336 +1,381 @@
 {
-  "ready": true,
-  "season": "2026-2027",
-  "current_gameweek": 16,
-  "n_gameweeks_scored": 16,
-  "n_gameweeks_simulated": 1,
-  "total_realized_points": 882.0,
-  "total_vs_field": 24.0,
-  "chips_used": [
-    "bench_boost",
-    "free_hit",
-    "triple_captain"
-  ],
-  "weeks": [
-    {
-      "gameweek": 1,
-      "simulated": true,
-      "action": "seed",
-      "action_detail": "from-scratch GW1 optimal squad",
-      "projected_points": null,
-      "realized_points": 54.0,
-      "hit_cost": 0.0,
-      "provisional": false,
-      "field_average": 50,
-      "delta_vs_field": 4.0,
-      "cumulative_points": 54.0,
-      "cumulative_vs_field": 4.0
-    },
-    {
-      "gameweek": 2,
-      "simulated": false,
-      "action": "transfer",
-      "action_detail": "player_maxence_lacroix -> player_pascal_struijk (net +3.72)",
-      "projected_points": 43.55,
-      "realized_points": 62.0,
-      "hit_cost": 0.0,
-      "provisional": false,
-      "field_average": 81,
-      "delta_vs_field": -19.0,
-      "cumulative_points": 116.0,
-      "cumulative_vs_field": -15.0
-    },
-    {
-      "gameweek": 3,
-      "simulated": false,
-      "action": "free_hit",
-      "action_detail": "",
-      "projected_points": 78.23,
-      "realized_points": 67.0,
-      "hit_cost": 0.0,
-      "provisional": false,
-      "field_average": 51,
-      "delta_vs_field": 16.0,
-      "cumulative_points": 183.0,
-      "cumulative_vs_field": 1.0
-    },
-    {
-      "gameweek": 4,
-      "simulated": false,
-      "action": "triple_captain",
-      "action_detail": "triple captain",
-      "projected_points": 62.15,
-      "realized_points": 73.0,
-      "hit_cost": 0.0,
-      "provisional": false,
-      "field_average": 69,
-      "delta_vs_field": 4.0,
-      "cumulative_points": 256.0,
-      "cumulative_vs_field": 5.0
-    },
-    {
-      "gameweek": 5,
-      "simulated": false,
-      "action": "transfer",
-      "action_detail": "player_nathan_collins -> player_marc_guehi (net +26.90)",
-      "projected_points": 50.63,
-      "realized_points": 46.0,
-      "hit_cost": 0.0,
-      "provisional": false,
-      "field_average": 48,
-      "delta_vs_field": -2.0,
-      "cumulative_points": 302.0,
-      "cumulative_vs_field": 3.0
-    },
-    {
-      "gameweek": 6,
-      "simulated": false,
-      "action": "transfer",
-      "action_detail": "player_igor_jesus_maciel_da_cruz -> player_igor_thiago_nascimento_rodrigues (net +24.88)",
-      "projected_points": 53.4,
-      "realized_points": 60.0,
-      "hit_cost": 0.0,
-      "provisional": false,
-      "field_average": 58,
-      "delta_vs_field": 2.0,
-      "cumulative_points": 362.0,
-      "cumulative_vs_field": 5.0
-    },
-    {
-      "gameweek": 7,
-      "simulated": false,
-      "action": "bench_boost",
-      "action_detail": "bench boost (all 15 score)",
-      "projected_points": 57.73,
-      "realized_points": 35.0,
-      "hit_cost": 0.0,
-      "provisional": false,
-      "field_average": 59,
-      "delta_vs_field": -24.0,
-      "cumulative_points": 397.0,
-      "cumulative_vs_field": -19.0
-    },
-    {
-      "gameweek": 8,
-      "simulated": false,
-      "action": "transfer",
-      "action_detail": "player_ollie_watkins -> player_dominic_calvert_lewin (net +24.79)",
-      "projected_points": 53.28,
-      "realized_points": 28.0,
-      "hit_cost": 0.0,
-      "provisional": false,
-      "field_average": 45,
-      "delta_vs_field": -17.0,
-      "cumulative_points": 425.0,
-      "cumulative_vs_field": -36.0
-    },
-    {
-      "gameweek": 9,
-      "simulated": false,
-      "action": "transfer",
-      "action_detail": "player_pascal_struijk -> player_gabriel_dos_santos_magalhaes (net +21.57)",
-      "projected_points": 51.03,
-      "realized_points": 63.0,
-      "hit_cost": 0.0,
-      "provisional": false,
-      "field_average": 47,
-      "delta_vs_field": 16.0,
-      "cumulative_points": 488.0,
-      "cumulative_vs_field": -20.0
-    },
-    {
-      "gameweek": 10,
-      "simulated": false,
-      "action": "transfer",
-      "action_detail": "player_marcos_senesi_baron -> player_maxim_de_cuyper (net +12.06)",
-      "projected_points": 53.09,
-      "realized_points": 52.0,
-      "hit_cost": 0.0,
-      "provisional": false,
-      "field_average": 55,
-      "delta_vs_field": -3.0,
-      "cumulative_points": 540.0,
-      "cumulative_vs_field": -23.0
-    },
-    {
-      "gameweek": 11,
-      "simulated": false,
-      "action": "transfer",
-      "action_detail": "player_igor_thiago_nascimento_rodrigues -> player_nicolas_jackson (net +21.02)",
-      "projected_points": 52.36,
-      "realized_points": 39.0,
-      "hit_cost": 0.0,
-      "provisional": false,
-      "field_average": 35,
-      "delta_vs_field": 4.0,
-      "cumulative_points": 579.0,
-      "cumulative_vs_field": -19.0
-    },
-    {
-      "gameweek": 12,
-      "simulated": false,
-      "action": "transfer",
-      "action_detail": "player_james_tarkowski -> player_virgil_van_dijk (net +22.29)",
-      "projected_points": 53.8,
-      "realized_points": 42.0,
-      "hit_cost": 0.0,
-      "provisional": false,
-      "field_average": 46,
-      "delta_vs_field": -4.0,
-      "cumulative_points": 621.0,
-      "cumulative_vs_field": -23.0
-    },
-    {
-      "gameweek": 13,
-      "simulated": false,
-      "action": "transfer",
-      "action_detail": "player_cody_gakpo -> player_francisco_evanilson_de_lima_barbosa (net +21.27)",
-      "projected_points": 51.59,
-      "realized_points": 36.0,
-      "hit_cost": 0.0,
-      "provisional": false,
-      "field_average": 43,
-      "delta_vs_field": -7.0,
-      "cumulative_points": 657.0,
-      "cumulative_vs_field": -30.0
-    },
-    {
-      "gameweek": 14,
-      "simulated": false,
-      "action": "transfer",
-      "action_detail": "player_morgan_rogers -> player_cole_palmer (net +8.93)",
-      "projected_points": 60.04,
-      "realized_points": 82.0,
-      "hit_cost": 0.0,
-      "provisional": false,
-      "field_average": 48,
-      "delta_vs_field": 34.0,
-      "cumulative_points": 739.0,
-      "cumulative_vs_field": 4.0
-    },
-    {
-      "gameweek": 15,
-      "simulated": false,
-      "action": "transfer",
-      "action_detail": "player_virgil_van_dijk -> player_james_hill (net +11.00)",
-      "projected_points": 55.22,
-      "realized_points": 64.0,
-      "hit_cost": 0.0,
-      "provisional": false,
-      "field_average": 55,
-      "delta_vs_field": 9.0,
-      "cumulative_points": 803.0,
-      "cumulative_vs_field": 13.0
-    },
-    {
-      "gameweek": 16,
-      "simulated": false,
-      "action": "transfer",
-      "action_detail": "player_marc_guehi -> player_luka_vuskovic (net +4.44)",
-      "projected_points": 59.82,
-      "realized_points": 79.0,
-      "hit_cost": 0.0,
-      "provisional": false,
-      "field_average": 68,
-      "delta_vs_field": 11.0,
-      "cumulative_points": 882.0,
-      "cumulative_vs_field": 24.0
-    }
-  ],
-  "free_hit_audit": {
-    "gameweek": 3,
-    "projected_gain_vs_current_xi": 22.12,
-    "gain_threshold": null,
-    "recommended": true,
-    "projected_points": 78.23,
-    "realized_points": 67.0,
-    "counterfactual_hold_realized_points": 38.0,
-    "realized_minus_hold": 29.0,
-    "gameweek_final": true,
-    "note": "gameweek final"
+ "ready": true,
+ "season": "2026-2027",
+ "engine": "engine-v2",
+ "current_gameweek": 16,
+ "n_gameweeks_scored": 16,
+ "n_gameweeks_simulated": 1,
+ "total_realized_points": 882.0,
+ "total_vs_field": 24.0,
+ "by_engine": {
+  "engine-v1": {
+   "gameweeks": 16,
+   "points": 882.0,
+   "field_average": 858.0,
+   "vs_field": 24.0,
+   "vs_field_per_gw": 1.5
+  }
+ },
+ "chips_used": [
+  "bench_boost",
+  "free_hit",
+  "triple_captain",
+  "wildcard"
+ ],
+ "weeks": [
+  {
+   "gameweek": 1,
+   "simulated": true,
+   "engine": "engine-v1",
+   "action": "seed",
+   "action_detail": "from-scratch GW1 optimal squad",
+   "projected_points": null,
+   "realized_points": 54.0,
+   "hit_cost": 0.0,
+   "provisional": false,
+   "field_average": 50,
+   "delta_vs_field": 4.0,
+   "cumulative_points": 54.0,
+   "cumulative_vs_field": 4.0
   },
-  "current_squad": [
-    {
-      "name": "Bart Verbruggen",
-      "in_xi": true,
-      "is_captain": false
-    },
-    {
-      "name": "Bernd Leno",
-      "in_xi": false,
-      "is_captain": false
-    },
-    {
-      "name": "Bruno Borges Fernandes",
-      "in_xi": true,
-      "is_captain": false
-    },
-    {
-      "name": "Cole Palmer",
-      "in_xi": true,
-      "is_captain": false
-    },
-    {
-      "name": "Dara O'Shea",
-      "in_xi": false,
-      "is_captain": false
-    },
-    {
-      "name": "Declan Rice",
-      "in_xi": true,
-      "is_captain": false
-    },
-    {
-      "name": "Dominic Calvert-Lewin",
-      "in_xi": false,
-      "is_captain": false
-    },
-    {
-      "name": "Elliot Anderson",
-      "in_xi": true,
-      "is_captain": false
-    },
-    {
-      "name": "Ethan Ampadu",
-      "in_xi": false,
-      "is_captain": false
-    },
-    {
-      "name": "Francisco Evanilson de Lima Barbosa",
-      "in_xi": true,
-      "is_captain": false
-    },
-    {
-      "name": "Gabriel dos Santos Magalh\u00e3es",
-      "in_xi": true,
-      "is_captain": false
-    },
-    {
-      "name": "James Hill",
-      "in_xi": true,
-      "is_captain": false
-    },
-    {
-      "name": "Luka Vu\u0161kovi\u0107",
-      "in_xi": true,
-      "is_captain": false
-    },
-    {
-      "name": "Maxim De Cuyper",
-      "in_xi": true,
-      "is_captain": true
-    },
-    {
-      "name": "Nicolas Jackson",
-      "in_xi": true,
-      "is_captain": false
-    }
-  ],
-  "next_decision": {
-    "gameweek": 16,
-    "action": "transfer",
-    "detail": "player_marc_guehi -> player_luka_vuskovic (net +4.44)"
+  {
+   "gameweek": 2,
+   "simulated": false,
+   "engine": "engine-v1",
+   "action": "transfer",
+   "action_detail": "Lacroix -> Struijk (net +3.72)",
+   "projected_points": 43.55,
+   "realized_points": 62.0,
+   "hit_cost": 0.0,
+   "provisional": false,
+   "field_average": 81,
+   "delta_vs_field": -19.0,
+   "cumulative_points": 116.0,
+   "cumulative_vs_field": -15.0
   },
-  "disclaimer": "GW1-2 backfilled by simulation with a per-gameweek data cutoff (nothing looks ahead); every gameweek since is a live, pre-deadline decision committed to the repo before kickoff. Realised FPL points; the FPL overall average is the field benchmark. A gameweek still in progress is shown as provisional and kept out of the cumulative totals until it is final.",
-  "generated_at": "2026-12-25T22:26:51.399552+00:00"
+  {
+   "gameweek": 3,
+   "simulated": false,
+   "engine": "engine-v1",
+   "action": "free_hit",
+   "action_detail": "",
+   "projected_points": 78.23,
+   "realized_points": 67.0,
+   "hit_cost": 0.0,
+   "provisional": false,
+   "field_average": 51,
+   "delta_vs_field": 16.0,
+   "cumulative_points": 183.0,
+   "cumulative_vs_field": 1.0
+  },
+  {
+   "gameweek": 4,
+   "simulated": false,
+   "engine": "engine-v1",
+   "action": "triple_captain",
+   "action_detail": "triple captain",
+   "projected_points": 62.15,
+   "realized_points": 73.0,
+   "hit_cost": 0.0,
+   "provisional": false,
+   "field_average": 69,
+   "delta_vs_field": 4.0,
+   "cumulative_points": 256.0,
+   "cumulative_vs_field": 5.0
+  },
+  {
+   "gameweek": 5,
+   "simulated": false,
+   "engine": "engine-v1",
+   "action": "transfer",
+   "action_detail": "Collins -> Guéhi (net +26.90)",
+   "projected_points": 50.63,
+   "realized_points": 46.0,
+   "hit_cost": 0.0,
+   "provisional": false,
+   "field_average": 48,
+   "delta_vs_field": -2.0,
+   "cumulative_points": 302.0,
+   "cumulative_vs_field": 3.0
+  },
+  {
+   "gameweek": 6,
+   "simulated": false,
+   "engine": "engine-v1",
+   "action": "transfer",
+   "action_detail": "Igor Jesus -> Thiago (net +24.88)",
+   "projected_points": 53.4,
+   "realized_points": 60.0,
+   "hit_cost": 0.0,
+   "provisional": false,
+   "field_average": 58,
+   "delta_vs_field": 2.0,
+   "cumulative_points": 362.0,
+   "cumulative_vs_field": 5.0
+  },
+  {
+   "gameweek": 7,
+   "simulated": false,
+   "engine": "engine-v1",
+   "action": "bench_boost",
+   "action_detail": "bench boost (all 15 score)",
+   "projected_points": 57.73,
+   "realized_points": 35.0,
+   "hit_cost": 0.0,
+   "provisional": false,
+   "field_average": 59,
+   "delta_vs_field": -24.0,
+   "cumulative_points": 397.0,
+   "cumulative_vs_field": -19.0
+  },
+  {
+   "gameweek": 8,
+   "simulated": false,
+   "engine": "engine-v1",
+   "action": "transfer",
+   "action_detail": "Watkins -> Calvert-Lewin (net +24.79)",
+   "projected_points": 53.28,
+   "realized_points": 28.0,
+   "hit_cost": 0.0,
+   "provisional": false,
+   "field_average": 45,
+   "delta_vs_field": -17.0,
+   "cumulative_points": 425.0,
+   "cumulative_vs_field": -36.0
+  },
+  {
+   "gameweek": 9,
+   "simulated": false,
+   "engine": "engine-v1",
+   "action": "transfer",
+   "action_detail": "Struijk -> Gabriel (net +21.57)",
+   "projected_points": 51.03,
+   "realized_points": 63.0,
+   "hit_cost": 0.0,
+   "provisional": false,
+   "field_average": 47,
+   "delta_vs_field": 16.0,
+   "cumulative_points": 488.0,
+   "cumulative_vs_field": -20.0
+  },
+  {
+   "gameweek": 10,
+   "simulated": false,
+   "engine": "engine-v1",
+   "action": "transfer",
+   "action_detail": "Senesi -> De Cuyper (net +12.06)",
+   "projected_points": 53.09,
+   "realized_points": 52.0,
+   "hit_cost": 0.0,
+   "provisional": false,
+   "field_average": 55,
+   "delta_vs_field": -3.0,
+   "cumulative_points": 540.0,
+   "cumulative_vs_field": -23.0
+  },
+  {
+   "gameweek": 11,
+   "simulated": false,
+   "engine": "engine-v1",
+   "action": "transfer",
+   "action_detail": "Thiago -> N.Jackson (net +21.02)",
+   "projected_points": 52.36,
+   "realized_points": 39.0,
+   "hit_cost": 0.0,
+   "provisional": false,
+   "field_average": 35,
+   "delta_vs_field": 4.0,
+   "cumulative_points": 579.0,
+   "cumulative_vs_field": -19.0
+  },
+  {
+   "gameweek": 12,
+   "simulated": false,
+   "engine": "engine-v1",
+   "action": "transfer",
+   "action_detail": "Tarkowski -> Virgil (net +22.29)",
+   "projected_points": 53.8,
+   "realized_points": 42.0,
+   "hit_cost": 0.0,
+   "provisional": false,
+   "field_average": 46,
+   "delta_vs_field": -4.0,
+   "cumulative_points": 621.0,
+   "cumulative_vs_field": -23.0
+  },
+  {
+   "gameweek": 13,
+   "simulated": false,
+   "engine": "engine-v1",
+   "action": "transfer",
+   "action_detail": "Gakpo -> Evanilson (net +21.27)",
+   "projected_points": 51.59,
+   "realized_points": 36.0,
+   "hit_cost": 0.0,
+   "provisional": false,
+   "field_average": 43,
+   "delta_vs_field": -7.0,
+   "cumulative_points": 657.0,
+   "cumulative_vs_field": -30.0
+  },
+  {
+   "gameweek": 14,
+   "simulated": false,
+   "engine": "engine-v1",
+   "action": "transfer",
+   "action_detail": "Rogers -> Palmer (net +8.93)",
+   "projected_points": 60.04,
+   "realized_points": 82.0,
+   "hit_cost": 0.0,
+   "provisional": false,
+   "field_average": 48,
+   "delta_vs_field": 34.0,
+   "cumulative_points": 739.0,
+   "cumulative_vs_field": 4.0
+  },
+  {
+   "gameweek": 15,
+   "simulated": false,
+   "engine": "engine-v1",
+   "action": "transfer",
+   "action_detail": "Virgil -> Hill (net +11.00)",
+   "projected_points": 55.22,
+   "realized_points": 64.0,
+   "hit_cost": 0.0,
+   "provisional": false,
+   "field_average": 55,
+   "delta_vs_field": 9.0,
+   "cumulative_points": 803.0,
+   "cumulative_vs_field": 13.0
+  },
+  {
+   "gameweek": 16,
+   "simulated": false,
+   "engine": "engine-v1",
+   "action": "transfer",
+   "action_detail": "Guéhi -> Vuskovic (net +4.44)",
+   "projected_points": 59.82,
+   "realized_points": 79.0,
+   "hit_cost": 0.0,
+   "provisional": false,
+   "field_average": 68,
+   "delta_vs_field": 11.0,
+   "cumulative_points": 882.0,
+   "cumulative_vs_field": 24.0
+  },
+  {
+   "gameweek": 17,
+   "simulated": false,
+   "engine": "engine-v2",
+   "action": "wildcard",
+   "action_detail": "Wildcard",
+   "projected_points": 60.09,
+   "realized_points": null,
+   "hit_cost": 0.0,
+   "provisional": false,
+   "field_average": null,
+   "delta_vs_field": null,
+   "cumulative_points": null,
+   "cumulative_vs_field": null
+  }
+ ],
+ "current_squad": [
+  {
+   "name": "Rogers",
+   "player_id": 40,
+   "in_xi": true,
+   "is_captain": false
+  },
+  {
+   "name": "Ajer",
+   "player_id": 87,
+   "in_xi": true,
+   "is_captain": false
+  },
+  {
+   "name": "O.Dango",
+   "player_id": 95,
+   "in_xi": true,
+   "is_captain": false
+  },
+  {
+   "name": "Verbruggen",
+   "player_id": 109,
+   "in_xi": true,
+   "is_captain": false
+  },
+  {
+   "name": "De Cuyper",
+   "player_id": 115,
+   "in_xi": true,
+   "is_captain": false
+  },
+  {
+   "name": "Gomez",
+   "player_id": 127,
+   "in_xi": true,
+   "is_captain": false
+  },
+  {
+   "name": "Branthwaite",
+   "player_id": 230,
+   "in_xi": true,
+   "is_captain": false
+  },
+  {
+   "name": "Barry",
+   "player_id": 249,
+   "in_xi": true,
+   "is_captain": false
+  },
+  {
+   "name": "Calvert-Lewin",
+   "player_id": 346,
+   "in_xi": false,
+   "is_captain": false
+  },
+  {
+   "name": "Jacquet",
+   "player_id": 362,
+   "in_xi": true,
+   "is_captain": false
+  },
+  {
+   "name": "Trafford",
+   "player_id": 385,
+   "in_xi": false,
+   "is_captain": false
+  },
+  {
+   "name": "Haaland",
+   "player_id": 411,
+   "in_xi": true,
+   "is_captain": true
+  },
+  {
+   "name": "B.Fernandes",
+   "player_id": 426,
+   "in_xi": true,
+   "is_captain": false
+  },
+  {
+   "name": "Hume",
+   "player_id": 534,
+   "in_xi": false,
+   "is_captain": false
+  },
+  {
+   "name": "Ahoka",
+   "player_id": 613,
+   "in_xi": false,
+   "is_captain": false
+  }
+ ],
+ "next_decision": {
+  "gameweek": 17,
+  "action": "wildcard",
+  "detail": "Wildcard"
+ },
+ "disclaimer": "Every decision is committed to the repo before its deadline, with no human in the loop, and scored by FPL's own rules against the overall average. The current engine took this squad over, score included, in December 2026, so the two are also reported separately.",
+ "generated_at": "2026-12-26T08:59:01+00:00"
 }

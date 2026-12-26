@@ -1,0 +1,57 @@
+{
+ "entry_id": 1305242,
+ "gw": 17,
+ "data_asof": "2026-12-26",
+ "action": "bench_boost",
+ "action_display": "Bench Boost + Davis → De Cuyper, Palmer → Ødegaard",
+ "ep_lift": 11.86,
+ "swaps": [
+  {
+   "out_player_uid": "player_leif_davis",
+   "in_player_uid": "player_maxim_de_cuyper",
+   "out_name": "Davis",
+   "in_name": "De Cuyper",
+   "delta_ep": 2.67,
+   "reason": "Projected 21.1 points over the next 5 gameweeks against 8.9"
+  },
+  {
+   "out_player_uid": "player_cole_palmer",
+   "in_player_uid": "player_martin_degaard",
+   "out_name": "Palmer",
+   "in_name": "Ødegaard",
+   "delta_ep": 0.08,
+   "reason": "Frees £2.7m to pay for De Cuyper. Projected 21.6 points over the next 5 gameweeks against 21.2"
+  }
+ ],
+ "downside_ci": [
+  42.5,
+  95.4
+ ],
+ "sensitivity": [
+  {
+   "if_condition": "player_erling_haaland ruled out",
+   "if_condition_display": "Haaland ruled out",
+   "then_action": "captain B.Fernandes; Free Hit",
+   "then_action_display": "captain B.Fernandes; Free Hit",
+   "delta_ep": -8.5
+  },
+  {
+   "if_condition": "player_martin_degaard ruled out",
+   "if_condition_display": "Ødegaard ruled out",
+   "then_action": "Bench Boost + Davis → De Cuyper, Palmer → O.Dango",
+   "then_action_display": "Bench Boost + Davis → De Cuyper, Palmer → O.Dango",
+   "delta_ep": 0.0
+  }
+ ],
+ "price_hint": null,
+ "runner_up": null,
+ "track_record": {
+  "optimal_in_n_of_71": null,
+  "pattern": "bench_boost",
+  "sample_size": 0
+ },
+ "provenance": {
+  "data_asof": "2026-12-26",
+  "model_version": "engine-v2 (trained to GW16)"
+ }
+}

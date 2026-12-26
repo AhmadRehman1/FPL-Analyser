@@ -1,59 +1,53 @@
 {
-  "armband_what_ifs": [
-    {
-      "baseline_action": "transfer_in:player_leif_davis->player_semi_ajayi",
-      "delta_ep": 16.696702302720865,
-      "flipped": true,
-      "perturbed_action": "transfer_in:player_florian_wirtz->player_diego_gomez_amarilla",
-      "player_name": "Florian Wirtz",
-      "player_uid": "player_florian_wirtz",
-      "role": "vice_captain"
-    },
-    {
-      "baseline_action": "transfer_in:player_leif_davis->player_semi_ajayi",
-      "delta_ep": 21.47230407571586,
-      "flipped": true,
-      "perturbed_action": "transfer_in:player_erling_haaland->player_alexander_isak",
-      "player_name": "Erling Haaland",
-      "player_uid": "player_erling_haaland",
-      "role": "captain"
-    }
-  ],
-  "bench_what_ifs": [
-    {
-      "baseline_action": "transfer_in:player_leif_davis->player_semi_ajayi",
-      "delta_ep": 0.0,
-      "flipped": false,
-      "perturbed_action": "transfer_in:player_leif_davis->player_semi_ajayi",
-      "player_name": "Anton\u00edn Kinsky",
-      "player_uid": "player_antonin_kinsky"
-    },
-    {
-      "baseline_action": "transfer_in:player_leif_davis->player_semi_ajayi",
-      "delta_ep": -0.00023686042763770843,
-      "flipped": false,
-      "perturbed_action": "transfer_in:player_leif_davis->player_semi_ajayi",
-      "player_name": "James Justin",
-      "player_uid": "player_james_justin"
-    },
-    {
-      "baseline_action": "transfer_in:player_leif_davis->player_semi_ajayi",
-      "delta_ep": -0.0004084775096551141,
-      "flipped": false,
-      "perturbed_action": "transfer_in:player_leif_davis->player_semi_ajayi",
-      "player_name": "Dominic Calvert-Lewin",
-      "player_uid": "player_dominic_calvert_lewin"
-    },
-    {
-      "baseline_action": "transfer_in:player_leif_davis->player_semi_ajayi",
-      "delta_ep": -0.6038196954479957,
-      "flipped": false,
-      "perturbed_action": "transfer_in:player_leif_davis->player_semi_ajayi",
-      "player_name": "Leif Davis",
-      "player_uid": "player_leif_davis"
-    }
-  ],
-  "data_asof": "2026-12-25",
-  "entry_id": 1305242,
-  "gw": 17
+ "entry_id": 1305242,
+ "gw": 17,
+ "data_asof": "2026-12-26",
+ "bench_what_ifs": [
+  {
+   "player_uid": "player_antonin_kinsky",
+   "player_name": "Kinsky",
+   "flipped": false,
+   "delta_ep": -0.03,
+   "perturbed_action": "bench Verbruggen"
+  },
+  {
+   "player_uid": "player_dominic_calvert_lewin",
+   "player_name": "Calvert-Lewin",
+   "flipped": false,
+   "delta_ep": -0.17,
+   "perturbed_action": "bench Barnes"
+  },
+  {
+   "player_uid": "player_james_justin",
+   "player_name": "Justin",
+   "flipped": false,
+   "delta_ep": -0.29,
+   "perturbed_action": "bench Konsa"
+  },
+  {
+   "player_uid": "player_bobby_thomas",
+   "player_name": "Thomas",
+   "flipped": false,
+   "delta_ep": -0.63,
+   "perturbed_action": "bench Konsa"
+  }
+ ],
+ "armband_what_ifs": [
+  {
+   "player_uid": "player_erling_haaland",
+   "player_name": "Haaland",
+   "role": "captain",
+   "flipped": false,
+   "delta_ep": -3.69,
+   "perturbed_action": "captain De Cuyper"
+  },
+  {
+   "player_uid": "player_maxim_de_cuyper",
+   "player_name": "De Cuyper",
+   "role": "vice_captain",
+   "flipped": false,
+   "delta_ep": -2.03,
+   "perturbed_action": "captain Haaland"
+  }
+ ]
 }
