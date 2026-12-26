@@ -19,7 +19,7 @@ Replayed over six past seasons, one continuous squad with real prices, transfers
 | 2024-25 | 2339 | 1976 | just outside the top 1m |
 | 2025-26 | 2323 | 1867 | top 500k |
 
-Each season was projected by a model trained only on earlier ones. This is still a backtest: luck moves a single season by about 100 points either way. The live record is on the [track record page](https://ahmadrehman1.github.io/FPL-Analyser/track-record.html), good weeks and bad.
+Each season was projected by a model trained only on earlier ones. This is still a backtest: luck moves a single season by about 100 points either way. The median also counts abandoned teams; among managers who still play today it was about 2086. The live record is on the [track record page](https://ahmadrehman1.github.io/FPL-Analyser/track-record.html), good weeks and bad.
 
 ## What it does
 

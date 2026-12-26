@@ -267,8 +267,8 @@ function seasonsSection(bt) {
       <div class="rows">
         ${[["It is a replay", "A backtest is evidence, not a promise: these seasons had already been played."],
           ["Luck alone moves a season by about 100 points either way", least < 100 ? "Not every lead above is bigger than that." : `Every lead above is bigger than that. The smallest is ${least}.`],
-          ["It saw the final fixture list", "So it knew about rearranged matches earlier than a real manager could."],
-          ["The lines it is measured against are estimates", "The median, which half of managers finish above, and the top 1m, 500k and 100k come from a random sample of 900 real managers."]]
+          ["It saw the final fixture list", "So it knew about rearranged matches earlier than a real manager could. Replayed with only the fixtures published at the time, it expected 7 to 18 points a season fewer."],
+          ["The lines it is measured against are estimates", "The median, which half of managers finish above, and the top 1m, 500k and 100k come from a random sample of 900 real managers. The median counts abandoned teams: among managers who still play today it was about 2,086."]]
           .map(([t, s]) => `<div class="row"><div class="row-main"><div class="row-t">${t}</div><div class="row-s">${s}</div></div></div>`).join("")}
       </div>
     </section>`;
