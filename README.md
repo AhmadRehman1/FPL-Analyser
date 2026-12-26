@@ -1,73 +1,71 @@
 # FPL Quant
 
-A Fantasy Premier League decision tool. It reads a real FPL squad and gives a weekly second opinion on transfers, captaincy and chips, with the evidence behind each call shown alongside it.
+A Fantasy Premier League decision tool. It reads a real FPL squad and says what to do this week: which transfers to make, who to captain, and whether to play a chip, with the reasons alongside.
 
 **Live app:** https://ahmadrehman1.github.io/FPL-Analyser/
 
-It runs as an installable web app on free infrastructure: a Python modelling pipeline on GitHub Actions, and a static front end on GitHub Pages and Cloudflare. Nothing is ever submitted to FPL - the app is read-only.
+It is an installable web app on free infrastructure: a Python engine on GitHub Actions, and a static front end on GitHub Pages and Cloudflare. Nothing is ever submitted to FPL. The app is read-only.
 
-> **Status:** working end to end, but the model is still early. It hasn't been fully recalibrated or walk-forward backtested yet, and the public track record page says so. Treat its picks as decision support, not a points guarantee.
+## Is it any good?
+
+Replayed over six past seasons, one continuous squad with real prices, transfers, hits and chips beat the median manager every time.
+
+| Season | Engine | Median manager | Finish |
+|---|---|---|---|
+| 2020-21 | 2395 | 1843 | top 100k |
+| 2021-22 | 2429 | 1821 | top 500k |
+| 2022-23 | 2455 | 1961 | top 500k |
+| 2023-24 | 2310 | 1945 | top 1m |
+| 2024-25 | 2339 | 1976 | just outside the top 1m |
+| 2025-26 | 2323 | 1867 | top 500k |
+
+Each season was projected by a model trained only on earlier ones. This is still a backtest: luck moves a single season by about 100 points either way. The live record is on the [track record page](https://ahmadrehman1.github.io/FPL-Analyser/track-record.html), good weeks and bad.
 
 ## What it does
 
-- **Transfers** - hold vs. use the free transfer, ranked swaps, and the value of each move over the next few gameweeks
-- **Captain and chips** - who gets the armband, and whether Wildcard, Free Hit, Triple Captain or Bench Boost is worth playing now
-- **Planner** - projected points for the squad over upcoming gameweeks, with "what if" transfers
-- **Live tracking** - live points and rank during matches, price changes and injury news
-- **Track record** - a dated, per-gameweek log of what the model recommended and the data behind each run
+- **This week's call:** every transfer worth making together, captain and vice, and whether to play a chip
+- **Chip plan:** when to use each chip you still have, before it expires
+- **Six-week plan:** where the squad is heading on today's projections
+- **What-ifs:** a planner for trying your own moves
+- **Live tracking:** points and rank during matches, price changes and injury news
 
-## How the model works
+## How it works
 
-The pipeline is split into modules that each feed the next:
-
-| Step | What it does | Code |
+| Step | What it does | Code (`src/fpl_quant/engine/`) |
 |---|---|---|
-| Data | Ingests FPL, Understat and evidence sources into DuckDB, with every query pinned to a `data_asof` date so nothing leaks from the future | `ingest_*.py`, `reconcile.py`, `snapshot.py` |
-| Team strength | Dixon-Coles model fitted on recent Premier League results, with an Elo prior for promoted sides | `team_strength.py` |
-| Minutes | Probability a player starts, plays under 60 or plays 60+, adjusted for injury and team news | `minutes_model.py` |
-| Expected points | Each scoring category modelled separately (goals, assists, clean sheets, defensive contributions, bonus) | `expected_points.py` |
-| Uncertainty | Variance per player and covariance between players in the same fixture | `uncertainty.py`, `monte_carlo.py` |
-| Squad optimiser | Mixed-integer quadratic program (SCIP) that trades expected points against risk | `squad_optimizer.py` |
-| Transfers and chips | Multi-week transfer plans, hold decisions and chip timing | `transfer_planner.py`, `forward_plan.py`, `chip_timing_analysis.py` |
-| Backtesting | Gameweek-by-gameweek replay and recalibration checks | `backtest.py`, `calibration_diagnostics.py` |
+| Team goals | Turns betting odds into expected goals, and into ratings for fixtures not priced yet | `odds.py`, `ratings.py` |
+| Player history | Ten seasons of every player's matches, plus this season from the FPL API | `history.py`, `features.py` |
+| Expected points | Predicts minutes, goals, assists, clean sheets, bonus and defensive points | `model.py` |
+| Decisions | Plans transfers, line-up, hits and chips together over eight gameweeks | `planner.py`, `manager.py` |
+| Proof | Plays the same decision code through whole past seasons | `replay.py` |
 
-All model code lives in `src/fpl_quant/`, and the database schema is in `schema/`.
-
-## Tech stack
-
-- **Python** - pandas, DuckDB, SciPy, PySCIPOpt
-- **Front end** - plain HTML/JS progressive web app (`index.html`, `planner/`)
-- **Automation** - GitHub Actions for the scheduled pipeline, live data, backtests and deploys
-- **Hosting** - GitHub Pages and Cloudflare Workers (static assets)
-- **Tests** - pytest for the pipeline, Node's built-in test runner for the browser code
+[`docs/ENGINE.md`](docs/ENGINE.md) covers the method, the evidence and the limits.
 
 ## Running it locally
 
 ```bash
 python -m venv .venv
-.venv\Scripts\pip install -r requirements.txt
+.venv/bin/pip install -r requirements.lock          # .venv\Scripts\pip on Windows
 
-# needs the source data under data/external/ first
-.venv\Scripts\python scripts\run_ingestion.py
-.venv\Scripts\python scripts\run_report.py
-
-.venv\Scripts\python -m pytest tests/
-npm test
+export PYTHONPATH=src                               # $env:PYTHONPATH="src" in PowerShell
+.venv/bin/python scripts/engine_run.py              # this week's plans; add an FPL entry id for your own team
+.venv/bin/python -m pytest tests/engine             # the engine's tests; drop the path for everything
+npm test                                            # the browser code's tests
+python -m http.server                               # then open http://localhost:8000
 ```
 
-(Commands are for Windows - swap `.venv\Scripts\` for `.venv/bin/` on Mac or Linux.)
+`engine_run.py` needs nothing but an internet connection. The first run fits the model, which takes about two minutes.
 
 ## Repo layout
 
 ```
-src/fpl_quant/   modelling pipeline
-schema/          DuckDB schema migrations
-scripts/         entry points for ingestion, reports, exports and diagnostics
-tests/           pytest and JS tests
-index.html       the app
-planner/         multi-gameweek planner (browser JS)
-.github/         scheduled workflows and deploys
-docs/            design notes, plans and reports
+src/fpl_quant/engine/   the engine
+scripts/engine_*.py     run it, backtest it, extend its history
+data/engine/            its training history and results
+index.html, planner/    the app
+track-record.html       the public record
+.github/workflows/      engine.yml (plans), live_data.yml and live_tracking.yml (live data), tests
+docs/ENGINE.md          method, evidence, limits
 ```
 
-The full module-by-module build notes (design decisions, verification steps and known limits) are in [`docs/DEVELOPMENT_LOG.md`](docs/DEVELOPMENT_LOG.md).
+Everything else under `src/fpl_quant/`, `scripts/`, `research/` and `schema/` belongs to the original model, which the engine replaced in December 2026. It no longer runs on a schedule. Its build notes are in [`docs/DEVELOPMENT_LOG.md`](docs/DEVELOPMENT_LOG.md).

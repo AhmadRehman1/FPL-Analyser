@@ -36,9 +36,8 @@ name: Weekly ML residual-challenger experiment (Track F, Phase F-4)
 # model improving over real weeks" question can be answered by looking at real numbers.
 
 on:
-  schedule:
-    # 05:00 UTC every Sunday -- two hours after weekly_backtest.yml's own 03:00 UTC Sunday run.
-    - cron: "0 5 * * 0"
+  # Off the schedule since Dec 2026: engine.yml writes these feeds now (docs/ENGINE.md). This job
+  # belongs to the original model, kept for reference. Running it by hand overwrites live feeds.
   workflow_dispatch:
     inputs:
       fold_mode:

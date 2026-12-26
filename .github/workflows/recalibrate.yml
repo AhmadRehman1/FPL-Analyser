@@ -17,8 +17,8 @@ name: Weekly recalibration (chunked)
 # being parked pending the owner's lambda sensitivity study.
 
 on:
-  schedule:
-    - cron: "0 7 * * 0"   # Sunday 07:00 UTC -- after ml_experiment.yml's 05:00 walk-forward
+  # Off the schedule since Dec 2026: engine.yml writes these feeds now (docs/ENGINE.md). This job
+  # belongs to the original model, kept for reference. Running it by hand overwrites live feeds.
   workflow_dispatch: {}
 
 permissions:

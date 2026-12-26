@@ -1,0 +1,109 @@
+name: Engine (projections, plans, model team)
+
+# The live run of src/fpl_quant/engine/ (docs/ENGINE.md): projects every player, then writes the
+# plan for each tracked manager and commits the model team's own decision. About three minutes,
+# five when the model is refitted. It needs no database and no other workflow.
+#
+# GitHub starts scheduled runs late: 5 hours is typical for this repository, 12 has happened, and
+# overlapping slots collapse into one. So the engine also runs after every live-data refresh, and a
+# run that lands in the last six hours before a deadline stays on, planning again every hour until
+# 40 minutes before it.
+
+on:
+  schedule:
+    - cron: "25 */2 * * *"
+  workflow_run:
+    workflows: ["Live app data (fast tier)"]
+    types: [completed]
+    branches: [master]
+  push:
+    branches: [master]
+    paths:
+      - "src/fpl_quant/engine/**"
+      - "scripts/engine_run.py"
+      - "data/engine/*.parquet"
+      - "data/engine/calibration.json"
+  workflow_dispatch:
+    inputs:
+      retrain:
+        description: "Refit the model even if the saved one is recent"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: engine
+  # A run you start yourself, or a new version of the engine, takes over from one that is waiting
+  # for a deadline. Anything else queues behind it.
+  cancel-in-progress: ${{ github.event_name == 'push' || github.event_name == 'workflow_dispatch' }}
+
+jobs:
+  run:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}      # the newest commit, not the one from when a queued run was triggered
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.lock
+
+      - run: pip install -r requirements.lock
+
+      # The fitted model is reused until it has missed two gameweeks (engine/live.py decides).
+      - uses: actions/cache/restore@v6
+        with:
+          path: .engine
+          key: engine-${{ hashFiles('src/fpl_quant/engine/*.py', 'data/engine/*.parquet', 'requirements.lock') }}-none
+          restore-keys: engine-${{ hashFiles('src/fpl_quant/engine/*.py', 'data/engine/*.parquet', 'requirements.lock') }}-
+
+      # One manager's failure still commits everyone else's plan, then fails the run at the end.
+      - name: Project, plan and commit the app's feeds
+        id: engine
+        continue-on-error: true
+        env:
+          RETRAIN: ${{ inputs.retrain && '--retrain' || '' }}
+        run: |
+          while true; do
+            failed=0
+            PYTHONPATH=src python scripts/engine_run.py $RETRAIN || failed=1
+            bash scripts/ci_commit_generated.sh "chore: engine run [skip ci]" \
+              data/dashboard/projections_*.json data/dashboard/real_squad_*.json data/dashboard/decision_*.json \
+              data/dashboard/squad_grade_*.json data/dashboard/scenarios_*.json data/dashboard/app_model_team.json \
+              data/dashboard/app_track_record.json data/dashboard/chip_timing_roadmap.json \
+              data/forward_plan data/model_team data/decision_log data/engine/flags_*.csv
+            minutes=$(PYTHONPATH=src python scripts/engine_run.py --minutes-to-next) || minutes=0
+            [ "$minutes" -gt 0 ] || break
+            echo "The deadline is close: planning again in $minutes minutes"
+            sleep "${minutes}m"
+            git pull --quiet --no-rebase --no-edit origin master
+            RETRAIN=
+          done
+          exit $failed
+
+      - uses: actions/cache/save@v6
+        if: hashFiles('.engine/model.json.gz') != ''
+        with:
+          path: .engine
+          key: engine-${{ hashFiles('src/fpl_quant/engine/*.py', 'data/engine/*.parquet', 'requirements.lock') }}-${{ hashFiles('.engine/model.json.gz') }}
+
+      - name: Report a failed run
+        if: steps.engine.outcome == 'failure'
+        run: |
+          echo "::error::the engine run failed; see its log above"
+          exit 1
+
+      # Tells the owner when runs stop arriving. Does nothing until it's set up: docs/MONITORING.md
+      - name: Ping dead-man's-switch (Healthchecks.io)
+        continue-on-error: true
+        env:
+          HEALTHCHECK_URL: ${{ secrets.HEALTHCHECK_URL_MODEL }}
+        run: |
+          [ -z "$HEALTHCHECK_URL" ] || curl -fsS -m 10 --retry 3 -o /dev/null "$HEALTHCHECK_URL"

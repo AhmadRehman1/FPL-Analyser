@@ -21,8 +21,8 @@ name: Weekly rank autopsy (top-100k instrumentation)
 # (that's Phase C); it only measures and reports.
 
 on:
-  schedule:
-    - cron: "0 8 * * 2"
+  # Off the schedule since Dec 2026: engine.yml writes these feeds now (docs/ENGINE.md). This job
+  # belongs to the original model, kept for reference. Running it by hand overwrites live feeds.
   workflow_dispatch:
     inputs:
       replace_events:

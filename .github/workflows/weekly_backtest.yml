@@ -12,8 +12,8 @@ name: Weekly leaderboard
 # Record panel) and recalibrate.yml (the chunked refit techniques -> proposals).
 
 on:
-  schedule:
-    - cron: "0 3 * * 0"    # 03:00 UTC every Sunday -- off-peak, once a week is enough
+  # Off the schedule since Dec 2026: engine.yml writes these feeds now (docs/ENGINE.md). This job
+  # belongs to the original model, kept for reference. Running it by hand overwrites live feeds.
   workflow_dispatch: {}
 
 permissions:

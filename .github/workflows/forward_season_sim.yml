@@ -32,9 +32,8 @@ on:
         required: false
         default: "hold_wildcard,model_choice,forced"
         type: string
-  schedule:
-    - cron: "30 4 * * 0"    # 04:30 UTC Sunday -- after weekly_backtest.yml (03:00), before ml_experiment.yml (05:00)
-
+  # Off the schedule since Dec 2026: engine.yml writes these feeds now (docs/ENGINE.md). This job
+  # belongs to the original model, kept for reference. Running it by hand overwrites live feeds.
 permissions:
   contents: write
 

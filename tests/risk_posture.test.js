@@ -7,7 +7,9 @@ const { test, beforeEach } = require("node:test");
 const assert = require("node:assert");
 const { extractHtmlFn: extractFn, extractHtmlConst: extractConst } = require("./_extract_html_fn");
 
-const FN_NAMES = ["riskPosture", "setRiskPosture", "activePosture", "attackPostureActive", "activeRealSquad", "riskPostureCard"];
+const { icon } = require("../assets/ui.js");
+
+const FN_NAMES = ["riskPosture", "setRiskPosture", "activePosture", "attackPostureActive", "activeRealSquad", "movesNow", "riskPostureCard"];
 
 function loadHarness() {
   const store = new Map();
@@ -20,7 +22,7 @@ function loadHarness() {
   const src = consts + FN_NAMES.map(extractFn).join("\n\n");
   const state = { accountId: "7139944" };
   const sandbox = {
-    state, localStorage,
+    state, localStorage, icon, listOf: (items) => items.join(" and "),
     hapticTick: () => {}, renderCurrentTab: () => {},
     escapeHtml: (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])),
   };
@@ -68,20 +70,16 @@ test("activeRealSquad() returns the attack plan when active, else the balanced p
   assert.strictEqual(H.api.activeRealSquad().tag, "attack");
 });
 
-test("ML shadow lane: activePosture / activeRealSquad select real_squad_<id>_ml when published", () => {
+test("a posture saved by an older version of the app falls back to balanced", () => {
   H.state.realSquad = { tag: "balanced" };
-  H.state.realSquadMl = { tag: "ml" };
   H.api.setRiskPosture("ml");
-  assert.strictEqual(H.api.activePosture(), "ml");
-  assert.strictEqual(H.api.activeRealSquad().tag, "ml");
-  assert.strictEqual(H.api.attackPostureActive(), false, "ml is not attack");
-  delete H.state.realSquadMl;
-  assert.strictEqual(H.api.activePosture(), "balanced", "falls back when the ml plan isn't loaded");
+  assert.strictEqual(H.api.riskPosture(), "balanced");
+  assert.strictEqual(H.api.activeRealSquad().tag, "balanced");
 });
 
-test("riskPostureCard renders all three segments; a variant is disabled until published", () => {
+test("riskPostureCard renders both segments; the variant is disabled until published", () => {
   const card = H.api.riskPostureCard();
-  assert.ok(card.includes(">Balanced<") && card.includes(">Attack rank<") && card.includes(">ML shadow<"));
+  assert.ok(card.includes(">Balanced<") && card.includes(">Attack rank<") && !card.includes("ML shadow"));
   assert.ok(/Attack rank<\/button>/.test(card));
   assert.ok(card.includes("disabled"), "Attack disabled with no variant loaded");
 
@@ -93,9 +91,21 @@ test("riskPostureCard renders all three segments; a variant is disabled until pu
   };
   H.api.setRiskPosture("attack");
   const card2 = H.api.riskPostureCard();
-  // the Attack button is now enabled (ML shadow, still unpublished, stays disabled)
   assert.ok(!/setRiskPosture\('attack'\)" disabled/.test(card2), "Attack enabled once the variant is loaded");
-  assert.ok(/setRiskPosture\('ml'\)" disabled/.test(card2), "ML shadow still disabled");
   assert.ok(card2.includes("Salah") && card2.includes("Haaland"), "shows attack captain vs balanced captain");
   assert.ok(card2.includes("Wildcard"));
+});
+
+test("riskPostureCard says what Attack rank keeps, and lists only the transfers that differ", () => {
+  const call = (extra) => ({ captain_recommendation: { recommended_name: "Haaland" }, chip_evaluations: [], hold_vs_transfer_now: { recommended_action: "transfer_now" }, ...extra });
+  const swap = (out, into) => ({ player_out: out, player_in: into, in_plan: true });
+  H.state.realSquad = call({ transfer_recommendations: [swap("Saka", "Gomez"), swap("Wissa", "Barry")] });
+  H.state.realSquadAttack = call({ transfer_recommendations: [swap("Saka", "Bruno"), swap("Wissa", "Barry")] });
+  H.api.setRiskPosture("attack");
+  const card = H.api.riskPostureCard();
+  assert.ok(card.includes("keeps Haaland as captain and no chip"));
+  assert.ok(card.includes("Saka \u2192 Bruno") && card.includes("Saka \u2192 Gomez") && !card.includes("Barry"));
+
+  H.state.realSquadAttack = H.state.realSquad;
+  assert.ok(H.api.riskPostureCard().includes("the call is the same either way"));
 });

@@ -109,10 +109,12 @@ def compute_alerts(
         # 'transfer_now' is the only one that means "the model wants a transfer this week".
         if hold.get("recommended_action") == "transfer_now":
             recs = (real_squad or {}).get("transfer_recommendations") or []
-            top = recs[0] if recs else None
+            planned = [r for r in recs if r.get("in_plan")] or recs[:1]     # moves meant to be made together
+            moves = ", ".join(r["player_out"] + " → " + r["player_in"] for r in planned)
+            gain, them = sum(r["net"] for r in planned), "them" if len(planned) > 1 else "it"
             body = (
-                f"{top['player_out']} → {top['player_in']} (+{top['net']:.1f}). Make it on FPL, or decide to skip it."
-                if top else "The model still recommends using a transfer this week."
+                f"{moves} (+{gain:.1f}). Make {them} on FPL, or decide to skip." if planned
+                else "The model still recommends using a transfer this week."
             )
             alerts.append({
                 "kind": "pending_transfer", "priority": "high", "entry_id": entry_id,

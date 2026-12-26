@@ -150,9 +150,9 @@ test("suggestMultiTransfers finds a same-position 2-for-2 combo, net of price an
   assert.equal(results.length, 1);
   assert.deepEqual(results[0].outIds.slice().sort((a, b) => a - b), [100, 101]);
   assert.deepEqual(results[0].inIds.slice().sort((a, b) => a - b), [200, 201]);
-  assert.equal(results[0].gain, 8); // (6+6) - (2+2)
+  assert.equal(results[0].gain, 12); // 6+6 with a 6-point captain again, against 2+2 and a 2-point one
   assert.equal(results[0].cost, 0);
-  assert.equal(results[0].net, 8);
+  assert.equal(results[0].net, 12);
 });
 
 test("suggestMultiTransfers finds a cross-position (DEF+FWD) combo matching the outgoing position multiset", () => {
@@ -215,12 +215,13 @@ test("suggestMultiTransfers charges a -4 hit when fewer than 2 free transfers ar
   });
   assert.equal(oneFree.length, 1);
   assert.equal(oneFree[0].cost, 4);
-  assert.equal(oneFree[0].net, 4); // gain 8 - hit 4
+  assert.equal(oneFree[0].net, 8); // gain 12 - hit 4
 
+  projByElement[200][2] = projByElement[201][2] = 4; // now worth 6 with the captain, less than two hits
   const zeroFree = Solver.suggestMultiTransfers(state, playersById, candidates, projByElement, {
     horizonGameweeks: [2], freeTransfersAvailable: 0,
   });
-  assert.deepEqual(zeroFree, []); // gain 8 - hit 8 (2 hits) = net 0, filtered out as non-positive
+  assert.deepEqual(zeroFree, []);
 });
 
 test("suggestMultiTransfers respects locked players -- too few sellable players yields no combos", () => {
@@ -302,4 +303,45 @@ test("suggestTransfers caps results at maxSuggestions", () => {
     horizonGameweeks: [2], freeTransfersAvailable: 1, maxSuggestions: 2,
   });
   assert.equal(suggestions.length, 2);
+});
+
+// ---- squadPoints: what a squad would actually score ------------------------------------------
+
+/** A legal 15 (ids 1-15) whose first XI scores `xi` each and whose bench scores `bench` each. */
+function fullSquad(xi, bench) {
+  const shape = ["GKP", "DEF", "DEF", "DEF", "DEF", "MID", "MID", "MID", "MID", "FWD", "FWD", "GKP", "DEF", "MID", "FWD"];
+  const playersById = {}, projByElement = {};
+  shape.forEach((position, i) => {
+    playersById[i + 1] = player(i + 1, position, "CLUB" + (i % 8), 5.0);
+    projByElement[i + 1] = { 2: i < 11 ? xi : bench };
+  });
+  return { playersById, projByElement, state: { squad: shape.map((_, i) => ({ playerId: i + 1, inXI: i < 11 })), bank: 0 } };
+}
+
+test("squadPoints counts the best legal XI, the captain twice and little of the bench", () => {
+  const { playersById, projByElement } = fullSquad(4, 1);
+  const ids = Object.keys(playersById).map(Number);
+  assert.ok(Math.abs(Solver.squadPoints(ids, playersById, projByElement, [2]) - (11 * 4 + 4 + 0.1 * 4)) < 1e-9);
+  projByElement[12][2] = 9; // the second keeper: he can start instead of the first, never alongside him
+  assert.ok(Math.abs(Solver.squadPoints(ids, playersById, projByElement, [2]) - (10 * 4 + 9 + 9 + 0.1 * (3 + 4))) < 1e-9);
+});
+
+test("suggestTransfers improves the XI before it tidies the bench", () => {
+  // Regression: a swap used to be valued as the difference between the two players' own totals, so
+  // replacing a useless bench keeper (+3.5) always beat a real upgrade to a starter (+2).
+  const { playersById, projByElement, state } = fullSquad(4, 0);
+  playersById[50] = player(50, "GKP", "NEW1", 5.0, "Spare keeper");
+  playersById[51] = player(51, "MID", "NEW2", 5.0, "Better starter");
+  projByElement[50] = { 2: 3.5 }; projByElement[51] = { 2: 6 };
+  const [top] = Solver.suggestTransfers(state, playersById, Object.values(playersById), projByElement, { horizonGameweeks: [2], freeTransfersAvailable: 1 });
+  assert.equal(top.inId, 51);
+});
+
+test("suggestTransfers never breaks the three-per-club limit", () => {
+  const { playersById, projByElement, state } = fullSquad(4, 0);
+  [1, 2, 6].forEach((id) => { playersById[id].team = "BIG"; });
+  playersById[50] = player(50, "FWD", "BIG", 5.0, "Fourth from one club");
+  projByElement[50] = { 2: 12 };
+  const inIds = Solver.suggestTransfers(state, playersById, Object.values(playersById), projByElement, { horizonGameweeks: [2], freeTransfersAvailable: 1 }).map((x) => x.inId);
+  assert.ok(!inIds.includes(50));
 });

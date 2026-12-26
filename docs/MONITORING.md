@@ -2,8 +2,7 @@
 
 GitHub's `schedule:` trigger is **best-effort**: it delays or drops runs under load, and a
 public repo's scheduled workflows **auto-disable after 60 days** with no commit to the default
-branch. Both `live_data.yml` (Tier A, ~2h) and `scheduled_pipeline.yml` (Tier B, 06:00 / 18:00
-UTC) can therefore just *stop running* with nothing in the Actions tab to notice — no failed
+branch. Both `live_data.yml` (~2h) and `engine.yml` (several times a day) can therefore just *stop running* with nothing in the Actions tab to notice — no failed
 run, because there's no run at all.
 
 Each of those workflows ends with a **dead-man's-switch** step: on a fully green run it pings a
@@ -26,11 +25,12 @@ step is a clean no-op (`HEALTHCHECK_URL_* not set -- skipping`) and never fails 
   | check name | schedule | period | grace |
   |---|---|---|---|
   | `fpl-live-data` | `17 */2 * * *` (+ `40 1,2 * * *`) | 2 hours | 1 hour |
-  | `fpl-model-pipeline` | `0 6,18 * * *` | 12 hours | 3 hours |
+  | `fpl-model-pipeline` | (use a simple period) | 12 hours | 6 hours |
 
-  Use "Cron" schedule mode and paste the same cron the workflow uses. The generous grace
-  absorbs GitHub's scheduling jitter and the pipeline's own multi-hour runtime, so you're only
-  alerted on a *real* miss, not a 20-minute slip.
+  For the first, use "Cron" schedule mode and paste the same cron the workflow uses. For the
+  second, use "Simple" mode: GitHub starts this repository's scheduled runs about five hours late
+  on average, and an engine run near a deadline stays on for up to six hours, so only a long gap
+  means something is wrong.
 
 - Copy each check's **ping URL** (`https://hc-ping.com/<uuid>`).
 
@@ -57,9 +57,6 @@ that and you get alerted.
 
 - The ping is the **last step** and runs only if every prior step succeeded — a broken pipeline
   stops pinging and trips the same alert as a dropped schedule.
-- `scheduled_pipeline.yml`'s separate `scenarios` job (a ~2h secondary what-if panel) is **not**
-  monitored — it's not on the critical path, and folding it in would make a slow-scenarios run
-  look like a pipeline outage.
 - The step pings `hc-ping.com` only; no payload, no repo data leaves the runner.
 - To monitor a **manual** `workflow_dispatch` too, nothing extra is needed — the step fires on
   any successful run. It just won't *penalise* you for not dispatching one.
