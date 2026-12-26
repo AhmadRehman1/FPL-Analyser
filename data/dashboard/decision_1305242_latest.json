@@ -1,53 +1,38 @@
 {
  "entry_id": 1305242,
- "gw": 17,
+ "gw": 18,
  "data_asof": "2026-12-26",
- "action": "bench_boost",
- "action_display": "Bench Boost + Davis → De Cuyper, Palmer → Ødegaard",
- "ep_lift": 11.85,
+ "action": "free_hit",
+ "action_display": "Free Hit",
+ "ep_lift": 3.7,
  "swaps": [
   {
    "out_player_uid": "player_leif_davis",
-   "in_player_uid": "player_maxim_de_cuyper",
+   "in_player_uid": "player_tarik_muharemovic",
    "out_name": "Davis",
-   "in_name": "De Cuyper",
-   "delta_ep": 2.7,
-   "reason": "Projected 21.1 points over the next 5 gameweeks against 8.9"
-  },
-  {
-   "out_player_uid": "player_cole_palmer",
-   "in_player_uid": "player_martin_degaard",
-   "out_name": "Palmer",
-   "in_name": "Ødegaard",
-   "delta_ep": 0.1,
-   "reason": "Frees £2.7m to pay for De Cuyper. Projected 21.7 points over the next 5 gameweeks against 21.1"
+   "in_name": "Muharemović",
+   "delta_ep": 0.97,
+   "reason": "Projected 20.0 points over the next 5 gameweeks against 9.3"
   }
  ],
  "downside_ci": [
-  42.5,
-  95.3
+  33.9,
+  83.8
  ],
  "sensitivity": [
   {
-   "if_condition": "player_erling_haaland ruled out",
-   "if_condition_display": "Haaland ruled out",
-   "then_action": "captain B.Fernandes; Free Hit",
-   "then_action_display": "captain B.Fernandes; Free Hit",
-   "delta_ep": -8.4
-  },
-  {
-   "if_condition": "player_martin_degaard ruled out",
-   "if_condition_display": "Ødegaard ruled out",
-   "then_action": "Bench Boost + Davis → De Cuyper, Palmer → O.Dango",
-   "then_action_display": "Bench Boost + Davis → De Cuyper, Palmer → O.Dango",
-   "delta_ep": 0.1
+   "if_condition": "player_bruno_borges_fernandes ruled out",
+   "if_condition_display": "B.Fernandes ruled out",
+   "then_action": "captain Haaland",
+   "then_action_display": "captain Haaland",
+   "delta_ep": -1.4
   }
  ],
  "price_hint": null,
  "runner_up": null,
  "track_record": {
   "optimal_in_n_of_71": null,
-  "pattern": "bench_boost",
+  "pattern": "free_hit",
   "sample_size": 0
  },
  "provenance": {

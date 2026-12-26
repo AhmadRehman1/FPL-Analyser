@@ -1,0 +1,42 @@
+{
+ "entry_id": 1305242,
+ "gw": 18,
+ "data_asof": "2026-12-26",
+ "action": "free_hit",
+ "action_display": "Free Hit",
+ "ep_lift": 3.7,
+ "swaps": [
+  {
+   "out_player_uid": "player_leif_davis",
+   "in_player_uid": "player_tarik_muharemovic",
+   "out_name": "Davis",
+   "in_name": "Muharemović",
+   "delta_ep": 0.97,
+   "reason": "Projected 20.0 points over the next 5 gameweeks against 9.3"
+  }
+ ],
+ "downside_ci": [
+  33.9,
+  83.8
+ ],
+ "sensitivity": [
+  {
+   "if_condition": "player_bruno_borges_fernandes ruled out",
+   "if_condition_display": "B.Fernandes ruled out",
+   "then_action": "captain Haaland",
+   "then_action_display": "captain Haaland",
+   "delta_ep": -1.4
+  }
+ ],
+ "price_hint": null,
+ "runner_up": null,
+ "track_record": {
+  "optimal_in_n_of_71": null,
+  "pattern": "free_hit",
+  "sample_size": 0
+ },
+ "provenance": {
+  "data_asof": "2026-12-26",
+  "model_version": "engine-v2 (trained to GW16)"
+ }
+}

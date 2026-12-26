@@ -1,80 +1,73 @@
 {
  "entry_id": 7139944,
- "gw": 17,
+ "gw": 18,
  "data_asof": "2026-12-26",
  "action": "bench_boost",
- "action_display": "Bench Boost + Dubravka → Trafford, Davis → De Cuyper, Hall → Jacquet, Saka → Gomez, Wissa → Calvert-Lewin",
- "ep_lift": 8.42,
+ "action_display": "Bench Boost + Dubravka → Trafford, Saka → B.Fernandes, Palmer → Barnes, Wissa → Calvert-Lewin, João Pedro → Barry",
+ "ep_lift": 8.14,
  "swaps": [
   {
-   "out_player_uid": "player_martin_dubravka",
-   "in_player_uid": "player_james_trafford",
-   "out_name": "Dubravka",
-   "in_name": "Trafford",
-   "delta_ep": 4.37,
-   "reason": "Projected 18.0 points over the next 5 gameweeks against 0.7"
+   "out_player_uid": "player_bukayo_saka",
+   "in_player_uid": "player_bruno_borges_fernandes",
+   "out_name": "Saka",
+   "in_name": "B.Fernandes",
+   "delta_ep": 5.85,
+   "reason": "Saka is flagged (thigh injury - Expected back 30 Dec). Projected 27.9 points over the next 5 gameweeks against 3.5"
   },
   {
    "out_player_uid": "player_yoane_wissa",
    "in_player_uid": "player_dominic_calvert_lewin",
    "out_name": "Wissa",
    "in_name": "Calvert-Lewin",
-   "delta_ep": 4.34,
-   "reason": "Wissa is flagged (suspended until 30 Dec). Projected 19.6 points over the next 5 gameweeks against 2.4"
+   "delta_ep": 4.18,
+   "reason": "Wissa is flagged (suspended until 30 Dec). Projected 19.9 points over the next 5 gameweeks against 2.8"
   },
   {
-   "out_player_uid": "player_bukayo_saka",
-   "in_player_uid": "player_diego_gomez_amarilla",
-   "out_name": "Saka",
-   "in_name": "Gomez",
-   "delta_ep": 3.71,
-   "reason": "Saka is flagged (thigh injury - Expected back 30 Dec). Frees £4.3m to pay for De Cuyper and Trafford and Calvert-Lewin and Jacquet. Projected 19.1 points over the next 5 gameweeks against 4.1"
+   "out_player_uid": "player_martin_dubravka",
+   "in_player_uid": "player_james_trafford",
+   "out_name": "Dubravka",
+   "in_name": "Trafford",
+   "delta_ep": 4.17,
+   "reason": "Projected 17.5 points over the next 5 gameweeks against 0.6"
   },
   {
-   "out_player_uid": "player_leif_davis",
-   "in_player_uid": "player_maxim_de_cuyper",
-   "out_name": "Davis",
-   "in_name": "De Cuyper",
-   "delta_ep": 2.97,
-   "reason": "Projected 21.1 points over the next 5 gameweeks against 8.9"
+   "out_player_uid": "player_joao_pedro_junqueira_de_jesus",
+   "in_player_uid": "player_thierno_barry",
+   "out_name": "João Pedro",
+   "in_name": "Barry",
+   "delta_ep": 1.05,
+   "reason": "Frees £1.8m to pay for B.Fernandes and Trafford and Calvert-Lewin. Projected 17.6 points over the next 5 gameweeks against 13.2"
   },
   {
-   "out_player_uid": "player_lewis_hall",
-   "in_player_uid": "player_jeremy_jacquet",
-   "out_name": "Hall",
-   "in_name": "Jacquet",
-   "delta_ep": 0.86,
-   "reason": "Projected 21.3 points over the next 5 gameweeks against 17.6"
+   "out_player_uid": "player_cole_palmer",
+   "in_player_uid": "player_harvey_barnes",
+   "out_name": "Palmer",
+   "in_name": "Barnes",
+   "delta_ep": 0.6,
+   "reason": "Frees £2.9m to pay for B.Fernandes and Trafford and Calvert-Lewin. Projected 21.5 points over the next 5 gameweeks against 19.3"
   }
  ],
  "downside_ci": [
-  41.7,
-  94.2
+  40.4,
+  92.4
  ],
  "sensitivity": [
   {
-   "if_condition": "player_erling_haaland ruled out",
-   "if_condition_display": "Haaland ruled out",
-   "then_action": "captain B.Fernandes; Free Hit",
-   "then_action_display": "captain B.Fernandes; Free Hit",
-   "delta_ep": -7.5
+   "if_condition": "player_bruno_borges_fernandes ruled out",
+   "if_condition_display": "B.Fernandes ruled out",
+   "then_action": "captain Haaland; Bench Boost + Dubravka → Raya, Davis → Silva, Saka → Barnes, Wissa → Calvert-Lewin, João Pedro → Barry",
+   "then_action_display": "captain Haaland; Bench Boost + Dubravka → Raya, Davis → Silva, Saka → Barnes, Wissa → Calvert-Lewin, João Pedro → Barry",
+   "delta_ep": 0.1
   },
   {
-   "if_condition": "player_maxim_de_cuyper ruled out",
-   "if_condition_display": "De Cuyper ruled out",
-   "then_action": "Bench Boost + Dubravka → Petrović, Davis → Jacquet, Saka → B.Fernandes, Palmer → Gomez, Wissa → Barry",
-   "then_action_display": "Bench Boost + Dubravka → Petrović, Davis → Jacquet, Saka → B.Fernandes, Palmer → Gomez, Wissa → Barry",
-   "delta_ep": 0.2
+   "if_condition": "player_thierno_barry ruled out",
+   "if_condition_display": "Barry ruled out",
+   "then_action": "Bench Boost + Dubravka → Petrović, Davis → Silva, Saka → Barnes, Wissa → Calvert-Lewin, João Pedro → N.Jackson",
+   "then_action_display": "Bench Boost + Dubravka → Petrović, Davis → Silva, Saka → Barnes, Wissa → Calvert-Lewin, João Pedro → N.Jackson",
+   "delta_ep": 0.0
   }
  ],
- "price_hint": {
-  "player_uid": "player_dominic_calvert_lewin",
-  "player_name": "Calvert-Lewin",
-  "direction": "rise",
-  "delta_pence": 1,
-  "confidence": 0.8,
-  "estimated_date": "2026-12-26"
- },
+ "price_hint": null,
  "runner_up": null,
  "track_record": {
   "optimal_in_n_of_71": null,
