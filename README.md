@@ -12,12 +12,12 @@ Replayed over six past seasons, one continuous squad with real prices, transfers
 
 | Season | Engine | Median manager | Finish |
 |---|---|---|---|
-| 2020-21 | 2213 | 1843 | top 1m |
-| 2021-22 | 2426 | 1821 | top 500k |
-| 2022-23 | 2488 | 1961 | top 500k |
-| 2023-24 | 2474 | 1945 | top 500k |
-| 2024-25 | 2360 | 1976 | top 1m |
-| 2025-26 | 2209 | 1867 | top 1m |
+| 2020-21 | 2395 | 1843 | top 100k |
+| 2021-22 | 2429 | 1821 | top 500k |
+| 2022-23 | 2455 | 1961 | top 500k |
+| 2023-24 | 2310 | 1945 | top 1m |
+| 2024-25 | 2339 | 1976 | just outside the top 1m |
+| 2025-26 | 2323 | 1867 | top 500k |
 
 Each season was projected by a model trained only on earlier ones. This is still a backtest: luck moves a single season by about 100 points either way. The live record is on the [track record page](https://ahmadrehman1.github.io/FPL-Analyser/track-record.html), good weeks and bad.
 

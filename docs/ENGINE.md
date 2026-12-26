@@ -40,23 +40,23 @@ Many plans are worth almost the same, so a tiny change in the inputs can swap on
 
 | Season | Engine | Median manager | Top 1m | Top 100k | Finish |
 |---|---|---|---|---|---|
-| 2020-21 | 2213 | 1843 | 2187 | 2392 | top 1m |
-| 2021-22 | 2426 | 1821 | 2233 | 2505 | top 500k |
-| 2022-23 | 2488 | 1961 | 2355 | 2527 | top 500k |
-| 2023-24 | 2474 | 1945 | 2304 | 2486 | top 500k |
-| 2024-25 | 2360 | 1976 | 2348 | 2512 | top 1m |
-| 2025-26 | 2209 | 1867 | 2191 | 2326 | top 1m |
-| **Average** | **2362** | **1902** | | | |
+| 2020-21 | 2395 | 1843 | 2187 | 2392 | top 100k |
+| 2021-22 | 2429 | 1821 | 2233 | 2505 | top 500k |
+| 2022-23 | 2455 | 1961 | 2355 | 2527 | top 500k |
+| 2023-24 | 2310 | 1945 | 2304 | 2486 | top 1m |
+| 2024-25 | 2339 | 1976 | 2348 | 2512 | just outside the top 1m |
+| 2025-26 | 2323 | 1867 | 2191 | 2326 | top 500k |
+| **Average** | **2375** | **1902** | | | |
 
-Replaying 2026-27 the same way gives 987 points after GW16, against 858 for the average manager.
+Replaying 2026-27 the same way gives 1051 points after GW16, against 858 for the average manager.
 
 The projections are also honest about size. The 1,146 times a player was projected 5 to 6 points, the average projection was 5.4 and the average score 5.4. `data/engine/calibration.json` has the full table.
 
 ### What to keep in mind
 
-- **Luck is large.** The same engine with tiny changes can score 100 points more or less in a season. By its own projections it expected 2333 a season, so about 29 of the 2362 was good fortune. Judge it on the average, not on one season.
+- **Luck is large.** The same engine with tiny changes can score 100 points more or less in a season. By its own projections it expected 2333 a season, so about 42 of the 2375 was good fortune. Judge it on the average, not on one season.
 - **It is a backtest, and a slightly flattering one.** No model saw the season it was projecting, but the planner's settings and chip rules were chosen with these seasons in view. Nearby settings all scored about the same.
-- **The fixture list is the final one.** A few late postponements are therefore seen early, mostly in 2020-22.
+- **The fixture list is the final one.** Rearranged matches are therefore seen early. Replaying 2022-23 with only the fixtures published at the time cost about 21 expected points; the other seasons have not been checked.
 - **Injury flags only exist from 2024-25.** Older seasons are played without them, which works against the engine.
 - **The rank columns are estimates**, interpolated from a random sample of 900 real managers' histories.
 
