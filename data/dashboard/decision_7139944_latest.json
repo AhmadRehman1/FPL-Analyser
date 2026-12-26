@@ -4,67 +4,67 @@
  "data_asof": "2026-12-26",
  "action": "bench_boost",
  "action_display": "Bench Boost + Dubravka → Trafford, Saka → B.Fernandes, Palmer → Barnes, Wissa → Calvert-Lewin, João Pedro → Barry",
- "ep_lift": 7.83,
+ "ep_lift": 5.46,
  "swaps": [
   {
    "out_player_uid": "player_bukayo_saka",
    "in_player_uid": "player_bruno_borges_fernandes",
    "out_name": "Saka",
    "in_name": "B.Fernandes",
-   "delta_ep": 5.91,
-   "reason": "Saka is flagged (thigh injury - Expected back 30 Dec). Projected 28.8 points over the next 5 gameweeks against 4.3"
+   "delta_ep": 5.98,
+   "reason": "Saka is flagged (thigh injury - Expected back 30 Dec). Projected 29.3 points over the next 5 gameweeks against 4.7"
   },
   {
    "out_player_uid": "player_yoane_wissa",
    "in_player_uid": "player_dominic_calvert_lewin",
    "out_name": "Wissa",
    "in_name": "Calvert-Lewin",
-   "delta_ep": 4.28,
-   "reason": "Wissa is flagged (suspended until 30 Dec). Projected 20.1 points over the next 5 gameweeks against 2.6"
+   "delta_ep": 4.34,
+   "reason": "Wissa is flagged (suspended until 30 Dec). Projected 20.2 points over the next 5 gameweeks against 2.6"
   },
   {
    "out_player_uid": "player_martin_dubravka",
    "in_player_uid": "player_james_trafford",
    "out_name": "Dubravka",
    "in_name": "Trafford",
-   "delta_ep": 4.22,
-   "reason": "Projected 17.8 points over the next 5 gameweeks against 0.7"
+   "delta_ep": 4.28,
+   "reason": "Projected 18.0 points over the next 5 gameweeks against 0.7"
   },
   {
    "out_player_uid": "player_joao_pedro_junqueira_de_jesus",
    "in_player_uid": "player_thierno_barry",
    "out_name": "João Pedro",
    "in_name": "Barry",
-   "delta_ep": 0.79,
-   "reason": "Frees £1.8m to pay for B.Fernandes and Trafford and Calvert-Lewin. Projected 17.7 points over the next 5 gameweeks against 14.4"
+   "delta_ep": 0.64,
+   "reason": "Frees £1.8m to pay for B.Fernandes and Trafford and Calvert-Lewin. Projected 17.4 points over the next 5 gameweeks against 14.7"
   },
   {
    "out_player_uid": "player_cole_palmer",
    "in_player_uid": "player_harvey_barnes",
    "out_name": "Palmer",
    "in_name": "Barnes",
-   "delta_ep": 0.64,
-   "reason": "Frees £2.9m to pay for B.Fernandes and Trafford and Calvert-Lewin. Projected 21.9 points over the next 5 gameweeks against 19.6"
+   "delta_ep": 0.6,
+   "reason": "Frees £2.9m to pay for B.Fernandes and Trafford and Calvert-Lewin. Projected 22.2 points over the next 5 gameweeks against 20.0"
   }
  ],
  "downside_ci": [
-  41.9,
-  94.6
+  43.2,
+  96.5
  ],
  "sensitivity": [
   {
    "if_condition": "player_bruno_borges_fernandes ruled out",
    "if_condition_display": "B.Fernandes ruled out",
-   "then_action": "captain Haaland; Bench Boost + Dubravka → Trafford, Davis → Silva, Saka → Rogers, Palmer → Barnes, Wissa → Calvert-Lewin",
-   "then_action_display": "captain Haaland; Bench Boost + Dubravka → Trafford, Davis → Silva, Saka → Rogers, Palmer → Barnes, Wissa → Calvert-Lewin",
-   "delta_ep": 0.4
+   "then_action": "captain Haaland; Bench Boost + Dubravka → Petrović, Davis → Silva, Saka → Barnes, Wissa → Calvert-Lewin, João Pedro → N.Jackson",
+   "then_action_display": "captain Haaland; Bench Boost + Dubravka → Petrović, Davis → Silva, Saka → Barnes, Wissa → Calvert-Lewin, João Pedro → N.Jackson",
+   "delta_ep": -0.6
   },
   {
    "if_condition": "player_thierno_barry ruled out",
    "if_condition_display": "Barry ruled out",
-   "then_action": "Bench Boost + Dubravka → Petrović, Davis → Elvedi, Saka → B.Fernandes, Palmer → Gomez, Wissa → Calvert-Lewin",
-   "then_action_display": "Bench Boost + Dubravka → Petrović, Davis → Elvedi, Saka → B.Fernandes, Palmer → Gomez, Wissa → Calvert-Lewin",
-   "delta_ep": 0.9
+   "then_action": "Bench Boost + Dubravka → Trafford, Saka → B.Fernandes, Palmer → Barnes, Wissa → Calvert-Lewin, João Pedro → Delap",
+   "then_action_display": "Bench Boost + Dubravka → Trafford, Saka → B.Fernandes, Palmer → Barnes, Wissa → Calvert-Lewin, João Pedro → Delap",
+   "delta_ep": -0.4
   }
  ],
  "price_hint": null,
