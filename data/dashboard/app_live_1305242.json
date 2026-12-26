@@ -4,14 +4,14 @@
   "gameweek": 17,
   "schema_version": 2,
   "is_live": true,
-  "live_total": 33,
+  "live_total": 49,
   "players": [
     {
       "player_id": 109,
       "web_name": "Verbruggen",
-      "live_points": 6,
+      "live_points": 7,
       "provisional_bonus": 0,
-      "contribution": 6
+      "contribution": 7
     },
     {
       "player_id": 115,
@@ -37,16 +37,16 @@
     {
       "player_id": 366,
       "web_name": "Wirtz",
-      "live_points": 0,
+      "live_points": 1,
       "provisional_bonus": 0,
-      "contribution": 0
+      "contribution": 1
     },
     {
       "player_id": 453,
       "web_name": "Barnes",
-      "live_points": 0,
-      "provisional_bonus": 0,
-      "contribution": 0
+      "live_points": 3,
+      "provisional_bonus": 1,
+      "contribution": 3
     },
     {
       "player_id": 124,
@@ -72,9 +72,9 @@
     {
       "player_id": 411,
       "web_name": "Haaland",
-      "live_points": 0,
-      "provisional_bonus": 0,
-      "contribution": 0
+      "live_points": 11,
+      "provisional_bonus": 3,
+      "contribution": 11
     },
     {
       "player_id": 249,
@@ -86,8 +86,8 @@
   ],
   "rank_estimate": {
     "sample_size": 100,
-    "percentile": 75.0,
-    "estimated_rank": 2870748
+    "percentile": 74.5,
+    "estimated_rank": 2928615
   },
   "fixtures": [
     {
@@ -110,7 +110,7 @@
     {
       "id": 164,
       "kickoff": "2026-12-26T15:00:00Z",
-      "minute": 88,
+      "minute": 90,
       "started": true,
       "finished": false,
       "home": {
@@ -127,7 +127,7 @@
     {
       "id": 165,
       "kickoff": "2026-12-26T15:00:00Z",
-      "minute": 89,
+      "minute": 90,
       "started": true,
       "finished": false,
       "home": {
@@ -138,13 +138,13 @@
       "away": {
         "short_name": "BHA",
         "name": "Brighton",
-        "score": 3
+        "score": 4
       }
     },
     {
       "id": 167,
       "kickoff": "2026-12-26T15:00:00Z",
-      "minute": 88,
+      "minute": 90,
       "started": true,
       "finished": false,
       "home": {
@@ -161,7 +161,7 @@
     {
       "id": 170,
       "kickoff": "2026-12-26T15:00:00Z",
-      "minute": 89,
+      "minute": 90,
       "started": true,
       "finished": false,
       "home": {
@@ -173,6 +173,40 @@
         "short_name": "BOU",
         "name": "Bournemouth",
         "score": 0
+      }
+    },
+    {
+      "id": 166,
+      "kickoff": "2026-12-26T17:30:00Z",
+      "minute": 90,
+      "started": true,
+      "finished": false,
+      "home": {
+        "short_name": "HUL",
+        "name": "Hull City",
+        "score": 1
+      },
+      "away": {
+        "short_name": "LIV",
+        "name": "Liverpool",
+        "score": 1
+      }
+    },
+    {
+      "id": 169,
+      "kickoff": "2026-12-26T20:00:00Z",
+      "minute": 31,
+      "started": true,
+      "finished": false,
+      "home": {
+        "short_name": "NEW",
+        "name": "Newcastle",
+        "score": 0
+      },
+      "away": {
+        "short_name": "MCI",
+        "name": "Man City",
+        "score": 1
       }
     }
   ],
@@ -210,6 +244,14 @@
       "fixture_id": 165
     },
     {
+      "player_id": 129,
+      "web_name": "Ayari",
+      "team": 5,
+      "event": "goal",
+      "count": 1,
+      "fixture_id": 165
+    },
+    {
       "player_id": 138,
       "web_name": "Kostoulas",
       "team": 5,
@@ -234,12 +276,52 @@
       "fixture_id": 161
     },
     {
+      "player_id": 277,
+      "web_name": "Egan",
+      "team": 11,
+      "event": "goal",
+      "count": 1,
+      "fixture_id": 166
+    },
+    {
       "player_id": 344,
       "web_name": "Gruev",
       "team": 13,
       "event": "own_goal",
       "count": 1,
       "fixture_id": 161
+    },
+    {
+      "player_id": 368,
+      "web_name": "Szoboszlai",
+      "team": 14,
+      "event": "assist",
+      "count": 1,
+      "fixture_id": 166
+    },
+    {
+      "player_id": 372,
+      "web_name": "Mac Allister",
+      "team": 14,
+      "event": "goal",
+      "count": 1,
+      "fixture_id": 166
+    },
+    {
+      "player_id": 391,
+      "web_name": "Gvardiol",
+      "team": 15,
+      "event": "assist",
+      "count": 1,
+      "fixture_id": 169
+    },
+    {
+      "player_id": 411,
+      "web_name": "Haaland",
+      "team": 15,
+      "event": "goal",
+      "count": 1,
+      "fixture_id": 169
     },
     {
       "player_id": 515,
@@ -274,6 +356,14 @@
       "fixture_id": 164
     },
     {
+      "player_id": 642,
+      "web_name": "Thomas",
+      "team": 11,
+      "event": "assist",
+      "count": 1,
+      "fixture_id": 166
+    },
+    {
       "player_id": 668,
       "web_name": "Tutierov",
       "team": 20,
@@ -282,5 +372,5 @@
       "fixture_id": 164
     }
   ],
-  "generated_at": "2026-12-26T16:49:20.234934+00:00"
+  "generated_at": "2026-12-26T20:34:19.531753+00:00"
 }
