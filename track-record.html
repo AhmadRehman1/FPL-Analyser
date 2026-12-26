@@ -420,18 +420,18 @@ function reliabilitySection(rows) {
   return `
     <section class="sec" id="projections">
       <h2>When it says 5 points, do they score 5?</h2>
-      <p class="small">${Math.abs(five.scored - five.projected) < .25 ? "On average, yes." : "Not quite."} Players it put at ${binName(five)} points were projected <b>${five.projected.toFixed(2)}</b> on average and scored <b>${five.scored.toFixed(2)}</b>. The check covers every player-gameweek of 2021\u201326, each projected by a model that had not seen that season. These are averages: any one player can still land a long way from their number.</p>
+      <p class="small">${Math.abs(five.scored - five.projected) < .25 ? "On average, yes." : "Not quite."} Players it put at ${binName(five)} points were expected to score <b>${five.projected.toFixed(2)}</b> on average and scored <b>${five.scored.toFixed(2)}</b>. The check covers every player-gameweek of 2021\u201326, each worked out by a model that had not seen that season. These are averages: any one player can still land a long way from their number.</p>
       <div class="chart">
-        <p class="chart-t"><span class="key"><i></i>Projected points</span><span class="key"><i class="k-ink"></i>Points scored</span></p>
+        <p class="chart-t"><span class="key"><i></i>Expected points</span><span class="key"><i class="k-ink"></i>Points scored</span></p>
         <div class="scrub pairs" data-chart="pairs">${rows.map((r, i) => `<span class="pair" data-i="${i}"><em style="bottom:${(Number(px(Math.max(r.projected, r.scored))) + 24).toFixed(1)}px">${r.scored.toFixed(1)}</em><i style="height:${px(r.projected)}px"></i><i style="height:${px(r.scored)}px"></i><small>${binName(r)}</small></span>`).join("")}</div>
         <p class="says" data-says="pairs"></p>
       </div>
-      ${fold("The numbers", `<table class="data"><thead><tr><th>Projected</th><th>Player-gameweeks</th><th>Average projected</th><th>Average scored</th></tr></thead>
+      ${fold("The numbers", `<table class="data"><thead><tr><th>Expected</th><th>Player-gameweeks</th><th>Average expected</th><th>Average scored</th></tr></thead>
         <tbody>${rows.map(r => `<tr><td>${binName(r)}</td><td>${r.players.toLocaleString("en-GB")}</td><td>${r.projected.toFixed(2)}</td><td class="strong">${r.scored.toFixed(2)}</td></tr>`).join("")}</tbody></table>`)}
     </section>`;
 }
 
-const pairSays = (r) => `<b>Projected ${binName(r)} points:</b> ${r.players.toLocaleString("en-GB")} player-gameweeks, ${r.projected.toFixed(2)} projected on average, ${r.scored.toFixed(2)} scored.`;
+const pairSays = (r) => `<b>Expected ${binName(r)} points:</b> ${r.players.toLocaleString("en-GB")} player-gameweeks, ${r.projected.toFixed(2)} expected on average, ${r.scored.toFixed(2)} scored.`;
 
 // ---- the page -------------------------------------------------------------------------------
 function page({ team, record, backtest }) {
@@ -494,7 +494,7 @@ async function load() {
   if (seasons.length) wire("seasons", "Points ahead of the median manager, season by season", seasons, seasonSays, { rows: true });
   // both start on what the text beside them is about: the last gameweek with a result, and 5 points
   if (weeks.length) wire("weeks", "Points against the average manager, gameweek by gameweek", weeks, weekSays, { slot: w => w.gameweek - 1, slots: LAST_GW, start: weeks.filter(w => w.delta_vs_field != null).length - 1 });
-  if (ranges.length) wire("pairs", "Projected and scored points, by projected range", ranges, pairSays, { start: ranges.findIndex(r => r.from <= 5 && r.to > 5) });
+  if (ranges.length) wire("pairs", "Expected and scored points, by expected range", ranges, pairSays, { start: ranges.findIndex(r => r.from <= 5 && r.to > 5) });
 }
 load();
 </script>

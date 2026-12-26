@@ -1577,7 +1577,7 @@ async function loadShared() {
   state.forwardPlan = forwardPlan;
   // players and fixtures are written together, so either one gives the age of the player data
   state.liveDataTs = freshnessTsOf(playersPayload) || freshnessTsOf(fixturesPayload);
-  document.getElementById("updated-at").innerHTML = freshnessBadge(state.liveDataTs, "live", "Live data");
+  document.getElementById("updated-at").innerHTML = freshnessBadge(state.liveDataTs, "live", "Player news");
 }
 
 // First load only: the call needs two small feeds, so it goes up without waiting for the player list.
@@ -2515,14 +2515,14 @@ function forwardPlanCard(entityKey) {
     <section class="sec">
       ${secHead(`The plan to GW${plan.end_gameweek}`, { href: `#forward-plan-${entityKey}`, label: "Week by week" })}
       <div class="strip">${plan.weeks.slice(0, 6).map(cell).join("")}</div>
-      <p class="small" style="padding-top:10px;"><b>${moves} move${moves === 1 ? "" : "s"}</b> in ${plan.weeks.length} gameweeks, ~${plan.total_projected_points.toFixed(0)} projected points${chips ? `. ${chips}` : ""}. Only this week is a recommendation; the rest shows where it is heading.</p>
+      <p class="small" style="padding-top:10px;"><b>${moves} move${moves === 1 ? "" : "s"}</b> in ${plan.weeks.length} gameweeks, ~${plan.total_projected_points.toFixed(0)} expected points${chips ? `. ${chips}` : ""}. Only this week is the call; the rest shows where it is heading.</p>
     </section>`;
 }
 
 function forwardPlanSummary(plan) {
   return `
     <div class="plan-sum">
-      <div><h2>The plan to GW${plan.end_gameweek}</h2><p class="small">Only this week is a recommendation; the rest shows where it is heading.</p></div>
+      <div><h2>The plan to GW${plan.end_gameweek}</h2><p class="small">Only this week is the call; the rest shows where it is heading.</p></div>
       ${stat("points expected", plan.total_projected_points.toFixed(0))}
     </div>`;
 }
@@ -2812,7 +2812,7 @@ function chipPreviewSquadBlock(chipType, previewSquad) {
   const squad = resolvePreviewSquad(previewSquad), bench = squad.filter(p => !p.in_xi);
   const note = {
     "model-team": "The engine's actual 15, committed before the last deadline. It plays this team itself, with no human in the loop.",
-    plan: "The projected line-up for that gameweek. Not a pick, and never submitted to FPL.",
+    plan: "The line-up it expects to play that gameweek. Not a pick, and never submitted to FPL.",
   }[chipType] || "The squad the engine solved for while valuing this chip. Not a pick, and never submitted to FPL.";
   return `
     <h3 class="sheet-h">${CHIP_PREVIEW_TITLES[chipType] || "The squad"}</h3>
@@ -3076,8 +3076,8 @@ const PLAYER_COLUMNS = {
   points: { label: "Pts", title: "Season points", get: (p) => p.total_points },
   ppg: { label: "PPG", title: "Points per game", get: (p) => p.points_per_game },
   value: { label: "Pts/£m", title: "Season points per £1m of price", get: (p, m) => m.value },
-  xnext: { label: "xPts", title: "Model expected points, next gameweek", get: (p, m) => m.xNext },
-  x5: { label: "xPts 5GW", title: "Model expected points over the next five gameweeks", get: (p, m) => m.x5 },
+  xnext: { label: "xPts", title: "Expected points, next gameweek", get: (p, m) => m.xNext },
+  x5: { label: "xPts 5GW", title: "Expected points over the next five gameweeks", get: (p, m) => m.x5 },
   ownership: { label: "Owned", title: "Selected by % of managers", get: (p) => p.selected_by_percent },
   ict: { label: "ICT", title: "ICT index", get: (p) => p.ict_index },
   fix: { label: "Next 3", title: "Next three fixtures (sorts by average difficulty)", dir: "asc", get: (p, m) => m.fixAvg },
@@ -5124,7 +5124,7 @@ async function shareFplQuant() {
   const url = shareAppUrl();
   const data = {
     title: "FPL Quant",
-    text: "Fantasy Premier League transfer, captain and chip decisions with a public model track record.",
+    text: "Fantasy Premier League transfer, captain and chip decisions, with a public track record.",
     url,
   };
   try {

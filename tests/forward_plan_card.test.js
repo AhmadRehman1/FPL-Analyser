@@ -95,7 +95,7 @@ test("forwardPlanCard summarises move count + projected points and links to the 
   const card = h.api.forwardPlanCard("model_team");
   assert.ok(card.includes("The plan to GW18"));
   assert.ok(card.includes("2 moves"), "3 weeks, 1 hold + 1 transfer + 1 wildcard = 2 non-hold");
-  assert.ok(card.includes("812 projected points") || card.includes("~812"));
+  assert.ok(card.includes("812 expected points") || card.includes("~812"));
   assert.ok(card.includes('href="#forward-plan-model_team"'));
   assert.ok(card.includes("GW3") && card.includes("GW10") && card.includes(">61<"), "each week shows its gameweek and points");
 });
@@ -113,7 +113,7 @@ test("openForwardPlanSheet: a row for every gameweek, opened at the Wildcard wit
   const s = h.getSheet();
   assert.ok(s.includes("GW3") && s.includes("GW4") && s.includes("GW10"));
   assert.ok(s.includes("P3") && s.includes("P9"), "both sides of the transfer are named");
-  assert.ok(s.includes("Only this week is a recommendation"));
+  assert.ok(s.includes("Only this week is the call"));
   assert.strictEqual(s.match(/<li class="week open">/g).length, 1);
   assert.ok(/61 points expected in GW10/.test(s) && s.includes("<!--range:44-79-->"));
   assert.ok(s.includes("<!--pitch:11:-->") && s.includes("<!--bench:4:Bench-->"));
