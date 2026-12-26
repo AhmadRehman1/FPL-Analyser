@@ -1,28 +1,41 @@
 // The forward-plan card + sheet are DOM-free renderers inside index.html's main <script>.
 // They read data/forward_plan/forward_plan_latest.json (state.forwardPlan) -- one model_choice
-// planner walk per tracked squad -- and show the model's whole plan to GW18: per-week action,
-// captain, projected points, and the Wildcard squad. chipPreviewSquadBlock (its own tested
-// renderer) is stubbed here so this focuses on the plan-specific reshaping.
+// planner walk per tracked squad -- and show the whole plan as one row per gameweek: chip, moves, captain
+// and points, with that week's line-up inside the row that is open. The pitch and the range bar are stubbed.
 
 const { test } = require("node:test");
 const assert = require("node:assert");
 const { extractHtmlFn, extractHtmlConst } = require("./_extract_html_fn");
+const { icon } = require("../assets/ui.js");
 
 function harness() {
   const src = [
     extractHtmlConst("FP_CHIP_LABEL"),
+    extractHtmlFn("secHead"),
+    extractHtmlFn("sheetHead"),
     extractHtmlFn("forwardPlanForEntity"),
     extractHtmlFn("forwardPlanChipLine"),
     extractHtmlFn("forwardPlanCard"),
+    extractHtmlFn("stat"),
+    extractHtmlFn("signed"),
+    extractHtmlFn("forwardPlanSummary"),
+    extractHtmlFn("forwardPlanWeeks"),
     extractHtmlFn("forwardPlanWeekRow"),
+    extractHtmlFn("forwardPlanWeekBody"),
+    extractHtmlFn("weekCard"),
+    extractHtmlFn("heldWildcardNote"),
     extractHtmlFn("openForwardPlanSheet"),
   ].join("\n\n");
-  const state = {};
+  const state = { accountId: 1305242, playersById: {} };
   let sheet = null;
   const sandbox = {
-    state,
+    state, icon,
     escapeHtml: (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])),
-    chipPreviewSquadBlock: (type, squad) => `<!--squad:${type}:${(squad || []).length}-->`,
+    kit: () => "", SAY_NEW: "", playerIdByName: () => null, playerFlag: () => null, tickerStartGw: () => 3, fmtTime: () => "",
+    projectionsByElementId: () => new Map(), epForElementAtGw: () => null, weekFixtures: () => "",
+    rangeBar: (mid, band) => `<!--range:${band.join("-")}-->`,
+    pitchHtml: (players) => `<!--pitch:${players.length}:${players.filter((p) => p.cls === "new").map((p) => p.name)}-->`,
+    benchHtml: (players, label) => `<!--bench:${players.length}:${label}-->`,
     openSheet: () => {},
     document: { getElementById: () => ({ set innerHTML(v) { sheet = v; }, get innerHTML() { return sheet; } }) },
   };
@@ -82,8 +95,9 @@ test("forwardPlanCard summarises move count + projected points and links to the 
   const card = h.api.forwardPlanCard("model_team");
   assert.ok(card.includes("The plan to GW18"));
   assert.ok(card.includes("2 moves"), "3 weeks, 1 hold + 1 transfer + 1 wildcard = 2 non-hold");
-  assert.ok(card.includes("812 projected points") || card.includes("~812"));
-  assert.ok(card.includes("location.hash='forward-plan-model_team'"));
+  assert.ok(card.includes("812 expected points") || card.includes("~812"));
+  assert.ok(card.includes('href="#forward-plan-model_team"'));
+  assert.ok(card.includes("GW3") && card.includes("GW10") && card.includes(">61<"), "each week shows its gameweek and points");
 });
 
 test("forwardPlanCard is empty when there is no plan for that entity", () => {
@@ -92,16 +106,27 @@ test("forwardPlanCard is empty when there is no plan for that entity", () => {
   assert.strictEqual(h.api.forwardPlanCard("1305242"), "");
 });
 
-test("openForwardPlanSheet renders the wildcard squad, the chip week, and every gameweek row", () => {
+test("openForwardPlanSheet: a row for every gameweek, opened at the Wildcard with its squad and what it is worth", () => {
   const h = harness();
   h.state.forwardPlan = planFixture();
   h.api.openForwardPlanSheet("model_team");
   const s = h.getSheet();
-  assert.ok(s.includes("Wildcard squad &middot; GW10"));
-  assert.ok(s.includes("<!--squad:wildcard:15-->"), "wildcard pitch rendered via chipPreviewSquadBlock");
   assert.ok(s.includes("GW3") && s.includes("GW4") && s.includes("GW10"));
-  assert.ok(s.includes("P3 → P9"), "transfer summary shown");
-  assert.ok(s.includes("Only this week is a recommendation"));
+  assert.ok(s.includes("P3") && s.includes("P9"), "both sides of the transfer are named");
+  assert.ok(s.includes("Only this week is the call"));
+  assert.strictEqual(s.match(/<li class="week open">/g).length, 1);
+  assert.ok(/61 points expected in GW10/.test(s) && s.includes("<!--range:44-79-->"));
+  assert.ok(s.includes("<!--pitch:11:-->") && s.includes("<!--bench:4:Bench-->"));
+  assert.ok(s.includes("worth about <b>+24.1</b> points"));
+});
+
+test("an open week marks the players its transfers bring in, and says when the bench counts", () => {
+  const h = harness();
+  const plan = planFixture().entities.model_team, week = { ...plan.weeks[1], chip: "bench_boost", transfers: [{ out: "P40", in: "P9", net: 3.2 }] };
+  const row = h.api.forwardPlanWeekRow("model_team", { ...plan, wildcard: null }, week, true);
+  assert.ok(row.includes("<!--pitch:11:P9-->"));
+  assert.ok(row.includes("<!--bench:4:Bench, which counts this week-->"));
+  assert.ok(!h.api.forwardPlanWeekRow("model_team", plan, week, false).includes("<!--pitch"), "a closed week draws no pitch");
 });
 
 test("openForwardPlanSheet shows a held-Wildcard note when the model never plays it in-window", () => {
@@ -114,7 +139,7 @@ test("openForwardPlanSheet shows a held-Wildcard note when the model never plays
   h.state.forwardPlan = plan;
   h.api.openForwardPlanSheet("model_team");
   const s = h.getSheet();
-  assert.ok(s.includes("holds its Wildcard through this window"));
+  assert.ok(s.includes("keeps its Wildcard through these weeks"));
   assert.ok(s.includes("GW20"));
 });
 
@@ -122,5 +147,5 @@ test("openForwardPlanSheet is graceful when the plan is missing", () => {
   const h = harness();
   h.state.forwardPlan = null;
   h.api.openForwardPlanSheet("model_team");
-  assert.ok(h.getSheet().includes("hasn't produced a forward plan"));
+  assert.ok(h.getSheet().includes("hasn't produced a plan"));
 });

@@ -7,7 +7,9 @@ const { test, beforeEach } = require("node:test");
 const assert = require("node:assert");
 const { extractHtmlFn: extractFn, extractHtmlConst: extractConst } = require("./_extract_html_fn");
 
-const FN_NAMES = ["riskPosture", "setRiskPosture", "activePosture", "attackPostureActive", "activeRealSquad", "riskPostureCard"];
+const { icon } = require("../assets/ui.js");
+
+const FN_NAMES = ["riskPosture", "setRiskPosture", "activePosture", "attackPostureActive", "activeRealSquad", "movesNow", "riskPostureCard"];
 
 function loadHarness() {
   const store = new Map();
@@ -20,7 +22,7 @@ function loadHarness() {
   const src = consts + FN_NAMES.map(extractFn).join("\n\n");
   const state = { accountId: "7139944" };
   const sandbox = {
-    state, localStorage,
+    state, localStorage, icon, listOf: (items) => items.join(" and "),
     hapticTick: () => {}, renderCurrentTab: () => {},
     escapeHtml: (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])),
   };
@@ -92,4 +94,18 @@ test("riskPostureCard renders both segments; the variant is disabled until publi
   assert.ok(!/setRiskPosture\('attack'\)" disabled/.test(card2), "Attack enabled once the variant is loaded");
   assert.ok(card2.includes("Salah") && card2.includes("Haaland"), "shows attack captain vs balanced captain");
   assert.ok(card2.includes("Wildcard"));
+});
+
+test("riskPostureCard says what Attack rank keeps, and lists only the transfers that differ", () => {
+  const call = (extra) => ({ captain_recommendation: { recommended_name: "Haaland" }, chip_evaluations: [], hold_vs_transfer_now: { recommended_action: "transfer_now" }, ...extra });
+  const swap = (out, into) => ({ player_out: out, player_in: into, in_plan: true });
+  H.state.realSquad = call({ transfer_recommendations: [swap("Saka", "Gomez"), swap("Wissa", "Barry")] });
+  H.state.realSquadAttack = call({ transfer_recommendations: [swap("Saka", "Bruno"), swap("Wissa", "Barry")] });
+  H.api.setRiskPosture("attack");
+  const card = H.api.riskPostureCard();
+  assert.ok(card.includes("keeps Haaland as captain and no chip"));
+  assert.ok(card.includes("Saka \u2192 Bruno") && card.includes("Saka \u2192 Gomez") && !card.includes("Barry"));
+
+  H.state.realSquadAttack = H.state.realSquad;
+  assert.ok(H.api.riskPostureCard().includes("the call is the same either way"));
 });
