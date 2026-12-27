@@ -69,6 +69,9 @@ class Writer:
         parts = week.projections.groupby(["element", "gw"])[[*model.COMPONENTS, "ep"]].sum()
         self.parts = parts
         self.p_play = week.projections.groupby(["element", "gw"]).p_play.max()
+        self.news: dict[int, list[dict]] = {}
+        for n in sorted(week.news, key=lambda n: n["gw"]):
+            self.news.setdefault(n["element"], []).append({k: v for k, v in n.items() if k != "element"})
         self.asof = datetime.now(timezone.utc).date().isoformat()
         self.version = f"{ENGINE} (trained to GW{week.trained.get('trained_to_gw', '?')})"
 
@@ -118,7 +121,7 @@ class Writer:
                 "ep_per_gw": [{"gw": gw, "ep": round(float(v), 3), "ci_low": outcome(v, 0.05), "ci_high": outcome(v, 0.95),
                                "p_play": round(float(self.p_play.get((e, gw), 0.0)), 3)} for gw, v in row.items()],
                 "provenance": {**self.provenance(), "calibrated_params_fraction": 1.0},
-            })
+            } | ({"news": self.news[e]} if e in self.news else {}))
         ranked = sorted(players, key=lambda p: -p["ep_per_gw"][0]["ep"])
         ranking = [{
             "rank": i, "player_uid": p["player_uid"], "name": p["name"], "team": p["team"], "ep": p["ep_per_gw"][0]["ep"],
@@ -179,6 +182,7 @@ class Writer:
             "chip_plan": [{"gameweek": g, "chip": rules.CHIP_NAMES[c]} for g, c in d.chip_plan.items()],
             "captain_recommendation": self._captain(d, current),
             "lineup": {"squad": self.squad_rows(d), "expected_points": round(d.expected, 1), "band": self.band(d)},
+            **self.team_news(d, squad, posture),
             "explain": {
                 "target_season": app_season(self.week.season), "target_gameweek": self.week.gw,
                 "chips": {c["chip_type"]: {"recommended": c["recommended"], "score_or_gain": c["score"],
@@ -192,6 +196,26 @@ class Writer:
             },
             "_": {"decision": d, "recs": recs, "gain": gain_now, "singles": singles},
         }
+
+    def team_news(self, d: Decision, squad: Squad, posture: str = "balanced") -> dict:
+        """The news on anyone this call involves, and the call as it would be without it. Nothing when there is none."""
+        if not self.week.news:
+            return {}
+        board = self.week.board(self.cfg.horizon, without_news=True)
+        # this call stands in for the one already given, so a near-tie doesn't read as a change
+        other = manager.decide(board if posture == "balanced" else upside_board(board), squad, self.cfg, standing=d.advice)
+        out = []
+        if (set(other.buy), set(other.sell), other.chip) != (set(d.buy), set(d.sell), d.chip):
+            out.append(self.label(other)[1])
+        if other.captain != d.captain:
+            out.append(f"captain {self.name[other.captain]}")
+        if not out and set(other.xi) != set(d.xi):
+            out.append(f"start {', '.join(self.name[e] for e in other.xi if e not in d.xi)}")
+        involved = {*squad.paid, *d.fielded, *d.buy, *(other.buy if out else []), *([other.captain] if out else [])}
+        players = [{"player_id": e, "player_name": self.name[e], "club": self.info.team[e], **n}
+                   for e, rows in self.news.items() if e in involved for n in rows]
+        players.sort(key=lambda n: (n["gw"], -abs(n["ep"] - n["ep_before"])))
+        return {"team_news": {"changed_call": bool(out), "without": "; ".join(out) or None, "players": players}} if out or players else {}
 
     def _recommendations(self, moves: Decision, singles: list[dict], total: float, squad: Squad) -> list[dict]:
         """The plan's own moves first (they are made together), then the best alternatives."""
@@ -299,6 +323,9 @@ class Writer:
         news, weeks = self.info.news[out], min(5, len(self.gws))
         a, b = float(self.ep.loc[new].iloc[:weeks].sum()), float(self.ep.loc[out].iloc[:weeks].sum())
         lead = f"{self.name[out]} is flagged ({news[0].lower() + news[1:]}). " if self.info.flag[out] < 0 and news else ""
+        heard = next((n for n in self.news.get(out, []) if n["gw"] == self.week.gw), None)
+        if heard and heard["start_chance"] < 50 and not lead:
+            lead = f"Team news has {self.name[out]} at {heard['start_chance']:g}% to start. "
         freed = self.info.price[out] - self.info.price[new]
         if pays_for:
             lead += f"Frees £{freed:.1f}m to pay for {' and '.join(pays_for)}. "

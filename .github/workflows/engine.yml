@@ -23,6 +23,7 @@ on:
       - "scripts/engine_run.py"
       - "data/engine/*.parquet"
       - "data/engine/calibration.json"
+      - "data/engine/news.csv"           # team news, typed in by hand or imported
   workflow_dispatch:
     inputs:
       retrain:
