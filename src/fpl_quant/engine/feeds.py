@@ -202,20 +202,32 @@ class Writer:
         if not self.week.news:
             return {}
         board = self.week.board(self.cfg.horizon, without_news=True)
-        # this call stands in for the one already given, so a near-tie doesn't read as a change
-        other = manager.decide(board if posture == "balanced" else upside_board(board), squad, self.cfg, standing=d.advice)
-        out = []
-        if (set(other.buy), set(other.sell), other.chip) != (set(d.buy), set(d.sell), d.chip):
-            out.append(self.label(other)[1])
-        if other.captain != d.captain:
-            out.append(f"captain {self.name[other.captain]}")
-        if not out and set(other.xi) != set(d.xi):
-            out.append(f"start {', '.join(self.name[e] for e in other.xi if e not in d.xi)}")
-        involved = {*squad.paid, *d.fielded, *d.buy, *(other.buy if out else []), *([other.captain] if out else [])}
-        players = [{"player_id": e, "player_name": self.name[e], "club": self.info.team[e], **n}
+        other = manager.decide(board if posture == "balanced" else upside_board(board), squad, self.cfg)
+
+        def role(call: Decision, e: int) -> int:
+            return (e in call.after.paid or e in call.fielded) + (e in call.xi) + (e == call.captain)
+
+        # plans worth almost the same trade places for no reason, so the news only gets the credit when
+        # someone it marked down is used less, or someone it marked up is used more
+        turned = {n["element"] for n in self.week.news
+                  if (n["ep"] - n["ep_before"]) * (role(d, n["element"]) - role(other, n["element"])) > 0}
+        changed = bool(turned)
+        without = []
+        if changed:
+            mine = set(self.pairs(d))
+            if other.chip != d.chip:
+                without.append(self.label(other)[1])
+            else:
+                without += [f"{self.name[o]} → {self.name[i]}" for o, i in self.pairs(other) if (o, i) not in mine]
+            if other.captain != d.captain:
+                without.append(f"captain {self.name[other.captain]}")
+            if not without:
+                without = [f"start {self.name[e]}" for e in other.xi if e not in d.xi] or [self.label(other)[1]]
+        involved = {*squad.paid, *d.fielded, *d.buy, *((*other.fielded, *other.buy) if changed else ())}
+        players = [{"player_id": e, "player_name": self.name[e], "club": self.info.team[e], "changed_call": e in turned, **n}
                    for e, rows in self.news.items() if e in involved for n in rows]
         players.sort(key=lambda n: (n["gw"], -abs(n["ep"] - n["ep_before"])))
-        return {"team_news": {"changed_call": bool(out), "without": "; ".join(out) or None, "players": players}} if out or players else {}
+        return {"team_news": {"changed_call": changed, "without": ", ".join(without) or None, "players": players}} if players else {}
 
     def _recommendations(self, moves: Decision, singles: list[dict], total: float, squad: Squad) -> list[dict]:
         """The plan's own moves first (they are made together), then the best alternatives."""

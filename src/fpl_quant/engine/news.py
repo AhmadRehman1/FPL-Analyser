@@ -7,7 +7,6 @@ certainty is skipped and says why in the run's log; it never stops a run and is 
 from __future__ import annotations
 
 import csv
-import math
 import re
 import unicodedata
 from collections.abc import Callable
@@ -26,7 +25,9 @@ _CLUBS = {"Manchester City": "Man City", "Manchester United": "Man Utd", "Totten
 
 # What a start is worth, by position (GKP, DEF, MID, FWD). See docs/ENGINE.md, "Team news".
 SIXTY = np.array([0.99, 0.95, 0.93, 0.93])          # a starter lasts an hour
-COMES_ON = np.array([0.05, 0.60, 0.85, 0.93])       # not starting, he still appears: this times his chance of playing before the news
+COMES_ON = np.array([0.03, 0.70, 0.90, 0.92])       # not starting, he still appears: this times his chance of playing before the news...
+COMES_ON_MOST = np.array([0.03, 0.48, 0.72, 0.80])  # ... and never more often than this
+SURPRISE = 0.775, 0.3                               # a start nobody expected brings this much of a usual one, rising to all of it at 30%
 # what an appearance off the bench brings, as a share of a start by the same player in the same season
 OFF_BENCH = {
     "p_play": np.ones(4), "p_60": np.zeros(4), "clean_sheet": np.zeros(4), "defcon": np.array([0.0, 0.01, 0.01, 0.01]),
@@ -170,12 +171,26 @@ def load(bootstrap: dict, gw: int, path: Path = PATH) -> list[Item]:
     return parse(text, bootstrap, gw)
 
 
-def apply(proj: pd.DataFrame, items: list[Item], info: pd.DataFrame, *, say: Callable[[str], None] = warn) -> tuple[pd.DataFrame, list[dict]]:
-    """Projections with the news in them, and what it did to each player.
+def multipliers(posn: np.ndarray | int, p_play: np.ndarray, p_60: np.ndarray, start: np.ndarray | float) -> dict[str, np.ndarray]:
+    """What to multiply each part of a projection by when the chance of starting is really `start` (0 to 1).
 
     The model's own chance that he starts is read back from his chance of lasting an hour. That
     gives what a start is worth to him, and so what he is worth at any other chance of starting.
     """
+    expected = np.minimum(p_60 / SIXTY[posn], p_play)
+    comes_on = np.minimum(COMES_ON[posn] * p_play, COMES_ON_MOST[posn])
+    low, usual = SURPRISE
+    full = low + (1 - low) * np.minimum(expected / usual, 1)
+    out = {}
+    for part, share in OFF_BENCH.items():
+        before = expected + (p_play - expected) * share[posn]
+        after = start * (1.0 if part == "p_play" else full) + (1 - start) * comes_on * share[posn]
+        out[part] = np.divide(after, before, out=np.zeros_like(before), where=before > 0)
+    return out
+
+
+def apply(proj: pd.DataFrame, items: list[Item], info: pd.DataFrame, *, say: Callable[[str], None] = warn) -> tuple[pd.DataFrame, list[dict]]:
+    """Projections with the news in them, and what it did to each player."""
     out, done = proj.copy() if items else proj, []
     for item in items:
         who = info.name[item.element] if item.element in info.index else str(item.element)
@@ -186,14 +201,9 @@ def apply(proj: pd.DataFrame, items: list[Item], info: pd.DataFrame, *, say: Cal
         if rows.empty:
             say(f"news on {who} not used: he has no match in GW{item.gw}, or it is too far ahead to project")
             continue
-        old, posn = proj.loc[rows], int(info.posn[item.element])
-        play = old.p_play.to_numpy()
-        starts = np.minimum(old.p_60.to_numpy() / SIXTY[posn], play)
-        now, comes_on = item.start_chance / 100, COMES_ON[posn] * play
-        for c, share in OFF_BENCH.items():
-            before = starts + (play - starts) * share[posn]
-            after = now + (1 - now) * comes_on * share[posn]
-            out.loc[rows, c] = old[c].to_numpy() * np.divide(after, before, out=np.zeros(len(rows)), where=before > 0)
+        old = proj.loc[rows]
+        for part, times in multipliers(int(info.posn[item.element]), old.p_play.to_numpy(), old.p_60.to_numpy(), item.start_chance / 100).items():
+            out.loc[rows, part] = old[part].to_numpy() * times
         out.loc[rows, "p_60"] = np.minimum(out.p_60[rows], out.p_play[rows])
         out.loc[rows, "appearance"] = out.p_play[rows] + out.p_60[rows]
         others = [c for c in model.COMPONENTS if c != "other"]

@@ -2830,8 +2830,8 @@ function newsTag(p) {
 function newsChangedCall(rs) {
   const t = rs && rs.team_news;
   if (!t || !t.changed_call) return "";
-  const who = [...new Set((t.players || []).filter(n => n.gw === rs.plan_for_gameweek).map(n => `${n.player_name} (${newsChance(n)}% to start)`))].slice(0, 3);
-  return `<p class="board-flag" style="margin-top:6px;">${icon("info", 16)}<span>Team news changed this call${who.length ? `: ${escapeHtml(listOf(who))}` : ""}.${t.without ? ` Without it: ${arrows(t.without)}.` : ""}</span></p>`;
+  const names = [...new Set((t.players || []).filter(n => n.changed_call).map(n => `${n.player_name} (${newsChance(n)}% to start)`))].slice(0, 3);
+  return `<p class="board-flag" style="margin-top:6px;">${icon("info", 16)}<span>Team news changed this call${names.length ? `: ${escapeHtml(listOf(names))}` : ""}.${t.without ? ` Without it: ${arrows(t.without)}.` : ""}</span></p>`;
 }
 
 function resolvePreviewSquad(previewSquad) {
