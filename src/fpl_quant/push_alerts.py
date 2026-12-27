@@ -107,7 +107,9 @@ def compute_alerts(
         # hold_recommendations.recommended_action is one of 'hold' | 'transfer_now' |
         # 'no_action_available' (schema CHECK + transfer_planner.evaluate_hold_vs_transfer);
         # 'transfer_now' is the only one that means "the model wants a transfer this week".
-        if hold.get("recommended_action") == "transfer_now":
+        # a Wildcard or Free Hit picks the squad afresh, so single swaps don't apply that week
+        rebuild = any(c.get("recommended") and c.get("chip_type") in ("wildcard", "free_hit") for c in (real_squad or {}).get("chip_evaluations") or [])
+        if hold.get("recommended_action") == "transfer_now" and not rebuild:
             recs = (real_squad or {}).get("transfer_recommendations") or []
             planned = [r for r in recs if r.get("in_plan")] or recs[:1]     # moves meant to be made together
             moves = ", ".join(r["player_out"] + " → " + r["player_in"] for r in planned)

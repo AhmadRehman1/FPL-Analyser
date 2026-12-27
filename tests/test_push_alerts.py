@@ -111,6 +111,14 @@ def test_pending_transfer_lists_every_move_in_the_plan_and_nothing_else():
     assert alert["body"].startswith("Davis → De Cuyper, Palmer → Ødegaard (+2.8). Make them")
 
 
+def test_no_transfer_alert_in_a_week_the_squad_is_picked_afresh():
+    rs = {"hold_vs_transfer_now": {"recommended_action": "transfer_now"}, "transfer_recommendations": [{"player_out": "A", "player_in": "B", "net": 1.0}],
+          "chip_evaluations": [{"chip_type": "free_hit", "recommended": True}]}
+    alerts = pa.compute_alerts(real_squad=rs, team=_team(), players_by_id=_players(), price_watch={},
+                               next_deadline_utc=NOW + timedelta(hours=1), now_utc=NOW)
+    assert [a["kind"] for a in alerts] == ["pending_chip"]
+
+
 def test_pending_transfer_ignores_no_action_available():
     rs = {"hold_vs_transfer_now": {"recommended_action": "no_action_available"}, "transfer_recommendations": []}
     alerts = pa.compute_alerts(real_squad=rs, team=_team(), players_by_id=_players(), price_watch={},

@@ -85,7 +85,7 @@ PYTHONPATH=src python scripts/engine_backtest.py --seasons all --live
 
 The first run fits the model (about two minutes) and keeps it in `.engine/`. It is refitted once it has missed two finished gameweeks.
 
-`.github/workflows/engine.yml` runs it several times a day and commits the app's feeds. GitHub starts scheduled runs hours late, so a run that lands in the last six hours before a deadline stays on and plans again every hour, the last time 40 minutes before it. `engine_backtest.yml` replays the current season every Sunday and after any change to the engine.
+`.github/workflows/engine.yml` runs it several times a day and commits the app's feeds. GitHub starts scheduled runs hours late, so a run that lands in the last six hours before a deadline stays on and plans again every hour, the last time 40 minutes before it. In the last 24 hours before a deadline it also opens a GitHub issue, assigned to the repository owner, with each tracked team's moves. It comments if the advice changes; closing it means "done". `engine_backtest.yml` replays the current season every Sunday and after any change to the engine.
 
 | File | What it is |
 |---|---|

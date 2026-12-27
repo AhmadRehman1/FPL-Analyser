@@ -32,6 +32,7 @@ on:
 
 permissions:
   contents: write
+  issues: write         # the deadline reminder
 
 concurrency:
   group: engine
@@ -70,6 +71,7 @@ jobs:
         continue-on-error: true
         env:
           RETRAIN: ${{ inputs.retrain && '--retrain' || '' }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           while true; do
             failed=0
@@ -79,6 +81,7 @@ jobs:
               data/dashboard/squad_grade_*.json data/dashboard/scenarios_*.json data/dashboard/app_model_team.json \
               data/dashboard/app_track_record.json data/dashboard/chip_timing_roadmap.json \
               data/forward_plan data/model_team data/decision_log data/engine/flags_*.csv
+            PYTHONPATH=src python scripts/engine_remind.py || echo "::warning::engine: the deadline reminder failed"
             minutes=$(PYTHONPATH=src python scripts/engine_run.py --minutes-to-next) || minutes=0
             [ "$minutes" -gt 0 ] || break
             echo "The deadline is close: planning again in $minutes minutes"
