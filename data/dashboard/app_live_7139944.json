@@ -4,7 +4,7 @@
   "gameweek": 17,
   "schema_version": 2,
   "is_live": true,
-  "live_total": 67,
+  "live_total": 76,
   "players": [
     {
       "player_id": 496,
@@ -16,9 +16,9 @@
     {
       "player_id": 4,
       "web_name": "Gabriel",
-      "live_points": 0,
+      "live_points": 2,
       "provisional_bonus": 0,
-      "contribution": 0
+      "contribution": 2
     },
     {
       "player_id": 449,
@@ -51,9 +51,9 @@
     {
       "player_id": 15,
       "web_name": "\u00d8degaard",
-      "live_points": 0,
-      "provisional_bonus": 0,
-      "contribution": 0
+      "live_points": 7,
+      "provisional_bonus": 1,
+      "contribution": 7
     },
     {
       "player_id": 124,
@@ -86,8 +86,8 @@
   ],
   "rank_estimate": {
     "sample_size": 100,
-    "percentile": 74.0,
-    "estimated_rank": 2987392
+    "percentile": 78.0,
+    "estimated_rank": 2528234
   },
   "fixtures": [
     {
@@ -229,7 +229,7 @@
     {
       "id": 168,
       "kickoff": "2026-12-27T16:30:00Z",
-      "minute": 60,
+      "minute": 90,
       "started": true,
       "finished": false,
       "home": {
@@ -242,9 +242,42 @@
         "name": "Nott'm Forest",
         "score": 0
       }
+    },
+    {
+      "id": 163,
+      "kickoff": "2026-12-27T19:00:00Z",
+      "minute": 90,
+      "started": true,
+      "finished": false,
+      "home": {
+        "short_name": "CRY",
+        "name": "Crystal Palace",
+        "score": 1
+      },
+      "away": {
+        "short_name": "ARS",
+        "name": "Arsenal",
+        "score": 1
+      }
     }
   ],
   "events": [
+    {
+      "player_id": 15,
+      "web_name": "\u00d8degaard",
+      "team": 1,
+      "event": "assist",
+      "count": 1,
+      "fixture_id": 163
+    },
+    {
+      "player_id": 26,
+      "web_name": "Havertz",
+      "team": 1,
+      "event": "goal",
+      "count": 1,
+      "fixture_id": 163
+    },
     {
       "player_id": 40,
       "web_name": "Rogers",
@@ -326,6 +359,14 @@
       "fixture_id": 162
     },
     {
+      "player_id": 153,
+      "web_name": "Disasi",
+      "team": 8,
+      "event": "goal",
+      "count": 1,
+      "fixture_id": 163
+    },
+    {
       "player_id": 154,
       "web_name": "Palmer",
       "team": 6,
@@ -364,6 +405,14 @@
       "event": "assist",
       "count": 1,
       "fixture_id": 162
+    },
+    {
+      "player_id": 214,
+      "web_name": "Kamada",
+      "team": 8,
+      "event": "assist",
+      "count": 1,
+      "fixture_id": 163
     },
     {
       "player_id": 277,
@@ -510,5 +559,5 @@
       "fixture_id": 164
     }
   ],
-  "generated_at": "2026-12-27T17:49:57.948380+00:00"
+  "generated_at": "2026-12-27T21:37:11.185930+00:00"
 }
