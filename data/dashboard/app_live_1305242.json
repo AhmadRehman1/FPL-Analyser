@@ -4,7 +4,7 @@
   "gameweek": 17,
   "schema_version": 2,
   "is_live": true,
-  "live_total": 52,
+  "live_total": 58,
   "players": [
     {
       "player_id": 109,
@@ -30,9 +30,9 @@
     {
       "player_id": 173,
       "web_name": "Thomas",
-      "live_points": 0,
+      "live_points": 1,
       "provisional_bonus": 0,
-      "contribution": 0
+      "contribution": 1
     },
     {
       "player_id": 366,
@@ -58,9 +58,9 @@
     {
       "player_id": 40,
       "web_name": "Rogers",
-      "live_points": 0,
+      "live_points": 5,
       "provisional_bonus": 0,
-      "contribution": 0
+      "contribution": 5
     },
     {
       "player_id": 15,
@@ -86,8 +86,8 @@
   ],
   "rank_estimate": {
     "sample_size": 100,
-    "percentile": 49.5,
-    "estimated_rank": 5800420
+    "percentile": 51.5,
+    "estimated_rank": 5572635
   },
   "fixtures": [
     {
@@ -208,9 +208,59 @@
         "name": "Man City",
         "score": 2
       }
+    },
+    {
+      "id": 162,
+      "kickoff": "2026-12-27T14:00:00Z",
+      "minute": 90,
+      "started": true,
+      "finished": false,
+      "home": {
+        "short_name": "COV",
+        "name": "Coventry City",
+        "score": 1
+      },
+      "away": {
+        "short_name": "CHE",
+        "name": "Chelsea",
+        "score": 3
+      }
+    },
+    {
+      "id": 168,
+      "kickoff": "2026-12-27T16:30:00Z",
+      "minute": 60,
+      "started": true,
+      "finished": false,
+      "home": {
+        "short_name": "MUN",
+        "name": "Man Utd",
+        "score": 2
+      },
+      "away": {
+        "short_name": "NFO",
+        "name": "Nott'm Forest",
+        "score": 0
+      }
     }
   ],
   "events": [
+    {
+      "player_id": 40,
+      "web_name": "Rogers",
+      "team": 6,
+      "event": "assist",
+      "count": 1,
+      "fixture_id": 162
+    },
+    {
+      "player_id": 43,
+      "web_name": "Tielemans",
+      "team": 16,
+      "event": "goal",
+      "count": 1,
+      "fixture_id": 168
+    },
     {
       "player_id": 53,
       "web_name": "Manzambi",
@@ -268,12 +318,52 @@
       "fixture_id": 165
     },
     {
+      "player_id": 144,
+      "web_name": "Gusto",
+      "team": 6,
+      "event": "assist",
+      "count": 1,
+      "fixture_id": 162
+    },
+    {
+      "player_id": 154,
+      "web_name": "Palmer",
+      "team": 6,
+      "event": "assist",
+      "count": 1,
+      "fixture_id": 162
+    },
+    {
+      "player_id": 165,
+      "web_name": "Jo\u00e3o Pedro",
+      "team": 6,
+      "event": "goal",
+      "count": 3,
+      "fixture_id": 162
+    },
+    {
       "player_id": 166,
       "web_name": "N.Jackson",
       "team": 2,
       "event": "goal",
       "count": 1,
       "fixture_id": 161
+    },
+    {
+      "player_id": 186,
+      "web_name": "Mason-Clark",
+      "team": 7,
+      "event": "goal",
+      "count": 1,
+      "fixture_id": 162
+    },
+    {
+      "player_id": 194,
+      "web_name": "Thomas-Asante",
+      "team": 7,
+      "event": "assist",
+      "count": 1,
+      "fixture_id": 162
     },
     {
       "player_id": 277,
@@ -340,6 +430,30 @@
       "fixture_id": 169
     },
     {
+      "player_id": 426,
+      "web_name": "B.Fernandes",
+      "team": 16,
+      "event": "assist",
+      "count": 1,
+      "fixture_id": 168
+    },
+    {
+      "player_id": 429,
+      "web_name": "Rashford",
+      "team": 16,
+      "event": "goal",
+      "count": 1,
+      "fixture_id": 168
+    },
+    {
+      "player_id": 430,
+      "web_name": "Mount",
+      "team": 16,
+      "event": "assist",
+      "count": 1,
+      "fixture_id": 168
+    },
+    {
       "player_id": 457,
       "web_name": "J.Murphy",
       "team": 17,
@@ -396,5 +510,5 @@
       "fixture_id": 164
     }
   ],
-  "generated_at": "2026-12-27T00:04:25.005062+00:00"
+  "generated_at": "2026-12-27T17:50:17.126942+00:00"
 }
