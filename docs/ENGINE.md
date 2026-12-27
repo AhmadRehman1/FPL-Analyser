@@ -134,6 +134,8 @@ Checked on those same three seasons, telling the engine who really started:
 | Didn't start, 30% to 85% likely to | 6,248 | 2.10 | 0.79 | 0.75 |
 | Didn't start, over 85% likely to | 869 | 3.18 | 0.74 | 0.50 |
 
+2022-23, which played no part in setting the numbers, agrees: starters 3.35 projected against 3.36 scored, and the three benched rows 0.13 against 0.13, 0.76 against 0.65 and 0.72 against 0.63.
+
 That is the most news could add. Predicted line-ups are sometimes wrong, so give a chance, not a verdict.
 
 ## The original model
