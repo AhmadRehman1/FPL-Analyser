@@ -74,6 +74,8 @@ The real test is live. The model's own team commits every decision before its de
 | Weighting recent seasons, or owned players, more | No gain |
 | Correcting for superstars being under-projected | Fixed the bias, but the picks scored no more |
 | Solving the later weeks in whole players too | 80 times slower. In 3 of 4 test cases this week's move was the same, and in the fourth nearly so |
+| Training the chance-of-playing models for longer (350 rounds, not 150) | Chance of playing 1 to 2% better, points 0.1 to 0.25% better. Replays gave no support: 27 points a season lower on average, give or take 36, which is noise |
+| Learning rotation from rest days, alternating team-mates and returns from absence | No gain. When two players alternate, the model has the odds right but can't tell which one starts. That is what [team news](#team-news) is for |
 | Playing chips without planning transfers around them | About 11 expected points a season worse |
 
 ## Running it
