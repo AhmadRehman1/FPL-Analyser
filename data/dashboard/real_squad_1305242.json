@@ -5,7 +5,7 @@
  "target_season": "2026-2027",
  "current_gameweek": 17,
  "plan_for_gameweek": 18,
- "generated_at": "2026-12-28T06:18:32+00:00",
+ "generated_at": "2026-12-28T07:01:30+00:00",
  "risk_posture": {
   "posture": "balanced",
   "label": "Balanced",
@@ -60,45 +60,6 @@
    "gain": 0.37,
    "cost": 0.0,
    "net": 0.37,
-   "in_plan": false
-  },
-  {
-   "rank": 3,
-   "player_out": "Davis",
-   "player_in": "Van Hecke",
-   "player_out_id": 305,
-   "player_in_id": 112,
-   "player_out_club": "Ipswich",
-   "player_in_club": "Spurs",
-   "gain": 0.23,
-   "cost": 0.0,
-   "net": 0.23,
-   "in_plan": false
-  },
-  {
-   "rank": 4,
-   "player_out": "Davis",
-   "player_in": "Jacquet",
-   "player_out_id": 305,
-   "player_in_id": 362,
-   "player_out_club": "Ipswich",
-   "player_in_club": "Liverpool",
-   "gain": 0.19,
-   "cost": 0.0,
-   "net": 0.19,
-   "in_plan": false
-  },
-  {
-   "rank": 5,
-   "player_out": "Davis",
-   "player_in": "Van den Berg",
-   "player_out_id": 305,
-   "player_in_id": 85,
-   "player_out_club": "Ipswich",
-   "player_in_club": "Brentford",
-   "gain": 0.01,
-   "cost": 0.0,
-   "net": 0.01,
    "in_plan": false
   }
  ],
@@ -250,7 +211,7 @@
     "best_gameweek": 18,
     "best_projected_points": 5.09,
     "is_best_week_now": true,
-    "delta_vs_now": 0.0,
+    "delta_vs_now": -0.0,
     "stable_across_bundles": true
    },
    "played_gameweek": null,
@@ -449,7 +410,7 @@
      "expires_after_gameweek": 19,
      "value_by_gameweek": {
       "18": 5.09,
-      "19": 0.79
+      "19": 0.78
      }
     }
    },
@@ -490,11 +451,11 @@
       "categories": {
        "appearance": 1.934,
        "goals": 0.473,
-       "assists": 0.235,
+       "assists": 0.234,
        "clean_sheet": 1.16,
        "bonus": 0.308,
        "defcon": 0.918,
-       "other": -0.532
+       "other": -0.531
       },
       "total": 4.5
      },
@@ -578,156 +539,6 @@
       "ceiling": 7.97
      }
     }
-   },
-   {
-    "rank": 3,
-    "gameweek": 18,
-    "player_in": {
-     "player_uid": "player_jan_paul_van_hecke",
-     "player_id": 112,
-     "name": "Van Hecke",
-     "ep": {
-      "categories": {
-       "appearance": 1.893,
-       "goals": 0.39,
-       "assists": 0.23,
-       "clean_sheet": 1.097,
-       "bonus": 0.295,
-       "defcon": 0.819,
-       "other": -0.633
-      },
-      "total": 4.09
-     },
-     "risk": {
-      "floor": 0.05,
-      "q25": 2.0,
-      "q75": 6.13,
-      "ceiling": 11.67
-     }
-    },
-    "player_out": {
-     "player_uid": "player_leif_davis",
-     "player_id": 305,
-     "name": "Davis",
-     "ep": {
-      "categories": {
-       "appearance": 1.723,
-       "goals": 0.34,
-       "assists": 0.238,
-       "clean_sheet": 0.466,
-       "bonus": 0.114,
-       "defcon": 0.088,
-       "other": -0.73
-      },
-      "total": 2.24
-     },
-     "risk": {
-      "floor": 0.0,
-      "q25": 1.0,
-      "q75": 2.48,
-      "ceiling": 7.97
-     }
-    }
-   },
-   {
-    "rank": 4,
-    "gameweek": 18,
-    "player_in": {
-     "player_uid": "player_jeremy_jacquet",
-     "player_id": 362,
-     "name": "Jacquet",
-     "ep": {
-      "categories": {
-       "appearance": 1.911,
-       "goals": 0.269,
-       "assists": 0.108,
-       "clean_sheet": 0.929,
-       "bonus": 0.203,
-       "defcon": 1.033,
-       "other": -0.561
-      },
-      "total": 3.89
-     },
-     "risk": {
-      "floor": 0.0,
-      "q25": 1.84,
-      "q75": 5.96,
-      "ceiling": 11.04
-     }
-    },
-    "player_out": {
-     "player_uid": "player_leif_davis",
-     "player_id": 305,
-     "name": "Davis",
-     "ep": {
-      "categories": {
-       "appearance": 1.723,
-       "goals": 0.34,
-       "assists": 0.238,
-       "clean_sheet": 0.466,
-       "bonus": 0.114,
-       "defcon": 0.088,
-       "other": -0.73
-      },
-      "total": 2.24
-     },
-     "risk": {
-      "floor": 0.0,
-      "q25": 1.0,
-      "q75": 2.48,
-      "ceiling": 7.97
-     }
-    }
-   },
-   {
-    "rank": 5,
-    "gameweek": 18,
-    "player_in": {
-     "player_uid": "player_sepp_van_den_berg",
-     "player_id": 85,
-     "name": "Van den Berg",
-     "ep": {
-      "categories": {
-       "appearance": 1.887,
-       "goals": 0.347,
-       "assists": 0.158,
-       "clean_sheet": 1.327,
-       "bonus": 0.251,
-       "defcon": 0.909,
-       "other": -0.414
-      },
-      "total": 4.47
-     },
-     "risk": {
-      "floor": 0.22,
-      "q25": 2.0,
-      "q75": 6.56,
-      "ceiling": 13.1
-     }
-    },
-    "player_out": {
-     "player_uid": "player_leif_davis",
-     "player_id": 305,
-     "name": "Davis",
-     "ep": {
-      "categories": {
-       "appearance": 1.723,
-       "goals": 0.34,
-       "assists": 0.238,
-       "clean_sheet": 0.466,
-       "bonus": 0.114,
-       "defcon": 0.088,
-       "other": -0.73
-      },
-      "total": 2.24
-     },
-     "risk": {
-      "floor": 0.0,
-      "q25": 1.0,
-      "q75": 2.48,
-      "ceiling": 7.97
-     }
-    }
    }
   ],
   "captain_breakdown": {
@@ -740,11 +551,11 @@
      "categories": {
       "appearance": 1.931,
       "goals": 2.063,
-      "assists": 1.236,
+      "assists": 1.237,
       "clean_sheet": 0.32,
       "bonus": 0.918,
       "defcon": 0.128,
-      "other": 0.071
+      "other": 0.07
      },
      "total": 6.67
     },
