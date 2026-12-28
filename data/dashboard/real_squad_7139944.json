@@ -5,7 +5,7 @@
  "target_season": "2026-2027",
  "current_gameweek": 17,
  "plan_for_gameweek": 18,
- "generated_at": "2026-12-28T16:49:47+00:00",
+ "generated_at": "2026-12-28T19:16:43+00:00",
  "risk_posture": {
   "posture": "balanced",
   "label": "Balanced",
@@ -65,9 +65,9 @@
    "player_in_id": 346,
    "player_out_club": "Newcastle",
    "player_in_club": "Leeds",
-   "gain": 3.0,
+   "gain": 2.99,
    "cost": 0.0,
-   "net": 3.0,
+   "net": 2.99,
    "in_plan": true
   },
   {
@@ -86,20 +86,20 @@
   {
    "rank": 5,
    "player_out": "Saka",
-   "player_in": "Mbeumo",
+   "player_in": "Gibbs-White",
    "player_out_id": 12,
-   "player_in_id": 427,
+   "player_in_id": 480,
    "player_out_club": "Arsenal",
-   "player_in_club": "Man Utd",
-   "gain": 2.62,
+   "player_in_club": "Nott'm Forest",
+   "gain": 2.35,
    "cost": 0.0,
-   "net": 2.62,
+   "net": 2.35,
    "in_plan": false
   }
  ],
  "hold_vs_transfer_now": {
   "recommended_action": "transfer_now",
-  "transfer_now_value": 13.23,
+  "transfer_now_value": 13.22,
   "hold_value": 0.0
  },
  "chip_evaluations": [
@@ -117,7 +117,7 @@
   {
    "chip_type": "free_hit",
    "recommended": false,
-   "score": 1.64,
+   "score": 2.21,
    "preview_squad": [
     {
      "player_name": "Trafford",
@@ -184,8 +184,16 @@
      "is_vice": false
     },
     {
-     "player_name": "Calvert-Lewin",
-     "player_id": 346,
+     "player_name": "Tavernier",
+     "player_id": 68,
+     "club": "Bournemouth",
+     "in_xi": true,
+     "is_captain": false,
+     "is_vice": false
+    },
+    {
+     "player_name": "Elvedi",
+     "player_id": 598,
      "club": "Leeds",
      "in_xi": true,
      "is_captain": false,
@@ -200,25 +208,9 @@
      "is_vice": false
     },
     {
-     "player_name": "Ajer",
-     "player_id": 87,
-     "club": "Brentford",
-     "in_xi": true,
-     "is_captain": false,
-     "is_vice": false
-    },
-    {
      "player_name": "Balcombe",
      "player_id": 661,
      "club": "Brentford",
-     "in_xi": false,
-     "is_captain": false,
-     "is_vice": false
-    },
-    {
-     "player_name": "Delap",
-     "player_id": 167,
-     "club": "Nott'm Forest",
      "in_xi": false,
      "is_captain": false,
      "is_vice": false
@@ -232,9 +224,17 @@
      "is_vice": false
     },
     {
-     "player_name": "Crooks",
-     "player_id": 289,
-     "club": "Hull",
+     "player_name": "Thomas-Asante",
+     "player_id": 194,
+     "club": "Coventry",
+     "in_xi": false,
+     "is_captain": false,
+     "is_vice": false
+    },
+    {
+     "player_name": "J.Angulo",
+     "player_id": 651,
+     "club": "Sunderland",
      "in_xi": false,
      "is_captain": false,
      "is_vice": false
@@ -243,9 +243,9 @@
    "timing": {
     "available": true,
     "best_gameweek": 19,
-    "best_projected_points": 2.27,
+    "best_projected_points": 2.0,
     "is_best_week_now": false,
-    "delta_vs_now": 0.63,
+    "delta_vs_now": -0.21,
     "stable_across_bundles": true
    },
    "played_gameweek": null,
@@ -254,18 +254,18 @@
   {
    "chip_type": "bench_boost",
    "recommended": true,
-   "score": 7.81,
+   "score": 8.93,
    "preview_squad": null,
    "timing": {
     "available": true,
     "best_gameweek": 18,
-    "best_projected_points": 7.81,
+    "best_projected_points": 8.93,
     "is_best_week_now": true,
     "delta_vs_now": 0.0,
     "stable_across_bundles": true
    },
    "played_gameweek": null,
-   "detail_timing": "Best played now: worth about 7.8 points this week."
+   "detail_timing": "Best played now: worth about 8.9 points this week."
   },
   {
    "chip_type": "triple_captain",
@@ -361,17 +361,17 @@
     "is_vice": false
    },
    {
-    "player_name": "João Pedro",
-    "player_id": 165,
-    "club": "Chelsea",
+    "player_name": "Calvert-Lewin",
+    "player_id": 346,
+    "club": "Leeds",
     "in_xi": true,
     "is_captain": false,
     "is_vice": false
    },
    {
-    "player_name": "Calvert-Lewin",
-    "player_id": 346,
-    "club": "Leeds",
+    "player_name": "João Pedro",
+    "player_id": 165,
+    "club": "Chelsea",
     "in_xi": true,
     "is_captain": false,
     "is_vice": false
@@ -445,29 +445,29 @@
    },
    "free_hit": {
     "recommended": false,
-    "score_or_gain": 1.64,
+    "score_or_gain": 2.21,
     "gw19_urgent": true,
     "detail": {
-     "value_now": 1.64,
-     "value_of_waiting": 2.21,
+     "value_now": 2.21,
+     "value_of_waiting": 1.94,
      "expires_after_gameweek": 19,
      "value_by_gameweek": {
-      "18": 1.64,
-      "19": 2.27
+      "18": 2.21,
+      "19": 2.0
      }
     }
    },
    "bench_boost": {
     "recommended": true,
-    "score_or_gain": 7.81,
+    "score_or_gain": 8.93,
     "gw19_urgent": true,
     "detail": {
-     "value_now": 7.81,
-     "value_of_waiting": 8.53,
+     "value_now": 8.93,
+     "value_of_waiting": 8.57,
      "expires_after_gameweek": 19,
      "value_by_gameweek": {
-      "18": 7.81,
-      "19": 8.8
+      "18": 8.93,
+      "19": 8.83
      }
     }
    },
@@ -553,7 +553,7 @@
        "goals": 0.029,
        "assists": 0.028,
        "clean_sheet": 1.123,
-       "bonus": 0.244,
+       "bonus": 0.245,
        "defcon": 0.0,
        "other": 0.289
       },
@@ -599,13 +599,13 @@
      "name": "Calvert-Lewin",
      "ep": {
       "categories": {
-       "appearance": 1.912,
-       "goals": 1.71,
+       "appearance": 1.913,
+       "goals": 1.711,
        "assists": 0.454,
        "clean_sheet": 0.0,
-       "bonus": 0.664,
+       "bonus": 0.665,
        "defcon": 0.014,
-       "other": -0.209
+       "other": -0.216
       },
       "total": 4.54
      },
@@ -622,13 +622,13 @@
      "name": "Wissa",
      "ep": {
       "categories": {
-       "appearance": 0.829,
-       "goals": 0.322,
+       "appearance": 0.83,
+       "goals": 0.325,
        "assists": 0.127,
        "clean_sheet": 0.0,
        "bonus": 0.137,
        "defcon": 0.01,
-       "other": -0.056
+       "other": -0.058
       },
       "total": 1.37
      },
@@ -636,7 +636,7 @@
       "floor": 0.0,
       "q25": 0.0,
       "q75": 1.74,
-      "ceiling": 6.09
+      "ceiling": 6.1
      }
     }
    },
@@ -650,20 +650,20 @@
      "ep": {
       "categories": {
        "appearance": 1.895,
-       "goals": 0.395,
+       "goals": 0.394,
        "assists": 0.234,
-       "clean_sheet": 1.089,
+       "clean_sheet": 1.095,
        "bonus": 0.294,
        "defcon": 0.832,
-       "other": -0.642
+       "other": -0.643
       },
       "total": 4.1
      },
      "risk": {
       "floor": 0.06,
       "q25": 2.0,
-      "q75": 6.14,
-      "ceiling": 11.7
+      "q75": 6.15,
+      "ceiling": 11.71
      }
     },
     "player_out": {
@@ -672,10 +672,10 @@
      "name": "Davis",
      "ep": {
       "categories": {
-       "appearance": 1.724,
-       "goals": 0.348,
-       "assists": 0.245,
-       "clean_sheet": 0.471,
+       "appearance": 1.725,
+       "goals": 0.349,
+       "assists": 0.246,
+       "clean_sheet": 0.472,
        "bonus": 0.115,
        "defcon": 0.089,
        "other": -0.726
@@ -685,8 +685,8 @@
      "risk": {
       "floor": 0.0,
       "q25": 1.0,
-      "q75": 2.53,
-      "ceiling": 8.04
+      "q75": 2.54,
+      "ceiling": 8.05
      }
     }
    },
@@ -694,26 +694,26 @@
     "rank": 5,
     "gameweek": 18,
     "player_in": {
-     "player_uid": "player_bryan_mbeumo",
-     "player_id": 427,
-     "name": "Mbeumo",
+     "player_uid": "player_morgan_gibbs_white",
+     "player_id": 480,
+     "name": "Gibbs-White",
      "ep": {
       "categories": {
-       "appearance": 1.727,
-       "goals": 1.868,
-       "assists": 0.701,
-       "clean_sheet": 0.27,
-       "bonus": 0.565,
-       "defcon": 0.029,
-       "other": -0.101
+       "appearance": 1.868,
+       "goals": 1.321,
+       "assists": 0.592,
+       "clean_sheet": 0.186,
+       "bonus": 0.523,
+       "defcon": 0.05,
+       "other": -0.091
       },
-      "total": 5.06
+      "total": 4.45
      },
      "risk": {
-      "floor": 0.22,
+      "floor": 0.21,
       "q25": 2.0,
-      "q75": 6.99,
-      "ceiling": 13.33
+      "q75": 6.54,
+      "ceiling": 13.03
      }
     },
     "player_out": {
@@ -778,7 +778,7 @@
       "clean_sheet": 0.319,
       "bonus": 0.568,
       "defcon": 0.046,
-      "other": -0.163
+      "other": -0.161
      },
      "total": 4.96
     },
