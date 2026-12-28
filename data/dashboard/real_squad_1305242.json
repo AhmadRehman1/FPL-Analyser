@@ -5,7 +5,7 @@
  "target_season": "2026-2027",
  "current_gameweek": 17,
  "plan_for_gameweek": 18,
- "generated_at": "2026-12-28T07:01:30+00:00",
+ "generated_at": "2026-12-28T08:50:09+00:00",
  "risk_posture": {
   "posture": "balanced",
   "label": "Balanced",
@@ -44,9 +44,9 @@
    "player_in_id": 566,
    "player_out_club": "Ipswich",
    "player_in_club": "Bournemouth",
-   "gain": 0.93,
+   "gain": 0.94,
    "cost": 0.0,
-   "net": 0.93,
+   "net": 0.94,
    "in_plan": true
   },
   {
@@ -61,11 +61,24 @@
    "cost": 0.0,
    "net": 0.37,
    "in_plan": false
+  },
+  {
+   "rank": 3,
+   "player_out": "Davis",
+   "player_in": "Van Hecke",
+   "player_out_id": 305,
+   "player_in_id": 112,
+   "player_out_club": "Ipswich",
+   "player_in_club": "Spurs",
+   "gain": 0.23,
+   "cost": 0.0,
+   "net": 0.23,
+   "in_plan": false
   }
  ],
  "hold_vs_transfer_now": {
   "recommended_action": "transfer_now",
-  "transfer_now_value": 0.93,
+  "transfer_now_value": 0.94,
   "hold_value": 0.0
  },
  "chip_evaluations": [
@@ -410,7 +423,7 @@
      "expires_after_gameweek": 19,
      "value_by_gameweek": {
       "18": 5.09,
-      "19": 0.78
+      "19": 0.79
      }
     }
    },
@@ -455,7 +468,7 @@
        "clean_sheet": 1.16,
        "bonus": 0.308,
        "defcon": 0.918,
-       "other": -0.531
+       "other": -0.532
       },
       "total": 4.5
      },
@@ -514,6 +527,56 @@
       "q25": 2.0,
       "q75": 6.72,
       "ceiling": 13.19
+     }
+    },
+    "player_out": {
+     "player_uid": "player_leif_davis",
+     "player_id": 305,
+     "name": "Davis",
+     "ep": {
+      "categories": {
+       "appearance": 1.723,
+       "goals": 0.34,
+       "assists": 0.238,
+       "clean_sheet": 0.466,
+       "bonus": 0.114,
+       "defcon": 0.088,
+       "other": -0.73
+      },
+      "total": 2.24
+     },
+     "risk": {
+      "floor": 0.0,
+      "q25": 1.0,
+      "q75": 2.48,
+      "ceiling": 7.97
+     }
+    }
+   },
+   {
+    "rank": 3,
+    "gameweek": 18,
+    "player_in": {
+     "player_uid": "player_jan_paul_van_hecke",
+     "player_id": 112,
+     "name": "Van Hecke",
+     "ep": {
+      "categories": {
+       "appearance": 1.893,
+       "goals": 0.39,
+       "assists": 0.23,
+       "clean_sheet": 1.097,
+       "bonus": 0.295,
+       "defcon": 0.819,
+       "other": -0.634
+      },
+      "total": 4.09
+     },
+     "risk": {
+      "floor": 0.05,
+      "q25": 2.0,
+      "q75": 6.13,
+      "ceiling": 11.67
      }
     },
     "player_out": {
