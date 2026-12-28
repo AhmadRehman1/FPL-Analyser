@@ -8,8 +8,8 @@ const ui = require("../assets/ui.js");
 const PlannerFixtures = require("../planner/fixtures.js");
 
 const FNS = ["movesNow", "movesThisWeekCard", "swapRows", "boardTop", "deadlineLed", "countdownText", "captainDirective", "chipDirective",
-  "estimateConfidence", "chipTimingLine", "who", "signed", "dayName", "pointsNow", "escapeHtml"];
-const CONSTS = ["plural", "nameFit", "liveNow"];
+  "estimateConfidence", "chipTimingLine", "who", "signed", "dayName", "pointsNow", "escapeHtml", "newsChangedCall", "arrows"];
+const CONSTS = ["plural", "nameFit", "liveNow", "listOf", "newsChance"];
 
 function harness({ rs = null, team = null, live = null } = {}) {
   const state = { realSquad: rs, team, live, playersById: {}, fixtures: [] };
@@ -89,4 +89,12 @@ test("pointsNow: the live feed for the same gameweek, else the squad feed; the a
   assert.deepStrictEqual(harness({ team, live }).pointsNow(cap), { points: 26, bonus: 6 });
   assert.deepStrictEqual(harness({ team, live: { ...live, gameweek: 18 } }).pointsNow(cap), { points: 4, bonus: 0 }, "another gameweek's live feed is ignored");
   assert.deepStrictEqual(harness({ team, live: { gameweek: 17, players: [{ player_id: 411 }] } }).pointsNow(cap), { points: 4, bonus: 0 }, "a live row without points falls back");
+});
+
+test("the board says when team news changed the call, and only then", () => {
+  const news = { gw: 17, player_id: 9, player_name: "O'Riley <b>", start_chance: 10, changed_call: true }, team_news = { changed_call: true, without: "Davis → O'Riley <b>, captain Saka", players: [news, { ...news, player_name: "Bystander", changed_call: false }] };
+  const html = harness({ rs: plan({ team_news }) }).movesThisWeekCard();
+  assert.ok(html.includes("Team news changed this call: O&#39;Riley &lt;b&gt; (10% to start). Without it: Davis → O&#39;Riley &lt;b&gt;, captain Saka."), html);
+  assert.ok(!html.includes("Bystander"));
+  for (const quiet of [plan(), plan({ team_news: { ...team_news, changed_call: false } })]) assert.ok(!/team news/i.test(harness({ rs: quiet }).movesThisWeekCard()));
 });

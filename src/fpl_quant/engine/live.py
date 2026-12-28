@@ -3,13 +3,13 @@
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-from . import features, history, model, ratings, rules
+from . import features, history, model, news, ratings, rules
 from .manager import Board, Squad
 
 MAX_MODEL_AGE_GWS = 2
@@ -39,9 +39,12 @@ class Week:
     projections: pd.DataFrame     # model.predict() rows: one per player and fixture
     info: pd.DataFrame            # element -> name, full_name, pos, posn, team, price, own, status, news, code
     trained: dict
+    news: list[dict] = field(default_factory=list)     # what team news did to each player: news.apply()
+    without_news: pd.DataFrame | None = None           # the projections before it, when there is any
 
-    def board(self, horizon: int = features.HORIZON) -> Board:
-        return Board.from_projections(self.projections, self.season, self.gw, horizon, self.info)
+    def board(self, horizon: int = features.HORIZON, *, without_news: bool = False) -> Board:
+        proj = self.without_news if without_news and self.without_news is not None else self.projections
+        return Board.from_projections(proj, self.season, self.gw, horizon, self.info)
 
 
 def player_info(current: history.Current) -> pd.DataFrame:
@@ -101,7 +104,8 @@ def rule_out_until_return(proj: pd.DataFrame, info: pd.DataFrame, today: pd.Time
     return proj
 
 
-def project(current: history.Current, hist: history.History, fitted: model.Model, *, gw: int | None = None) -> Week:
+def project(current: history.Current, hist: history.History, fitted: model.Model, *, gw: int | None = None,
+            team_news: list[news.Item] | None = None) -> Week:
     """Projections for the next deadline and the seven gameweeks after it."""
     gw = gw or current.next_gw
     if gw is None:
@@ -119,7 +123,8 @@ def project(current: history.Current, hist: history.History, fitted: model.Model
     now = pd.Timestamp.now(tz="UTC").tz_localize(None)
     proj = rule_out_until_return(model.predict(fitted, rows), info, now)
     deadline = pd.Timestamp(current.events[gw]["deadline_time"])
-    return Week(season, gw, deadline, current, proj, info, fitted.meta)
+    told, applied = news.apply(proj, team_news or [], info)
+    return Week(season, gw, deadline, current, told, info, fitted.meta, applied, proj if applied else None)
 
 
 def fitted_model(current: history.Current, hist: history.History, path: Path, *, seeds: int = model.SEEDS,

@@ -32,6 +32,8 @@ The original's numbers are the projections it published before each deadline. Th
 
 A published return date ("Expected back 30 Dec") rules a player out until then.
 
+Team news typed into `data/engine/news.csv` replaces the model's own view of who starts ([below](#team-news)).
+
 Many plans are worth almost the same, so a tiny change in the inputs can swap one for another, chip included. Once the app has given its advice for a deadline, that advice stands until a new plan is worth at least a full point more, or the old one can't be followed any more.
 
 ## Does it work?
@@ -72,6 +74,8 @@ The real test is live. The model's own team commits every decision before its de
 | Weighting recent seasons, or owned players, more | No gain |
 | Correcting for superstars being under-projected | Fixed the bias, but the picks scored no more |
 | Solving the later weeks in whole players too | 80 times slower. In 3 of 4 test cases this week's move was the same, and in the fourth nearly so |
+| Training the chance-of-playing models for longer (350 rounds, not 150) | Chance of playing 1 to 2% better, points 0.1 to 0.25% better. Replays gave no support: 27 points a season lower on average, give or take 36, which is noise |
+| Learning rotation from rest days, alternating team-mates and returns from absence | No gain. When two players alternate, the model has the odds right but can't tell which one starts. That is what [team news](#team-news) is for |
 | Playing chips without planning transfers around them | About 11 expected points a season worse |
 
 ## Running it
@@ -92,12 +96,49 @@ The first run fits the model (about two minutes) and keeps it in `.engine/`. It 
 | `data/engine/history.parquet` | Every player's every match, 2016-17 to 2025-26 |
 | `data/engine/matches.parquet` | Results and market goals, 2014-15 to 2025-26 |
 | `data/engine/flags.parquet`, `flags_<season>.csv` | Injury flags as they stood before each deadline. FPL overwrites them, so each run logs its own |
+| `data/engine/news.csv` | Team news, typed in or imported. The engine only reads it |
 | `data/engine/calibration.json` | Outcome ranges and chip values, from `scripts/engine_calibration.py` |
 | `data/engine/backtest.json` | The table above, for the track record page |
 
 **Once a year**, after GW38 and before FPL resets in July: `python scripts/engine_build_history.py add-season`. It appends the finished season to the history.
 
 If football-data.co.uk is down, the run carries on with the ratings alone. If one manager's data can't be read, everyone else's plan is still written and the workflow fails visibly.
+
+## Team news
+
+FPL's flags don't say who will be benched. `data/engine/news.csv` does: one row per player and gameweek. On GitHub, open the file, tap the pencil, add a line and commit to `master`. The engine reruns within minutes and says in the app what it heard, from whom and when.
+
+```
+gw,element,player,start_chance,reason,source,added
+18,,Surname (Man City),20,"Rested, says his manager",BBC Sport https://www.bbc.co.uk/sport,2026-12-28
+```
+
+| Column | What goes in it |
+|---|---|
+| `gw` | The gameweek. The row affects that one only, both matches if it is a double |
+| `element`, `player` | The FPL id, or a name with the club after it: `Surname (Man City)` or `(MCI)`. With both, they have to agree |
+| `start_chance` | 0 to 100: how likely he is to start. 0 means benched, not ruled out |
+| `reason`, `source` | Shown in the app. Put quotes around text with a comma. A source that is, or ends in, a web address becomes a link |
+| `added` | The day, `2026-12-28`, or a time in UTC, `2026-12-28T09:30:00Z`. Required: it also says which season the row belongs to |
+
+A row that is malformed, ambiguous or for a past gameweek is skipped, with the line number and reason as a warning on the workflow run. If two rows cover the same player and gameweek, the newest `added` counts, then the lower line. If FPL lists a player as out, that wins. Old rows do no harm, but clear them out now and then to keep the warnings short.
+
+**What it does to a projection** (`news.py`). The model's chance of a player lasting an hour gives its own chance that he starts, and from that what a start is worth to him. The new projection is that value at the chance you gave, plus a substitute's appearance for the rest. A benched defender still comes on up to 48% of the time, a midfielder 72%, a forward 80% and a goalkeeper 3%. Off the bench a player earns about a third of what he does when starting, with no clean sheet.
+
+Those shares compare starts and substitute appearances by the same player in the same season, over the ten seasons in `history.parquet`. It has no line-ups, so the eleven with most minutes count as starters, which matched 97% of appearances this season. How often a benched player comes on is from 2023-26, when five substitutes were allowed, using projections from models that had not seen the season.
+
+Checked on those same three seasons, telling the engine who really started:
+
+| | Player-matches | Before | With the news | Scored |
+|---|---|---|---|---|
+| Started | 25,025 | 2.65 | 3.37 | 3.40 |
+| Didn't start, unlikely to (under 30%) | 38,578 | 0.30 | 0.17 | 0.17 |
+| Didn't start, 30% to 85% likely to | 6,248 | 2.10 | 0.79 | 0.75 |
+| Didn't start, over 85% likely to | 869 | 3.18 | 0.74 | 0.50 |
+
+2022-23, which played no part in setting the numbers, agrees: starters 3.35 projected against 3.36 scored, and the three benched rows 0.13 against 0.13, 0.76 against 0.65 and 0.72 against 0.63.
+
+That is the most news could add. Predicted line-ups are sometimes wrong, so give a chance, not a verdict.
 
 ## The original model
 

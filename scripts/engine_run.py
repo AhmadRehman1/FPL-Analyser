@@ -22,7 +22,7 @@ import pandas as pd
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
-from fpl_quant.engine import feeds, history, ledger, live, record  # noqa: E402
+from fpl_quant.engine import feeds, history, ledger, live, news, record  # noqa: E402
 
 TRACKED = ["7139944:ChatGPT template team", "1305242:Main account"]
 MODEL_PATH = REPO_ROOT / ".engine" / "model.json.gz"
@@ -100,8 +100,10 @@ def main() -> None:
     history.log_flags(current.bootstrap, current.season, current.next_gw)
     hist = history.load()
     fitted = live.fitted_model(current, hist, MODEL_PATH, retrain=a.retrain)
-    week = live.project(current, hist, fitted)
+    week = live.project(current, hist, fitted, team_news=news.load(current.bootstrap, current.next_gw))
     writer = feeds.Writer(week)
+    for n in week.news:
+        print(f"[news] GW{n['gw']}: {writer.name[n['element']]} {n['start_chance']:g}% to start, {n['ep_before']:.1f} to {n['ep']:.1f} points", flush=True)
     print(f"[engine] GW{week.gw}, deadline {week.deadline:%a %d %b %H:%M} UTC, model {fitted.meta.get('trained_at')} "
           f"({time.time() - started:.0f}s)", flush=True)
 

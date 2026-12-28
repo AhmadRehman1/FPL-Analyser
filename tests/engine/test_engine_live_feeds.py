@@ -2,6 +2,7 @@
 
 import copy
 import json
+from dataclasses import replace
 
 import numpy as np
 import pandas as pd
@@ -9,7 +10,7 @@ import pytest
 
 from invented_league import GAMEWEEKS, bootstrap_for
 
-from fpl_quant.engine import feeds, history, ledger, live, manager, model, record, rules
+from fpl_quant.engine import feeds, history, ledger, live, manager, model, news, record, rules
 from fpl_quant.engine.live import Entry
 from fpl_quant.engine.manager import Squad
 from fpl_quant.engine.planner import Settings
@@ -268,6 +269,44 @@ def test_attack_posture_still_returns_a_legal_plan(writer, entry):
     assert plan["risk_posture"]["posture"] == "attack" and len(plan["_"]["decision"].fielded) == 15
     lifted = feeds.upside_board(writer.board)
     assert (lifted.ep >= writer.board.ep - 1e-9).all() and lifted.ep.max() > writer.board.ep.max()
+
+
+# ---------------------------------------------------------------- team news
+
+def test_news_reaches_every_feed_and_says_when_it_changed_the_call(week, writer, entry):
+    before = writer.plan(entry, "Mine")
+    star = before["captain_recommendation"]["recommended_id"]
+    assert "team_news" not in before and not any("news" in p for p in writer.projections()["players"])
+
+    def heard(chance, gw=NEXT):
+        item = news.Item(gw, star, chance, "Benched <b>", "https://example.com", "2025-09-20")
+        told, done = news.apply(week.projections, [item], week.info)
+        return feeds.Writer(replace(week, projections=told, news=done, without_news=week.projections), QUICK)
+
+    w = heard(0)
+    body = w.plan(entry, "Mine")
+    no_nans(feeds.public(body))
+    said = body["team_news"]
+    assert body["captain_recommendation"]["recommended_id"] != star
+    assert said["changed_call"] and f"captain {w.name[star]}" in said["without"]
+    assert said["players"][0]["player_id"] == star and said["players"][0]["changed_call"] and said["players"][0]["ep"] < said["players"][0]["ep_before"]
+    row = next(p for p in w.projections()["players"] if p["fpl_element_id"] == star)
+    assert row["news"][0]["reason"] == "Benched <b>" and row["news"][0]["ep"] == pytest.approx(row["ep_per_gw"][0]["ep"], abs=0.006)
+    assert sum("news" in p for p in w.projections()["players"]) == 1
+    assert w.points(star, NEXT + 1) == writer.points(star, NEXT + 1)
+
+    same = heard(100).plan(entry, "Mine")["team_news"]                 # he was starting anyway
+    assert same["changed_call"] is False and same["without"] is None
+
+
+def test_project_takes_the_news(current, past, week, quick_recipe):
+    star = int(week.projections.sort_values("ep").element.iloc[-1])
+    fitted = model.train_from_history(past, current, seeds=1, threads=2)[0]
+    plain, told = (live.project(current, past, fitted, team_news=n) for n in (None, [news.Item(NEXT, star, 0, "", "", "2025-09-20")]))
+    pd.testing.assert_frame_equal(live.project(current, past, fitted, team_news=[]).projections, plain.projections)
+    assert plain.news == [] and plain.without_news is None
+    pd.testing.assert_frame_equal(told.without_news, plain.projections)
+    assert told.news[0]["element"] == star and told.board(3).ep.sum() < told.board(3, without_news=True).ep.sum()
 
 
 # ---------------------------------------------------------------- the model team's ledger
