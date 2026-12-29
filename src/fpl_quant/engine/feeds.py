@@ -274,6 +274,10 @@ class Writer:
             note = f"Best played now: worth about {v['now']:.1f} points this week."
         elif planned:
             note = f"Planned for GW{planned}. It has to be used by GW{v['expires']}."
+        elif v["expires"] <= self.week.gw:      # nothing to hold it for, but it can still cost more than it brings
+            why = ("another chip is worth more, and only one can be played" if d.chip else
+                   "putting off your transfers to play it costs about as much" if chip == "fh" else "that isn't enough to play it")
+            note = f"Worth about {v['now']:.1f} points this week, but {why}. It can't be used after GW{v['expires']}."
         else:
             note = f"Worth about {v['now']:.1f} points now. Holding it is worth more ({v['later']:.1f}), and it lasts until GW{v['expires']}."
         if chip in ("wc", "fh"):

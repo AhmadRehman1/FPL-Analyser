@@ -227,6 +227,20 @@ def test_plan_feed_matches_the_decision_and_the_apps_contract(writer, entry):
     assert risk["floor"] <= risk["q25"] <= risk["q75"] <= risk["ceiling"]
 
 
+def test_an_unused_chip_in_its_last_week_is_not_said_to_be_worth_holding(writer, entry, monkeypatch):
+    d = writer.plan(entry, "Mine")["_"]["decision"]
+    windows = {c: [] for c in ("fh", "bb")}
+    monkeypatch.setattr(feeds.manager, "decide", lambda *a, **k: d)         # only the preview squad needs it
+    note = lambda chip, played, last: writer._chip(  # noqa: E731
+        chip, replace(d, chip=played, chip_plan={}, chip_values={chip: {"now": 1.77, "by_week": [1.77], "expires": last, "later": 0.0}}),
+        writer.board, entry.squad, windows)["detail_timing"]
+    gw = writer.week.gw
+    for chip, played, why in (("fh", None, "putting off your transfers"), ("fh", "bb", "another chip"), ("bb", None, "isn't enough")):
+        text = note(chip, played, gw)
+        assert why in text and f"after GW{gw}" in text and "olding" not in text
+    assert "Holding it is worth more" in note("fh", None, gw + 1)
+
+
 def test_other_manager_feeds(writer, entry):
     plan = writer.plan(entry, "Mine")
     decision, grade, scenarios = writer.decision(plan, entry), writer.grade(entry, plan), writer.scenarios(entry, plan)
