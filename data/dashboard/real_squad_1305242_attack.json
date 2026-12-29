@@ -5,7 +5,7 @@
  "target_season": "2026-2027",
  "current_gameweek": 17,
  "plan_for_gameweek": 18,
- "generated_at": "2026-12-29T17:20:14+00:00",
+ "generated_at": "2026-12-29T17:58:22+00:00",
  "risk_posture": {
   "posture": "attack",
   "label": "Attack rank",
@@ -44,15 +44,15 @@
    "player_in_id": 566,
    "player_out_club": "Ipswich",
    "player_in_club": "Bournemouth",
-   "gain": 1.1,
+   "gain": 1.09,
    "cost": 0.0,
-   "net": 1.1,
+   "net": 1.09,
    "in_plan": true
   }
  ],
  "hold_vs_transfer_now": {
   "recommended_action": "transfer_now",
-  "transfer_now_value": 1.1,
+  "transfer_now_value": 1.09,
   "hold_value": 0.0
  },
  "chip_evaluations": [
@@ -70,20 +70,12 @@
   {
    "chip_type": "free_hit",
    "recommended": true,
-   "score": 4.79,
+   "score": 4.74,
    "preview_squad": [
     {
      "player_name": "Lammens",
      "player_id": 412,
      "club": "Man Utd",
-     "in_xi": true,
-     "is_captain": false,
-     "is_vice": false
-    },
-    {
-     "player_name": "De Cuyper",
-     "player_id": 115,
-     "club": "Brighton",
      "in_xi": true,
      "is_captain": false,
      "is_vice": false
@@ -97,9 +89,17 @@
      "is_vice": false
     },
     {
-     "player_name": "Silva",
-     "player_id": 566,
-     "club": "Bournemouth",
+     "player_name": "De Cuyper",
+     "player_id": 115,
+     "club": "Brighton",
+     "in_xi": true,
+     "is_captain": false,
+     "is_vice": false
+    },
+    {
+     "player_name": "Elvedi",
+     "player_id": 598,
+     "club": "Leeds",
      "in_xi": true,
      "is_captain": false,
      "is_vice": false
@@ -161,17 +161,17 @@
      "is_vice": false
     },
     {
-     "player_name": "Balcombe",
-     "player_id": 661,
-     "club": "Brentford",
+     "player_name": "Petrović",
+     "player_id": 57,
+     "club": "Bournemouth",
      "in_xi": false,
      "is_captain": false,
      "is_vice": false
     },
     {
-     "player_name": "Elvedi",
-     "player_id": 598,
-     "club": "Leeds",
+     "player_name": "Van den Berg",
+     "player_id": 85,
+     "club": "Brentford",
      "in_xi": false,
      "is_captain": false,
      "is_vice": false
@@ -196,13 +196,13 @@
    "timing": {
     "available": true,
     "best_gameweek": 18,
-    "best_projected_points": 4.79,
+    "best_projected_points": 4.74,
     "is_best_week_now": true,
     "delta_vs_now": -0.0,
     "stable_across_bundles": true
    },
    "played_gameweek": null,
-   "detail_timing": "Best played now: worth about 4.8 points this week."
+   "detail_timing": "Best played now: worth about 4.7 points this week."
   },
   {
    "chip_type": "bench_boost",
@@ -257,14 +257,6 @@
     "is_vice": false
    },
    {
-    "player_name": "De Cuyper",
-    "player_id": 115,
-    "club": "Brighton",
-    "in_xi": true,
-    "is_captain": false,
-    "is_vice": false
-   },
-   {
     "player_name": "Muharemović",
     "player_id": 334,
     "club": "Leeds",
@@ -273,9 +265,17 @@
     "is_vice": false
    },
    {
-    "player_name": "Silva",
-    "player_id": 566,
-    "club": "Bournemouth",
+    "player_name": "De Cuyper",
+    "player_id": 115,
+    "club": "Brighton",
+    "in_xi": true,
+    "is_captain": false,
+    "is_vice": false
+   },
+   {
+    "player_name": "Elvedi",
+    "player_id": 598,
+    "club": "Leeds",
     "in_xi": true,
     "is_captain": false,
     "is_vice": false
@@ -337,17 +337,17 @@
     "is_vice": false
    },
    {
-    "player_name": "Balcombe",
-    "player_id": 661,
-    "club": "Brentford",
+    "player_name": "Petrović",
+    "player_id": 57,
+    "club": "Bournemouth",
     "in_xi": false,
     "is_captain": false,
     "is_vice": false
    },
    {
-    "player_name": "Elvedi",
-    "player_id": 598,
-    "club": "Leeds",
+    "player_name": "Van den Berg",
+    "player_id": 85,
+    "club": "Brentford",
     "in_xi": false,
     "is_captain": false,
     "is_vice": false
@@ -369,7 +369,7 @@
     "is_vice": false
    }
   ],
-  "expected_points": 70.2,
+  "expected_points": 70.3,
   "band": [
    44.5,
    96.0
@@ -389,14 +389,14 @@
    },
    "free_hit": {
     "recommended": true,
-    "score_or_gain": 4.79,
+    "score_or_gain": 4.74,
     "gw19_urgent": true,
     "detail": {
-     "value_now": 4.79,
+     "value_now": 4.74,
      "value_of_waiting": 1.47,
      "expires_after_gameweek": 19,
      "value_by_gameweek": {
-      "18": 4.79,
+      "18": 4.74,
       "19": 1.51
      }
     }
@@ -438,11 +438,11 @@
       "categories": {
        "appearance": 1.939,
        "goals": 0.474,
-       "assists": 0.236,
+       "assists": 0.239,
        "clean_sheet": 1.189,
        "bonus": 0.308,
        "defcon": 0.889,
-       "other": -0.512
+       "other": -0.515
       },
       "total": 4.52
      },
@@ -459,21 +459,21 @@
      "name": "Davis",
      "ep": {
       "categories": {
-       "appearance": 1.711,
-       "goals": 0.334,
+       "appearance": 1.715,
+       "goals": 0.336,
        "assists": 0.237,
-       "clean_sheet": 0.465,
+       "clean_sheet": 0.467,
        "bonus": 0.116,
-       "defcon": 0.096,
-       "other": -0.72
+       "defcon": 0.095,
+       "other": -0.721
       },
-      "total": 2.24
+      "total": 2.25
      },
      "risk": {
       "floor": 0.0,
       "q25": 1.0,
-      "q75": 2.48,
-      "ceiling": 7.97
+      "q75": 2.49,
+      "ceiling": 7.99
      }
     }
    }
@@ -492,7 +492,7 @@
       "clean_sheet": 0.372,
       "bonus": 0.915,
       "defcon": 0.131,
-      "other": 0.018
+      "other": 0.017
      },
      "total": 6.79
     },
@@ -509,13 +509,13 @@
     "name": "De Cuyper",
     "ep": {
      "categories": {
-      "appearance": 1.88,
+      "appearance": 1.874,
       "goals": 0.592,
       "assists": 0.747,
       "clean_sheet": 1.164,
       "bonus": 0.565,
       "defcon": 0.032,
-      "other": -0.314
+      "other": -0.308
      },
      "total": 4.67
     },
