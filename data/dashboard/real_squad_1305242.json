@@ -5,7 +5,7 @@
  "target_season": "2026-2027",
  "current_gameweek": 17,
  "plan_for_gameweek": 18,
- "generated_at": "2026-12-29T09:58:05+00:00",
+ "generated_at": "2026-12-29T12:51:26+00:00",
  "risk_posture": {
   "posture": "balanced",
   "label": "Balanced",
@@ -44,35 +44,35 @@
    "player_in_id": 566,
    "player_out_club": "Ipswich",
    "player_in_club": "Bournemouth",
-   "gain": 1.08,
+   "gain": 1.21,
    "cost": 0.0,
-   "net": 1.08,
+   "net": 1.21,
    "in_plan": true
   },
   {
    "rank": 2,
-   "player_out": "Davis",
-   "player_in": "Jacquet",
-   "player_out_id": 305,
-   "player_in_id": 362,
-   "player_out_club": "Ipswich",
-   "player_in_club": "Liverpool",
-   "gain": 0.49,
-   "cost": 0.0,
-   "net": 0.49,
-   "in_plan": false
-  },
-  {
-   "rank": 3,
    "player_out": "Davis",
    "player_in": "Muharemović",
    "player_out_id": 305,
    "player_in_id": 334,
    "player_out_club": "Ipswich",
    "player_in_club": "Leeds",
-   "gain": 0.34,
+   "gain": 0.87,
    "cost": 0.0,
-   "net": 0.34,
+   "net": 0.87,
+   "in_plan": false
+  },
+  {
+   "rank": 3,
+   "player_out": "Davis",
+   "player_in": "Elvedi",
+   "player_out_id": 305,
+   "player_in_id": 598,
+   "player_out_club": "Ipswich",
+   "player_in_club": "Leeds",
+   "gain": 0.44,
+   "cost": 0.0,
+   "net": 0.44,
    "in_plan": false
   },
   {
@@ -83,15 +83,15 @@
    "player_in_id": 68,
    "player_out_club": "Liverpool",
    "player_in_club": "Bournemouth",
-   "gain": 0.16,
+   "gain": 0.42,
    "cost": 0.0,
-   "net": 0.16,
+   "net": 0.42,
    "in_plan": false
   }
  ],
  "hold_vs_transfer_now": {
   "recommended_action": "transfer_now",
-  "transfer_now_value": 1.08,
+  "transfer_now_value": 1.21,
   "hold_value": 0.0
  },
  "chip_evaluations": [
@@ -109,7 +109,7 @@
   {
    "chip_type": "free_hit",
    "recommended": true,
-   "score": 4.74,
+   "score": 4.42,
    "preview_squad": [
     {
      "player_name": "Lammens",
@@ -120,25 +120,25 @@
      "is_vice": false
     },
     {
-     "player_name": "Gabriel",
-     "player_id": 4,
-     "club": "Arsenal",
+     "player_name": "De Cuyper",
+     "player_id": 115,
+     "club": "Brighton",
      "in_xi": true,
      "is_captain": false,
      "is_vice": false
     },
     {
-     "player_name": "Van den Berg",
-     "player_id": 85,
-     "club": "Brentford",
+     "player_name": "Muharemović",
+     "player_id": 334,
+     "club": "Leeds",
      "in_xi": true,
      "is_captain": false,
      "is_vice": false
     },
     {
-     "player_name": "Silva",
-     "player_id": 566,
-     "club": "Bournemouth",
+     "player_name": "Bogle",
+     "player_id": 330,
+     "club": "Leeds",
      "in_xi": true,
      "is_captain": false,
      "is_vice": false
@@ -192,25 +192,33 @@
      "is_vice": false
     },
     {
-     "player_name": "Ajer",
-     "player_id": 87,
-     "club": "Brentford",
+     "player_name": "Silva",
+     "player_id": 566,
+     "club": "Bournemouth",
      "in_xi": true,
      "is_captain": false,
      "is_vice": false
     },
     {
-     "player_name": "Palmer",
-     "player_id": 301,
-     "club": "Ipswich",
+     "player_name": "Balcombe",
+     "player_id": 661,
+     "club": "Brentford",
      "in_xi": false,
      "is_captain": false,
      "is_vice": false
     },
     {
-     "player_name": "Egan",
-     "player_id": 277,
-     "club": "Hull",
+     "player_name": "Van den Berg",
+     "player_id": 85,
+     "club": "Brentford",
+     "in_xi": false,
+     "is_captain": false,
+     "is_vice": false
+    },
+    {
+     "player_name": "Gomez",
+     "player_id": 127,
+     "club": "Brighton",
      "in_xi": false,
      "is_captain": false,
      "is_vice": false
@@ -222,26 +230,18 @@
      "in_xi": false,
      "is_captain": false,
      "is_vice": false
-    },
-    {
-     "player_name": "Ahoka",
-     "player_id": 613,
-     "club": "Sunderland",
-     "in_xi": false,
-     "is_captain": false,
-     "is_vice": false
     }
    ],
    "timing": {
     "available": true,
     "best_gameweek": 18,
-    "best_projected_points": 4.74,
+    "best_projected_points": 4.42,
     "is_best_week_now": true,
     "delta_vs_now": 0.0,
     "stable_across_bundles": true
    },
    "played_gameweek": null,
-   "detail_timing": "Best played now: worth about 4.7 points this week."
+   "detail_timing": "Best played now: worth about 4.4 points this week."
   },
   {
    "chip_type": "bench_boost",
@@ -276,14 +276,14 @@
   "recommended_uid": "player_bruno_borges_fernandes",
   "recommended_id": 426,
   "recommended_name": "B.Fernandes",
-  "recommended_expected_points": 6.68,
+  "recommended_expected_points": 6.79,
   "vice_name": "Haaland",
   "vice_id": 411,
   "current_uid": "player_maxim_de_cuyper",
   "current_name": "De Cuyper",
-  "current_expected_points": 4.47,
+  "current_expected_points": 4.67,
   "matches_current": false,
-  "potential_gain": 2.2
+  "potential_gain": 2.13
  },
  "lineup": {
   "squad": [
@@ -296,25 +296,25 @@
     "is_vice": false
    },
    {
-    "player_name": "Gabriel",
-    "player_id": 4,
-    "club": "Arsenal",
+    "player_name": "De Cuyper",
+    "player_id": 115,
+    "club": "Brighton",
     "in_xi": true,
     "is_captain": false,
     "is_vice": false
    },
    {
-    "player_name": "Van den Berg",
-    "player_id": 85,
-    "club": "Brentford",
+    "player_name": "Muharemović",
+    "player_id": 334,
+    "club": "Leeds",
     "in_xi": true,
     "is_captain": false,
     "is_vice": false
    },
    {
-    "player_name": "Silva",
-    "player_id": 566,
-    "club": "Bournemouth",
+    "player_name": "Bogle",
+    "player_id": 330,
+    "club": "Leeds",
     "in_xi": true,
     "is_captain": false,
     "is_vice": false
@@ -368,25 +368,33 @@
     "is_vice": false
    },
    {
-    "player_name": "Ajer",
-    "player_id": 87,
-    "club": "Brentford",
+    "player_name": "Silva",
+    "player_id": 566,
+    "club": "Bournemouth",
     "in_xi": true,
     "is_captain": false,
     "is_vice": false
    },
    {
-    "player_name": "Palmer",
-    "player_id": 301,
-    "club": "Ipswich",
+    "player_name": "Balcombe",
+    "player_id": 661,
+    "club": "Brentford",
     "in_xi": false,
     "is_captain": false,
     "is_vice": false
    },
    {
-    "player_name": "Egan",
-    "player_id": 277,
-    "club": "Hull",
+    "player_name": "Van den Berg",
+    "player_id": 85,
+    "club": "Brentford",
+    "in_xi": false,
+    "is_captain": false,
+    "is_vice": false
+   },
+   {
+    "player_name": "Gomez",
+    "player_id": 127,
+    "club": "Brighton",
     "in_xi": false,
     "is_captain": false,
     "is_vice": false
@@ -398,20 +406,12 @@
     "in_xi": false,
     "is_captain": false,
     "is_vice": false
-   },
-   {
-    "player_name": "Ahoka",
-    "player_id": 613,
-    "club": "Sunderland",
-    "in_xi": false,
-    "is_captain": false,
-    "is_vice": false
    }
   ],
-  "expected_points": 61.9,
+  "expected_points": 63.1,
   "band": [
-   36.3,
-   87.5
+   37.3,
+   88.9
   ]
  },
  "explain": {
@@ -428,15 +428,15 @@
    },
    "free_hit": {
     "recommended": true,
-    "score_or_gain": 4.74,
+    "score_or_gain": 4.42,
     "gw19_urgent": true,
     "detail": {
-     "value_now": 4.74,
-     "value_of_waiting": 1.41,
+     "value_now": 4.42,
+     "value_of_waiting": 1.42,
      "expires_after_gameweek": 19,
      "value_by_gameweek": {
-      "18": 4.74,
-      "19": 1.46
+      "18": 4.42,
+      "19": 1.47
      }
     }
    },
@@ -475,21 +475,21 @@
      "name": "Silva",
      "ep": {
       "categories": {
-       "appearance": 1.939,
-       "goals": 0.476,
-       "assists": 0.236,
-       "clean_sheet": 1.162,
-       "bonus": 0.305,
-       "defcon": 0.902,
-       "other": -0.531
+       "appearance": 1.938,
+       "goals": 0.474,
+       "assists": 0.234,
+       "clean_sheet": 1.189,
+       "bonus": 0.307,
+       "defcon": 0.896,
+       "other": -0.515
       },
-      "total": 4.49
+      "total": 4.52
      },
      "risk": {
       "floor": 0.22,
       "q25": 2.0,
-      "q75": 6.57,
-      "ceiling": 13.12
+      "q75": 6.6,
+      "ceiling": 13.13
      }
     },
     "player_out": {
@@ -498,21 +498,21 @@
      "name": "Davis",
      "ep": {
       "categories": {
-       "appearance": 1.72,
-       "goals": 0.345,
-       "assists": 0.25,
-       "clean_sheet": 0.454,
-       "bonus": 0.119,
-       "defcon": 0.093,
-       "other": -0.713
+       "appearance": 1.718,
+       "goals": 0.334,
+       "assists": 0.237,
+       "clean_sheet": 0.466,
+       "bonus": 0.116,
+       "defcon": 0.096,
+       "other": -0.725
       },
-      "total": 2.27
+      "total": 2.24
      },
      "risk": {
       "floor": 0.0,
       "q25": 1.0,
-      "q75": 2.53,
-      "ceiling": 8.04
+      "q75": 2.49,
+      "ceiling": 7.98
      }
     }
    },
@@ -520,26 +520,26 @@
     "rank": 2,
     "gameweek": 18,
     "player_in": {
-     "player_uid": "player_jeremy_jacquet",
-     "player_id": 362,
-     "name": "Jacquet",
+     "player_uid": "player_tarik_muharemovic",
+     "player_id": 334,
+     "name": "Muharemović",
      "ep": {
       "categories": {
-       "appearance": 1.912,
-       "goals": 0.273,
-       "assists": 0.105,
-       "clean_sheet": 0.949,
-       "bonus": 0.201,
-       "defcon": 1.111,
-       "other": -0.615
+       "appearance": 1.945,
+       "goals": 0.313,
+       "assists": 0.139,
+       "clean_sheet": 1.359,
+       "bonus": 0.298,
+       "defcon": 0.969,
+       "other": -0.36
       },
-      "total": 3.93
+      "total": 4.66
      },
      "risk": {
-      "floor": 0.0,
-      "q25": 1.93,
-      "q75": 5.98,
-      "ceiling": 11.14
+      "floor": 0.22,
+      "q25": 2.0,
+      "q75": 6.7,
+      "ceiling": 13.18
      }
     },
     "player_out": {
@@ -548,21 +548,21 @@
      "name": "Davis",
      "ep": {
       "categories": {
-       "appearance": 1.72,
-       "goals": 0.345,
-       "assists": 0.25,
-       "clean_sheet": 0.454,
-       "bonus": 0.119,
-       "defcon": 0.093,
-       "other": -0.713
+       "appearance": 1.718,
+       "goals": 0.334,
+       "assists": 0.237,
+       "clean_sheet": 0.466,
+       "bonus": 0.116,
+       "defcon": 0.096,
+       "other": -0.725
       },
-      "total": 2.27
+      "total": 2.24
      },
      "risk": {
       "floor": 0.0,
       "q25": 1.0,
-      "q75": 2.53,
-      "ceiling": 8.04
+      "q75": 2.49,
+      "ceiling": 7.98
      }
     }
    },
@@ -570,18 +570,18 @@
     "rank": 3,
     "gameweek": 18,
     "player_in": {
-     "player_uid": "player_tarik_muharemovic",
-     "player_id": 334,
-     "name": "Muharemović",
+     "player_uid": "player_nico_elvedi",
+     "player_id": 598,
+     "name": "Elvedi",
      "ep": {
       "categories": {
-       "appearance": 1.946,
-       "goals": 0.298,
-       "assists": 0.138,
-       "clean_sheet": 1.118,
-       "bonus": 0.294,
-       "defcon": 0.998,
-       "other": -0.34
+       "appearance": 1.885,
+       "goals": 0.231,
+       "assists": 0.157,
+       "clean_sheet": 1.281,
+       "bonus": 0.272,
+       "defcon": 0.884,
+       "other": -0.257
       },
       "total": 4.45
      },
@@ -598,21 +598,21 @@
      "name": "Davis",
      "ep": {
       "categories": {
-       "appearance": 1.72,
-       "goals": 0.345,
-       "assists": 0.25,
-       "clean_sheet": 0.454,
-       "bonus": 0.119,
-       "defcon": 0.093,
-       "other": -0.713
+       "appearance": 1.718,
+       "goals": 0.334,
+       "assists": 0.237,
+       "clean_sheet": 0.466,
+       "bonus": 0.116,
+       "defcon": 0.096,
+       "other": -0.725
       },
-      "total": 2.27
+      "total": 2.24
      },
      "risk": {
       "floor": 0.0,
       "q25": 1.0,
-      "q75": 2.53,
-      "ceiling": 8.04
+      "q75": 2.49,
+      "ceiling": 7.98
      }
     }
    },
@@ -625,21 +625,21 @@
      "name": "Tavernier",
      "ep": {
       "categories": {
-       "appearance": 1.813,
-       "goals": 1.329,
-       "assists": 0.676,
-       "clean_sheet": 0.278,
-       "bonus": 0.573,
-       "defcon": 0.097,
-       "other": -0.141
+       "appearance": 1.803,
+       "goals": 1.361,
+       "assists": 0.681,
+       "clean_sheet": 0.285,
+       "bonus": 0.572,
+       "defcon": 0.096,
+       "other": -0.143
       },
-      "total": 4.62
+      "total": 4.66
      },
      "risk": {
       "floor": 0.22,
       "q25": 2.0,
-      "q75": 6.67,
-      "ceiling": 13.17
+      "q75": 6.7,
+      "ceiling": 13.18
      }
     },
     "player_out": {
@@ -648,21 +648,21 @@
      "name": "Wirtz",
      "ep": {
       "categories": {
-       "appearance": 1.723,
-       "goals": 0.847,
-       "assists": 0.585,
-       "clean_sheet": 0.208,
-       "bonus": 0.384,
-       "defcon": 0.078,
-       "other": -0.354
+       "appearance": 1.713,
+       "goals": 0.858,
+       "assists": 0.556,
+       "clean_sheet": 0.16,
+       "bonus": 0.351,
+       "defcon": 0.077,
+       "other": -0.357
       },
-      "total": 3.47
+      "total": 3.36
      },
      "risk": {
       "floor": 0.0,
       "q25": 1.0,
-      "q75": 5.73,
-      "ceiling": 10.08
+      "q75": 5.46,
+      "ceiling": 9.87
      }
     }
    }
@@ -675,21 +675,21 @@
     "name": "B.Fernandes",
     "ep": {
      "categories": {
-      "appearance": 1.936,
-      "goals": 2.18,
-      "assists": 1.202,
-      "clean_sheet": 0.321,
+      "appearance": 1.935,
+      "goals": 2.19,
+      "assists": 1.227,
+      "clean_sheet": 0.371,
       "bonus": 0.915,
-      "defcon": 0.129,
-      "other": -0.006
+      "defcon": 0.131,
+      "other": 0.024
      },
-     "total": 6.68
+     "total": 6.79
     },
     "risk": {
-     "floor": 0.82,
-     "q25": 2.63,
-     "q75": 9.68,
-     "ceiling": 16.21
+     "floor": 0.9,
+     "q25": 2.73,
+     "q75": 9.76,
+     "ceiling": 16.36
     }
    },
    "current": {
@@ -698,21 +698,21 @@
     "name": "De Cuyper",
     "ep": {
      "categories": {
-      "appearance": 1.881,
-      "goals": 0.57,
-      "assists": 0.676,
-      "clean_sheet": 1.104,
-      "bonus": 0.534,
-      "defcon": 0.033,
-      "other": -0.323
+      "appearance": 1.88,
+      "goals": 0.592,
+      "assists": 0.747,
+      "clean_sheet": 1.164,
+      "bonus": 0.565,
+      "defcon": 0.032,
+      "other": -0.314
      },
-     "total": 4.47
+     "total": 4.67
     },
     "risk": {
      "floor": 0.22,
      "q25": 2.0,
-     "q75": 6.56,
-     "ceiling": 13.11
+     "q75": 6.7,
+     "ceiling": 13.18
     }
    }
   }
