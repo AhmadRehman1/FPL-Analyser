@@ -5,7 +5,7 @@
  "target_season": "2026-2027",
  "current_gameweek": 17,
  "plan_for_gameweek": 18,
- "generated_at": "2026-12-29T13:20:09+00:00",
+ "generated_at": "2026-12-29T14:19:47+00:00",
  "risk_posture": {
   "posture": "balanced",
   "label": "Balanced",
@@ -44,9 +44,9 @@
    "player_in_id": 566,
    "player_out_club": "Ipswich",
    "player_in_club": "Bournemouth",
-   "gain": 1.21,
+   "gain": 1.22,
    "cost": 0.0,
-   "net": 1.21,
+   "net": 1.22,
    "in_plan": true
   },
   {
@@ -57,13 +57,26 @@
    "player_in_id": 334,
    "player_out_club": "Ipswich",
    "player_in_club": "Leeds",
-   "gain": 0.87,
+   "gain": 0.88,
    "cost": 0.0,
-   "net": 0.87,
+   "net": 0.88,
    "in_plan": false
   },
   {
    "rank": 3,
+   "player_out": "Wirtz",
+   "player_in": "Tavernier",
+   "player_out_id": 366,
+   "player_in_id": 68,
+   "player_out_club": "Liverpool",
+   "player_in_club": "Bournemouth",
+   "gain": 0.45,
+   "cost": 0.0,
+   "net": 0.45,
+   "in_plan": false
+  },
+  {
+   "rank": 4,
    "player_out": "Davis",
    "player_in": "Elvedi",
    "player_out_id": 305,
@@ -74,24 +87,11 @@
    "cost": 0.0,
    "net": 0.44,
    "in_plan": false
-  },
-  {
-   "rank": 4,
-   "player_out": "Wirtz",
-   "player_in": "Tavernier",
-   "player_out_id": 366,
-   "player_in_id": 68,
-   "player_out_club": "Liverpool",
-   "player_in_club": "Bournemouth",
-   "gain": 0.42,
-   "cost": 0.0,
-   "net": 0.42,
-   "in_plan": false
   }
  ],
  "hold_vs_transfer_now": {
   "recommended_action": "transfer_now",
-  "transfer_now_value": 1.21,
+  "transfer_now_value": 1.22,
   "hold_value": 0.0
  },
  "chip_evaluations": [
@@ -109,7 +109,7 @@
   {
    "chip_type": "free_hit",
    "recommended": true,
-   "score": 4.42,
+   "score": 4.44,
    "preview_squad": [
     {
      "player_name": "Lammens",
@@ -235,7 +235,7 @@
    "timing": {
     "available": true,
     "best_gameweek": 18,
-    "best_projected_points": 4.42,
+    "best_projected_points": 4.44,
     "is_best_week_now": true,
     "delta_vs_now": 0.0,
     "stable_across_bundles": true
@@ -276,7 +276,7 @@
   "recommended_uid": "player_bruno_borges_fernandes",
   "recommended_id": 426,
   "recommended_name": "B.Fernandes",
-  "recommended_expected_points": 6.79,
+  "recommended_expected_points": 6.8,
   "vice_name": "Haaland",
   "vice_id": 411,
   "current_uid": "player_maxim_de_cuyper",
@@ -428,15 +428,15 @@
    },
    "free_hit": {
     "recommended": true,
-    "score_or_gain": 4.42,
+    "score_or_gain": 4.44,
     "gw19_urgent": true,
     "detail": {
-     "value_now": 4.42,
-     "value_of_waiting": 1.43,
+     "value_now": 4.44,
+     "value_of_waiting": 1.44,
      "expires_after_gameweek": 19,
      "value_by_gameweek": {
-      "18": 4.42,
-      "19": 1.48
+      "18": 4.44,
+      "19": 1.49
      }
     }
    },
@@ -570,68 +570,18 @@
     "rank": 3,
     "gameweek": 18,
     "player_in": {
-     "player_uid": "player_nico_elvedi",
-     "player_id": 598,
-     "name": "Elvedi",
-     "ep": {
-      "categories": {
-       "appearance": 1.885,
-       "goals": 0.231,
-       "assists": 0.157,
-       "clean_sheet": 1.281,
-       "bonus": 0.272,
-       "defcon": 0.884,
-       "other": -0.257
-      },
-      "total": 4.45
-     },
-     "risk": {
-      "floor": 0.21,
-      "q25": 2.0,
-      "q75": 6.54,
-      "ceiling": 13.04
-     }
-    },
-    "player_out": {
-     "player_uid": "player_leif_davis",
-     "player_id": 305,
-     "name": "Davis",
-     "ep": {
-      "categories": {
-       "appearance": 1.715,
-       "goals": 0.334,
-       "assists": 0.237,
-       "clean_sheet": 0.466,
-       "bonus": 0.116,
-       "defcon": 0.096,
-       "other": -0.723
-      },
-      "total": 2.24
-     },
-     "risk": {
-      "floor": 0.0,
-      "q25": 1.0,
-      "q75": 2.48,
-      "ceiling": 7.98
-     }
-    }
-   },
-   {
-    "rank": 4,
-    "gameweek": 18,
-    "player_in": {
      "player_uid": "player_marcus_tavernier",
      "player_id": 68,
      "name": "Tavernier",
      "ep": {
       "categories": {
        "appearance": 1.803,
-       "goals": 1.361,
+       "goals": 1.359,
        "assists": 0.681,
        "clean_sheet": 0.285,
        "bonus": 0.572,
-       "defcon": 0.096,
-       "other": -0.143
+       "defcon": 0.097,
+       "other": -0.142
       },
       "total": 4.66
      },
@@ -665,6 +615,56 @@
       "ceiling": 9.87
      }
     }
+   },
+   {
+    "rank": 4,
+    "gameweek": 18,
+    "player_in": {
+     "player_uid": "player_nico_elvedi",
+     "player_id": 598,
+     "name": "Elvedi",
+     "ep": {
+      "categories": {
+       "appearance": 1.885,
+       "goals": 0.23,
+       "assists": 0.157,
+       "clean_sheet": 1.29,
+       "bonus": 0.273,
+       "defcon": 0.883,
+       "other": -0.263
+      },
+      "total": 4.45
+     },
+     "risk": {
+      "floor": 0.21,
+      "q25": 2.0,
+      "q75": 6.54,
+      "ceiling": 13.05
+     }
+    },
+    "player_out": {
+     "player_uid": "player_leif_davis",
+     "player_id": 305,
+     "name": "Davis",
+     "ep": {
+      "categories": {
+       "appearance": 1.715,
+       "goals": 0.334,
+       "assists": 0.237,
+       "clean_sheet": 0.466,
+       "bonus": 0.116,
+       "defcon": 0.096,
+       "other": -0.723
+      },
+      "total": 2.24
+     },
+     "risk": {
+      "floor": 0.0,
+      "q25": 1.0,
+      "q75": 2.48,
+      "ceiling": 7.98
+     }
+    }
    }
   ],
   "captain_breakdown": {
@@ -676,20 +676,20 @@
     "ep": {
      "categories": {
       "appearance": 1.935,
-      "goals": 2.19,
+      "goals": 2.192,
       "assists": 1.227,
       "clean_sheet": 0.371,
       "bonus": 0.915,
       "defcon": 0.131,
-      "other": 0.024
+      "other": 0.023
      },
-     "total": 6.79
+     "total": 6.8
     },
     "risk": {
      "floor": 0.9,
      "q25": 2.73,
-     "q75": 9.76,
-     "ceiling": 16.36
+     "q75": 9.77,
+     "ceiling": 16.37
     }
    },
    "current": {
