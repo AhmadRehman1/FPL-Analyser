@@ -1,0 +1,49 @@
+{
+ "entry_id": 1305242,
+ "gw": 19,
+ "data_asof": "2026-12-29",
+ "action": "transfer_in:player_james_justin->player_jeremy_jacquet",
+ "action_display": "Justin → Jacquet",
+ "ep_lift": 0.71,
+ "swaps": [
+  {
+   "out_player_uid": "player_james_justin",
+   "in_player_uid": "player_jeremy_jacquet",
+   "out_name": "Justin",
+   "in_name": "Jacquet",
+   "delta_ep": 0.71,
+   "reason": "Projected 20.1 points over the next 5 gameweeks against 16.4"
+  }
+ ],
+ "downside_ci": [
+  33.3,
+  83.1
+ ],
+ "sensitivity": [
+  {
+   "if_condition": "player_erling_haaland ruled out",
+   "if_condition_display": "Haaland ruled out",
+   "then_action": "captain Gabriel; Free Hit",
+   "then_action_display": "captain Gabriel; Free Hit",
+   "delta_ep": 0.5
+  },
+  {
+   "if_condition": "player_jeremy_jacquet ruled out",
+   "if_condition_display": "Jacquet ruled out",
+   "then_action": "Davis → Silva",
+   "then_action_display": "Davis → Silva",
+   "delta_ep": -0.1
+  }
+ ],
+ "price_hint": null,
+ "runner_up": null,
+ "track_record": {
+  "optimal_in_n_of_71": null,
+  "pattern": "transfer_in",
+  "sample_size": 0
+ },
+ "provenance": {
+  "data_asof": "2026-12-29",
+  "model_version": "engine-v2 (trained to GW17)"
+ }
+}

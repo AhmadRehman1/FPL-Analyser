@@ -1,38 +1,45 @@
 {
  "entry_id": 1305242,
- "gw": 18,
+ "gw": 19,
  "data_asof": "2026-12-29",
- "action": "free_hit",
- "action_display": "Free Hit",
- "ep_lift": 4.36,
+ "action": "transfer_in:player_james_justin->player_jeremy_jacquet",
+ "action_display": "Justin → Jacquet",
+ "ep_lift": 0.71,
  "swaps": [
   {
-   "out_player_uid": "player_leif_davis",
-   "in_player_uid": "player_antonio_joao_pereira_de_albuquerque_tavares_da_silva",
-   "out_name": "Davis",
-   "in_name": "Silva",
-   "delta_ep": 1.19,
-   "reason": "Projected 20.9 points over the next 5 gameweeks against 12.1"
+   "out_player_uid": "player_james_justin",
+   "in_player_uid": "player_jeremy_jacquet",
+   "out_name": "Justin",
+   "in_name": "Jacquet",
+   "delta_ep": 0.71,
+   "reason": "Projected 20.1 points over the next 5 gameweeks against 16.4"
   }
  ],
  "downside_ci": [
-  37.2,
-  88.8
+  33.3,
+  83.1
  ],
  "sensitivity": [
   {
-   "if_condition": "player_bruno_borges_fernandes ruled out",
-   "if_condition_display": "B.Fernandes ruled out",
-   "then_action": "captain Haaland",
-   "then_action_display": "captain Haaland",
-   "delta_ep": -1.8
+   "if_condition": "player_erling_haaland ruled out",
+   "if_condition_display": "Haaland ruled out",
+   "then_action": "captain Gabriel; Free Hit",
+   "then_action_display": "captain Gabriel; Free Hit",
+   "delta_ep": 0.5
+  },
+  {
+   "if_condition": "player_jeremy_jacquet ruled out",
+   "if_condition_display": "Jacquet ruled out",
+   "then_action": "Davis → Silva",
+   "then_action_display": "Davis → Silva",
+   "delta_ep": -0.1
   }
  ],
  "price_hint": null,
  "runner_up": null,
  "track_record": {
   "optimal_in_n_of_71": null,
-  "pattern": "free_hit",
+  "pattern": "transfer_in",
   "sample_size": 0
  },
  "provenance": {
