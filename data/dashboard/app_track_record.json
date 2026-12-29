@@ -1,6 +1,6 @@
 {
  "engine": "engine-v2",
- "generated_at": "2026-12-28T21:02:38+00:00",
+ "generated_at": "2026-12-29T01:51:55+00:00",
  "model": {
   "rows": 241157,
   "rows_later": 125722,
@@ -25,7 +25,7 @@
   "names": null
  },
  "backtest": {
-  "generated_at": "2026-12-27T20:24:38+00:00",
+  "generated_at": "2026-12-28T21:01:51+00:00",
   "seasons": {
    "2020-21": {
     "points": 2395,
@@ -547,13 +547,13 @@
     }
    },
    "2026-27": {
-    "points": 1051,
-    "expected": 938,
-    "gameweeks": 16,
+    "points": 1117,
+    "expected": 1000,
+    "gameweeks": 17,
     "per_gw": 65.7,
     "hits": 1,
-    "transfers": 15,
-    "captain_points_per_gw": 6.25,
+    "transfers": 27,
+    "captain_points_per_gw": 6.24,
     "chips": [
      {
       "gw": 3,
@@ -566,14 +566,18 @@
      {
       "gw": 13,
       "chip": "tc"
+     },
+     {
+      "gw": 17,
+      "chip": "wc"
      }
     ],
     "accuracy": {
      "correlation_owned": 0.404,
-     "rmse_owned": 3.16,
-     "bias_owned": 0.19,
-     "top20_projected": 4.73,
-     "top20_scored": 4.94
+     "rmse_owned": 3.15,
+     "bias_owned": 0.177,
+     "top20_projected": 4.74,
+     "top20_scored": 4.92
     },
     "by_gw": [
      38,
@@ -591,10 +595,11 @@
      84,
      47,
      48,
-     111
+     111,
+     66
     ],
     "real": {
-     "average": 858
+     "average": 918
     },
     "in_progress": true
    }
