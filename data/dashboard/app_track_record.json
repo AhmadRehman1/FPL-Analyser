@@ -1,6 +1,6 @@
 {
  "engine": "engine-v2",
- "generated_at": "2026-12-31T12:17:23+00:00",
+ "generated_at": "2026-12-31T17:59:38+00:00",
  "model": {
   "rows": 241370,
   "rows_later": 125928,
@@ -664,12 +664,12 @@
   }
  ],
  "planner_decision_accuracy": {
-  "n_realized": 2,
+  "n_realized": 4,
   "ready": false,
   "min_gameweeks": 8,
-  "mean_point_delta_if_followed": 10.0,
-  "total_point_delta_if_followed": 20,
-  "n_recommendation_would_have_scored_more": 1,
+  "mean_point_delta_if_followed": 15.0,
+  "total_point_delta_if_followed": 60,
+  "n_recommendation_would_have_scored_more": 3,
   "n_actual_scored_more": 1,
   "n_tied": 0,
   "by_gameweek": [
@@ -688,6 +688,22 @@
     "actual": 66,
     "if_followed": 89,
     "delta": 23
+   },
+   {
+    "gameweek": 18,
+    "entry_id": 1305242,
+    "recommended_action": "free_hit",
+    "actual": 70,
+    "if_followed": 82,
+    "delta": 12
+   },
+   {
+    "gameweek": 18,
+    "entry_id": 7139944,
+    "recommended_action": "bench_boost",
+    "actual": 41,
+    "if_followed": 69,
+    "delta": 28
    }
   ]
  },
