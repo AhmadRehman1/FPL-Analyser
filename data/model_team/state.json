@@ -1,6 +1,6 @@
 {
   "season": "2026-2027",
-  "current_gameweek": 19,
+  "current_gameweek": 20,
   "ledger": [
     {
       "gameweek": 1,
@@ -2158,7 +2158,7 @@
         "player_florian_wirtz",
         "player_dominik_szoboszlai"
       ],
-      "realized_points": null,
+      "realized_points": 15.0,
       "realized_final": false,
       "scoring_version": 2,
       "state": {
@@ -2181,6 +2181,160 @@
         },
         "bank": 0.3,
         "ft": 1,
+        "chips_played": {
+          "fh": [
+            3
+          ],
+          "tc": [
+            4
+          ],
+          "bb": [
+            7
+          ],
+          "wc": [
+            17
+          ]
+        }
+      }
+    },
+    {
+      "gameweek": 20,
+      "entry_label": "FPL Quant Model Team",
+      "engine": "engine-v2",
+      "simulated": false,
+      "decided_at": "2027-01-01T23:34:06+00:00",
+      "deadline": "2027-01-05T18:00:00+00:00",
+      "action": "hold",
+      "action_detail": "Hold: save the free transfer",
+      "projected_points": 53.49,
+      "band_low": 30.2,
+      "band_high": 76.7,
+      "hit_cost": 0.0,
+      "transfers": [],
+      "squad_uids": [
+        "player_gabriel_dos_santos_magalhaes",
+        "player_martin_degaard",
+        "player_kristoffer_ajer",
+        "player_bart_verbruggen",
+        "player_maxim_de_cuyper",
+        "player_thierno_barry",
+        "player_dominic_calvert_lewin",
+        "player_jeremy_jacquet",
+        "player_florian_wirtz",
+        "player_dominik_szoboszlai",
+        "player_james_trafford",
+        "player_erling_haaland",
+        "player_harvey_barnes",
+        "player_trai_hume",
+        "player_jules_ahoka"
+      ],
+      "squad_ids": [
+        4,
+        15,
+        87,
+        109,
+        115,
+        249,
+        346,
+        362,
+        366,
+        368,
+        385,
+        411,
+        453,
+        534,
+        613
+      ],
+      "xi_uids": [
+        "player_bart_verbruggen",
+        "player_gabriel_dos_santos_magalhaes",
+        "player_maxim_de_cuyper",
+        "player_jeremy_jacquet",
+        "player_florian_wirtz",
+        "player_harvey_barnes",
+        "player_erling_haaland",
+        "player_dominic_calvert_lewin",
+        "player_dominik_szoboszlai",
+        "player_martin_degaard",
+        "player_trai_hume"
+      ],
+      "xi_ids": [
+        109,
+        4,
+        115,
+        362,
+        366,
+        453,
+        411,
+        346,
+        368,
+        15,
+        534
+      ],
+      "bench_ids": [
+        385,
+        613,
+        249,
+        87
+      ],
+      "bench_order": {
+        "player_jules_ahoka": 1,
+        "player_thierno_barry": 2,
+        "player_kristoffer_ajer": 3
+      },
+      "captain_uid": "player_erling_haaland",
+      "captain_id": 411,
+      "vice_captain_uid": "player_gabriel_dos_santos_magalhaes",
+      "vice_id": 4,
+      "chips_used": [
+        "bench_boost",
+        "free_hit",
+        "triple_captain",
+        "wildcard"
+      ],
+      "chip_plan": {
+        "21": "wildcard"
+      },
+      "carryforward_squad_uids": [
+        "player_bart_verbruggen",
+        "player_dominic_calvert_lewin",
+        "player_maxim_de_cuyper",
+        "player_martin_degaard",
+        "player_kristoffer_ajer",
+        "player_thierno_barry",
+        "player_james_trafford",
+        "player_jeremy_jacquet",
+        "player_erling_haaland",
+        "player_harvey_barnes",
+        "player_trai_hume",
+        "player_jules_ahoka",
+        "player_gabriel_dos_santos_magalhaes",
+        "player_florian_wirtz",
+        "player_dominik_szoboszlai"
+      ],
+      "realized_points": null,
+      "realized_final": false,
+      "scoring_version": 2,
+      "state": {
+        "paid": {
+          "109": 4.5,
+          "346": 6.1,
+          "115": 5.4,
+          "15": 6.8,
+          "87": 4.7,
+          "249": 5.7,
+          "385": 5.2,
+          "362": 5.3,
+          "411": 15.9,
+          "453": 6.6,
+          "534": 4.1,
+          "613": 4.4,
+          "4": 8.4,
+          "366": 8.1,
+          "368": 6.9
+        },
+        "bank": 0.3,
+        "ft": 2,
         "chips_played": {
           "fh": [
             3
