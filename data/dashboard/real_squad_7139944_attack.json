@@ -5,7 +5,7 @@
  "target_season": "2026-2027",
  "current_gameweek": 18,
  "plan_for_gameweek": 19,
- "generated_at": "2027-01-01T10:09:36+00:00",
+ "generated_at": "2027-01-01T16:50:42+00:00",
  "risk_posture": {
   "posture": "attack",
   "label": "Attack rank",
@@ -39,9 +39,9 @@
    "player_in_id": 368,
    "player_out_club": "Arsenal",
    "player_in_club": "Liverpool",
-   "gain": 5.05,
+   "gain": 5.07,
    "cost": 0.0,
-   "net": 5.05,
+   "net": 5.07,
    "in_plan": true
   },
   {
@@ -52,9 +52,9 @@
    "player_in_id": 467,
    "player_out_club": "Spurs",
    "player_in_club": "Nott'm Forest",
-   "gain": 4.92,
+   "gain": 4.95,
    "cost": 0.0,
-   "net": 4.92,
+   "net": 4.95,
    "in_plan": true
   },
   {
@@ -65,9 +65,9 @@
    "player_in_id": 167,
    "player_out_club": "Newcastle",
    "player_in_club": "Nott'm Forest",
-   "gain": 3.21,
+   "gain": 3.29,
    "cost": 0.0,
-   "net": 3.21,
+   "net": 3.29,
    "in_plan": true
   },
   {
@@ -78,9 +78,9 @@
    "player_in_id": 566,
    "player_out_club": "Ipswich",
    "player_in_club": "Bournemouth",
-   "gain": 2.64,
+   "gain": 2.63,
    "cost": 0.0,
-   "net": 2.64,
+   "net": 2.63,
    "in_plan": true
   },
   {
@@ -91,15 +91,15 @@
    "player_in_id": 534,
    "player_out_club": "Coventry",
    "player_in_club": "Sunderland",
-   "gain": 1.63,
+   "gain": 1.65,
    "cost": 0.0,
-   "net": 1.63,
+   "net": 1.65,
    "in_plan": true
   }
  ],
  "hold_vs_transfer_now": {
   "recommended_action": "transfer_now",
-  "transfer_now_value": 17.45,
+  "transfer_now_value": 17.58,
   "hold_value": 0.0
  },
  "chip_evaluations": [
@@ -117,7 +117,7 @@
   {
    "chip_type": "free_hit",
    "recommended": false,
-   "score": 3.48,
+   "score": 3.15,
    "preview_squad": [
     {
      "player_name": "Sels",
@@ -156,8 +156,8 @@
      "player_id": 366,
      "club": "Liverpool",
      "in_xi": true,
-     "is_captain": false,
-     "is_vice": true
+     "is_captain": true,
+     "is_vice": false
     },
     {
      "player_name": "Gibbs-White",
@@ -172,8 +172,8 @@
      "player_id": 411,
      "club": "Man City",
      "in_xi": true,
-     "is_captain": true,
-     "is_vice": false
+     "is_captain": false,
+     "is_vice": true
     },
     {
      "player_name": "Isak",
@@ -243,25 +243,25 @@
    "timing": {
     "available": true,
     "best_gameweek": 19,
-    "best_projected_points": 3.48,
+    "best_projected_points": 3.15,
     "is_best_week_now": false,
-    "delta_vs_now": 0.0,
+    "delta_vs_now": -0.0,
     "stable_across_bundles": true
    },
    "played_gameweek": null,
-   "detail_timing": "Worth about 3.5 points this week, but another chip is worth more, and only one can be played. It can't be used after GW19."
+   "detail_timing": "Worth about 3.2 points this week, but another chip is worth more, and only one can be played. It can't be used after GW19."
   },
   {
    "chip_type": "bench_boost",
    "recommended": true,
-   "score": 12.62,
+   "score": 12.59,
    "preview_squad": null,
    "timing": {
     "available": true,
     "best_gameweek": 19,
-    "best_projected_points": 12.62,
+    "best_projected_points": 12.59,
     "is_best_week_now": true,
-    "delta_vs_now": 0.0,
+    "delta_vs_now": -0.0,
     "stable_across_bundles": true
    },
    "played_gameweek": null,
@@ -289,14 +289,14 @@
   "recommended_uid": "player_erling_haaland",
   "recommended_id": 411,
   "recommended_name": "Haaland",
-  "recommended_expected_points": 5.83,
+  "recommended_expected_points": 5.79,
   "vice_name": "Gabriel",
   "vice_id": 4,
   "current_uid": "player_cole_palmer",
   "current_name": "Palmer",
-  "current_expected_points": 4.52,
+  "current_expected_points": 4.51,
   "matches_current": false,
-  "potential_gain": 1.31
+  "potential_gain": 1.28
  },
  "lineup": {
   "squad": [
@@ -381,9 +381,9 @@
     "is_vice": false
    },
    {
-    "player_name": "João Pedro",
-    "player_id": 165,
-    "club": "Chelsea",
+    "player_name": "Delap",
+    "player_id": 167,
+    "club": "Nott'm Forest",
     "in_xi": true,
     "is_captain": false,
     "is_vice": false
@@ -397,9 +397,9 @@
     "is_vice": false
    },
    {
-    "player_name": "Delap",
-    "player_id": 167,
-    "club": "Nott'm Forest",
+    "player_name": "João Pedro",
+    "player_id": 165,
+    "club": "Chelsea",
     "in_xi": false,
     "is_captain": false,
     "is_vice": false
@@ -421,10 +421,10 @@
     "is_vice": false
    }
   ],
-  "expected_points": 79.8,
+  "expected_points": 79.7,
   "band": [
    52.8,
-   106.7
+   106.6
   ]
  },
  "explain": {
@@ -441,27 +441,27 @@
    },
    "free_hit": {
     "recommended": false,
-    "score_or_gain": 3.48,
+    "score_or_gain": 3.15,
     "gw19_urgent": true,
     "detail": {
-     "value_now": 3.48,
+     "value_now": 3.15,
      "value_of_waiting": 0.0,
      "expires_after_gameweek": 19,
      "value_by_gameweek": {
-      "19": 3.48
+      "19": 3.15
      }
     }
    },
    "bench_boost": {
     "recommended": true,
-    "score_or_gain": 12.62,
+    "score_or_gain": 12.59,
     "gw19_urgent": true,
     "detail": {
-     "value_now": 12.62,
+     "value_now": 12.59,
      "value_of_waiting": 0.0,
      "expires_after_gameweek": 19,
      "value_by_gameweek": {
-      "19": 12.62
+      "19": 12.59
      }
     }
    },
@@ -493,11 +493,11 @@
      "name": "Szoboszlai",
      "ep": {
       "categories": {
-       "appearance": 1.849,
-       "goals": 0.927,
-       "assists": 0.928,
+       "appearance": 1.852,
+       "goals": 0.924,
+       "assists": 0.929,
        "clean_sheet": 0.463,
-       "bonus": 0.647,
+       "bonus": 0.645,
        "defcon": 0.301,
        "other": -0.121
       },
@@ -516,21 +516,21 @@
      "name": "Saka",
      "ep": {
       "categories": {
-       "appearance": 0.077,
-       "goals": 0.08,
-       "assists": 0.04,
-       "clean_sheet": 0.019,
-       "bonus": 0.022,
+       "appearance": 0.08,
+       "goals": 0.084,
+       "assists": 0.042,
+       "clean_sheet": 0.02,
+       "bonus": 0.023,
        "defcon": 0.004,
-       "other": 0.013
+       "other": 0.014
       },
-      "total": 0.25
+      "total": 0.27
      },
      "risk": {
       "floor": 0.0,
       "q25": 0.0,
-      "q75": 0.25,
-      "ceiling": 1.42
+      "q75": 0.27,
+      "ceiling": 1.47
      }
     }
    },
@@ -543,21 +543,21 @@
      "name": "Sels",
      "ep": {
       "categories": {
-       "appearance": 1.938,
+       "appearance": 1.941,
        "goals": 0.029,
        "assists": 0.028,
-       "clean_sheet": 1.491,
+       "clean_sheet": 1.49,
        "bonus": 0.267,
        "defcon": 0.0,
-       "other": 0.293
+       "other": 0.303
       },
-      "total": 4.05
+      "total": 4.06
      },
      "risk": {
-      "floor": 0.03,
+      "floor": 0.04,
       "q25": 2.0,
-      "q75": 6.08,
-      "ceiling": 11.51
+      "q75": 6.1,
+      "ceiling": 11.55
      }
     },
     "player_out": {
@@ -593,13 +593,13 @@
      "name": "Delap",
      "ep": {
       "categories": {
-       "appearance": 1.855,
-       "goals": 1.274,
+       "appearance": 1.856,
+       "goals": 1.279,
        "assists": 0.375,
        "clean_sheet": 0.0,
-       "bonus": 0.558,
+       "bonus": 0.559,
        "defcon": 0.014,
-       "other": 0.034
+       "other": 0.03
       },
       "total": 4.11
      },
@@ -616,21 +616,21 @@
      "name": "Wissa",
      "ep": {
       "categories": {
-       "appearance": 0.68,
-       "goals": 0.232,
-       "assists": 0.089,
+       "appearance": 0.658,
+       "goals": 0.225,
+       "assists": 0.087,
        "clean_sheet": 0.0,
-       "bonus": 0.082,
-       "defcon": 0.008,
-       "other": -0.044
+       "bonus": 0.078,
+       "defcon": 0.007,
+       "other": -0.041
       },
-      "total": 1.05
+      "total": 1.01
      },
      "risk": {
       "floor": 0.0,
       "q25": 0.0,
-      "q75": 1.09,
-      "ceiling": 5.23
+      "q75": 1.03,
+      "ceiling": 5.15
      }
     }
    },
@@ -646,18 +646,18 @@
        "appearance": 1.935,
        "goals": 0.475,
        "assists": 0.199,
-       "clean_sheet": 1.033,
-       "bonus": 0.311,
+       "clean_sheet": 1.036,
+       "bonus": 0.31,
        "defcon": 0.888,
-       "other": -0.458
+       "other": -0.459
       },
-      "total": 4.38
+      "total": 4.39
      },
      "risk": {
       "floor": 0.18,
       "q25": 2.0,
-      "q75": 6.46,
-      "ceiling": 12.78
+      "q75": 6.47,
+      "ceiling": 12.79
      }
     },
     "player_out": {
@@ -666,21 +666,21 @@
      "name": "Davis",
      "ep": {
       "categories": {
-       "appearance": 1.789,
-       "goals": 0.253,
-       "assists": 0.178,
-       "clean_sheet": 0.164,
-       "bonus": 0.068,
-       "defcon": 0.162,
-       "other": -1.066
+       "appearance": 1.798,
+       "goals": 0.259,
+       "assists": 0.18,
+       "clean_sheet": 0.165,
+       "bonus": 0.069,
+       "defcon": 0.16,
+       "other": -1.072
       },
-      "total": 1.55
+      "total": 1.56
      },
      "risk": {
       "floor": 0.0,
-      "q25": 0.09,
+      "q25": 0.12,
       "q75": 2.0,
-      "ceiling": 6.53
+      "ceiling": 6.56
      }
     }
    },
@@ -693,13 +693,13 @@
      "name": "Hume",
      "ep": {
       "categories": {
-       "appearance": 1.877,
+       "appearance": 1.882,
        "goals": 0.57,
-       "assists": 0.493,
-       "clean_sheet": 1.932,
+       "assists": 0.495,
+       "clean_sheet": 1.935,
        "bonus": 0.428,
        "defcon": 0.086,
-       "other": -0.648
+       "other": -0.653
       },
       "total": 4.74
      },
@@ -716,21 +716,21 @@
      "name": "Thomas",
      "ep": {
       "categories": {
-       "appearance": 1.803,
+       "appearance": 1.801,
        "goals": 0.165,
        "assists": 0.08,
        "clean_sheet": 0.255,
        "bonus": 0.07,
-       "defcon": 1.038,
-       "other": -1.093
+       "defcon": 1.024,
+       "other": -1.092
       },
-      "total": 2.32
+      "total": 2.3
      },
      "risk": {
       "floor": 0.0,
       "q25": 1.0,
-      "q75": 2.64,
-      "ceiling": 8.15
+      "q75": 2.61,
+      "ceiling": 8.12
      }
     }
    }
@@ -744,20 +744,20 @@
     "ep": {
      "categories": {
       "appearance": 1.907,
-      "goals": 2.449,
-      "assists": 0.517,
+      "goals": 2.409,
+      "assists": 0.515,
       "clean_sheet": 0.0,
       "bonus": 0.861,
       "defcon": 0.019,
-      "other": 0.077
+      "other": 0.079
      },
-     "total": 5.83
+     "total": 5.79
     },
     "risk": {
-     "floor": 0.32,
+     "floor": 0.31,
      "q25": 2.0,
-     "q75": 8.87,
-     "ceiling": 15.03
+     "q75": 8.77,
+     "ceiling": 14.94
     }
    },
    "current": {
@@ -766,15 +766,15 @@
     "name": "Palmer",
     "ep": {
      "categories": {
-      "appearance": 1.753,
-      "goals": 1.411,
-      "assists": 0.721,
-      "clean_sheet": 0.207,
+      "appearance": 1.749,
+      "goals": 1.402,
+      "assists": 0.72,
+      "clean_sheet": 0.205,
       "bonus": 0.503,
       "defcon": 0.038,
-      "other": -0.116
+      "other": -0.102
      },
-     "total": 4.52
+     "total": 4.51
     },
     "risk": {
      "floor": 0.22,
