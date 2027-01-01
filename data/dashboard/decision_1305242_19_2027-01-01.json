@@ -1,0 +1,46 @@
+{
+ "entry_id": 1305242,
+ "gw": 19,
+ "data_asof": "2027-01-01",
+ "action": "free_hit",
+ "action_display": "Free Hit",
+ "ep_lift": 4.05,
+ "swaps": [
+  {
+   "out_player_uid": "player_morgan_rogers",
+   "in_player_uid": "player_dominik_szoboszlai",
+   "out_name": "Rogers",
+   "in_name": "Szoboszlai",
+   "delta_ep": 0.5,
+   "reason": "Projected 22.7 points over the next 5 gameweeks against 19.8"
+  }
+ ],
+ "downside_ci": [
+  38.0,
+  89.6
+ ],
+ "sensitivity": [
+  {
+   "if_condition": "player_erling_haaland ruled out",
+   "if_condition_display": "Haaland ruled out",
+   "then_action": "captain Wirtz",
+   "then_action_display": "captain Wirtz",
+   "delta_ep": -0.7
+  }
+ ],
+ "price_hint": null,
+ "runner_up": {
+  "action": "transfer_in:Davis->Jacquet",
+  "action_display": "Davis → Jacquet",
+  "ep_lift": 0.57
+ },
+ "track_record": {
+  "optimal_in_n_of_71": null,
+  "pattern": "free_hit",
+  "sample_size": 0
+ },
+ "provenance": {
+  "data_asof": "2027-01-01",
+  "model_version": "engine-v2 (trained to GW17)"
+ }
+}

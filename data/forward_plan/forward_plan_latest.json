@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T23:46:17+00:00",
+ "generated_at": "2027-01-01T01:24:32+00:00",
  "target_season": "2026-2027",
  "engine": "engine-v2",
  "entities": {
@@ -13,8 +13,8 @@
    "end_gameweek": 24,
    "total_projected_points": 333.7,
    "band": [
-    190.4,
-    477.0
+    190.5,
+    477.1
    ],
    "chips_planned": [
     {
@@ -162,7 +162,7 @@
      "projected_points": 63.8,
      "band": [
       38.0,
-      89.5
+      89.6
      ],
      "wildcard_gain": null,
      "wildcard_recommended": false,
@@ -297,7 +297,7 @@
       {
        "out": "Rogers",
        "in": "B.Fernandes",
-       "net": 10.7
+       "net": 11.0
       },
       {
        "out": "Wirtz",
@@ -313,7 +313,7 @@
       30.3,
       77.8
      ],
-     "wildcard_gain": 6.5,
+     "wildcard_gain": 6.7,
      "wildcard_recommended": false,
      "squad": [
       {
@@ -457,7 +457,7 @@
       31.1,
       78.9
      ],
-     "wildcard_gain": 5.6,
+     "wildcard_gain": 5.5,
      "wildcard_recommended": false,
      "squad": [
       {
@@ -880,10 +880,10 @@
      "captain": "Haaland",
      "projected_points": 54.9,
      "band": [
-      31.1,
+      31.2,
       78.7
      ],
-     "wildcard_gain": 1.1,
+     "wildcard_gain": 1.0,
      "wildcard_recommended": false,
      "squad": [
       {
@@ -1009,7 +1009,7 @@
      ]
     }
    ],
-   "generated_at": "2026-12-31T23:45:58+00:00",
+   "generated_at": "2027-01-01T01:24:08+00:00",
    "current_event": 18
   },
   "7139944": {
@@ -1020,10 +1020,10 @@
    "base_gameweek": 18,
    "start_gameweek": 19,
    "end_gameweek": 24,
-   "total_projected_points": 347.9,
+   "total_projected_points": 348.5,
    "band": [
-    203.7,
-    492.2
+    204.1,
+    492.9
    ],
    "chips_planned": [
     {
@@ -1205,18 +1205,24 @@
     },
     {
      "gameweek": 20,
-     "action": "hold",
-     "summary": "Hold: save the transfer",
-     "transfers": [],
+     "action": "transfer",
+     "summary": "João Pedro → N.Jackson",
+     "transfers": [
+      {
+       "out": "João Pedro",
+       "in": "N.Jackson",
+       "net": 5.1
+      }
+     ],
      "chip": null,
      "hit_cost": 0.0,
      "captain": "Haaland",
-     "projected_points": 51.5,
+     "projected_points": 52.1,
      "band": [
-      29.0,
-      74.0
+      29.4,
+      74.8
      ],
-     "wildcard_gain": 7.6,
+     "wildcard_gain": 7.1,
      "wildcard_recommended": false,
      "squad": [
       {
@@ -1284,6 +1290,14 @@
        "is_vice": false
       },
       {
+       "player_name": "N.Jackson",
+       "player_id": 166,
+       "club": "Aston Villa",
+       "in_xi": true,
+       "is_captain": false,
+       "is_vice": false
+      },
+      {
        "player_name": "Delap",
        "player_id": 167,
        "club": "Nott'm Forest",
@@ -1295,14 +1309,6 @@
        "player_name": "Ødegaard",
        "player_id": 15,
        "club": "Arsenal",
-       "in_xi": true,
-       "is_captain": false,
-       "is_vice": false
-      },
-      {
-       "player_name": "João Pedro",
-       "player_id": 165,
-       "club": "Chelsea",
        "in_xi": true,
        "is_captain": false,
        "is_vice": false
@@ -1344,17 +1350,12 @@
     {
      "gameweek": 21,
      "action": "transfer",
-     "summary": "Palmer → Barnes, João Pedro → N.Jackson",
+     "summary": "Palmer → Barnes",
      "transfers": [
       {
        "out": "Palmer",
        "in": "Barnes",
-       "net": 2.2
-      },
-      {
-       "out": "João Pedro",
-       "in": "N.Jackson",
-       "net": 4.5
+       "net": 2.1
       }
      ],
      "chip": null,
@@ -1363,9 +1364,9 @@
      "projected_points": 56.1,
      "band": [
       31.9,
-      80.4
+      80.3
      ],
-     "wildcard_gain": 4.8,
+     "wildcard_gain": 4.2,
      "wildcard_recommended": false,
      "squad": [
       {
@@ -1509,7 +1510,7 @@
       39.0,
       87.8
      ],
-     "wildcard_gain": 4.6,
+     "wildcard_gain": 4.7,
      "wildcard_recommended": false,
      "squad": [
       {
@@ -1647,7 +1648,7 @@
       29.5,
       75.1
      ],
-     "wildcard_gain": 3.5,
+     "wildcard_gain": 3.4,
      "wildcard_recommended": false,
      "squad": [
       {
@@ -1911,7 +1912,7 @@
      ]
     }
    ],
-   "generated_at": "2026-12-31T23:46:10+00:00",
+   "generated_at": "2027-01-01T01:24:25+00:00",
    "current_event": 18
   },
   "model_team": {
@@ -1924,7 +1925,7 @@
    "end_gameweek": 24,
    "total_projected_points": 343.1,
    "band": [
-    198.4,
+    198.5,
     488.0
    ],
    "chips_planned": [
@@ -1968,17 +1969,17 @@
        "is_vice": false
       },
       {
-       "player_name": "Jacquet",
-       "player_id": 362,
-       "club": "Liverpool",
+       "player_name": "De Cuyper",
+       "player_id": 115,
+       "club": "Brighton",
        "in_xi": true,
        "is_captain": false,
        "is_vice": false
       },
       {
-       "player_name": "De Cuyper",
-       "player_id": 115,
-       "club": "Brighton",
+       "player_name": "Jacquet",
+       "player_id": 362,
+       "club": "Liverpool",
        "in_xi": true,
        "is_captain": false,
        "is_vice": false
@@ -2089,7 +2090,7 @@
       {
        "out": "Muharemović",
        "in": "Van Hecke",
-       "net": 1.5
+       "net": 1.7
       },
       {
        "out": "Ødegaard",
@@ -2099,7 +2100,7 @@
       {
        "out": "Barry",
        "in": "N.Jackson",
-       "net": 10.3
+       "net": 10.4
       }
      ],
      "chip": null,
@@ -2110,7 +2111,7 @@
       31.0,
       78.8
      ],
-     "wildcard_gain": 3.4,
+     "wildcard_gain": 3.3,
      "wildcard_recommended": false,
      "squad": [
       {
@@ -2254,7 +2255,7 @@
       31.9,
       80.0
      ],
-     "wildcard_gain": 1.7,
+     "wildcard_gain": 1.6,
      "wildcard_recommended": false,
      "squad": [
       {
@@ -2412,17 +2413,17 @@
        "is_vice": false
       },
       {
-       "player_name": "Silva",
-       "player_id": 566,
-       "club": "Bournemouth",
+       "player_name": "Van Hecke",
+       "player_id": 112,
+       "club": "Spurs",
        "in_xi": true,
        "is_captain": false,
        "is_vice": false
       },
       {
-       "player_name": "Van Hecke",
-       "player_id": 112,
-       "club": "Spurs",
+       "player_name": "Silva",
+       "player_id": 566,
+       "club": "Bournemouth",
        "in_xi": true,
        "is_captain": false,
        "is_vice": false
@@ -2665,7 +2666,7 @@
      "captain": "Haaland",
      "projected_points": 54.6,
      "band": [
-      30.8,
+      30.9,
       78.3
      ],
      "wildcard_gain": 0.9,
@@ -2794,7 +2795,7 @@
      ]
     }
    ],
-   "generated_at": "2026-12-31T23:45:56+00:00",
+   "generated_at": "2027-01-01T01:24:04+00:00",
    "current_event": 18
   }
  }

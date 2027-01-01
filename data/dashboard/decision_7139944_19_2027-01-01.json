@@ -1,0 +1,81 @@
+{
+ "entry_id": 7139944,
+ "gw": 19,
+ "data_asof": "2027-01-01",
+ "action": "bench_boost",
+ "action_display": "Bench Boost + Dubravka → Sels, Davis → Silva, Thomas → Hume, Saka → Szoboszlai, Wissa → Delap",
+ "ep_lift": 11.24,
+ "swaps": [
+  {
+   "out_player_uid": "player_bukayo_saka",
+   "in_player_uid": "player_dominik_szoboszlai",
+   "out_name": "Saka",
+   "in_name": "Szoboszlai",
+   "delta_ep": 4.59,
+   "reason": "Saka is flagged (thigh injury - Expected back 2 Jan). Frees £2.5m to pay for Silva and Sels and Hume. Projected 22.7 points over the next 5 gameweeks against 4.1"
+  },
+  {
+   "out_player_uid": "player_martin_dubravka",
+   "in_player_uid": "player_matz_sels",
+   "out_name": "Dubravka",
+   "in_name": "Sels",
+   "delta_ep": 4.47,
+   "reason": "Dubravka is flagged (knee injury - Expected back 3 Jan). Projected 17.6 points over the next 5 gameweeks against 0.5"
+  },
+  {
+   "out_player_uid": "player_yoane_wissa",
+   "in_player_uid": "player_liam_delap",
+   "out_name": "Wissa",
+   "in_name": "Delap",
+   "delta_ep": 2.94,
+   "reason": "Frees £0.4m to pay for Silva and Sels and Hume. Projected 17.6 points over the next 5 gameweeks against 6.2"
+  },
+  {
+   "out_player_uid": "player_leif_davis",
+   "in_player_uid": "player_antonio_joao_pereira_de_albuquerque_tavares_da_silva",
+   "out_name": "Davis",
+   "in_name": "Silva",
+   "delta_ep": 2.41,
+   "reason": "Projected 20.9 points over the next 5 gameweeks against 11.8"
+  },
+  {
+   "out_player_uid": "player_bobby_thomas",
+   "in_player_uid": "player_trai_hume",
+   "out_name": "Thomas",
+   "in_name": "Hume",
+   "delta_ep": 1.48,
+   "reason": "Projected 18.6 points over the next 5 gameweeks against 13.6"
+  }
+ ],
+ "downside_ci": [
+  44.3,
+  98.3
+ ],
+ "sensitivity": [
+  {
+   "if_condition": "player_erling_haaland ruled out",
+   "if_condition_display": "Haaland ruled out",
+   "then_action": "captain Wirtz; Bench Boost + Dubravka → Sels, Davis → Silva, Saka → Wirtz, Wissa → Isak, Haaland → N.Jackson",
+   "then_action_display": "captain Wirtz; Bench Boost + Dubravka → Sels, Davis → Silva, Saka → Wirtz, Wissa → Isak, Haaland → N.Jackson",
+   "delta_ep": -2.4
+  },
+  {
+   "if_condition": "player_antonio_joao_pereira_de_albuquerque_tavares_da_silva ruled out",
+   "if_condition_display": "Silva ruled out",
+   "then_action": "Bench Boost + Dubravka → Roefs, Davis → Jacquet, Thomas → Hume, Saka → Szoboszlai, Wissa → Delap",
+   "then_action_display": "Bench Boost + Dubravka → Roefs, Davis → Jacquet, Thomas → Hume, Saka → Szoboszlai, Wissa → Delap",
+   "delta_ep": 0.6
+  }
+ ],
+ "price_hint": null,
+ "runner_up": null,
+ "track_record": {
+  "optimal_in_n_of_71": null,
+  "pattern": "bench_boost",
+  "sample_size": 0
+ },
+ "provenance": {
+  "data_asof": "2027-01-01",
+  "model_version": "engine-v2 (trained to GW17)"
+ }
+}

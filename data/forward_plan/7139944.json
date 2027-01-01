@@ -6,10 +6,10 @@
  "base_gameweek": 18,
  "start_gameweek": 19,
  "end_gameweek": 24,
- "total_projected_points": 347.9,
+ "total_projected_points": 348.5,
  "band": [
-  203.7,
-  492.2
+  204.1,
+  492.9
  ],
  "chips_planned": [
   {
@@ -191,18 +191,24 @@
   },
   {
    "gameweek": 20,
-   "action": "hold",
-   "summary": "Hold: save the transfer",
-   "transfers": [],
+   "action": "transfer",
+   "summary": "João Pedro → N.Jackson",
+   "transfers": [
+    {
+     "out": "João Pedro",
+     "in": "N.Jackson",
+     "net": 5.1
+    }
+   ],
    "chip": null,
    "hit_cost": 0.0,
    "captain": "Haaland",
-   "projected_points": 51.5,
+   "projected_points": 52.1,
    "band": [
-    29.0,
-    74.0
+    29.4,
+    74.8
    ],
-   "wildcard_gain": 7.6,
+   "wildcard_gain": 7.1,
    "wildcard_recommended": false,
    "squad": [
     {
@@ -270,6 +276,14 @@
      "is_vice": false
     },
     {
+     "player_name": "N.Jackson",
+     "player_id": 166,
+     "club": "Aston Villa",
+     "in_xi": true,
+     "is_captain": false,
+     "is_vice": false
+    },
+    {
      "player_name": "Delap",
      "player_id": 167,
      "club": "Nott'm Forest",
@@ -281,14 +295,6 @@
      "player_name": "Ødegaard",
      "player_id": 15,
      "club": "Arsenal",
-     "in_xi": true,
-     "is_captain": false,
-     "is_vice": false
-    },
-    {
-     "player_name": "João Pedro",
-     "player_id": 165,
-     "club": "Chelsea",
      "in_xi": true,
      "is_captain": false,
      "is_vice": false
@@ -330,17 +336,12 @@
   {
    "gameweek": 21,
    "action": "transfer",
-   "summary": "Palmer → Barnes, João Pedro → N.Jackson",
+   "summary": "Palmer → Barnes",
    "transfers": [
     {
      "out": "Palmer",
      "in": "Barnes",
-     "net": 2.2
-    },
-    {
-     "out": "João Pedro",
-     "in": "N.Jackson",
-     "net": 4.5
+     "net": 2.1
     }
    ],
    "chip": null,
@@ -349,9 +350,9 @@
    "projected_points": 56.1,
    "band": [
     31.9,
-    80.4
+    80.3
    ],
-   "wildcard_gain": 4.8,
+   "wildcard_gain": 4.2,
    "wildcard_recommended": false,
    "squad": [
     {
@@ -495,7 +496,7 @@
     39.0,
     87.8
    ],
-   "wildcard_gain": 4.6,
+   "wildcard_gain": 4.7,
    "wildcard_recommended": false,
    "squad": [
     {
@@ -633,7 +634,7 @@
     29.5,
     75.1
    ],
-   "wildcard_gain": 3.5,
+   "wildcard_gain": 3.4,
    "wildcard_recommended": false,
    "squad": [
     {
@@ -897,6 +898,6 @@
    ]
   }
  ],
- "generated_at": "2026-12-31T23:46:10+00:00",
+ "generated_at": "2027-01-01T01:24:25+00:00",
  "current_event": 18
 }
