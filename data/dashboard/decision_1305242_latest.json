@@ -4,14 +4,22 @@
  "data_asof": "2027-01-01",
  "action": "free_hit",
  "action_display": "Free Hit",
- "ep_lift": 4.09,
+ "ep_lift": 3.28,
  "swaps": [
+  {
+   "out_player_uid": "player_leif_davis",
+   "in_player_uid": "player_jeremy_jacquet",
+   "out_name": "Davis",
+   "in_name": "Jacquet",
+   "delta_ep": 0.53,
+   "reason": "Projected 20.4 points over the next 5 gameweeks against 11.9"
+  },
   {
    "out_player_uid": "player_morgan_rogers",
    "in_player_uid": "player_dominik_szoboszlai",
    "out_name": "Rogers",
    "in_name": "Szoboszlai",
-   "delta_ep": 0.43,
+   "delta_ep": 0.14,
    "reason": "Projected 22.7 points over the next 5 gameweeks against 20.0"
   }
  ],
@@ -29,11 +37,7 @@
   }
  ],
  "price_hint": null,
- "runner_up": {
-  "action": "transfer_in:Davis->Jacquet",
-  "action_display": "Davis → Jacquet",
-  "ep_lift": 0.57
- },
+ "runner_up": null,
  "track_record": {
   "optimal_in_n_of_71": null,
   "pattern": "free_hit",

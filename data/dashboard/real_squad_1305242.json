@@ -5,7 +5,7 @@
  "target_season": "2026-2027",
  "current_gameweek": 18,
  "plan_for_gameweek": 19,
- "generated_at": "2027-01-01T09:44:15+00:00",
+ "generated_at": "2027-01-01T10:09:17+00:00",
  "risk_posture": {
   "posture": "balanced",
   "label": "Balanced",
@@ -38,29 +38,29 @@
  "transfer_recommendations": [
   {
    "rank": 1,
-   "player_out": "Rogers",
-   "player_in": "Szoboszlai",
-   "player_out_id": 40,
-   "player_in_id": 368,
-   "player_out_club": "Chelsea",
-   "player_in_club": "Liverpool",
-   "gain": 0.43,
-   "cost": 0.0,
-   "net": 0.43,
-   "in_plan": true
-  },
-  {
-   "rank": 2,
    "player_out": "Davis",
    "player_in": "Jacquet",
    "player_out_id": 305,
    "player_in_id": 362,
    "player_out_club": "Ipswich",
    "player_in_club": "Liverpool",
-   "gain": 0.57,
+   "gain": 0.53,
    "cost": 0.0,
-   "net": 0.57,
-   "in_plan": false
+   "net": 0.53,
+   "in_plan": true
+  },
+  {
+   "rank": 2,
+   "player_out": "Rogers",
+   "player_in": "Szoboszlai",
+   "player_out_id": 40,
+   "player_in_id": 368,
+   "player_out_club": "Chelsea",
+   "player_in_club": "Liverpool",
+   "gain": 0.14,
+   "cost": 0.0,
+   "net": 0.14,
+   "in_plan": true
   },
   {
    "rank": 3,
@@ -87,24 +87,11 @@
    "cost": 0.0,
    "net": 0.4,
    "in_plan": false
-  },
-  {
-   "rank": 5,
-   "player_out": "Davis",
-   "player_in": "Murillo",
-   "player_out_id": 305,
-   "player_in_id": 472,
-   "player_out_club": "Ipswich",
-   "player_in_club": "Nott'm Forest",
-   "gain": 0.25,
-   "cost": 0.0,
-   "net": 0.25,
-   "in_plan": false
   }
  ],
  "hold_vs_transfer_now": {
   "recommended_action": "transfer_now",
-  "transfer_now_value": 0.43,
+  "transfer_now_value": 0.67,
   "hold_value": 0.0
  },
  "chip_evaluations": [
@@ -122,7 +109,7 @@
   {
    "chip_type": "free_hit",
    "recommended": true,
-   "score": 4.09,
+   "score": 3.28,
    "preview_squad": [
     {
      "player_name": "Roefs",
@@ -248,13 +235,13 @@
    "timing": {
     "available": true,
     "best_gameweek": 19,
-    "best_projected_points": 4.09,
+    "best_projected_points": 3.28,
     "is_best_week_now": true,
     "delta_vs_now": -0.0,
     "stable_across_bundles": true
    },
    "played_gameweek": null,
-   "detail_timing": "Best played now: worth about 4.1 points this week."
+   "detail_timing": "Best played now: worth about 3.3 points this week."
   },
   {
    "chip_type": "bench_boost",
@@ -441,14 +428,14 @@
    },
    "free_hit": {
     "recommended": true,
-    "score_or_gain": 4.09,
+    "score_or_gain": 3.28,
     "gw19_urgent": true,
     "detail": {
-     "value_now": 4.09,
+     "value_now": 3.28,
      "value_of_waiting": 0.0,
      "expires_after_gameweek": 19,
      "value_by_gameweek": {
-      "19": 4.09
+      "19": 3.28
      }
     }
    },
@@ -480,6 +467,56 @@
   "transfer_breakdowns": [
    {
     "rank": 1,
+    "gameweek": 19,
+    "player_in": {
+     "player_uid": "player_jeremy_jacquet",
+     "player_id": 362,
+     "name": "Jacquet",
+     "ep": {
+      "categories": {
+       "appearance": 1.905,
+       "goals": 0.359,
+       "assists": 0.141,
+       "clean_sheet": 1.843,
+       "bonus": 0.294,
+       "defcon": 0.605,
+       "other": -0.377
+      },
+      "total": 4.77
+     },
+     "risk": {
+      "floor": 0.22,
+      "q25": 2.0,
+      "q75": 6.78,
+      "ceiling": 13.22
+     }
+    },
+    "player_out": {
+     "player_uid": "player_leif_davis",
+     "player_id": 305,
+     "name": "Davis",
+     "ep": {
+      "categories": {
+       "appearance": 1.789,
+       "goals": 0.253,
+       "assists": 0.178,
+       "clean_sheet": 0.164,
+       "bonus": 0.068,
+       "defcon": 0.162,
+       "other": -1.066
+      },
+      "total": 1.55
+     },
+     "risk": {
+      "floor": 0.0,
+      "q25": 0.09,
+      "q75": 2.0,
+      "ceiling": 6.53
+     }
+    }
+   },
+   {
+    "rank": 2,
     "gameweek": 19,
     "player_in": {
      "player_uid": "player_dominik_szoboszlai",
@@ -529,56 +566,6 @@
     }
    },
    {
-    "rank": 2,
-    "gameweek": 19,
-    "player_in": {
-     "player_uid": "player_jeremy_jacquet",
-     "player_id": 362,
-     "name": "Jacquet",
-     "ep": {
-      "categories": {
-       "appearance": 1.905,
-       "goals": 0.359,
-       "assists": 0.141,
-       "clean_sheet": 1.843,
-       "bonus": 0.294,
-       "defcon": 0.605,
-       "other": -0.377
-      },
-      "total": 4.77
-     },
-     "risk": {
-      "floor": 0.22,
-      "q25": 2.0,
-      "q75": 6.78,
-      "ceiling": 13.22
-     }
-    },
-    "player_out": {
-     "player_uid": "player_leif_davis",
-     "player_id": 305,
-     "name": "Davis",
-     "ep": {
-      "categories": {
-       "appearance": 1.787,
-       "goals": 0.253,
-       "assists": 0.177,
-       "clean_sheet": 0.164,
-       "bonus": 0.068,
-       "defcon": 0.161,
-       "other": -1.066
-      },
-      "total": 1.55
-     },
-     "risk": {
-      "floor": 0.0,
-      "q25": 0.09,
-      "q75": 2.0,
-      "ceiling": 6.53
-     }
-    }
-   },
-   {
     "rank": 3,
     "gameweek": 19,
     "player_in": {
@@ -610,12 +597,12 @@
      "name": "Davis",
      "ep": {
       "categories": {
-       "appearance": 1.787,
+       "appearance": 1.789,
        "goals": 0.253,
-       "assists": 0.177,
+       "assists": 0.178,
        "clean_sheet": 0.164,
        "bonus": 0.068,
-       "defcon": 0.161,
+       "defcon": 0.162,
        "other": -1.066
       },
       "total": 1.55
@@ -660,62 +647,12 @@
      "name": "Davis",
      "ep": {
       "categories": {
-       "appearance": 1.787,
+       "appearance": 1.789,
        "goals": 0.253,
-       "assists": 0.177,
+       "assists": 0.178,
        "clean_sheet": 0.164,
        "bonus": 0.068,
-       "defcon": 0.161,
-       "other": -1.066
-      },
-      "total": 1.55
-     },
-     "risk": {
-      "floor": 0.0,
-      "q25": 0.09,
-      "q75": 2.0,
-      "ceiling": 6.53
-     }
-    }
-   },
-   {
-    "rank": 5,
-    "gameweek": 19,
-    "player_in": {
-     "player_uid": "player_murillo_costa_dos_santos",
-     "player_id": 472,
-     "name": "Murillo",
-     "ep": {
-      "categories": {
-       "appearance": 1.878,
-       "goals": 0.328,
-       "assists": 0.166,
-       "clean_sheet": 1.406,
-       "bonus": 0.278,
-       "defcon": 0.824,
-       "other": -0.327
-      },
-      "total": 4.55
-     },
-     "risk": {
-      "floor": 0.22,
-      "q25": 2.0,
-      "q75": 6.62,
-      "ceiling": 13.14
-     }
-    },
-    "player_out": {
-     "player_uid": "player_leif_davis",
-     "player_id": 305,
-     "name": "Davis",
-     "ep": {
-      "categories": {
-       "appearance": 1.787,
-       "goals": 0.253,
-       "assists": 0.177,
-       "clean_sheet": 0.164,
-       "bonus": 0.068,
-       "defcon": 0.161,
+       "defcon": 0.162,
        "other": -1.066
       },
       "total": 1.55
