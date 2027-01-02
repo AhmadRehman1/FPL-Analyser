@@ -4,31 +4,31 @@
  "data_asof": "2027-01-02",
  "action": "transfer_in:player_tarik_muharemovic->player_jan_paul_van_hecke",
  "action_display": "Muharemović → Van Hecke, Saka → B.Fernandes, Palmer → Barnes, Wissa → Calvert-Lewin, João Pedro → N.Jackson",
- "ep_lift": 7.15,
+ "ep_lift": 6.74,
  "swaps": [
-  {
-   "out_player_uid": "player_bukayo_saka",
-   "in_player_uid": "player_bruno_borges_fernandes",
-   "out_name": "Saka",
-   "in_name": "B.Fernandes",
-   "delta_ep": 2.91,
-   "reason": "Saka is flagged (thigh injury - 50% chance of playing). Projected 28.8 points over the next 5 gameweeks against 12.4"
-  },
   {
    "out_player_uid": "player_yoane_wissa",
    "in_player_uid": "player_dominic_calvert_lewin",
    "out_name": "Wissa",
    "in_name": "Calvert-Lewin",
-   "delta_ep": 2.81,
-   "reason": "Projected 20.7 points over the next 5 gameweeks against 5.6"
+   "delta_ep": 2.83,
+   "reason": "Projected 20.6 points over the next 5 gameweeks against 6.1"
+  },
+  {
+   "out_player_uid": "player_bukayo_saka",
+   "in_player_uid": "player_bruno_borges_fernandes",
+   "out_name": "Saka",
+   "in_name": "B.Fernandes",
+   "delta_ep": 2.41,
+   "reason": "Projected 27.7 points over the next 5 gameweeks against 14.4"
   },
   {
    "out_player_uid": "player_joao_pedro_junqueira_de_jesus",
    "in_player_uid": "player_nicolas_jackson",
    "out_name": "João Pedro",
    "in_name": "N.Jackson",
-   "delta_ep": 0.61,
-   "reason": "Frees £0.9m to pay for B.Fernandes and Calvert-Lewin. Projected 21.1 points over the next 5 gameweeks against 17.2"
+   "delta_ep": 0.65,
+   "reason": "Frees £0.9m to pay for B.Fernandes and Calvert-Lewin. Projected 21.3 points over the next 5 gameweeks against 17.3"
   },
   {
    "out_player_uid": "player_cole_palmer",
@@ -36,31 +36,38 @@
    "out_name": "Palmer",
    "in_name": "Barnes",
    "delta_ep": 0.49,
-   "reason": "Frees £2.7m to pay for B.Fernandes and Calvert-Lewin. Projected 22.7 points over the next 5 gameweeks against 20.0"
+   "reason": "Frees £2.7m to pay for B.Fernandes and Calvert-Lewin. Projected 22.7 points over the next 5 gameweeks against 20.1"
   },
   {
    "out_player_uid": "player_tarik_muharemovic",
    "in_player_uid": "player_jan_paul_van_hecke",
    "out_name": "Muharemović",
    "in_name": "Van Hecke",
-   "delta_ep": 0.33,
+   "delta_ep": 0.36,
    "reason": "Projected 20.9 points over the next 5 gameweeks against 18.1"
   }
  ],
  "downside_ci": [
-  32.5,
-  81.6
+  32.4,
+  81.5
  ],
  "sensitivity": [
   {
    "if_condition": "player_bruno_borges_fernandes ruled out",
    "if_condition_display": "B.Fernandes ruled out",
-   "then_action": "captain Haaland; Muharemović → Silva, Slater → Barnes, Saka → Szoboszlai, Wissa → Calvert-Lewin, João Pedro → N.Jackson",
-   "then_action_display": "captain Haaland; Muharemović → Silva, Slater → Barnes, Saka → Szoboszlai, Wissa → Calvert-Lewin, João Pedro → N.Jackson",
-   "delta_ep": -3.1
+   "then_action": "captain Haaland; Muharemović → De Cuyper, Slater → Wirtz, Saka → Barnes, Palmer → Szoboszlai, Wissa → Calvert-Lewin",
+   "then_action_display": "captain Haaland; Muharemović → De Cuyper, Slater → Wirtz, Saka → Barnes, Palmer → Szoboszlai, Wissa → Calvert-Lewin",
+   "delta_ep": -1.5
   }
  ],
- "price_hint": null,
+ "price_hint": {
+  "player_uid": "player_dominic_calvert_lewin",
+  "player_name": "Calvert-Lewin",
+  "direction": "rise",
+  "delta_pence": 1,
+  "confidence": 0.8,
+  "estimated_date": "2027-01-02"
+ },
  "runner_up": null,
  "track_record": {
   "optimal_in_n_of_71": null,

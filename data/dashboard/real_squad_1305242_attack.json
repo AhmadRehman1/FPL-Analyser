@@ -5,7 +5,7 @@
  "target_season": "2026-2027",
  "current_gameweek": 19,
  "plan_for_gameweek": 20,
- "generated_at": "2027-01-02T13:38:11+00:00",
+ "generated_at": "2027-01-02T15:33:43+00:00",
  "risk_posture": {
   "posture": "attack",
   "label": "Attack rank",
@@ -49,9 +49,9 @@
    "player_in_id": 166,
    "player_out_club": "Everton",
    "player_in_club": "Aston Villa",
-   "gain": 1.11,
+   "gain": 1.53,
    "cost": 0.0,
-   "net": 1.11,
+   "net": 1.53,
    "in_plan": true
   },
   {
@@ -62,35 +62,27 @@
    "player_in_id": 112,
    "player_out_club": "Leeds",
    "player_in_club": "Spurs",
-   "gain": 0.85,
+   "gain": 0.46,
    "cost": 0.0,
-   "net": 0.85,
+   "net": 0.46,
    "in_plan": false
   }
  ],
  "hold_vs_transfer_now": {
   "recommended_action": "transfer_now",
-  "transfer_now_value": 1.11,
+  "transfer_now_value": 1.53,
   "hold_value": 0.0
  },
  "chip_evaluations": [
   {
    "chip_type": "wildcard",
    "recommended": false,
-   "score": 5.12,
+   "score": 4.53,
    "preview_squad": [
     {
-     "player_name": "Kinsky",
-     "player_id": 496,
-     "club": "Spurs",
-     "in_xi": true,
-     "is_captain": false,
-     "is_vice": false
-    },
-    {
-     "player_name": "Gabriel",
-     "player_id": 4,
-     "club": "Arsenal",
+     "player_name": "Verbruggen",
+     "player_id": 109,
+     "club": "Brighton",
      "in_xi": true,
      "is_captain": false,
      "is_vice": false
@@ -99,6 +91,14 @@
      "player_name": "De Cuyper",
      "player_id": 115,
      "club": "Brighton",
+     "in_xi": true,
+     "is_captain": false,
+     "is_vice": false
+    },
+    {
+     "player_name": "Gabriel",
+     "player_id": 4,
+     "club": "Arsenal",
      "in_xi": true,
      "is_captain": false,
      "is_vice": false
@@ -168,9 +168,9 @@
      "is_vice": false
     },
     {
-     "player_name": "Verbruggen",
-     "player_id": 109,
-     "club": "Brighton",
+     "player_name": "Kinsky",
+     "player_id": 496,
+     "club": "Spurs",
      "in_xi": false,
      "is_captain": false,
      "is_vice": false
@@ -225,12 +225,12 @@
   {
    "chip_type": "bench_boost",
    "recommended": true,
-   "score": 14.25,
+   "score": 14.34,
    "preview_squad": null,
    "timing": {
     "available": true,
     "best_gameweek": 20,
-    "best_projected_points": 14.25,
+    "best_projected_points": 14.34,
     "is_best_week_now": true,
     "delta_vs_now": -0.0,
     "stable_across_bundles": true
@@ -241,18 +241,18 @@
   {
    "chip_type": "triple_captain",
    "recommended": false,
-   "score": 7.17,
+   "score": 7.04,
    "preview_squad": null,
    "timing": {
     "available": true,
     "best_gameweek": 20,
-    "best_projected_points": 7.17,
+    "best_projected_points": 7.04,
     "is_best_week_now": false,
     "delta_vs_now": -0.0,
     "stable_across_bundles": true
    },
    "played_gameweek": null,
-   "detail_timing": "Worth about 7.2 points now. Holding it is worth more (10.7), and it lasts until GW38."
+   "detail_timing": "Worth about 7.0 points now. Holding it is worth more (10.7), and it lasts until GW38."
   }
  ],
  "chip_plan": [
@@ -274,24 +274,16 @@
   "vice_id": 366,
   "current_uid": "player_maxim_de_cuyper",
   "current_name": "De Cuyper",
-  "current_expected_points": 4.59,
+  "current_expected_points": 4.98,
   "matches_current": false,
-  "potential_gain": 0.71
+  "potential_gain": 0.31
  },
  "lineup": {
   "squad": [
    {
-    "player_name": "Kinsky",
-    "player_id": 496,
-    "club": "Spurs",
-    "in_xi": true,
-    "is_captain": false,
-    "is_vice": false
-   },
-   {
-    "player_name": "Gabriel",
-    "player_id": 4,
-    "club": "Arsenal",
+    "player_name": "Verbruggen",
+    "player_id": 109,
+    "club": "Brighton",
     "in_xi": true,
     "is_captain": false,
     "is_vice": false
@@ -300,6 +292,14 @@
     "player_name": "De Cuyper",
     "player_id": 115,
     "club": "Brighton",
+    "in_xi": true,
+    "is_captain": false,
+    "is_vice": false
+   },
+   {
+    "player_name": "Gabriel",
+    "player_id": 4,
+    "club": "Arsenal",
     "in_xi": true,
     "is_captain": false,
     "is_vice": false
@@ -321,9 +321,9 @@
     "is_vice": true
    },
    {
-    "player_name": "Barnes",
-    "player_id": 453,
-    "club": "Newcastle",
+    "player_name": "Groß",
+    "player_id": 124,
+    "club": "Brighton",
     "in_xi": true,
     "is_captain": false,
     "is_vice": false
@@ -337,17 +337,9 @@
     "is_vice": false
    },
    {
-    "player_name": "Groß",
-    "player_id": 124,
-    "club": "Brighton",
-    "in_xi": true,
-    "is_captain": false,
-    "is_vice": false
-   },
-   {
-    "player_name": "Calvert-Lewin",
-    "player_id": 346,
-    "club": "Leeds",
+    "player_name": "Barnes",
+    "player_id": 453,
+    "club": "Newcastle",
     "in_xi": true,
     "is_captain": false,
     "is_vice": false
@@ -361,18 +353,10 @@
     "is_vice": false
    },
    {
-    "player_name": "N.Jackson",
-    "player_id": 166,
-    "club": "Aston Villa",
+    "player_name": "Calvert-Lewin",
+    "player_id": 346,
+    "club": "Leeds",
     "in_xi": true,
-    "is_captain": false,
-    "is_vice": false
-   },
-   {
-    "player_name": "Verbruggen",
-    "player_id": 109,
-    "club": "Brighton",
-    "in_xi": false,
     "is_captain": false,
     "is_vice": false
    },
@@ -380,6 +364,22 @@
     "player_name": "Ødegaard",
     "player_id": 15,
     "club": "Arsenal",
+    "in_xi": true,
+    "is_captain": false,
+    "is_vice": false
+   },
+   {
+    "player_name": "Kinsky",
+    "player_id": 496,
+    "club": "Spurs",
+    "in_xi": false,
+    "is_captain": false,
+    "is_vice": false
+   },
+   {
+    "player_name": "N.Jackson",
+    "player_id": 166,
+    "club": "Aston Villa",
     "in_xi": false,
     "is_captain": false,
     "is_vice": false
@@ -401,10 +401,10 @@
     "is_vice": false
    }
   ],
-  "expected_points": 76.1,
+  "expected_points": 76.9,
   "band": [
-   50.3,
-   101.9
+   51.0,
+   102.9
   ]
  },
  "explain": {
@@ -413,14 +413,14 @@
   "chips": {
    "wildcard": {
     "recommended": false,
-    "score_or_gain": 5.12,
+    "score_or_gain": 4.53,
     "gw19_urgent": false,
     "detail": {
-     "value_now": 5.12,
+     "value_now": 4.53,
      "value_of_waiting": 12.0,
      "expires_after_gameweek": 38,
      "value_by_gameweek": {
-      "20": 5.12
+      "20": 4.53
      }
     }
    },
@@ -434,41 +434,41 @@
    },
    "bench_boost": {
     "recommended": true,
-    "score_or_gain": 14.25,
+    "score_or_gain": 14.34,
     "gw19_urgent": false,
     "detail": {
-     "value_now": 14.25,
-     "value_of_waiting": 12.88,
+     "value_now": 14.34,
+     "value_of_waiting": 13.35,
      "expires_after_gameweek": 38,
      "value_by_gameweek": {
-      "20": 14.25,
-      "21": 12.7,
-      "22": 13.35,
-      "23": 13.09,
-      "24": 13.64,
-      "25": 12.74,
-      "26": 12.91,
-      "27": 13.32
+      "20": 14.34,
+      "21": 12.82,
+      "22": 14.19,
+      "23": 13.39,
+      "24": 13.48,
+      "25": 12.55,
+      "26": 12.54,
+      "27": 13.29
      }
     }
    },
    "triple_captain": {
     "recommended": false,
-    "score_or_gain": 7.17,
+    "score_or_gain": 7.04,
     "gw19_urgent": false,
     "detail": {
-     "value_now": 7.17,
+     "value_now": 7.04,
      "value_of_waiting": 10.72,
      "expires_after_gameweek": 38,
      "value_by_gameweek": {
-      "20": 7.17,
+      "20": 7.04,
       "21": 6.82,
-      "22": 6.37,
-      "23": 6.01,
-      "24": 6.63,
-      "25": 6.26,
-      "26": 6.77,
-      "27": 6.75
+      "22": 6.07,
+      "23": 5.71,
+      "24": 6.61,
+      "25": 5.92,
+      "26": 6.78,
+      "27": 6.76
      }
     }
    }
@@ -489,21 +489,21 @@
      "name": "N.Jackson",
      "ep": {
       "categories": {
-       "appearance": 1.807,
-       "goals": 1.322,
-       "assists": 0.449,
+       "appearance": 1.818,
+       "goals": 1.323,
+       "assists": 0.452,
        "clean_sheet": 0.0,
-       "bonus": 0.684,
+       "bonus": 0.683,
        "defcon": 0.011,
-       "other": -0.094
+       "other": -0.079
       },
-      "total": 4.18
+      "total": 4.21
      },
      "risk": {
-      "floor": 0.09,
+      "floor": 0.1,
       "q25": 2.0,
-      "q75": 6.23,
-      "ceiling": 12.01
+      "q75": 6.27,
+      "ceiling": 12.12
      }
     },
     "player_out": {
@@ -512,21 +512,21 @@
      "name": "Barry",
      "ep": {
       "categories": {
-       "appearance": 1.401,
-       "goals": 1.079,
-       "assists": 0.18,
+       "appearance": 1.423,
+       "goals": 1.088,
+       "assists": 0.183,
        "clean_sheet": 0.0,
-       "bonus": 0.383,
+       "bonus": 0.387,
        "defcon": 0.009,
-       "other": -0.282
+       "other": -0.288
       },
-      "total": 2.77
+      "total": 2.8
      },
      "risk": {
       "floor": 0.0,
       "q25": 1.0,
-      "q75": 3.86,
-      "ceiling": 8.92
+      "q75": 3.96,
+      "ceiling": 8.97
      }
     }
    },
@@ -540,20 +540,20 @@
      "ep": {
       "categories": {
        "appearance": 1.919,
-       "goals": 0.367,
-       "assists": 0.235,
-       "clean_sheet": 1.169,
+       "goals": 0.368,
+       "assists": 0.234,
+       "clean_sheet": 1.165,
        "bonus": 0.314,
-       "defcon": 0.815,
-       "other": -0.507
+       "defcon": 0.823,
+       "other": -0.518
       },
-      "total": 4.31
+      "total": 4.3
      },
      "risk": {
       "floor": 0.15,
       "q25": 2.0,
-      "q75": 6.38,
-      "ceiling": 12.51
+      "q75": 6.37,
+      "ceiling": 12.49
      }
     },
     "player_out": {
@@ -562,21 +562,21 @@
      "name": "Justin",
      "ep": {
       "categories": {
-       "appearance": 1.885,
-       "goals": 0.297,
-       "assists": 0.274,
-       "clean_sheet": 0.706,
-       "bonus": 0.219,
-       "defcon": 0.293,
-       "other": -0.546
+       "appearance": 1.886,
+       "goals": 0.299,
+       "assists": 0.275,
+       "clean_sheet": 0.701,
+       "bonus": 0.22,
+       "defcon": 0.296,
+       "other": -0.536
       },
-      "total": 3.13
+      "total": 3.14
      },
      "risk": {
       "floor": 0.0,
       "q25": 1.0,
-      "q75": 4.9,
-      "ceiling": 9.47
+      "q75": 4.93,
+      "ceiling": 9.49
      }
     }
    }
@@ -589,21 +589,21 @@
     "name": "Haaland",
     "ep": {
      "categories": {
-      "appearance": 1.898,
+      "appearance": 1.903,
       "goals": 2.14,
-      "assists": 0.448,
+      "assists": 0.455,
       "clean_sheet": 0.0,
-      "bonus": 0.825,
+      "bonus": 0.821,
       "defcon": 0.018,
-      "other": -0.035
+      "other": -0.046
      },
      "total": 5.29
     },
     "risk": {
      "floor": 0.25,
      "q25": 2.0,
-     "q75": 7.55,
-     "ceiling": 13.83
+     "q75": 7.54,
+     "ceiling": 13.82
     }
    },
    "current": {
@@ -612,21 +612,21 @@
     "name": "De Cuyper",
     "ep": {
      "categories": {
-      "appearance": 1.787,
-      "goals": 0.584,
-      "assists": 0.803,
-      "clean_sheet": 1.141,
-      "bonus": 0.532,
-      "defcon": 0.029,
-      "other": -0.29
+      "appearance": 1.878,
+      "goals": 0.615,
+      "assists": 0.813,
+      "clean_sheet": 1.178,
+      "bonus": 0.572,
+      "defcon": 0.027,
+      "other": -0.102
      },
-     "total": 4.59
+     "total": 4.98
     },
     "risk": {
      "floor": 0.22,
      "q25": 2.0,
-     "q75": 6.65,
-     "ceiling": 13.15
+     "q75": 6.93,
+     "ceiling": 13.3
     }
    }
   }
