@@ -5,7 +5,7 @@
  "target_season": "2026-2027",
  "current_gameweek": 19,
  "plan_for_gameweek": 20,
- "generated_at": "2027-01-01T23:53:54+00:00",
+ "generated_at": "2027-01-02T06:03:04+00:00",
  "risk_posture": {
   "posture": "balanced",
   "label": "Balanced",
@@ -49,9 +49,9 @@
    "player_in_id": 426,
    "player_out_club": "Chelsea",
    "player_in_club": "Man Utd",
-   "gain": 1.46,
+   "gain": 1.45,
    "cost": 0.0,
-   "net": 1.46,
+   "net": 1.45,
    "in_plan": true
   },
   {
@@ -75,22 +75,22 @@
    "player_in_id": 566,
    "player_out_club": "Leeds",
    "player_in_club": "Bournemouth",
-   "gain": 0.38,
+   "gain": 0.36,
    "cost": 0.0,
-   "net": 0.38,
+   "net": 0.36,
    "in_plan": false
   }
  ],
  "hold_vs_transfer_now": {
   "recommended_action": "transfer_now",
-  "transfer_now_value": 1.47,
+  "transfer_now_value": 1.46,
   "hold_value": 0.0
  },
  "chip_evaluations": [
   {
    "chip_type": "wildcard",
    "recommended": false,
-   "score": 5.57,
+   "score": 5.34,
    "preview_squad": [
     {
      "player_name": "Kinsky",
@@ -117,9 +117,9 @@
      "is_vice": false
     },
     {
-     "player_name": "Van Hecke",
-     "player_id": 112,
-     "club": "Spurs",
+     "player_name": "De Cuyper",
+     "player_id": 115,
+     "club": "Brighton",
      "in_xi": true,
      "is_captain": false,
      "is_vice": false
@@ -165,17 +165,17 @@
      "is_vice": false
     },
     {
-     "player_name": "Jacquet",
-     "player_id": 362,
+     "player_name": "Szoboszlai",
+     "player_id": 368,
      "club": "Liverpool",
      "in_xi": true,
      "is_captain": false,
      "is_vice": false
     },
     {
-     "player_name": "N.Jackson",
-     "player_id": 166,
-     "club": "Aston Villa",
+     "player_name": "Van Hecke",
+     "player_id": 112,
+     "club": "Spurs",
      "in_xi": true,
      "is_captain": false,
      "is_vice": false
@@ -189,6 +189,14 @@
      "is_vice": false
     },
     {
+     "player_name": "N.Jackson",
+     "player_id": 166,
+     "club": "Aston Villa",
+     "in_xi": false,
+     "is_captain": false,
+     "is_vice": false
+    },
+    {
      "player_name": "Delap",
      "player_id": 167,
      "club": "Nott'm Forest",
@@ -197,17 +205,9 @@
      "is_vice": false
     },
     {
-     "player_name": "Gomez",
-     "player_id": 127,
-     "club": "Brighton",
-     "in_xi": false,
-     "is_captain": false,
-     "is_vice": false
-    },
-    {
-     "player_name": "Hume",
-     "player_id": 534,
-     "club": "Sunderland",
+     "player_name": "Silva",
+     "player_id": 566,
+     "club": "Bournemouth",
      "in_xi": false,
      "is_captain": false,
      "is_vice": false
@@ -238,34 +238,34 @@
   {
    "chip_type": "bench_boost",
    "recommended": false,
-   "score": 12.65,
+   "score": 12.71,
    "preview_squad": null,
    "timing": {
     "available": true,
     "best_gameweek": 20,
-    "best_projected_points": 12.65,
+    "best_projected_points": 12.71,
     "is_best_week_now": false,
     "delta_vs_now": 0.0,
     "stable_across_bundles": true
    },
    "played_gameweek": null,
-   "detail_timing": "Worth about 12.6 points now. Holding it is worth more (12.9), and it lasts until GW38."
+   "detail_timing": "Worth about 12.7 points now. Holding it is worth more (12.9), and it lasts until GW38."
   },
   {
    "chip_type": "triple_captain",
    "recommended": false,
-   "score": 6.33,
+   "score": 6.36,
    "preview_squad": null,
    "timing": {
     "available": true,
     "best_gameweek": 20,
-    "best_projected_points": 6.33,
+    "best_projected_points": 6.36,
     "is_best_week_now": false,
-    "delta_vs_now": -0.0,
+    "delta_vs_now": 0.0,
     "stable_across_bundles": true
    },
    "played_gameweek": null,
-   "detail_timing": "Worth about 6.3 points now. Holding it is worth more (10.7), and it lasts until GW38."
+   "detail_timing": "Worth about 6.4 points now. Holding it is worth more (10.7), and it lasts until GW38."
   }
  ],
  "chip_plan": [
@@ -278,14 +278,14 @@
   "recommended_uid": "player_bruno_borges_fernandes",
   "recommended_id": 426,
   "recommended_name": "B.Fernandes",
-  "recommended_expected_points": 6.33,
+  "recommended_expected_points": 6.36,
   "vice_name": "Haaland",
   "vice_id": 411,
   "current_uid": "player_maxim_de_cuyper",
   "current_name": "De Cuyper",
-  "current_expected_points": 4.46,
+  "current_expected_points": 4.48,
   "matches_current": false,
-  "potential_gain": 1.87
+  "potential_gain": 1.88
  },
  "lineup": {
   "squad": [
@@ -410,10 +410,10 @@
     "is_vice": false
    }
   ],
-  "expected_points": 56.8,
+  "expected_points": 57.1,
   "band": [
-   32.3,
-   81.3
+   32.5,
+   81.6
   ]
  },
  "explain": {
@@ -422,14 +422,14 @@
   "chips": {
    "wildcard": {
     "recommended": false,
-    "score_or_gain": 5.57,
+    "score_or_gain": 5.34,
     "gw19_urgent": false,
     "detail": {
-     "value_now": 5.57,
+     "value_now": 5.34,
      "value_of_waiting": 12.0,
      "expires_after_gameweek": 38,
      "value_by_gameweek": {
-      "20": 5.57
+      "20": 5.34
      }
     }
    },
@@ -443,41 +443,41 @@
    },
    "bench_boost": {
     "recommended": false,
-    "score_or_gain": 12.65,
+    "score_or_gain": 12.71,
     "gw19_urgent": false,
     "detail": {
-     "value_now": 12.65,
+     "value_now": 12.71,
      "value_of_waiting": 12.88,
      "expires_after_gameweek": 38,
      "value_by_gameweek": {
-      "20": 12.65,
-      "21": 11.25,
-      "22": 11.84,
-      "23": 11.96,
-      "24": 12.4,
-      "25": 11.78,
-      "26": 11.86,
-      "27": 12.29
+      "20": 12.71,
+      "21": 11.26,
+      "22": 11.86,
+      "23": 11.64,
+      "24": 12.05,
+      "25": 11.29,
+      "26": 11.5,
+      "27": 11.86
      }
     }
    },
    "triple_captain": {
     "recommended": false,
-    "score_or_gain": 6.33,
+    "score_or_gain": 6.36,
     "gw19_urgent": false,
     "detail": {
-     "value_now": 6.33,
+     "value_now": 6.36,
      "value_of_waiting": 10.72,
      "expires_after_gameweek": 38,
      "value_by_gameweek": {
-      "20": 6.33,
-      "21": 5.95,
-      "22": 5.61,
-      "23": 5.31,
-      "24": 5.86,
-      "25": 5.53,
-      "26": 5.91,
-      "27": 5.88
+      "20": 6.36,
+      "21": 5.98,
+      "22": 5.63,
+      "23": 5.32,
+      "24": 5.87,
+      "25": 5.54,
+      "26": 5.93,
+      "27": 5.9
      }
     }
    }
@@ -498,21 +498,21 @@
      "name": "B.Fernandes",
      "ep": {
       "categories": {
-       "appearance": 1.933,
+       "appearance": 1.935,
        "goals": 2.05,
-       "assists": 1.141,
-       "clean_sheet": 0.275,
-       "bonus": 0.82,
-       "defcon": 0.14,
-       "other": -0.026
+       "assists": 1.183,
+       "clean_sheet": 0.277,
+       "bonus": 0.823,
+       "defcon": 0.139,
+       "other": -0.049
       },
-      "total": 6.33
+      "total": 6.36
      },
      "risk": {
-      "floor": 0.6,
-      "q25": 2.34,
-      "q75": 9.42,
-      "ceiling": 15.77
+      "floor": 0.61,
+      "q25": 2.36,
+      "q75": 9.44,
+      "ceiling": 15.8
      }
     },
     "player_out": {
@@ -521,13 +521,13 @@
      "name": "Rogers",
      "ep": {
       "categories": {
-       "appearance": 1.934,
-       "goals": 1.051,
-       "assists": 0.676,
-       "clean_sheet": 0.231,
+       "appearance": 1.939,
+       "goals": 1.057,
+       "assists": 0.682,
+       "clean_sheet": 0.234,
        "bonus": 0.457,
-       "defcon": 0.111,
-       "other": -0.132
+       "defcon": 0.11,
+       "other": -0.153
       },
       "total": 4.33
      },
@@ -535,7 +535,7 @@
       "floor": 0.16,
       "q25": 2.0,
       "q75": 6.4,
-      "ceiling": 12.58
+      "ceiling": 12.57
      }
     }
    },
@@ -548,21 +548,21 @@
      "name": "Van Hecke",
      "ep": {
       "categories": {
-       "appearance": 1.92,
-       "goals": 0.373,
+       "appearance": 1.918,
+       "goals": 0.372,
        "assists": 0.233,
-       "clean_sheet": 1.169,
-       "bonus": 0.313,
+       "clean_sheet": 1.176,
+       "bonus": 0.314,
        "defcon": 0.792,
-       "other": -0.507
+       "other": -0.504
       },
-      "total": 4.29
+      "total": 4.3
      },
      "risk": {
-      "floor": 0.14,
+      "floor": 0.15,
       "q25": 2.0,
-      "q75": 6.36,
-      "ceiling": 12.44
+      "q75": 6.37,
+      "ceiling": 12.47
      }
     },
     "player_out": {
@@ -571,21 +571,21 @@
      "name": "Gabriel",
      "ep": {
       "categories": {
-       "appearance": 1.917,
-       "goals": 0.533,
+       "appearance": 1.92,
+       "goals": 0.536,
        "assists": 0.187,
-       "clean_sheet": 1.345,
-       "bonus": 0.379,
-       "defcon": 0.584,
-       "other": -0.16
+       "clean_sheet": 1.343,
+       "bonus": 0.391,
+       "defcon": 0.589,
+       "other": -0.154
       },
-      "total": 4.79
+      "total": 4.81
      },
      "risk": {
       "floor": 0.22,
       "q25": 2.0,
-      "q75": 6.79,
-      "ceiling": 13.23
+      "q75": 6.81,
+      "ceiling": 13.24
      }
     }
    },
@@ -598,13 +598,13 @@
      "name": "Silva",
      "ep": {
       "categories": {
-       "appearance": 1.944,
-       "goals": 0.422,
-       "assists": 0.152,
-       "clean_sheet": 0.714,
+       "appearance": 1.943,
+       "goals": 0.426,
+       "assists": 0.151,
+       "clean_sheet": 0.708,
        "bonus": 0.215,
-       "defcon": 1.016,
-       "other": -0.617
+       "defcon": 1.014,
+       "other": -0.612
       },
       "total": 3.85
      },
@@ -621,21 +621,21 @@
      "name": "Justin",
      "ep": {
       "categories": {
-       "appearance": 1.884,
-       "goals": 0.298,
-       "assists": 0.263,
-       "clean_sheet": 0.725,
-       "bonus": 0.214,
-       "defcon": 0.283,
-       "other": -0.535
+       "appearance": 1.885,
+       "goals": 0.297,
+       "assists": 0.269,
+       "clean_sheet": 0.715,
+       "bonus": 0.215,
+       "defcon": 0.292,
+       "other": -0.542
       },
       "total": 3.13
      },
      "risk": {
       "floor": 0.0,
       "q25": 1.0,
-      "q75": 4.91,
-      "ceiling": 9.48
+      "q75": 4.9,
+      "ceiling": 9.47
      }
     }
    }
@@ -648,21 +648,21 @@
     "name": "B.Fernandes",
     "ep": {
      "categories": {
-      "appearance": 1.933,
+      "appearance": 1.935,
       "goals": 2.05,
-      "assists": 1.141,
-      "clean_sheet": 0.275,
-      "bonus": 0.82,
-      "defcon": 0.14,
-      "other": -0.026
+      "assists": 1.183,
+      "clean_sheet": 0.277,
+      "bonus": 0.823,
+      "defcon": 0.139,
+      "other": -0.049
      },
-     "total": 6.33
+     "total": 6.36
     },
     "risk": {
-     "floor": 0.6,
-     "q25": 2.34,
-     "q75": 9.42,
-     "ceiling": 15.77
+     "floor": 0.61,
+     "q25": 2.36,
+     "q75": 9.44,
+     "ceiling": 15.8
     }
    },
    "current": {
@@ -671,21 +671,21 @@
     "name": "De Cuyper",
     "ep": {
      "categories": {
-      "appearance": 1.742,
-      "goals": 0.57,
-      "assists": 0.768,
-      "clean_sheet": 1.11,
-      "bonus": 0.5,
+      "appearance": 1.746,
+      "goals": 0.574,
+      "assists": 0.779,
+      "clean_sheet": 1.114,
+      "bonus": 0.504,
       "defcon": 0.029,
-      "other": -0.259
+      "other": -0.266
      },
-     "total": 4.46
+     "total": 4.48
     },
     "risk": {
      "floor": 0.22,
      "q25": 2.0,
-     "q75": 6.55,
-     "ceiling": 13.07
+     "q75": 6.57,
+     "ceiling": 13.11
     }
    }
   }

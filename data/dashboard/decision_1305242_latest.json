@@ -1,18 +1,18 @@
 {
  "entry_id": 1305242,
  "gw": 20,
- "data_asof": "2027-01-01",
+ "data_asof": "2027-01-02",
  "action": "transfer_in:player_gabriel_dos_santos_magalhaes->player_jan_paul_van_hecke",
  "action_display": "Gabriel → Van Hecke, Rogers → B.Fernandes",
- "ep_lift": 1.47,
+ "ep_lift": 1.46,
  "swaps": [
   {
    "out_player_uid": "player_morgan_rogers",
    "in_player_uid": "player_bruno_borges_fernandes",
    "out_name": "Rogers",
    "in_name": "B.Fernandes",
-   "delta_ep": 1.46,
-   "reason": "Projected 28.6 points over the next 5 gameweeks against 20.4"
+   "delta_ep": 1.45,
+   "reason": "Projected 28.7 points over the next 5 gameweeks against 20.4"
   },
   {
    "out_player_uid": "player_gabriel_dos_santos_magalhaes",
@@ -20,20 +20,20 @@
    "out_name": "Gabriel",
    "in_name": "Van Hecke",
    "delta_ep": 0.01,
-   "reason": "Frees £3.3m to pay for B.Fernandes. Projected 20.8 points over the next 5 gameweeks against 22.4"
+   "reason": "Frees £3.3m to pay for B.Fernandes. Projected 20.9 points over the next 5 gameweeks against 22.5"
   }
  ],
  "downside_ci": [
-  32.3,
-  81.3
+  32.5,
+  81.6
  ],
  "sensitivity": [
   {
    "if_condition": "player_bruno_borges_fernandes ruled out",
    "if_condition_display": "B.Fernandes ruled out",
-   "then_action": "captain Haaland; Bench Boost + Justin → Van Hecke, Barry → Delap",
-   "then_action_display": "captain Haaland; Bench Boost + Justin → Van Hecke, Barry → Delap",
-   "delta_ep": 11.3
+   "then_action": "captain Haaland; Bench Boost + Justin → Van Hecke",
+   "then_action_display": "captain Haaland; Bench Boost + Justin → Van Hecke",
+   "delta_ep": 10.0
   }
  ],
  "price_hint": null,
@@ -44,7 +44,7 @@
   "sample_size": 0
  },
  "provenance": {
-  "data_asof": "2027-01-01",
+  "data_asof": "2027-01-02",
   "model_version": "engine-v2 (trained to GW17)"
  }
 }
